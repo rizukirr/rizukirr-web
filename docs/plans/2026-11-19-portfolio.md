@@ -1763,7 +1763,7 @@ Added 2026-11-19 at the user's request ("no vibe and vibekit belongs to ai"). Ru
 **Files:**
 - Modify: `src/data/categories.ts:9-10`
 
-- [ ] Step 1: In `src/data/categories.ts`, replace lines 9 and 10:
+- [x] Step 1: In `src/data/categories.ts`, replace lines 9 and 10:
 
 ```ts
   "CUDASAI": "ai", "Freyja": "ai", "ctorch": "ai", "audx-realtime": "ai",
@@ -1777,7 +1777,7 @@ with:
   "apic": "dev tools", "homebrew-tap": "dev tools", "mmcli": "dev tools",
 ```
 
-- [ ] Step 2: Run `npm test`
-- [ ] Step 3: Run `npm run build`
-- [ ] Step 4: Run `grep -qE '"name":"no-vibe"[^}]*"category":"ai"' dist/index.html` and `grep -qE '"name":"vibekit"[^}]*"category":"ai"' dist/index.html`
-- [ ] Step 5: Commit `src/data/categories.ts` with message `move no-vibe and vibekit to the ai category`
+- [x] Step 2: Run `npm test`
+- [x] Step 3: Run `npm run build`
+- [x] Step 4: Run `grep -qE '"name":"no-vibe"[^}]*"category":"ai"' dist/index.html` and `grep -qE '"name":"vibekit"[^}]*"category":"ai"' dist/index.html`
+- [x] Step 5: Commit `src/data/categories.ts` with message `move no-vibe and vibekit to the ai category`
