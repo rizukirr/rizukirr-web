@@ -1790,7 +1790,7 @@ Added 2026-11-19 for spec Goal 10. Run before Task 9. API shapes observed on 202
 - Modify: `src/data/types.ts` (append), `src/data/profile.ts:1` (insert an import above it), `src/data/profile.ts:10`, `src/data/profile.ts` (append after the last line), `scripts/snapshot-repos.mjs:18` (append after it)
 - Create: `src/lib/proof.ts`, `src/lib/proof.test.ts`, `src/lib/shipped.ts`, `src/data/proof.json` (generated)
 
-- [ ] Step 1: Append to `src/data/types.ts`:
+- [x] Step 1: Append to `src/data/types.ts`:
 
 ```ts
 
@@ -1824,14 +1824,14 @@ export interface ShippedView {
 }
 ```
 
-- [ ] Step 2: In `src/data/profile.ts`, insert this line above line 1 (`export const profile = {`):
+- [x] Step 2: In `src/data/profile.ts`, insert this line above line 1 (`export const profile = {`):
 
 ```ts
 import type { ShippedItem } from "./types"
 
 ```
 
-- [ ] Step 3: In `src/data/profile.ts`, replace the SALT experience line (line 10 before Step 2, line 12 after it):
+- [x] Step 3: In `src/data/profile.ts`, replace the SALT experience line (line 10 before Step 2, line 12 after it):
 
 ```ts
     { when: "2022-now", text: "Senior Mobile Engineer, PT Ako Media Asia (SALT). Architecture lead for banking and insurance apps, including Now by BCAlife and Dunia Games by Telkom. Security, profiling, CI/CD, mentoring." },
@@ -1843,7 +1843,7 @@ with:
     { when: "2022-now", text: "Senior Mobile Engineer, PT Ako Media Asia (SALT). Built NOW by BCA Life from scratch, and revamped the Dunia Games by Telkom UI while migrating it from XML to Jetpack Compose. Security, profiling, CI/CD, mentoring." },
 ```
 
-- [ ] Step 4: Append to the end of `src/data/profile.ts`:
+- [x] Step 4: Append to the end of `src/data/profile.ts`:
 
 ```ts
 
@@ -1869,7 +1869,7 @@ export const shipped: ShippedItem[] = [
 ]
 ```
 
-- [ ] Step 5: Write `src/lib/proof.ts`:
+- [x] Step 5: Write `src/lib/proof.ts`:
 
 ```ts
 import type { Fact, GhRelease, GhRuns, ProofRaw, ProofSnapshot, Repo, ShippedItem, ShippedView } from "../data/types"
@@ -1950,7 +1950,7 @@ export function buildShipped(items: ShippedItem[], proofs: Record<string, ProofR
 }
 ```
 
-- [ ] Step 6: Write `src/lib/proof.test.ts`:
+- [x] Step 6: Write `src/lib/proof.test.ts`:
 
 ```ts
 import { describe, expect, test } from "vitest"
@@ -2028,7 +2028,7 @@ describe("buildShipped", () => {
 })
 ```
 
-- [ ] Step 7: Write `src/lib/shipped.ts`:
+- [x] Step 7: Write `src/lib/shipped.ts`:
 
 ```ts
 import fallback from "../data/proof.json"
@@ -2049,7 +2049,7 @@ export function getShipped(repos: Repo[]): Promise<ShippedView[]> {
 }
 ```
 
-- [ ] Step 8: Append to the end of `scripts/snapshot-repos.mjs` (after line 18):
+- [x] Step 8: Append to the end of `scripts/snapshot-repos.mjs` (after line 18):
 
 ```js
 
@@ -2073,10 +2073,10 @@ writeFileSync("src/data/proof.json", JSON.stringify(proof, null, 2) + "\n")
 console.log(`wrote proof for ${Object.keys(proof).length} repos to src/data/proof.json`)
 ```
 
-- [ ] Step 9: Run `npm run snapshot`
-- [ ] Step 10: Run `npm test`
-- [ ] Step 11: Run `npm run build`
-- [ ] Step 12: Commit `src/data src/lib scripts/snapshot-repos.mjs` with message `add shipped data, proof fetching and fact rules`
+- [x] Step 9: Run `npm run snapshot`
+- [x] Step 10: Run `npm test`
+- [x] Step 11: Run `npm run build`
+- [x] Step 12: Commit `src/data src/lib scripts/snapshot-repos.mjs` with message `add shipped data, proof fetching and fact rules`
 
 ### Task 13: Shipped section on the home page → verify: `npm run build` exits 0, `grep -q 'id="shipped-h"' dist/index.html` exits 0, and `grep -o 'play.google.com/store/apps/details' dist/index.html | wc -l` prints a number at least 2
 
