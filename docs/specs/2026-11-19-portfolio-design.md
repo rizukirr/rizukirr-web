@@ -1,0 +1,98 @@
+---
+title: rizukirr-web portfolio and blog
+date: 2026-11-19
+status: draft
+---
+
+# rizukirr-web portfolio and blog: Design
+
+## Problem
+
+Rizki Rakasiwi is applying for Senior Android Engineer roles. The resume shows the Android career, but none of the low-level and open source work (C, Rust, CUDA, developer tools) that makes up most of the GitHub profile. There is no site that shows both sides, and no place to publish writing.
+
+## Goals
+
+1. A recruiter landing on the home page sees the role ("senior Android engineer"), seven years of experience, and a resume download without scrolling at 1280x800. Check: screenshot at 1280x800 shows the NAME section, the summary sentence and the `--resume` action.
+2. The site shows both sides of the work. Check: the home page renders the EXPERIENCE and EXPERTISE sections (android and systems columns) and lists all public own repos of `rizukirr` and `muslimtify-org`, excluding forks and `*-web` sites (35 repos as of 2026-11-19).
+3. Visitors can find any project by search or category. Check: the picker filters by name, description and topic, combined with one of the categories all, mobile, systems, ai, dev tools, linux, muslimtify, other, and the count reads `matches/total` (searching "denois" in mobile gives 2/6). Covered by unit tests.
+4. Repo data shown on the site is real. Check: stars, forks, language, topics and last push come from the GitHub API at build time, with `src/data/repos.json` as the fallback when the fetch fails.
+5. A blog with an index, post pages and RSS. Check: `/notes`, `/notes/<slug>` and `/rss.xml` build from Markdown files in `src/content/notes`, posts show reading time and a contents pane, and drafts are excluded from production.
+6. Lightweight pages. Check: a post-build script fails if any page exceeds 30KB HTML, 6KB JS or 15KB CSS (fonts and the photo counted separately). Lighthouse mobile scores accessibility 100 and performance 95 or higher on `/` and one post.
+7. Works without JavaScript. Check: with scripting disabled, the home page lists all repos and every link works.
+8. Keyboard shortcuts work and never fire while typing. Check: `r` resume, `e` email, `g` GitHub, `/` focus search, `h` help dialog, `q` back to notes (posts only), and in the picker `tab` cycles categories, arrows move, `enter` opens the repo, `esc` clears. None fire while the search input has focus.
+9. The site matches the approved design. Check: compared against page "v4 terminal (rethink)" in `~/Projects/Designs/rizukirr-web/portfolio.figcraft`, frames Terminal Desktop and Mobile, Notes index Desktop and Mobile, Post Desktop and Mobile.
+
+## Non-goals
+
+- A CMS or admin. Posts are Markdown files committed to the repo.
+- Client-side GitHub API calls. Data is fetched only at build time.
+- Analytics, comments, newsletter or contact forms.
+- A light theme. The design is dark only.
+- A custom domain. The site ships on `rizukirr.vercel.app`.
+- Translations. English only.
+
+## Constraints
+
+- Astro, static output, TypeScript in strict mode (`astro/tsconfigs/strict`). No UI framework integration. Interactive parts are plain `<script>` tags.
+- Runtime dependencies: `astro`, `@astrojs/rss`, `@astrojs/sitemap`, `@fontsource/jetbrains-mono`. Dev dependencies: `typescript`, `@astrojs/check`, `vitest`. Adding anything else needs a reason in the plan.
+- Build command `astro check && astro build`. A type error or a frontmatter schema error fails the build.
+- Palette is the user's Ghostty theme: bg `#0B0F19`, raised `#0F1422`, line `#2A3150`, selection `#1E2437`, fg `#D8D9F7`, bright `#F1F5FF`, dim `#5C6589`, blue `#7AA2F7`, green `#8BD5A8`, magenta `#B49CF5`, yellow `#F2C47E`, cyan `#38BDF8`, red `#F27A9B`. All colours go through CSS variables in `src/styles/tokens.css`.
+- One font family: JetBrains Mono, Regular and Bold, Latin subset, woff2, `font-display: swap`. Star and fork marks are plain Unicode, not Nerd Font glyphs.
+- Square corners. One breakpoint at 760px. Desktop container max 1440px with 48px gutters. Post body 16px, line height 1.75, max 72ch.
+- Motion uses `transform` and colour only. The ticker loop is about 60s. Under `prefers-reduced-motion: reduce` the ticker stops and becomes a horizontally scrollable row and transitions are instant.
+- Accessibility: semantic elements, the picker follows the listbox pattern with a labelled input and a polite live region for the count, the help panel is a `<dialog>` that restores focus, visible focus on every control, body text contrast at least WCAG AA.
+- Repo is private on GitHub (`rizukirr/rizukirr-web`). Nothing on the site links to the repo itself.
+- Commit messages carry no `Co-Authored-By` or other attribution trailer.
+- Deploy on Vercel with the Astro preset, output `dist`. Preview deployments on pull requests, production on `main`. A weekly scheduled GitHub Action calls a Vercel deploy hook so star counts stay fresh.
+
+## Approach
+
+Pushback was given on the original "futuristic and interactive" framing (recommend smaller, no heavy 3D). The user accepted, later explored a galaxy and a minimal design, and finally approved the terminal rethink, which keeps interaction to a ticker, a picker, shortcuts and a contents pane. Stack options offered were Zola, Astro and hand-rolled. Zola was recommended as the lightest toolchain. The user chose Astro and added TypeScript.
+
+Structure:
+
+```
+src/
+  pages/index.astro          home: TmuxBar, ManPage, Ticker, Picker, writing list, SEE ALSO, Pager
+  pages/notes/index.astro    notes index with search and tag chips
+  pages/notes/[slug].astro   post with ContentsPane and progress Pager
+  pages/rss.xml.ts           RSS feed
+  layouts/Terminal.astro     <head>, font, tokens, TmuxBar, Pager, help dialog
+  components/                TmuxBar, ManPage, Ticker, Picker, NoteRow, ContentsPane, Pager, HelpDialog
+  content.config.ts          notes collection schema: title, date, tag ("mobile" | "systems"), summary, draft
+  content/notes/*.md         posts
+  data/profile.ts            name, summary, roles, dates, expertise rows with evidence, links
+  data/categories.ts         repo name to category
+  data/repos.json            fallback snapshot of repo data
+  lib/github.ts              build-time fetch, filtering, category join (typed Repo)
+  lib/filter.ts              pure picker filter used by picker.ts and by tests
+  lib/progress.ts            pure "lines x-y/n z%" calculation
+  scripts/picker.ts          picker behaviour
+  scripts/keys.ts            global shortcuts and the clock
+  styles/tokens.css, styles/base.css, styles/ghostty-shiki.json
+public/resume.pdf, public/rizki.png, public/rizki-terminal.png
+```
+
+Data flow: `lib/github.ts` fetches public repos of both accounts, drops forks and names ending in `-web` plus the `rizukirr` profile repo and `.github`, joins categories (unknown names become "other"), and returns `Repo[]`. On fetch failure it reads `repos.json` and logs a warning. Ticker takes the top 14 by stars. Picker renders the full list as HTML and embeds the same data as inline JSON for filtering.
+
+Content source of truth: role titles and dates follow the 2026 "NEW" resume (SALT Sep 2022 to now, WTDI 2021 to 2022, freelance 2019 to 2021) until the user confirms otherwise.
+
+## Alternatives considered
+
+- Zola: lightest toolchain (single binary, built-in TOC, reading time, RSS, taxonomies). Rejected by the user in favour of Astro and the npm ecosystem.
+- Hand-rolled HTML with a cmark or pandoc build script: fewest dependencies, but RSS, TOC, highlighting, reading time and filtering would all be custom code.
+- Designs v1 terminal (fake window chrome, neon accents), v2 galaxy (three.js hero) and v3 minimal (light, then dark, single family): kept in the design file as rejected alternatives.
+
+## Testing
+
+- `npm run build` runs `astro check && astro build`. It fails on type errors, frontmatter schema errors, missing `public/resume.pdf` or `public/rizki.png`, missing font files, or a `categories.ts` entry naming a repo absent from the fetched data.
+- `npm test` (Vitest) covers `lib/filter.ts` (name, description and topic matching, category combination, counts including "denois" in mobile = 2/6), `lib/github.ts` (fork and `-web` exclusion, fallback to `repos.json`, unknown repo to "other") and `lib/progress.ts`.
+- `npm run size` checks per-page budgets on `dist` (HTML 30KB, JS 6KB, CSS 15KB).
+- Manual before release: Lighthouse mobile on `/` and one post, a pass with JavaScript disabled, a keyboard-only pass through every shortcut and the picker, and a side-by-side check against the design frames at 1440 and 390 widths.
+
+## Open questions
+
+- Which resume dates are correct (WTDI 2020 or 2021 start, freelance end 2020 or 2021) and the exact university name. The site uses the NEW resume until confirmed.
+- Whether the SALT entry may name both Now by BCAlife and Dunia Games by Telkom. The design does, pending the user's confirmation.
+- The three post titles, dates and bodies in the design are sample text. Real posts will replace them before launch.
+- Repo categories were assigned by Claude. The user may regroup any repo in `categories.ts`.
