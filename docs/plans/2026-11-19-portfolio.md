@@ -1628,7 +1628,7 @@ export function initKeys(page: Page, email: string, github: string): void {
 **Files:**
 - Create: `scripts/size.mjs`
 
-- [ ] Step 1: Write `scripts/size.mjs`. Budgets are gzip-compressed bytes, which is what a visitor downloads. Fonts and images are not counted (spec Goal 6):
+- [x] Step 1: Write `scripts/size.mjs`. Budgets are gzip-compressed bytes, which is what a visitor downloads. Fonts and images are not counted (spec Goal 6):
 
 ```js
 import { readdirSync, readFileSync, statSync } from "node:fs"
@@ -1661,9 +1661,9 @@ for (const page of pages(DIST)) {
 process.exit(failed ? 1 : 0)
 ```
 
-- [ ] Step 2: Run `npm run build`
-- [ ] Step 3: Run `npm run size`
-- [ ] Step 4: Commit `scripts/size.mjs` with message `add page size budget check`
+- [x] Step 2: Run `npm run build`
+- [x] Step 3: Run `npm run size`
+- [x] Step 4: Commit `scripts/size.mjs` with message `add page size budget check`
 
 ### Task 8: Private repo, Vercel deploy and weekly rebuild → verify: `gh repo view rizukirr/rizukirr-web --json visibility --jq .visibility` reports the repo as private, and `curl -s -o /dev/null -w "%{http_code}" <production URL>` returns HTTP 200
 
