@@ -66,8 +66,13 @@ describe("buildShipped", () => {
     expect(work?.facts.map((f) => f.text)).toEqual(["built from scratch", "live on Google Play"])
   })
   test("open source items fill the latest tag into the install line", () => {
-    const [, lib] = buildShipped(items, proofs, [{ name: "lib", stars: 3 }])
+    const [, lib] = buildShipped(items, proofs, [{ name: "lib", stars: 3, homepage: "" }])
     expect(lib?.get.text).toBe('impl("x:v2.0.0")')
     expect(lib?.facts.map((f) => f.text)).toEqual(["stars", "releases", "latest v2.0.0, 2026-01-01", "on JitPack"])
+    expect(lib?.site).toBeUndefined()
+  })
+  test("adds a site link from the GitHub homepage, shown without the scheme", () => {
+    const [, lib] = buildShipped(items, proofs, [{ name: "lib", stars: 0, homepage: "https://rizukirr.github.io/lib-web/" }])
+    expect(lib?.site).toEqual({ href: "https://rizukirr.github.io/lib-web/", text: "rizukirr.github.io/lib-web" })
   })
 })

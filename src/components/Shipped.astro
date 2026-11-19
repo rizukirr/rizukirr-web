@@ -2,20 +2,28 @@
 import type { ShippedView } from "../data/types"
 interface Props { items: ShippedView[] }
 const { items } = Astro.props
-const sideColor = { android: "var(--green)", systems: "var(--magenta)", ai: "var(--red)" } as const
+const sideColor = { android: "var(--green)", systems: "var(--magenta)", ai: "var(--red)", linux: "var(--yellow)" } as const
 ---
-<section class="wrap shipped" aria-labelledby="shipped-h">
+<section class="wrap shipped" aria-labelledby="shipped-h" data-strip>
   <div class="pane">
     <h2 id="shipped-h" class="pane-title">shipped</h2>
-    <p class="intro">Shipped to real users. Work apps are live on Google Play, and GitHub numbers update weekly.</p>
-    <ul class="grid">
+    <div class="intro">
+      <p>Shipped to real users. Work apps are live on Google Play, and GitHub numbers update weekly.</p>
+      <div class="controls" hidden data-controls>
+        <button type="button" aria-label="Previous project" data-prev>‹</button>
+        <span aria-live="polite" data-count>1/{items.length}</span>
+        <button type="button" aria-label="Next project" data-next>›</button>
+      </div>
+    </div>
+    <ul class="strip" tabindex="0" aria-label="Shipped projects, scroll sideways" data-track>
       {items.map((it) => (
-        <li class="cell">
+        <li class="panel">
           <h3><span class="name">{it.name}</span><span class="side" style={`color:${sideColor[it.side]}`}>{it.side}</span>{it.note && <span class="dim">{it.note}</span>}</h3>
           <p class="text">{it.text}</p>
           {it.facts.length > 0 && (
             <p class="facts">{it.facts.map((f) => (<span class:list={["fact", f.tone]}>{f.num && <b>{f.num}</b>}{f.num ? ` ${f.text}` : f.text}</span>))}</p>
           )}
+          {it.site && <p class="site"><span class="dim">site</span> <a href={it.site.href}>{it.site.text}</a></p>}
           {it.get.href
             ? <p class="get"><a href={it.get.href}>{it.get.text}</a></p>
             : <p class="get"><span class="dim">{it.get.label}</span> <code>{it.get.text}</code></p>}
@@ -24,14 +32,21 @@ const sideColor = { android: "var(--green)", systems: "var(--magenta)", ai: "var
     </ul>
   </div>
 </section>
+<script>
+  import { initStrip } from "../scripts/strip"
+  initStrip()
+</script>
 <style>
   .shipped { padding-top: 8px; padding-bottom: 56px; }
-  .intro { padding: 24px 24px 18px; border-bottom: 1px solid var(--line); }
-  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
-  .cell { padding: 24px; display: flex; flex-direction: column; gap: 12px; border-bottom: 1px solid var(--line); }
-  .cell:nth-child(odd) { border-right: 1px solid var(--line); }
-  .cell:nth-last-child(-n + 2) { border-bottom: 0; }
-  h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; font-size: 20px; }
+  .intro { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 24px 18px; border-bottom: 1px solid var(--line); }
+  .controls { display: flex; align-items: center; gap: 14px; font-size: 14px; flex-shrink: 0; }
+  .controls[hidden] { display: none; }
+  .controls button { font: inherit; font-size: 16px; line-height: 1; background: transparent; color: var(--bright); border: 1px solid var(--fg); padding: 4px 10px; cursor: pointer; }
+  .controls button:disabled { color: var(--dim); border-color: var(--line); cursor: default; }
+  .strip { display: flex; list-style: none; margin: 0; padding: 0; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; scrollbar-color: var(--line) transparent; }
+  .strip:focus-visible { box-shadow: inset 0 -2px 0 var(--bright); text-decoration: none; }
+  .panel { flex: 0 0 380px; scroll-snap-align: start; padding: 24px; display: flex; flex-direction: column; gap: 12px; border-right: 1px solid var(--line); }
+  h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; font-size: 20px; }
   .name { color: var(--blue); }
   .side, h3 .dim { font-size: 14px; font-weight: 400; }
   .text { line-height: 1.6; }
@@ -41,12 +56,13 @@ const sideColor = { android: "var(--green)", systems: "var(--magenta)", ai: "var
   .fact.key { color: var(--yellow); font-weight: 700; }
   .fact.ok { color: var(--green); }
   .fact.bad { color: var(--red); }
-  .get { background: var(--bg-raised); padding: 8px 12px; font-size: 13px; overflow-x: auto; white-space: nowrap; }
+  .site { font-size: 14px; display: flex; gap: 12px; min-width: 0; }
+  .site a { overflow-wrap: anywhere; }
+  .get { margin-top: auto; background: var(--bg-raised); padding: 8px 12px; font-size: 13px; overflow-x: auto; white-space: nowrap; }
   .get code { font-family: inherit; color: var(--fg); white-space: pre; }
   @media (max-width: 760px) {
-    .grid { grid-template-columns: minmax(0, 1fr); }
-    .cell, .cell:nth-child(odd) { border-right: 0; }
-    .cell:nth-last-child(2) { border-bottom: 1px solid var(--line); }
-    .intro, .cell { padding: 18px 14px; }
+    .intro { padding: 18px 14px; }
+    .panel { flex-basis: calc(100% - 32px); padding: 18px 14px; }
   }
+  @media (prefers-reduced-motion: reduce) { .strip { scroll-behavior: auto; } }
 </style>

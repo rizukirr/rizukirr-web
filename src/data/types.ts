@@ -12,6 +12,7 @@ export interface RawRepo {
   fork: boolean
   archived: boolean
   html_url: string
+  homepage?: string | null
 }
 
 export interface Repo {
@@ -23,10 +24,11 @@ export interface Repo {
   topics: string[]
   pushedAt: string
   url: string
+  homepage: string
   category: Category
 }
 
-export type Side = "android" | "systems" | "ai"
+export type Side = "android" | "systems" | "ai" | "linux"
 
 export type ShippedItem =
   | { kind: "work"; name: string; side: Side; note: string; text: string; proof: string[]; store: string }
@@ -53,4 +55,5 @@ export interface ShippedView {
   text: string
   facts: Fact[]
   get: { href?: string; label?: string; text: string }
+  site?: { href: string; text: string }
 }

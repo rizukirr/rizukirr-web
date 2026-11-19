@@ -56,7 +56,7 @@ export function assertShippedKnown(repoPaths: string[], listedNames: string[]): 
   if (unknown.length > 0) throw new Error(`shipped lists repos not in the repo list: ${unknown.join(", ")}`)
 }
 
-export function buildShipped(items: ShippedItem[], proofs: Record<string, ProofRaw>, repos: Pick<Repo, "name" | "stars">[]): ShippedView[] {
+export function buildShipped(items: ShippedItem[], proofs: Record<string, ProofRaw>, repos: Pick<Repo, "name" | "stars" | "homepage">[]): ShippedView[] {
   return items.map((it) => {
     if (it.kind === "work") {
       return {
@@ -66,11 +66,14 @@ export function buildShipped(items: ShippedItem[], proofs: Record<string, ProofR
       }
     }
     const p = proofs[it.repo]
-    const stars = repos.find((r) => r.name === it.repo.split("/")[1])?.stars ?? 0
+    const repo = repos.find((r) => r.name === it.repo.split("/")[1])
+    const stars = repo?.stars ?? 0
+    const site = repo?.homepage ? { href: repo.homepage, text: repo.homepage.replace(/^https?:\/\//, "").replace(/\/$/, "") } : undefined
     return {
       name: it.name, side: it.side, text: it.text,
       facts: [...proofFacts(p, stars), ...(it.extra ?? []).map((t): Fact => ({ text: t, tone: "plain" }))],
       get: { label: it.getLabel, text: it.get.replace("{tag}", p?.latestTag ?? "latest") },
+      ...(site ? { site } : {}),
     }
   })
 }

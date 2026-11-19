@@ -22,6 +22,7 @@ export function normalize(raw: RawRepo[], cats: Record<string, Category>): Repo[
       topics: r.topics ?? [],
       pushedAt: r.pushed_at.slice(0, 10),
       url: r.html_url,
+      homepage: r.homepage ?? "",
       category: cats[r.name] ?? "other",
     }))
     .sort((a, b) => b.stars - a.stars || b.pushedAt.localeCompare(a.pushedAt))

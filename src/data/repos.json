@@ -17,7 +17,8 @@
     "pushed_at": "2026-11-17T04:07:07Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/apic"
+    "html_url": "https://github.com/rizukirr/apic",
+    "homepage": "https://rizukirr.github.io/apic-web"
   },
   {
     "name": "apic-web",
@@ -29,7 +30,8 @@
     "pushed_at": "2026-11-17T03:22:05Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/apic-web"
+    "html_url": "https://github.com/rizukirr/apic-web",
+    "homepage": "https://rizukirr.github.io/apic-web"
   },
   {
     "name": "arena",
@@ -46,7 +48,8 @@
     "pushed_at": "2026-07-21T02:47:41Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/arena"
+    "html_url": "https://github.com/rizukirr/arena",
+    "homepage": ""
   },
   {
     "name": "ARTEX",
@@ -58,7 +61,8 @@
     "pushed_at": "2026-11-17T01:09:02Z",
     "fork": true,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/ARTEX"
+    "html_url": "https://github.com/rizukirr/ARTEX",
+    "homepage": null
   },
   {
     "name": "asm_x86_64",
@@ -79,7 +83,8 @@
     "pushed_at": "2026-05-17T13:03:13Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/asm_x86_64"
+    "html_url": "https://github.com/rizukirr/asm_x86_64",
+    "homepage": ""
   },
   {
     "name": "audenoise-arch",
@@ -100,7 +105,8 @@
     "pushed_at": "2026-09-30T10:54:41Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/audenoise-arch"
+    "html_url": "https://github.com/rizukirr/audenoise-arch",
+    "homepage": ""
   },
   {
     "name": "audx-android",
@@ -118,7 +124,8 @@
     "pushed_at": "2026-10-07T15:39:37Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/audx-android"
+    "html_url": "https://github.com/rizukirr/audx-android",
+    "homepage": ""
   },
   {
     "name": "audx-kmp",
@@ -130,7 +137,8 @@
     "pushed_at": "2026-06-13T13:46:34Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/audx-kmp"
+    "html_url": "https://github.com/rizukirr/audx-kmp",
+    "homepage": null
   },
   {
     "name": "audx-realtime",
@@ -142,7 +150,8 @@
     "pushed_at": "2026-05-13T06:01:41Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/audx-realtime"
+    "html_url": "https://github.com/rizukirr/audx-realtime",
+    "homepage": null
   },
   {
     "name": "awesome-ai-plugins",
@@ -154,7 +163,8 @@
     "pushed_at": "2026-09-09T04:41:33Z",
     "fork": true,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/awesome-ai-plugins"
+    "html_url": "https://github.com/rizukirr/awesome-ai-plugins",
+    "homepage": "https://hol.org/plugins"
   },
   {
     "name": "BarraCUDA",
@@ -166,7 +176,8 @@
     "pushed_at": "2026-10-27T00:04:40Z",
     "fork": true,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/BarraCUDA"
+    "html_url": "https://github.com/rizukirr/BarraCUDA",
+    "homepage": ""
   },
   {
     "name": "BitNet",
@@ -178,7 +189,8 @@
     "pushed_at": "2026-03-10T07:49:47Z",
     "fork": true,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/BitNet"
+    "html_url": "https://github.com/rizukirr/BitNet",
+    "homepage": ""
   },
   {
     "name": "cactus",
@@ -190,7 +202,8 @@
     "pushed_at": "2026-03-09T21:35:59Z",
     "fork": true,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/cactus"
+    "html_url": "https://github.com/rizukirr/cactus",
+    "homepage": "https://cactuscompute.com"
   },
   {
     "name": "ccompose",
@@ -211,7 +224,8 @@
     "pushed_at": "2026-11-03T16:03:47Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/ccompose"
+    "html_url": "https://github.com/rizukirr/ccompose",
+    "homepage": ""
   },
   {
     "name": "clay",
@@ -223,7 +237,8 @@
     "pushed_at": "2026-05-22T09:49:23Z",
     "fork": true,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/clay"
+    "html_url": "https://github.com/rizukirr/clay",
+    "homepage": "https://nicbarker.com/clay"
   },
   {
     "name": "ctorch",
@@ -241,7 +256,8 @@
     "pushed_at": "2026-01-30T12:19:54Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/ctorch"
+    "html_url": "https://github.com/rizukirr/ctorch",
+    "homepage": ""
   },
   {
     "name": "CUDASAI",
@@ -253,7 +269,8 @@
     "pushed_at": "2026-11-01T07:52:40Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/CUDASAI"
+    "html_url": "https://github.com/rizukirr/CUDASAI",
+    "homepage": null
   },
   {
     "name": "droid-nvim",
@@ -278,7 +295,8 @@
     "pushed_at": "2026-11-14T10:39:26Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/droid-nvim"
+    "html_url": "https://github.com/rizukirr/droid-nvim",
+    "homepage": ""
   },
   {
     "name": "espeak-ng",
@@ -290,7 +308,8 @@
     "pushed_at": "2026-03-03T17:37:19Z",
     "fork": true,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/espeak-ng"
+    "html_url": "https://github.com/rizukirr/espeak-ng",
+    "homepage": ""
   },
   {
     "name": "FinceptTerminal",
@@ -302,7 +321,8 @@
     "pushed_at": "2026-04-21T08:34:19Z",
     "fork": true,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/FinceptTerminal"
+    "html_url": "https://github.com/rizukirr/FinceptTerminal",
+    "homepage": "https://fincept.in"
   },
   {
     "name": "flathub",
@@ -314,7 +334,8 @@
     "pushed_at": "2026-11-08T14:13:10Z",
     "fork": true,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/flathub"
+    "html_url": "https://github.com/rizukirr/flathub",
+    "homepage": "https://docs.flathub.org/docs/for-app-authors/submission"
   },
   {
     "name": "Freyja",
@@ -326,7 +347,8 @@
     "pushed_at": "2026-09-30T11:54:04Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/Freyja"
+    "html_url": "https://github.com/rizukirr/Freyja",
+    "homepage": null
   },
   {
     "name": "get-started-with-cm",
@@ -338,7 +360,8 @@
     "pushed_at": "2026-02-17T12:07:04Z",
     "fork": true,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/get-started-with-cm"
+    "html_url": "https://github.com/rizukirr/get-started-with-cm",
+    "homepage": ""
   },
   {
     "name": "ghostty",
@@ -350,7 +373,8 @@
     "pushed_at": "2026-10-22T05:46:05Z",
     "fork": true,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/ghostty"
+    "html_url": "https://github.com/rizukirr/ghostty",
+    "homepage": "https://ghostty.org"
   },
   {
     "name": "homebrew-tap",
@@ -362,7 +386,8 @@
     "pushed_at": "2026-11-15T11:29:37Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/homebrew-tap"
+    "html_url": "https://github.com/rizukirr/homebrew-tap",
+    "homepage": null
   },
   {
     "name": "hyprsimple",
@@ -381,7 +406,8 @@
     "pushed_at": "2026-11-11T13:35:48Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/hyprsimple"
+    "html_url": "https://github.com/rizukirr/hyprsimple",
+    "homepage": "https://rizukirr.github.io/hyprsimple-web/"
   },
   {
     "name": "hyprsimple-pomodoro",
@@ -393,7 +419,8 @@
     "pushed_at": "2026-10-11T15:53:16Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/hyprsimple-pomodoro"
+    "html_url": "https://github.com/rizukirr/hyprsimple-pomodoro",
+    "homepage": ""
   },
   {
     "name": "hyprsimple-web",
@@ -405,7 +432,8 @@
     "pushed_at": "2026-11-11T13:33:36Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/hyprsimple-web"
+    "html_url": "https://github.com/rizukirr/hyprsimple-web",
+    "homepage": "https://rizukirr.github.io/hyprsimple-web/"
   },
   {
     "name": "jdart",
@@ -424,7 +452,8 @@
     "pushed_at": "2025-12-11T10:30:35Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/jdart"
+    "html_url": "https://github.com/rizukirr/jdart",
+    "homepage": ""
   },
   {
     "name": "libenv",
@@ -440,7 +469,8 @@
     "pushed_at": "2026-11-12T13:06:02Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/libenv"
+    "html_url": "https://github.com/rizukirr/libenv",
+    "homepage": ""
   },
   {
     "name": "libjson",
@@ -461,7 +491,8 @@
     "pushed_at": "2026-07-20T15:46:33Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/libjson"
+    "html_url": "https://github.com/rizukirr/libjson",
+    "homepage": ""
   },
   {
     "name": "libmuslim-android",
@@ -473,7 +504,8 @@
     "pushed_at": "2025-12-04T15:37:33Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/libmuslim-android"
+    "html_url": "https://github.com/rizukirr/libmuslim-android",
+    "homepage": null
   },
   {
     "name": "libterm",
@@ -499,7 +531,8 @@
     "pushed_at": "2026-11-09T13:06:52Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/libterm"
+    "html_url": "https://github.com/rizukirr/libterm",
+    "homepage": "https://rizukirr.github.io/libterm-web"
   },
   {
     "name": "libterm-web",
@@ -511,7 +544,8 @@
     "pushed_at": "2026-11-09T12:54:28Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/libterm-web"
+    "html_url": "https://github.com/rizukirr/libterm-web",
+    "homepage": null
   },
   {
     "name": "llama.cpp",
@@ -523,7 +557,8 @@
     "pushed_at": "2026-03-28T13:19:17Z",
     "fork": true,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/llama.cpp"
+    "html_url": "https://github.com/rizukirr/llama.cpp",
+    "homepage": ""
   },
   {
     "name": "makewin-usb",
@@ -540,7 +575,8 @@
     "pushed_at": "2026-06-13T22:04:30Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/makewin-usb"
+    "html_url": "https://github.com/rizukirr/makewin-usb",
+    "homepage": ""
   },
   {
     "name": "mautic",
@@ -552,7 +588,8 @@
     "pushed_at": "2026-04-15T10:40:17Z",
     "fork": true,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/mautic"
+    "html_url": "https://github.com/rizukirr/mautic",
+    "homepage": "https://www.mautic.org"
   },
   {
     "name": "mle",
@@ -564,7 +601,8 @@
     "pushed_at": "2026-05-05T00:25:40Z",
     "fork": true,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/mle"
+    "html_url": "https://github.com/rizukirr/mle",
+    "homepage": ""
   },
   {
     "name": "mmcli",
@@ -587,7 +625,8 @@
     "pushed_at": "2026-09-16T05:56:41Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/mmcli"
+    "html_url": "https://github.com/rizukirr/mmcli",
+    "homepage": ""
   },
   {
     "name": "modular",
@@ -599,7 +638,8 @@
     "pushed_at": "2026-10-26T13:11:48Z",
     "fork": true,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/modular"
+    "html_url": "https://github.com/rizukirr/modular",
+    "homepage": "https://docs.modular.com/"
   },
   {
     "name": "moonshine",
@@ -611,7 +651,8 @@
     "pushed_at": "2026-04-06T14:31:27Z",
     "fork": true,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/moonshine"
+    "html_url": "https://github.com/rizukirr/moonshine",
+    "homepage": ""
   },
   {
     "name": "no-vibe",
@@ -636,7 +677,8 @@
     "pushed_at": "2026-11-13T10:43:03Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/no-vibe"
+    "html_url": "https://github.com/rizukirr/no-vibe",
+    "homepage": ""
   },
   {
     "name": "numc",
@@ -659,7 +701,8 @@
     "pushed_at": "2026-06-16T16:14:20Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/numc"
+    "html_url": "https://github.com/rizukirr/numc",
+    "homepage": ""
   },
   {
     "name": "numc-example",
@@ -671,7 +714,8 @@
     "pushed_at": "2026-04-01T07:30:38Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/numc-example"
+    "html_url": "https://github.com/rizukirr/numc-example",
+    "homepage": null
   },
   {
     "name": "nvim",
@@ -683,7 +727,8 @@
     "pushed_at": "2026-10-01T06:41:11Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/nvim"
+    "html_url": "https://github.com/rizukirr/nvim",
+    "homepage": null
   },
   {
     "name": "omarchy",
@@ -695,7 +740,8 @@
     "pushed_at": "2026-10-01T05:55:52Z",
     "fork": true,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/omarchy"
+    "html_url": "https://github.com/rizukirr/omarchy",
+    "homepage": "https://omarchy.org"
   },
   {
     "name": "open-swe",
@@ -707,7 +753,8 @@
     "pushed_at": "2026-04-27T13:33:10Z",
     "fork": true,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/open-swe"
+    "html_url": "https://github.com/rizukirr/open-swe",
+    "homepage": ""
   },
   {
     "name": "openreel-video",
@@ -719,7 +766,8 @@
     "pushed_at": "2026-05-07T07:31:43Z",
     "fork": true,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/openreel-video"
+    "html_url": "https://github.com/rizukirr/openreel-video",
+    "homepage": null
   },
   {
     "name": "penpot",
@@ -731,7 +779,8 @@
     "pushed_at": "2026-06-27T08:42:12Z",
     "fork": true,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/penpot"
+    "html_url": "https://github.com/rizukirr/penpot",
+    "homepage": "https://penpot.app"
   },
   {
     "name": "postiz-app",
@@ -743,7 +792,8 @@
     "pushed_at": "2026-04-15T19:32:29Z",
     "fork": true,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/postiz-app"
+    "html_url": "https://github.com/rizukirr/postiz-app",
+    "homepage": "https://postiz.com"
   },
   {
     "name": "qqemu",
@@ -761,7 +811,8 @@
     "pushed_at": "2026-01-29T12:58:47Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/qqemu"
+    "html_url": "https://github.com/rizukirr/qqemu",
+    "homepage": ""
   },
   {
     "name": "RD-Agent",
@@ -773,7 +824,8 @@
     "pushed_at": "2026-07-02T12:39:25Z",
     "fork": true,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/RD-Agent"
+    "html_url": "https://github.com/rizukirr/RD-Agent",
+    "homepage": "https://rdagent.azurewebsites.net/"
   },
   {
     "name": "refterm",
@@ -785,7 +837,8 @@
     "pushed_at": "2025-01-10T22:04:17Z",
     "fork": true,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/refterm"
+    "html_url": "https://github.com/rizukirr/refterm",
+    "homepage": null
   },
   {
     "name": "rizukirr",
@@ -797,7 +850,8 @@
     "pushed_at": "2026-11-19T07:01:32Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/rizukirr"
+    "html_url": "https://github.com/rizukirr/rizukirr",
+    "homepage": null
   },
   {
     "name": "rtk",
@@ -809,7 +863,8 @@
     "pushed_at": "2026-04-15T04:00:18Z",
     "fork": true,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/rtk"
+    "html_url": "https://github.com/rizukirr/rtk",
+    "homepage": "https://www.rtk-ai.app"
   },
   {
     "name": "termbox2",
@@ -821,7 +876,8 @@
     "pushed_at": "2026-02-08T03:30:16Z",
     "fork": true,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/termbox2"
+    "html_url": "https://github.com/rizukirr/termbox2",
+    "homepage": ""
   },
   {
     "name": "tui-textarea",
@@ -833,7 +889,8 @@
     "pushed_at": "2026-06-11T21:43:48Z",
     "fork": true,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/tui-textarea"
+    "html_url": "https://github.com/rizukirr/tui-textarea",
+    "homepage": "https://crates.io/crates/tui-textarea"
   },
   {
     "name": "vibekit",
@@ -859,7 +916,8 @@
     "pushed_at": "2026-11-17T04:06:59Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/vibekit"
+    "html_url": "https://github.com/rizukirr/vibekit",
+    "homepage": ""
   },
   {
     "name": "winget-pkgs",
@@ -871,7 +929,8 @@
     "pushed_at": "2026-11-16T15:40:55Z",
     "fork": true,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/winget-pkgs"
+    "html_url": "https://github.com/rizukirr/winget-pkgs",
+    "homepage": ""
   },
   {
     "name": "wterm",
@@ -903,7 +962,8 @@
     "pushed_at": "2025-10-16T03:18:53Z",
     "fork": false,
     "archived": true,
-    "html_url": "https://github.com/rizukirr/wterm"
+    "html_url": "https://github.com/rizukirr/wterm",
+    "homepage": ""
   },
   {
     "name": "XNNPACK",
@@ -915,7 +975,8 @@
     "pushed_at": "2026-01-25T10:31:01Z",
     "fork": true,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/XNNPACK"
+    "html_url": "https://github.com/rizukirr/XNNPACK",
+    "homepage": ""
   },
   {
     "name": "libmuslim",
@@ -927,7 +988,8 @@
     "pushed_at": "2026-11-18T11:37:06Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/muslimtify-org/libmuslim"
+    "html_url": "https://github.com/muslimtify-org/libmuslim",
+    "homepage": "https://muslimtify.org"
   },
   {
     "name": "muslimtify",
@@ -951,7 +1013,8 @@
     "pushed_at": "2026-11-11T04:44:31Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/muslimtify-org/muslimtify"
+    "html_url": "https://github.com/muslimtify-org/muslimtify",
+    "homepage": "https://muslimtify.org"
   },
   {
     "name": ".github",
@@ -963,7 +1026,8 @@
     "pushed_at": "2026-10-04T19:24:00Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/muslimtify-org/.github"
+    "html_url": "https://github.com/muslimtify-org/.github",
+    "homepage": null
   },
   {
     "name": "web",
@@ -975,7 +1039,8 @@
     "pushed_at": "2026-11-10T12:12:31Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/muslimtify-org/web"
+    "html_url": "https://github.com/muslimtify-org/web",
+    "homepage": "https://muslimtify.org"
   },
   {
     "name": "libmuslim-rs",
@@ -998,7 +1063,8 @@
     "pushed_at": "2026-11-04T14:55:48Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/muslimtify-org/libmuslim-rs"
+    "html_url": "https://github.com/muslimtify-org/libmuslim-rs",
+    "homepage": "https://muslimtify.org"
   },
   {
     "name": "libmuslim-dart",
@@ -1022,7 +1088,8 @@
     "pushed_at": "2026-11-04T15:50:02Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/muslimtify-org/libmuslim-dart"
+    "html_url": "https://github.com/muslimtify-org/libmuslim-dart",
+    "homepage": "https://muslimtify.org"
   },
   {
     "name": "muslimtify-omarchy",
@@ -1048,7 +1115,8 @@
     "pushed_at": "2026-09-29T17:36:49Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/muslimtify-org/muslimtify-omarchy"
+    "html_url": "https://github.com/muslimtify-org/muslimtify-omarchy",
+    "homepage": "https://muslimtify.org"
   },
   {
     "name": "muslimtify-hyprsimple",
@@ -1060,6 +1128,7 @@
     "pushed_at": "2026-10-17T14:04:05Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/muslimtify-org/muslimtify-hyprsimple"
+    "html_url": "https://github.com/muslimtify-org/muslimtify-hyprsimple",
+    "homepage": null
   }
 ]

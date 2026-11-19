@@ -4,7 +4,7 @@ const SOURCES = [
   "https://api.github.com/users/rizukirr/repos?per_page=100&type=owner",
   "https://api.github.com/orgs/muslimtify-org/repos?per_page=100&type=public",
 ]
-const KEEP = ["name", "description", "stargazers_count", "forks_count", "language", "topics", "pushed_at", "fork", "archived", "html_url"]
+const KEEP = ["name", "description", "stargazers_count", "forks_count", "language", "topics", "pushed_at", "fork", "archived", "html_url", "homepage"]
 const headers = { Accept: "application/vnd.github+json" }
 if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`
 
@@ -18,7 +18,7 @@ writeFileSync("src/data/repos.json", JSON.stringify(all, null, 2) + "\n")
 console.log(`wrote ${all.length} repos to src/data/repos.json`)
 
 // vibekit: repo paths repeat the oss entries of `shipped` in src/data/profile.ts, keep both in sync
-const SHIPPED = ["rizukirr/audx-android", "muslimtify-org/muslimtify", "rizukirr/apic", "rizukirr/no-vibe"]
+const SHIPPED = ["rizukirr/audx-android", "muslimtify-org/muslimtify", "rizukirr/apic", "rizukirr/no-vibe", "rizukirr/libterm", "rizukirr/hyprsimple"]
 const proof = {}
 for (const repo of SHIPPED) {
   const get = async (path) => {

@@ -54,4 +54,10 @@ export const shipped: ShippedItem[] = [
   { kind: "oss", name: "no-vibe", repo: "rizukirr/no-vibe", side: "ai",
     text: "A plugin that turns an AI coding assistant into a tutor that teaches you instead of writing the code.",
     getLabel: "claude code", get: "/plugin install no-vibe@no-vibe" },
+  { kind: "oss", name: "libterm", repo: "rizukirr/libterm", side: "systems",
+    text: "A cross-platform terminal UI library in C, compatible with termbox2, with native Windows support.",
+    getLabel: "cmake", get: "find_package(Libterm)" },
+  { kind: "oss", name: "hyprsimple", repo: "rizukirr/hyprsimple", side: "linux",
+    text: "A minimal Arch Linux and Hyprland desktop setup, installed with one script.",
+    getLabel: "$", get: "git clone https://github.com/rizukirr/hyprsimple && cd hyprsimple && ./install.sh" },
 ]
