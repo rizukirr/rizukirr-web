@@ -73,7 +73,7 @@ src/
 public/resume.pdf, public/rizki.png, public/rizki-terminal.png
 ```
 
-Data flow: `lib/github.ts` fetches public repos of both accounts, drops forks and names ending in `-web` plus the `rizukirr` profile repo and `.github`, joins categories (unknown names become "other"), and returns `Repo[]`. On fetch failure it reads `repos.json` and logs a warning. Ticker takes the top 14 by stars. Picker renders the full list as HTML and embeds the same data as inline JSON for filtering.
+Data flow: `lib/github.ts` fetches public repos of both accounts, drops forks and names ending in `-web` plus the `rizukirr` profile repo, `.github` and the muslimtify-org `web` site repo (user confirmed 2026-11-19), joins categories (unknown names become "other"), and returns `Repo[]`. On fetch failure it reads `repos.json` and logs a warning. Ticker takes the top 14 by stars. Picker renders the full list as HTML and embeds the same data as inline JSON for filtering.
 
 Content source of truth: role titles and dates follow the 2026 "NEW" resume (SALT Sep 2022 to now, WTDI 2021 to 2022, freelance 2019 to 2021) until the user confirms otherwise.
 
