@@ -1,0 +1,25 @@
+<dialog id="help" aria-labelledby="help-h">
+  <h2 id="help-h">SUMMARY OF COMMANDS</h2>
+  <dl>
+    <dt>r</dt><dd>open resume.pdf</dd>
+    <dt>e</dt><dd>write an email</dd>
+    <dt>g</dt><dd>open GitHub</dd>
+    <dt>/</dt><dd>search projects or posts</dd>
+    <dt>h</dt><dd>show or hide this help</dd>
+    <dt>q</dt><dd>back to notes (on a post)</dd>
+    <dt>up / down</dt><dd>move in the project list</dd>
+    <dt>tab</dt><dd>next category (in an empty search box)</dd>
+    <dt>enter</dt><dd>open the selected project</dd>
+    <dt>esc</dt><dd>clear search, close this help</dd>
+  </dl>
+  <form method="dialog"><button>close</button></form>
+</dialog>
+<style>
+  dialog { background: var(--bg-raised); color: var(--fg); border: 1px solid var(--line); padding: 24px 28px; max-width: min(560px, calc(100vw - 40px)); font: inherit; }
+  dialog::backdrop { background: rgb(5 7 13 / 0.7); }
+  h2 { font-size: var(--s-15); margin-bottom: 16px; }
+  dl { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 6px 16px; margin: 0 0 20px; }
+  dt { color: var(--blue); font-weight: 700; }
+  dd { margin: 0; }
+  button { font: inherit; background: transparent; color: var(--fg); border: 1px solid var(--dim); padding: 6px 14px; cursor: pointer; }
+</style>

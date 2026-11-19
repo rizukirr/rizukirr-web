@@ -5,7 +5,9 @@ import "../styles/tokens.css"
 import "../styles/base.css"
 import TmuxBar from "../components/TmuxBar.astro"
 import Pager from "../components/Pager.astro"
+import HelpDialog from "../components/HelpDialog.astro"
 import { assertAssets } from "../lib/assets"
+import { profile } from "../data/profile"
 
 interface Props {
   title: string
@@ -17,6 +19,7 @@ interface Props {
 }
 const { title, description, active, pager, pagerRight, pagerId } = Astro.props
 assertAssets()
+const page = active === 2 ? (Astro.url.pathname.replace(/\/$/, "") === "/notes" ? "notes" : "post") : "home"
 ---
 <!doctype html>
 <html lang="en">
@@ -32,5 +35,14 @@ assertAssets()
     <TmuxBar active={active} />
     <main><slot /></main>
     <Pager text={pager} right={pagerRight} id={pagerId} />
+    <HelpDialog />
+    <script define:vars={{ page, email: profile.email, github: profile.github }}>
+      window.__keys = { page, email, github }
+    </script>
+    <script>
+      import { initKeys } from "../scripts/keys"
+      const k = (window as unknown as { __keys: { page: "home" | "notes" | "post"; email: string; github: string } }).__keys
+      initKeys(k.page, k.email, k.github)
+    </script>
   </body>
 </html>
