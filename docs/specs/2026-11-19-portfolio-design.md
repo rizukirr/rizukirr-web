@@ -1,7 +1,7 @@
 ---
 title: rizukirr-web portfolio and blog
 date: 2026-11-19
-status: approved
+status: draft
 ---
 
 # rizukirr-web portfolio and blog: Design
@@ -21,6 +21,7 @@ Rizki Rakasiwi is applying for Senior Android Engineer roles. The resume shows t
 7. Works without JavaScript. Check: with scripting disabled, the home page lists all repos and every link works.
 8. Keyboard shortcuts work and never fire while typing. Check: `r` resume, `e` email, `g` GitHub, `/` focus search, `h` help dialog, `q` back to notes (posts only), and in the picker `tab` cycles categories, arrows move, `enter` opens the repo, `esc` clears. None fire while the search input has focus.
 9. The site matches the approved design. Check: compared against page "v4 terminal (rethink)" in `~/Projects/Designs/rizukirr-web/portfolio.figcraft`, frames Terminal Desktop and Mobile, Notes index Desktop and Mobile, Post Desktop and Mobile.
+10. An HR reader can see that the work ships and is used. Check: the home page has a `shipped` pane, after the man page and before the ticker, with six blocks in this order: NOW by BCA Life, Dunia Games, audx-android, muslimtify, apic, no-vibe. Each block shows its name, side tag, one plain sentence, a proof line and a "get it" line (install command or Google Play link). The four GitHub blocks show release count, latest version and date, total downloads when above 0, stars only when there are no downloads, and "tests passing" or "tests failing" when the repo has CI, all fetched at build time. Facts a project does not have are omitted, never shown as 0. Covered by unit tests for the fact rules.
 
 ## Non-goals
 
@@ -75,6 +76,16 @@ public/resume.pdf, public/rizki.png, public/rizki-terminal.png
 
 Data flow: `lib/github.ts` fetches public repos of both accounts, drops forks and names ending in `-web` plus the `rizukirr` profile repo, `.github` and the muslimtify-org `web` site repo (user confirmed 2026-11-19), joins categories (unknown names become "other"), and returns `Repo[]`. On fetch failure it reads `repos.json` and logs a warning. Ticker takes the top 14 by stars. Picker renders the full list as HTML and embeds the same data as inline JSON for filtering.
 
+Shipped section (added 2026-11-19 at the user's request, so HR can see projects are real and working). Pushback offered hand-written numbers as the smaller option. The user chose build-time fetching so dates never go stale. Approaches offered were build-time fetch, shields.io badges and browser-side fetch. The user chose build-time fetch.
+
+- `data/profile.ts` gains a `shipped` list. Each entry holds the name, side, plain sentence, proof words for work apps, the get-it line and, for GitHub projects, the repo path (`rizukirr/audx-android`, `muslimtify-org/muslimtify`, `rizukirr/apic`, `rizukirr/no-vibe`).
+- Work apps are hand-written and never fetched, because the Play Store page has no server-readable data. NOW by BCA Life: "built from scratch", live on Google Play, link `https://play.google.com/store/apps/details?id=com.bcalife.now`. Dunia Games: "UI revamp", "XML to Jetpack Compose", live on Google Play, link `https://play.google.com/store/apps/details?id=id.co.duniagames`. Both carry the note "work at SALT". No install counts or ratings are shown.
+- GitHub proof comes from two calls per repo at build time: `GET /repos/{repo}/releases?per_page=100` (count, latest tag and date, summed asset downloads) and `GET /repos/{repo}/actions/runs?branch=main&status=completed&per_page=1` (latest conclusion). Stars come from the existing repo data. On any failure the build logs a warning and reads `src/data/proof.json`, which `npm run snapshot` refreshes. A `shipped` repo path that is not in the fetched repo list fails the build.
+- A pure `proofFacts()` function turns the data into the displayed facts, so the omission rules are unit tested.
+- The section is static HTML with no JavaScript.
+
+The EXPERIENCE entry for SALT names the apps the way the user described them: NOW by BCA Life (built from scratch) and Dunia Games by Telkom (UI revamp, XML to Compose migration).
+
 Content source of truth: role titles and dates follow the 2026 "NEW" resume (SALT Sep 2022 to now, WTDI 2021 to 2022, freelance 2019 to 2021) until the user confirms otherwise.
 
 ## Alternatives considered
@@ -87,12 +98,13 @@ Content source of truth: role titles and dates follow the 2026 "NEW" resume (SAL
 
 - `npm run build` runs `astro check && astro build`. It fails on type errors, frontmatter schema errors, missing `public/resume.pdf` or `public/rizki.png`, missing font files, or a `categories.ts` entry naming a repo absent from the fetched data.
 - `npm test` (Vitest) covers `lib/filter.ts` (name, description and topic matching, category combination, counts including "denois" in mobile = 2/6), `lib/github.ts` (fork and `-web` exclusion, fallback to `repos.json`, unknown repo to "other") and `lib/progress.ts`.
+- `npm test` also covers `proofFacts()`: a repo with downloads, releases and passing CI, a repo with no CI and no downloads, a failing CI run, and a repo with no releases, plus the fallback to `proof.json` when GitHub fails.
 - `npm run size` checks per-page budgets on `dist` (HTML 30KB, JS 6KB, CSS 15KB).
 - Manual before release: Lighthouse mobile on `/` and one post, a pass with JavaScript disabled, a keyboard-only pass through every shortcut and the picker, and a side-by-side check against the design frames at 1440 and 390 widths.
 
 ## Open questions
 
 - Which resume dates are correct (WTDI 2020 or 2021 start, freelance end 2020 or 2021) and the exact university name. The site uses the NEW resume until confirmed.
-- Whether the SALT entry may name both Now by BCAlife and Dunia Games by Telkom. The design does, pending the user's confirmation.
+- Whether Dunia Games was work at SALT. The user described the role but not the employer, so the site labels it "work at SALT" from the resume summary until confirmed.
 - The three post titles, dates and bodies in the design are sample text. Real posts will replace them before launch.
 - Repo categories were assigned by Claude. The user may regroup any repo in `categories.ts`.
