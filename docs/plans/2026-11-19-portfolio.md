@@ -27,7 +27,7 @@
 - Create: `src/lib/assets.ts`, `src/pages/index.astro`
 - Create: `public/resume.pdf`, `public/rizki.png`, `public/rizki-terminal.png`
 
-- [ ] Step 1: Write `package.json`:
+- [x] Step 1: Write `package.json`:
 
 ```json
 {
@@ -57,7 +57,7 @@
 }
 ```
 
-- [ ] Step 2: Write `tsconfig.json`:
+- [x] Step 2: Write `tsconfig.json`:
 
 ```json
 {
@@ -67,7 +67,7 @@
 }
 ```
 
-- [ ] Step 3: Write `.gitignore`:
+- [x] Step 3: Write `.gitignore`:
 
 ```
 node_modules/
@@ -76,13 +76,13 @@ dist/
 .vercel/
 ```
 
-- [ ] Step 4: Write `src/env.d.ts`:
+- [x] Step 4: Write `src/env.d.ts`:
 
 ```ts
 /// <reference types="astro/client" />
 ```
 
-- [ ] Step 5: Write `src/styles/ghostty-shiki.json` (Shiki theme from the Ghostty palette):
+- [x] Step 5: Write `src/styles/ghostty-shiki.json` (Shiki theme from the Ghostty palette):
 
 ```json
 {
@@ -100,7 +100,7 @@ dist/
 }
 ```
 
-- [ ] Step 6: Write `astro.config.mjs`:
+- [x] Step 6: Write `astro.config.mjs`:
 
 ```js
 import { defineConfig } from "astro/config"
@@ -114,7 +114,7 @@ export default defineConfig({
 })
 ```
 
-- [ ] Step 7: Write `src/styles/tokens.css`:
+- [x] Step 7: Write `src/styles/tokens.css`:
 
 ```css
 :root {
@@ -149,7 +149,7 @@ export default defineConfig({
 }
 ```
 
-- [ ] Step 8: Write `src/styles/base.css`:
+- [x] Step 8: Write `src/styles/base.css`:
 
 ```css
 *, *::before, *::after { box-sizing: border-box; }
@@ -183,7 +183,7 @@ p { margin: 0; }
 }
 ```
 
-- [ ] Step 9: Write `src/lib/assets.ts` (fails the build when a required file is missing):
+- [x] Step 9: Write `src/lib/assets.ts` (fails the build when a required file is missing):
 
 ```ts
 import { existsSync } from "node:fs"
@@ -196,7 +196,7 @@ export function assertAssets(root: string = process.cwd()): void {
 }
 ```
 
-- [ ] Step 10: Write `src/components/TmuxBar.astro`:
+- [x] Step 10: Write `src/components/TmuxBar.astro`:
 
 ```astro
 ---
@@ -246,7 +246,7 @@ const windows = [
 </style>
 ```
 
-- [ ] Step 11: Write `src/components/Pager.astro`:
+- [x] Step 11: Write `src/components/Pager.astro`:
 
 ```astro
 ---
@@ -264,7 +264,7 @@ const { text, right, id } = Astro.props
 </style>
 ```
 
-- [ ] Step 12: Write `src/layouts/Terminal.astro`:
+- [x] Step 12: Write `src/layouts/Terminal.astro`:
 
 ```astro
 ---
@@ -305,7 +305,7 @@ assertAssets()
 </html>
 ```
 
-- [ ] Step 13: Write a placeholder `src/pages/index.astro` (Task 3 replaces it):
+- [x] Step 13: Write a placeholder `src/pages/index.astro` (Task 3 replaces it):
 
 ```astro
 ---
@@ -316,15 +316,15 @@ import Terminal from "../layouts/Terminal.astro"
 </Terminal>
 ```
 
-- [ ] Step 14: Copy the assets:
+- [x] Step 14: Copy the assets:
 
 Run `cp ~/Downloads/Rizki_Rakasiwi_Resume_2026_NEW.pdf public/resume.pdf`
 Run `magick "$HOME/Pictures/WhatsApp Image 2026-10-06 at 12.06.37.jpeg" -resize 480x480 public/rizki.png`
 Run `cp ~/Projects/Designs/rizukirr-web/assets/portrait-terminal.png public/rizki-terminal.png`
 
-- [ ] Step 15: Run `npm install`
-- [ ] Step 16: Run `npm run build`
-- [ ] Step 17: Commit `package.json package-lock.json tsconfig.json astro.config.mjs .gitignore src public` with message `scaffold astro site with terminal layout`
+- [x] Step 15: Run `npm install`
+- [x] Step 16: Run `npm run build`
+- [x] Step 17: Commit `package.json package-lock.json tsconfig.json astro.config.mjs .gitignore src public` with message `scaffold astro site with terminal layout`
 
 ### Task 2: Repo data with fallback and categories → verify: `npm test` exits 0 and `src/data/repos.json` exists
 
