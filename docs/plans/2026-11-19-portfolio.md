@@ -333,7 +333,7 @@ Run `cp ~/Projects/Designs/rizukirr-web/assets/portrait-terminal.png public/rizk
 - Create: `src/lib/github.ts`, `src/lib/github.test.ts`
 - Create: `scripts/snapshot-repos.mjs`, `src/data/repos.json` (generated)
 
-- [ ] Step 1: Write `src/data/types.ts`:
+- [x] Step 1: Write `src/data/types.ts`:
 
 ```ts
 export const CATEGORIES = ["mobile", "systems", "ai", "dev tools", "linux", "muslimtify", "other"] as const
@@ -365,7 +365,7 @@ export interface Repo {
 }
 ```
 
-- [ ] Step 2: Write `src/data/categories.ts` (the category assignment shown in the design):
+- [x] Step 2: Write `src/data/categories.ts` (the category assignment shown in the design):
 
 ```ts
 import type { Category } from "./types"
@@ -384,7 +384,7 @@ export const categories: Record<string, Exclude<Category, "other">> = {
 }
 ```
 
-- [ ] Step 3: Write `src/lib/github.ts`:
+- [x] Step 3: Write `src/lib/github.ts`:
 
 ```ts
 import type { Category, RawRepo, Repo } from "../data/types"
@@ -445,7 +445,7 @@ export async function loadRaw(fallback: RawRepo[], fetchImpl: typeof fetch = fet
 }
 ```
 
-- [ ] Step 4: Write `src/lib/github.test.ts`:
+- [x] Step 4: Write `src/lib/github.test.ts`:
 
 ```ts
 import { describe, expect, test } from "vitest"
@@ -501,7 +501,7 @@ describe("loadRaw", () => {
 })
 ```
 
-- [ ] Step 5: Write `scripts/snapshot-repos.mjs` (refreshes the fallback file from the live API):
+- [x] Step 5: Write `scripts/snapshot-repos.mjs` (refreshes the fallback file from the live API):
 
 ```js
 import { writeFileSync } from "node:fs"
@@ -524,7 +524,7 @@ writeFileSync("src/data/repos.json", JSON.stringify(all, null, 2) + "\n")
 console.log(`wrote ${all.length} repos to src/data/repos.json`)
 ```
 
-- [ ] Step 6: Write `src/data/profile.ts`:
+- [x] Step 6: Write `src/data/profile.ts`:
 
 ```ts
 export const profile = {
@@ -563,9 +563,9 @@ export const profile = {
 } as const
 ```
 
-- [ ] Step 7: Run `npm run snapshot`
-- [ ] Step 8: Run `npm test`
-- [ ] Step 9: Commit `src/data src/lib scripts` with message `add repo data, categories and profile`
+- [x] Step 7: Run `npm run snapshot`
+- [x] Step 8: Run `npm test`
+- [x] Step 9: Commit `src/data src/lib scripts` with message `add repo data, categories and profile`
 
 ### Task 3: Home page with man page, ticker and contact → verify: `npm run build` exits 0, and `grep -c 'class="card"' dist/index.html` is at least 1, and `dist/index.html` contains the text `EXPERTISE`
 
