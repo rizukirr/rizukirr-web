@@ -1495,7 +1495,7 @@ export async function GET(context: APIContext) {
 - Create: `src/lib/keys.ts`, `src/lib/keys.test.ts`, `src/scripts/keys.ts`, `src/components/HelpDialog.astro`
 - Modify: `src/layouts/Terminal.astro` (render `<HelpDialog />` after `<Pager ... />` and load the keys script)
 
-- [ ] Step 1: Write `src/lib/keys.ts`:
+- [x] Step 1: Write `src/lib/keys.ts`:
 
 ```ts
 export type Page = "home" | "notes" | "post"
@@ -1521,7 +1521,7 @@ export function isTyping(el: Element | null): boolean {
 }
 ```
 
-- [ ] Step 2: Write `src/lib/keys.test.ts`:
+- [x] Step 2: Write `src/lib/keys.test.ts`:
 
 ```ts
 import { describe, expect, test } from "vitest"
@@ -1548,7 +1548,7 @@ describe("actionFor", () => {
 })
 ```
 
-- [ ] Step 3: Write `src/components/HelpDialog.astro`:
+- [x] Step 3: Write `src/components/HelpDialog.astro`:
 
 ```astro
 <dialog id="help" aria-labelledby="help-h">
@@ -1578,7 +1578,7 @@ describe("actionFor", () => {
 </style>
 ```
 
-- [ ] Step 4: Write `src/scripts/keys.ts`:
+- [x] Step 4: Write `src/scripts/keys.ts`:
 
 ```ts
 import { actionFor, isTyping, type Page } from "../lib/keys"
@@ -1604,7 +1604,7 @@ export function initKeys(page: Page, email: string, github: string): void {
 }
 ```
 
-- [ ] Step 5: In `src/layouts/Terminal.astro`, add `import HelpDialog from "../components/HelpDialog.astro"` and `import { profile } from "../data/profile"` to the frontmatter, add `const page = active === 2 ? (Astro.url.pathname.replace(/\/$/, "") === "/notes" ? "notes" : "post") : "home"` after the `assertAssets()` line, and replace the `<Pager text={pager} right={pagerRight} id={pagerId} />` line with:
+- [x] Step 5: In `src/layouts/Terminal.astro`, add `import HelpDialog from "../components/HelpDialog.astro"` and `import { profile } from "../data/profile"` to the frontmatter, add `const page = active === 2 ? (Astro.url.pathname.replace(/\/$/, "") === "/notes" ? "notes" : "post") : "home"` after the `assertAssets()` line, and replace the `<Pager text={pager} right={pagerRight} id={pagerId} />` line with:
 
 ```astro
     <Pager text={pager} right={pagerRight} id={pagerId} />
@@ -1619,9 +1619,9 @@ export function initKeys(page: Page, email: string, github: string): void {
     </script>
 ```
 
-- [ ] Step 6: Run `npm test`
-- [ ] Step 7: Run `npm run build`
-- [ ] Step 8: Commit `src` with message `add keyboard shortcuts and help dialog`
+- [x] Step 6: Run `npm test`
+- [x] Step 7: Run `npm run build`
+- [x] Step 8: Commit `src` with message `add keyboard shortcuts and help dialog`
 
 ### Task 7: Page size budget → verify: `npm run build` exits 0 and `npm run size` exits 0
 
