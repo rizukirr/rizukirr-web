@@ -2086,7 +2086,7 @@ Added 2026-11-19 for spec Goal 10. Run after Task 12 and before Task 9.
 - Create: `src/components/Shipped.astro`
 - Modify: `src/pages/index.astro:9`, `src/pages/index.astro:13`, `src/pages/index.astro:23`
 
-- [ ] Step 1: Write `src/components/Shipped.astro`:
+- [x] Step 1: Write `src/components/Shipped.astro`:
 
 ```astro
 ---
@@ -2143,25 +2143,25 @@ const sideColor = { android: "var(--green)", systems: "var(--magenta)", ai: "var
 </style>
 ```
 
-- [ ] Step 2: In `src/pages/index.astro`, insert these two lines after line 9 (`import { getNotes } from "../lib/notes"`):
+- [x] Step 2: In `src/pages/index.astro`, insert these two lines after line 9 (`import { getNotes } from "../lib/notes"`):
 
 ```astro
 import Shipped from "../components/Shipped.astro"
 import { getShipped } from "../lib/shipped"
 ```
 
-- [ ] Step 3: In `src/pages/index.astro`, insert this line after the line `const forks = repos.reduce((n, r) => n + r.forks, 0)` (line 13 before Step 2):
+- [x] Step 3: In `src/pages/index.astro`, insert this line after the line `const forks = repos.reduce((n, r) => n + r.forks, 0)` (line 13 before Step 2):
 
 ```astro
 const shippedItems = await getShipped(repos)
 ```
 
-- [ ] Step 4: In `src/pages/index.astro`, insert this line after the line `  <ManPage />` (line 23 before Steps 2 and 3):
+- [x] Step 4: In `src/pages/index.astro`, insert this line after the line `  <ManPage />` (line 23 before Steps 2 and 3):
 
 ```astro
   <Shipped items={shippedItems} />
 ```
 
-- [ ] Step 5: Run `npm run build`
-- [ ] Step 6: Run `grep -q 'id="shipped-h"' dist/index.html` and `grep -o 'play.google.com/store/apps/details' dist/index.html | wc -l`
-- [ ] Step 7: Commit `src/components/Shipped.astro src/pages/index.astro` with message `add shipped section to the home page`
+- [x] Step 5: Run `npm run build`
+- [x] Step 6: Run `grep -q 'id="shipped-h"' dist/index.html` and `grep -o 'play.google.com/store/apps/details' dist/index.html | wc -l`
+- [x] Step 7: Commit `src/components/Shipped.astro src/pages/index.astro` with message `add shipped section to the home page`
