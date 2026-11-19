@@ -1043,7 +1043,7 @@ export function initPicker(): void {
 - Create: `src/pages/notes/index.astro`, `src/pages/notes/[slug].astro`, `src/pages/rss.xml.ts`
 - Modify: `src/pages/index.astro` (insert the writing pane between `<Picker repos={repos} />` and `<SeeAlso />`)
 
-- [ ] Step 1: Write `src/content.config.ts`:
+- [x] Step 1: Write `src/content.config.ts`:
 
 ```ts
 import { defineCollection } from "astro:content"
@@ -1064,7 +1064,7 @@ const notes = defineCollection({
 export const collections = { notes }
 ```
 
-- [ ] Step 2: Write the three sample posts. They are the design's sample text and stay `draft: true` until replaced with real posts (spec open question). `src/content/notes/rnn-denoiser-android-jni.md`:
+- [x] Step 2: Write the three sample posts. They are the design's sample text and stay `draft: true` until replaced with real posts (spec open question). `src/content/notes/rnn-denoiser-android-jni.md`:
 
 ````md
 ---
@@ -1131,7 +1131,7 @@ Sample post. Replace with the real article before publishing.
 ## Keystore-backed keys
 ```
 
-- [ ] Step 3: Write `src/lib/reading.ts`:
+- [x] Step 3: Write `src/lib/reading.ts`:
 
 ```ts
 export function readingMinutes(body: string, wordsPerMinute = 200): number {
@@ -1140,7 +1140,7 @@ export function readingMinutes(body: string, wordsPerMinute = 200): number {
 }
 ```
 
-- [ ] Step 4: Write `src/lib/progress.ts`:
+- [x] Step 4: Write `src/lib/progress.ts`:
 
 ```ts
 export function progressLabel(scrollTop: number, viewport: number, docHeight: number, totalLines: number): string {
@@ -1154,7 +1154,7 @@ export function progressLabel(scrollTop: number, viewport: number, docHeight: nu
 }
 ```
 
-- [ ] Step 5: Write `src/lib/notes.ts`:
+- [x] Step 5: Write `src/lib/notes.ts`:
 
 ```ts
 import { getCollection, type CollectionEntry } from "astro:content"
@@ -1171,7 +1171,7 @@ export function isoDate(d: Date): string {
 }
 ```
 
-- [ ] Step 6: Write `src/lib/notes.test.ts`:
+- [x] Step 6: Write `src/lib/notes.test.ts`:
 
 ```ts
 import { describe, expect, test } from "vitest"
@@ -1196,7 +1196,7 @@ describe("progressLabel", () => {
 })
 ```
 
-- [ ] Step 7: Write `src/components/NoteRow.astro`:
+- [x] Step 7: Write `src/components/NoteRow.astro`:
 
 ```astro
 ---
@@ -1230,7 +1230,7 @@ const tagColor = note.data.tag === "mobile" ? "var(--green)" : "var(--magenta)"
 </style>
 ```
 
-- [ ] Step 8: Write `src/scripts/notes.ts`:
+- [x] Step 8: Write `src/scripts/notes.ts`:
 
 ```ts
 export function initNotes(): void {
@@ -1261,7 +1261,7 @@ export function initNotes(): void {
 }
 ```
 
-- [ ] Step 9: Write `src/pages/notes/index.astro`:
+- [x] Step 9: Write `src/pages/notes/index.astro`:
 
 ```astro
 ---
@@ -1326,7 +1326,7 @@ const count = (t: string) => (t === "all" ? notes.length : notes.filter((n) => n
 </style>
 ```
 
-- [ ] Step 10: Write `src/components/ContentsPane.astro`:
+- [x] Step 10: Write `src/components/ContentsPane.astro`:
 
 ```astro
 ---
@@ -1358,7 +1358,7 @@ const h2 = headings.filter((h) => h.depth === 2)
 </style>
 ```
 
-- [ ] Step 11: Write `src/scripts/post.ts`:
+- [x] Step 11: Write `src/scripts/post.ts`:
 
 ```ts
 import { progressLabel } from "../lib/progress"
@@ -1386,7 +1386,7 @@ export function initPost(totalLines: number): void {
 }
 ```
 
-- [ ] Step 12: Write `src/pages/notes/[slug].astro` (create the file with the Write tool, since the `[slug]` path is a glob pattern in zsh):
+- [x] Step 12: Write `src/pages/notes/[slug].astro` (create the file with the Write tool, since the `[slug]` path is a glob pattern in zsh):
 
 ```astro
 ---
@@ -1450,7 +1450,7 @@ const tagColor = note.data.tag === "mobile" ? "var(--green)" : "var(--magenta)"
 </style>
 ```
 
-- [ ] Step 13: Write `src/pages/rss.xml.ts`:
+- [x] Step 13: Write `src/pages/rss.xml.ts`:
 
 ```ts
 import rss from "@astrojs/rss"
@@ -1468,7 +1468,7 @@ export async function GET(context: APIContext) {
 }
 ```
 
-- [ ] Step 14: In `src/pages/index.astro`, add `import NoteRow from "../components/NoteRow.astro"` and `import { getNotes } from "../lib/notes"` to the frontmatter, add `const notes = (await getNotes()).slice(0, 3)` after the `forks` line, and insert this block on the line after `<Picker repos={repos} />`:
+- [x] Step 14: In `src/pages/index.astro`, add `import NoteRow from "../components/NoteRow.astro"` and `import { getNotes } from "../lib/notes"` to the frontmatter, add `const notes = (await getNotes()).slice(0, 3)` after the `forks` line, and insert this block on the line after `<Picker repos={repos} />`:
 
 ```astro
   <section class="wrap writing" aria-labelledby="writing-h">
@@ -1485,9 +1485,9 @@ export async function GET(context: APIContext) {
   </section>
 ```
 
-- [ ] Step 15: Run `npm test`
-- [ ] Step 16: Run `npm run build`
-- [ ] Step 17: Commit `src` with message `add notes collection, index, post page and rss`
+- [x] Step 15: Run `npm test`
+- [x] Step 16: Run `npm run build`
+- [x] Step 17: Commit `src` with message `add notes collection, index, post page and rss`
 
 ### Task 6: Keyboard shortcuts and help dialog → verify: `npm test` exits 0 and `npm run build` exits 0
 
