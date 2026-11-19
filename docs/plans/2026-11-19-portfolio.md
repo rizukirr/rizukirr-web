@@ -2193,7 +2193,7 @@ Added 2026-11-19: the user picked sketch C ("Release swimlanes") on the "shipped
 - Replace whole file: `src/lib/proof.ts`, `src/lib/proof.test.ts`, `src/lib/shipped.ts`, `src/components/Shipped.astro`
 - Delete: `src/scripts/strip.ts`, `src/lib/strip.ts`, `src/lib/strip.test.ts`
 
-- [ ] Step 1: In `src/data/types.ts`, replace lines 41 to 59 (from `export interface ProofRaw {` through the closing `}` of `export interface ShippedView`) with:
+- [x] Step 1: In `src/data/types.ts`, replace lines 41 to 59 (from `export interface ProofRaw {` through the closing `}` of `export interface ShippedView`) with:
 
 ```ts
 export interface ProofRaw {
@@ -2218,7 +2218,7 @@ export interface Releases {
 }
 ```
 
-- [ ] Step 2: Replace `src/lib/proof.ts` with:
+- [x] Step 2: Replace `src/lib/proof.ts` with:
 
 ```ts
 import type { GhRelease, GhRuns, Lane, ProofRaw, ProofSnapshot, Releases, Repo, ShippedItem } from "../data/types"
@@ -2292,7 +2292,7 @@ export function buildReleases(items: ShippedItem[], proofs: Record<string, Proof
 }
 ```
 
-- [ ] Step 3: Replace `src/lib/proof.test.ts` with:
+- [x] Step 3: Replace `src/lib/proof.test.ts` with:
 
 ```ts
 import { describe, expect, test } from "vitest"
@@ -2377,7 +2377,7 @@ describe("buildReleases", () => {
 })
 ```
 
-- [ ] Step 4: Replace `src/lib/shipped.ts` with:
+- [x] Step 4: Replace `src/lib/shipped.ts` with:
 
 ```ts
 import fallback from "../data/proof.json"
@@ -2398,7 +2398,7 @@ export function getReleases(repos: Repo[]): Promise<Releases> {
 }
 ```
 
-- [ ] Step 5: Replace `src/components/Shipped.astro` with:
+- [x] Step 5: Replace `src/components/Shipped.astro` with:
 
 ```astro
 ---
@@ -2476,9 +2476,9 @@ const plural = (n: number) => `${n} ${n === 1 ? "release" : "releases"}`
 </style>
 ```
 
-- [ ] Step 6: In `src/pages/index.astro`, replace line 11 `import { getShipped } from "../lib/shipped"` with `import { getReleases } from "../lib/shipped"`, line 16 `const shippedItems = await getShipped(repos)` with `const releases = await getReleases(repos)`, and line 28 `  <Shipped items={shippedItems} />` with `  <Shipped data={releases} />`.
-- [ ] Step 7: Run `git rm -q src/scripts/strip.ts src/lib/strip.ts src/lib/strip.test.ts`
-- [ ] Step 8: Run `npm test`
-- [ ] Step 9: Run `npm run build`
-- [ ] Step 10: Run `grep -q "releases in the last 12 months" dist/index.html`, `grep -o 'class="tick"' dist/index.html | wc -l` and `grep -c "data-strip" dist/index.html`
-- [ ] Step 11: Commit `src` with message `shipped section as release swimlanes`
+- [x] Step 6: In `src/pages/index.astro`, replace line 11 `import { getShipped } from "../lib/shipped"` with `import { getReleases } from "../lib/shipped"`, line 16 `const shippedItems = await getShipped(repos)` with `const releases = await getReleases(repos)`, and line 28 `  <Shipped items={shippedItems} />` with `  <Shipped data={releases} />`.
+- [x] Step 7: Run `git rm -q src/scripts/strip.ts src/lib/strip.ts src/lib/strip.test.ts`
+- [x] Step 8: Run `npm test`
+- [x] Step 9: Run `npm run build`
+- [x] Step 10: Run `grep -q "releases in the last 12 months" dist/index.html`, `grep -o 'class="tick"' dist/index.html | wc -l` and `grep -c "data-strip" dist/index.html`
+- [x] Step 11: Commit `src` with message `shipped section as release swimlanes`
