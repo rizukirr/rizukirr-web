@@ -786,7 +786,7 @@ const forks = repos.reduce((n, r) => n + r.forks, 0)
 - Create: `src/lib/filter.ts`, `src/lib/filter.test.ts`, `src/components/Picker.astro`, `src/scripts/picker.ts`
 - Modify: `src/pages/index.astro` (insert `<Picker />` between `<Ticker />` and `<SeeAlso />`)
 
-- [ ] Step 1: Write `src/lib/filter.ts`:
+- [x] Step 1: Write `src/lib/filter.ts`:
 
 ```ts
 import type { Category, Repo } from "../data/types"
@@ -813,7 +813,7 @@ export function countLabel(shown: number, total: number): string {
 }
 ```
 
-- [ ] Step 2: Write `src/lib/filter.test.ts` (fixture written for this test: six mobile repos, two of which mention denoising):
+- [x] Step 2: Write `src/lib/filter.test.ts` (fixture written for this test: six mobile repos, two of which mention denoising):
 
 ```ts
 import { describe, expect, test } from "vitest"
@@ -852,7 +852,7 @@ describe("matches", () => {
 })
 ```
 
-- [ ] Step 3: Write `src/components/Picker.astro`:
+- [x] Step 3: Write `src/components/Picker.astro`:
 
 ```astro
 ---
@@ -950,7 +950,7 @@ const first = repos[0]
 </style>
 ```
 
-- [ ] Step 4: Write `src/scripts/picker.ts`:
+- [x] Step 4: Write `src/scripts/picker.ts`:
 
 ```ts
 import type { Repo } from "../data/types"
@@ -1029,10 +1029,10 @@ export function initPicker(): void {
 }
 ```
 
-- [ ] Step 5: In `src/pages/index.astro`, add `import Picker from "../components/Picker.astro"` to the frontmatter and insert `<Picker repos={repos} />` on the line after `<Ticker repos={repos} total={repos.length} stars={stars} forks={forks} />`.
-- [ ] Step 6: Run `npm test`
-- [ ] Step 7: Run `npm run build`
-- [ ] Step 8: Commit `src` with message `add project picker with search and categories`
+- [x] Step 5: In `src/pages/index.astro`, add `import Picker from "../components/Picker.astro"` to the frontmatter and insert `<Picker repos={repos} />` on the line after `<Ticker repos={repos} total={repos.length} stars={stars} forks={forks} />`.
+- [x] Step 6: Run `npm test`
+- [x] Step 7: Run `npm run build`
+- [x] Step 8: Commit `src` with message `add project picker with search and categories`
 
 ### Task 5: Notes collection, index, post page, RSS and writing list → verify: `npm test` exits 0, `npm run build` exits 0, and `dist/rss.xml` exists
 
