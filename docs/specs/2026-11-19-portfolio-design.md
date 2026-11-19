@@ -1,7 +1,7 @@
 ---
 title: rizukirr-web portfolio and blog
 date: 2026-11-19
-status: draft
+status: approved
 ---
 
 # rizukirr-web portfolio and blog: Design
