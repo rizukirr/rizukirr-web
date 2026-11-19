@@ -24,8 +24,8 @@ const notes = (await getNotes()).slice(0, 3)
   pagerRight="built with Astro"
 >
   <ManPage />
-  <Shipped items={shippedItems} />
   <Ticker repos={repos} total={repos.length} stars={stars} forks={forks} />
+  <Shipped items={shippedItems} />
   <Picker repos={repos} />
   <section class="wrap writing" aria-labelledby="writing-h">
     <div class="pane">
