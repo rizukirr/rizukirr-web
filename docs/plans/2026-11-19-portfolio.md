@@ -1705,3 +1705,53 @@ jobs:
 - [ ] Step 3: Run Lighthouse in mobile mode on `/` and on one post. Confirm accessibility 100 and performance at least 95 (spec Goal 6).
 - [ ] Step 4: Keyboard-only pass: `r`, `e`, `g`, `/`, `h`, `q` on a post, and in the picker up, down, tab, enter, esc. Confirm none fire while the search box has focus (spec Goal 8).
 - [ ] Step 5: Compare the home, notes and post pages at 1440 and 390 widths against the frames on page "v4 terminal (rethink)" in `~/Projects/Designs/rizukirr-web/portfolio.figcraft` and record a pass or fail per page (spec Goal 9).
+
+### Task 10: Fixed-height project list → verify: `npm run build` exits 0, and `grep -rlE "max-height: ?400px" dist` lists at least 1 file
+
+Added 2026-11-19 at the user's request ("the projects section is too long", option 1: a fixed-height list like fzf). Run it before Task 9, so the release checks cover it. Each result row is 40px tall (8px top and bottom padding plus a 24px line: 15px text at line height 1.6), so 400px shows 10 rows and the rest scroll inside the pane.
+
+**Files:**
+- Modify: `src/components/Picker.astro:73` and `src/components/Picker.astro:82`
+- Modify: `src/scripts/picker.ts:39`
+
+- [ ] Step 1: In `src/components/Picker.astro`, replace line 73:
+
+```css
+  ul { list-style: none; margin: 0; padding: 0; }
+```
+
+with:
+
+```css
+  ul { list-style: none; margin: 0; padding: 0; max-height: 400px; overflow-y: auto; overscroll-behavior: contain; scrollbar-color: var(--line) transparent; }
+```
+
+- [ ] Step 2: In `src/components/Picker.astro`, replace line 82:
+
+```css
+  .preview { background: #0D1220; border-left: 1px solid var(--line); padding: 22px 26px 24px; display: flex; flex-direction: column; gap: 14px; }
+```
+
+with:
+
+```css
+  .preview { background: #0D1220; border-left: 1px solid var(--line); padding: 22px 26px 24px; display: flex; flex-direction: column; gap: 14px; max-height: 470px; overflow-y: auto; }
+```
+
+- [ ] Step 3: In `src/scripts/picker.ts`, replace line 39:
+
+```ts
+    countEl.textContent = countLabel(shown.length, inCategory(repos, cat))
+```
+
+with these two lines, so a new search or category starts the list at its top:
+
+```ts
+    countEl.textContent = countLabel(shown.length, inCategory(repos, cat))
+    list.scrollTop = 0
+```
+
+- [ ] Step 4: Run `npm test`
+- [ ] Step 5: Run `npm run build`
+- [ ] Step 6: Run `grep -rlE "max-height: ?400px" dist`
+- [ ] Step 7: Commit `src/components/Picker.astro src/scripts/picker.ts` with message `cap project list height and scroll inside the pane`
