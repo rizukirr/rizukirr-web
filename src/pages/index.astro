@@ -1,6 +1,22 @@
 ---
 import Terminal from "../layouts/Terminal.astro"
+import ManPage from "../components/ManPage.astro"
+import Ticker from "../components/Ticker.astro"
+import SeeAlso from "../components/SeeAlso.astro"
+import { getRepos } from "../lib/repos"
+
+const repos = await getRepos()
+const stars = repos.reduce((n, r) => n + r.stars, 0)
+const forks = repos.reduce((n, r) => n + r.forks, 0)
 ---
-<Terminal title="Rizki Rakasiwi" description="Senior Android engineer." active={0} pager="Manual page rizki(1) line 1 (press h for help)">
-  <div class="wrap"><h1>rizki rakasiwi</h1></div>
+<Terminal
+  title="Rizki Rakasiwi, senior Android engineer"
+  description="Seven years of Kotlin and Compose for banking, insurance and gaming apps. After hours: C, Rust and CUDA."
+  active={0}
+  pager="Manual page rizki(1) line 1 (press h for help)"
+  pagerRight="built with Astro"
+>
+  <ManPage />
+  <Ticker repos={repos} total={repos.length} stars={stars} forks={forks} />
+  <SeeAlso />
 </Terminal>
