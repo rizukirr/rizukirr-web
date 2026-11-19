@@ -1,0 +1,1707 @@
+# rizukirr-web portfolio and blog: Implementation Plan
+
+**Spec:** docs/specs/2026-11-19-portfolio-design.md
+**Goal:** Ship the approved v4 terminal portfolio and blog as a static Astro site on rizukirr.vercel.app.
+**Architecture:** Astro 7 static output with TypeScript strict and no UI framework. Repo data is fetched from the GitHub REST API at build time with a committed JSON fallback, and blog posts are a Markdown content collection. Interactivity is three small TypeScript modules (picker, notes search, keyboard shortcuts) loaded through Astro `<script>` tags, and every pure piece of logic lives in `src/lib` with Vitest tests.
+
+## Global constraints
+
+- Exact versions, all observed with `npm view` and installed together in a probe on 2026-11-19: `astro@7.4.13`, `@astrojs/rss@4.0.19`, `@astrojs/sitemap@3.7.6`, `@fontsource/jetbrains-mono@5.3.0`, dev `@astrojs/check@0.9.12`, `typescript@6.0.3`, `vitest@5.1.1`. TypeScript 7 is refused by `@astrojs/check@0.9.12` (peer range `^5.0.0 || ^6.0.0`), so TypeScript stays on 6.
+- Node `>=22.23.4` (the `engines` range of astro 7.4.13). The local machine runs v26.13.1.
+- No other runtime or dev dependency.
+- `tsconfig.json` extends `astro/tsconfigs/strict`.
+- `npm run build` is `astro check && astro build` and must exit 0 at the end of every task.
+- Every colour and font goes through a CSS variable in `src/styles/tokens.css`. Palette: bg `#0B0F19`, raised `#0F1422`, line `#2A3150`, sel `#1E2437`, fg `#D8D9F7`, bright `#F1F5FF`, dim `#5C6589`, blue `#7AA2F7`, green `#8BD5A8`, magenta `#B49CF5`, yellow `#F2C47E`, cyan `#38BDF8`, red `#F27A9B`.
+- One font: JetBrains Mono Regular and Bold, Latin subset, via `@fontsource/jetbrains-mono/latin-400.css` and `latin-700.css`. Star and fork marks are the Unicode characters ★ and ⑂.
+- Square corners. One breakpoint at 760px. Container max 1440px with 48px gutters on desktop and 20px below 760px. Post body 16px, line height 1.75, max 72ch.
+- Animate only `transform`, `opacity` and colours. Every animation has a `prefers-reduced-motion: reduce` fallback.
+- Commit messages are plain, with no `Co-Authored-By` or any attribution trailer.
+- Work happens in `/home/rizukirr/Projects/rizukirr-web` (git repo already initialised on `main` with the spec committed).
+
+### Task 1: Scaffold, tokens, layout shell → verify: `npm run build` exits 0 and `dist/index.html` exists
+
+**Files:**
+- Create: `package.json`, `tsconfig.json`, `astro.config.mjs`, `.gitignore`, `src/env.d.ts`
+- Create: `src/styles/tokens.css`, `src/styles/base.css`, `src/styles/ghostty-shiki.json`
+- Create: `src/layouts/Terminal.astro`, `src/components/TmuxBar.astro`, `src/components/Pager.astro`
+- Create: `src/lib/assets.ts`, `src/pages/index.astro`
+- Create: `public/resume.pdf`, `public/rizki.png`, `public/rizki-terminal.png`
+
+- [ ] Step 1: Write `package.json`:
+
+```json
+{
+  "name": "rizukirr-web",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.23.4" },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "size": "node scripts/size.mjs",
+    "snapshot": "node scripts/snapshot-repos.mjs"
+  },
+  "dependencies": {
+    "astro": "7.4.13",
+    "@astrojs/rss": "4.0.19",
+    "@astrojs/sitemap": "3.7.6",
+    "@fontsource/jetbrains-mono": "5.3.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "typescript": "6.0.3",
+    "vitest": "5.1.1"
+  }
+}
+```
+
+- [ ] Step 2: Write `tsconfig.json`:
+
+```json
+{
+  "extends": "astro/tsconfigs/strict",
+  "include": [".astro/types.d.ts", "**/*"],
+  "exclude": ["dist"]
+}
+```
+
+- [ ] Step 3: Write `.gitignore`:
+
+```
+node_modules/
+dist/
+.astro/
+.vercel/
+```
+
+- [ ] Step 4: Write `src/env.d.ts`:
+
+```ts
+/// <reference types="astro/client" />
+```
+
+- [ ] Step 5: Write `src/styles/ghostty-shiki.json` (Shiki theme from the Ghostty palette):
+
+```json
+{
+  "name": "ghostty",
+  "type": "dark",
+  "colors": { "editor.background": "#0F1422", "editor.foreground": "#D8D9F7" },
+  "tokenColors": [
+    { "scope": ["comment", "punctuation.definition.comment"], "settings": { "foreground": "#5C6589" } },
+    { "scope": ["keyword", "storage", "storage.type", "storage.modifier"], "settings": { "foreground": "#B49CF5" } },
+    { "scope": ["constant.numeric", "constant.language", "entity.name.type", "support.type", "entity.name.class"], "settings": { "foreground": "#F2C47E" } },
+    { "scope": ["entity.name.function", "support.function", "meta.function-call"], "settings": { "foreground": "#7AA2F7" } },
+    { "scope": ["string", "string.quoted"], "settings": { "foreground": "#8BD5A8" } },
+    { "scope": ["variable", "variable.other"], "settings": { "foreground": "#D8D9F7" } }
+  ]
+}
+```
+
+- [ ] Step 6: Write `astro.config.mjs`:
+
+```js
+import { defineConfig } from "astro/config"
+import sitemap from "@astrojs/sitemap"
+import theme from "./src/styles/ghostty-shiki.json" with { type: "json" }
+
+export default defineConfig({
+  site: "https://rizukirr.vercel.app",
+  integrations: [sitemap()],
+  markdown: { shikiConfig: { theme } },
+})
+```
+
+- [ ] Step 7: Write `src/styles/tokens.css`:
+
+```css
+:root {
+  --bg: #0B0F19;
+  --bg-raised: #0F1422;
+  --line: #2A3150;
+  --sel: #1E2437;
+  --fg: #D8D9F7;
+  --fg-soft: #B9BCE0;
+  --fg-muted: #8C93BA;
+  --bright: #F1F5FF;
+  --dim: #5C6589;
+  --blue: #7AA2F7;
+  --green: #8BD5A8;
+  --magenta: #B49CF5;
+  --yellow: #F2C47E;
+  --cyan: #38BDF8;
+  --red: #F27A9B;
+  --mint: #A6E8C2;
+  --font: "JetBrains Mono", ui-monospace, monospace;
+  --s-13: 0.8125rem;
+  --s-15: 0.9375rem;
+  --s-16: 1rem;
+  --s-22: 1.375rem;
+  --s-38: 2.375rem;
+  --s-46: 2.875rem;
+  --gutter: 48px;
+  --max: 1440px;
+}
+@media (max-width: 760px) {
+  :root { --gutter: 20px; --s-38: 1.625rem; --s-46: 1.875rem; }
+}
+```
+
+- [ ] Step 8: Write `src/styles/base.css`:
+
+```css
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: var(--s-15);
+  line-height: 1.6;
+  font-synthesis: none;
+}
+a { color: var(--cyan); text-underline-offset: 3px; }
+a:hover { color: var(--bright); }
+:focus-visible { outline: none; text-decoration: underline; text-decoration-thickness: 2px; box-shadow: 0 2px 0 var(--bright); }
+h1, h2, h3 { color: var(--bright); margin: 0; line-height: 1.15; overflow-wrap: break-word; min-width: 0; }
+p { margin: 0; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+.dim { color: var(--dim); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pane { position: relative; border: 1px solid var(--line); margin-top: 12px; }
+.pane > .pane-title {
+  position: absolute; top: -0.75em; left: 12px; padding: 0 8px;
+  background: var(--bg); font-size: var(--s-15); font-weight: 700;
+}
+.kbd { color: var(--dim); font-size: var(--s-13); }
+@media (hover: none) { .kbd, .key-hints { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+```
+
+- [ ] Step 9: Write `src/lib/assets.ts` (fails the build when a required file is missing):
+
+```ts
+import { existsSync } from "node:fs"
+
+export const REQUIRED_ASSETS = ["public/resume.pdf", "public/rizki.png", "public/rizki-terminal.png"]
+
+export function assertAssets(root: string = process.cwd()): void {
+  const missing = REQUIRED_ASSETS.filter((p) => !existsSync(`${root}/${p}`))
+  if (missing.length > 0) throw new Error(`Missing required assets: ${missing.join(", ")}`)
+}
+```
+
+- [ ] Step 10: Write `src/components/TmuxBar.astro`:
+
+```astro
+---
+interface Props { active: 0 | 1 | 2 | 3 }
+const { active } = Astro.props
+const windows = [
+  { n: 0, name: "about", href: "/" },
+  { n: 1, name: "projects", href: "/#projects" },
+  { n: 2, name: "writing", href: "/notes/" },
+  { n: 3, name: "contact", href: "/#contact" },
+] as const
+---
+<nav class="bar" aria-label="Main">
+  <div class="left">
+    <a class="session" href="/">rizukirr</a>
+    {windows.map((w) => (
+      <a class:list={["win", { on: w.n === active }]} href={w.href} aria-current={w.n === active ? "page" : undefined}>
+        <span>{w.n}</span><span class="name">:{w.name}</span>
+      </a>
+    ))}
+  </div>
+  <div class="right">
+    <a href="/resume.pdf">resume.pdf</a>
+    <span class="dim" id="clock">Bekasi</span>
+  </div>
+</nav>
+<script>
+  const el = document.getElementById("clock")
+  const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" })
+  const tick = () => { if (el) el.textContent = `Bekasi ${fmt.format(new Date())}` }
+  tick()
+  setInterval(tick, 30_000)
+</script>
+<style>
+  .bar { display: flex; justify-content: space-between; align-items: center; background: var(--sel); font-size: 14px; position: sticky; top: 0; z-index: 10; }
+  .left, .right { display: flex; align-items: center; }
+  .right { gap: 24px; padding-right: 24px; }
+  .session, .win { padding: 7px 14px; text-decoration: none; color: var(--fg); }
+  .session { background: var(--green); color: var(--bg); font-weight: 700; }
+  .win.on { background: var(--blue); color: var(--bg); font-weight: 700; }
+  @media (max-width: 760px) {
+    .win { padding: 7px 9px; }
+    .win:not(.on) .name { display: none; }
+    .right a { display: none; }
+    .right { padding-right: 12px; }
+  }
+</style>
+```
+
+- [ ] Step 11: Write `src/components/Pager.astro`:
+
+```astro
+---
+interface Props { text: string; right?: string; id?: string }
+const { text, right, id } = Astro.props
+---
+<footer class="pager">
+  <span id={id}>{text}</span>
+  {right && <span class="right">{right}</span>}
+</footer>
+<style>
+  .pager { display: flex; justify-content: space-between; background: var(--fg); color: var(--bg); padding: 6px 24px; font-size: 14px; }
+  .right { color: var(--sel); }
+  @media (max-width: 760px) { .pager { padding: 6px 12px; font-size: 12px; } .right { display: none; } }
+</style>
+```
+
+- [ ] Step 12: Write `src/layouts/Terminal.astro`:
+
+```astro
+---
+import "@fontsource/jetbrains-mono/latin-400.css"
+import "@fontsource/jetbrains-mono/latin-700.css"
+import "../styles/tokens.css"
+import "../styles/base.css"
+import TmuxBar from "../components/TmuxBar.astro"
+import Pager from "../components/Pager.astro"
+import { assertAssets } from "../lib/assets"
+
+interface Props {
+  title: string
+  description: string
+  active: 0 | 1 | 2 | 3
+  pager: string
+  pagerRight?: string
+  pagerId?: string
+}
+const { title, description, active, pager, pagerRight, pagerId } = Astro.props
+assertAssets()
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="alternate" type="application/rss+xml" title="Rizki Rakasiwi notes" href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+  </head>
+  <body>
+    <TmuxBar active={active} />
+    <main><slot /></main>
+    <Pager text={pager} right={pagerRight} id={pagerId} />
+  </body>
+</html>
+```
+
+- [ ] Step 13: Write a placeholder `src/pages/index.astro` (Task 3 replaces it):
+
+```astro
+---
+import Terminal from "../layouts/Terminal.astro"
+---
+<Terminal title="Rizki Rakasiwi" description="Senior Android engineer." active={0} pager="Manual page rizki(1) line 1 (press h for help)">
+  <div class="wrap"><h1>rizki rakasiwi</h1></div>
+</Terminal>
+```
+
+- [ ] Step 14: Copy the assets:
+
+Run `cp ~/Downloads/Rizki_Rakasiwi_Resume_2026_NEW.pdf public/resume.pdf`
+Run `magick "$HOME/Pictures/WhatsApp Image 2026-10-06 at 12.06.37.jpeg" -resize 480x480 public/rizki.png`
+Run `cp ~/Projects/Designs/rizukirr-web/assets/portrait-terminal.png public/rizki-terminal.png`
+
+- [ ] Step 15: Run `npm install`
+- [ ] Step 16: Run `npm run build`
+- [ ] Step 17: Commit `package.json package-lock.json tsconfig.json astro.config.mjs .gitignore src public` with message `scaffold astro site with terminal layout`
+
+### Task 2: Repo data with fallback and categories → verify: `npm test` exits 0 and `src/data/repos.json` exists
+
+**Files:**
+- Create: `src/data/types.ts`, `src/data/categories.ts`, `src/data/profile.ts`
+- Create: `src/lib/github.ts`, `src/lib/github.test.ts`
+- Create: `scripts/snapshot-repos.mjs`, `src/data/repos.json` (generated)
+
+- [ ] Step 1: Write `src/data/types.ts`:
+
+```ts
+export const CATEGORIES = ["mobile", "systems", "ai", "dev tools", "linux", "muslimtify", "other"] as const
+export type Category = (typeof CATEGORIES)[number]
+
+export interface RawRepo {
+  name: string
+  description: string | null
+  stargazers_count: number
+  forks_count: number
+  language: string | null
+  topics: string[]
+  pushed_at: string
+  fork: boolean
+  archived: boolean
+  html_url: string
+}
+
+export interface Repo {
+  name: string
+  description: string
+  stars: number
+  forks: number
+  language: string
+  topics: string[]
+  pushedAt: string
+  url: string
+  category: Category
+}
+```
+
+- [ ] Step 2: Write `src/data/categories.ts` (the category assignment shown in the design):
+
+```ts
+import type { Category } from "./types"
+
+export const categories: Record<string, Exclude<Category, "other">> = {
+  "droid-nvim": "mobile", "audx-android": "mobile", "audx-kmp": "mobile",
+  "libmuslim-android": "mobile", "jdart": "mobile", "libmuslim-dart": "mobile",
+  "numc": "systems", "numc-example": "systems", "libterm": "systems", "ccompose": "systems",
+  "libenv": "systems", "arena": "systems", "libjson": "systems", "asm_x86_64": "systems",
+  "wterm": "systems", "libmuslim": "systems", "libmuslim-rs": "systems",
+  "CUDASAI": "ai", "Freyja": "ai", "ctorch": "ai", "audx-realtime": "ai",
+  "apic": "dev tools", "homebrew-tap": "dev tools", "mmcli": "dev tools", "no-vibe": "dev tools", "vibekit": "dev tools",
+  "hyprsimple": "linux", "hyprsimple-pomodoro": "linux", "nvim": "linux",
+  "audenoise-arch": "linux", "makewin-usb": "linux", "qqemu": "linux",
+  "muslimtify": "muslimtify", "muslimtify-hyprsimple": "muslimtify", "muslimtify-omarchy": "muslimtify",
+}
+```
+
+- [ ] Step 3: Write `src/lib/github.ts`:
+
+```ts
+import type { Category, RawRepo, Repo } from "../data/types"
+
+export const SOURCES = [
+  "https://api.github.com/users/rizukirr/repos?per_page=100&type=owner",
+  "https://api.github.com/orgs/muslimtify-org/repos?per_page=100&type=public",
+]
+const EXCLUDED_NAMES = new Set(["rizukirr", ".github", "web"])
+
+export function isListed(r: RawRepo): boolean {
+  return !r.fork && !r.name.endsWith("-web") && !EXCLUDED_NAMES.has(r.name)
+}
+
+export function normalize(raw: RawRepo[], cats: Record<string, Category>): Repo[] {
+  return raw
+    .filter(isListed)
+    .map((r) => ({
+      name: r.name,
+      description: r.description ?? "",
+      stars: r.stargazers_count,
+      forks: r.forks_count,
+      language: r.language ?? "",
+      topics: r.topics ?? [],
+      pushedAt: r.pushed_at.slice(0, 10),
+      url: r.html_url,
+      category: cats[r.name] ?? "other",
+    }))
+    .sort((a, b) => b.stars - a.stars || b.pushedAt.localeCompare(a.pushedAt))
+}
+
+export function assertCategoriesKnown(raw: RawRepo[], cats: Record<string, Category>): void {
+  const names = new Set(raw.map((r) => r.name))
+  const unknown = Object.keys(cats).filter((n) => !names.has(n))
+  if (unknown.length > 0) throw new Error(`categories.ts names repos not on GitHub: ${unknown.join(", ")}`)
+}
+
+export async function fetchRaw(fetchImpl: typeof fetch = fetch, token?: string): Promise<RawRepo[]> {
+  const headers: Record<string, string> = { Accept: "application/vnd.github+json" }
+  if (token) headers.Authorization = `Bearer ${token}`
+  const pages = await Promise.all(
+    SOURCES.map(async (url) => {
+      const res = await fetchImpl(url, { headers })
+      if (!res.ok) throw new Error(`GitHub ${res.status} for ${url}`)
+      return (await res.json()) as RawRepo[]
+    }),
+  )
+  return pages.flat()
+}
+
+export async function loadRaw(fallback: RawRepo[], fetchImpl: typeof fetch = fetch, token?: string): Promise<RawRepo[]> {
+  try {
+    return await fetchRaw(fetchImpl, token)
+  } catch (err) {
+    console.warn(`[github] using repos.json fallback: ${(err as Error).message}`)
+    return fallback
+  }
+}
+```
+
+- [ ] Step 4: Write `src/lib/github.test.ts`:
+
+```ts
+import { describe, expect, test } from "vitest"
+import type { RawRepo } from "../data/types"
+import { assertCategoriesKnown, loadRaw, normalize } from "./github"
+
+const raw = (name: string, extra: Partial<RawRepo> = {}): RawRepo => ({
+  name, description: `${name} desc`, stargazers_count: 0, forks_count: 0, language: "C",
+  topics: [], pushed_at: "2026-01-01T00:00:00Z", fork: false, archived: false,
+  html_url: `https://github.com/x/${name}`, ...extra,
+})
+
+describe("normalize", () => {
+  test("drops forks, -web sites, the profile repo, .github and web", () => {
+    const out = normalize(
+      [raw("numc"), raw("llama.cpp", { fork: true }), raw("apic-web"), raw("rizukirr"), raw(".github"), raw("web")],
+      { numc: "systems" },
+    )
+    expect(out.map((r) => r.name)).toEqual(["numc"])
+  })
+  test("puts a repo missing from categories in other", () => {
+    expect(normalize([raw("brand-new")], {})[0]?.category).toBe("other")
+  })
+  test("sorts by stars, then by most recent push", () => {
+    const out = normalize(
+      [raw("a", { stargazers_count: 1 }), raw("b", { stargazers_count: 5 }), raw("c", { stargazers_count: 1, pushed_at: "2026-06-01T00:00:00Z" })],
+      {},
+    )
+    expect(out.map((r) => r.name)).toEqual(["b", "c", "a"])
+  })
+})
+
+describe("assertCategoriesKnown", () => {
+  test("throws when categories name a repo GitHub does not have", () => {
+    expect(() => assertCategoriesKnown([raw("numc")], { numc: "systems", gone: "ai" })).toThrow(/gone/)
+  })
+  test("passes when every category name exists", () => {
+    expect(() => assertCategoriesKnown([raw("numc")], { numc: "systems" })).not.toThrow()
+  })
+})
+
+describe("loadRaw", () => {
+  test("returns the fallback when the fetch fails", async () => {
+    const failing = (async () => { throw new Error("offline") }) as unknown as typeof fetch
+    const fallback = [raw("numc")]
+    expect(await loadRaw(fallback, failing)).toBe(fallback)
+  })
+  test("returns the fallback on a non-2xx response", async () => {
+    const limited = (async () => new Response("", { status: 403 })) as unknown as typeof fetch
+    const fallback = [raw("numc")]
+    expect(await loadRaw(fallback, limited)).toBe(fallback)
+  })
+})
+```
+
+- [ ] Step 5: Write `scripts/snapshot-repos.mjs` (refreshes the fallback file from the live API):
+
+```js
+import { writeFileSync } from "node:fs"
+
+const SOURCES = [
+  "https://api.github.com/users/rizukirr/repos?per_page=100&type=owner",
+  "https://api.github.com/orgs/muslimtify-org/repos?per_page=100&type=public",
+]
+const KEEP = ["name", "description", "stargazers_count", "forks_count", "language", "topics", "pushed_at", "fork", "archived", "html_url"]
+const headers = { Accept: "application/vnd.github+json" }
+if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`
+
+const all = []
+for (const url of SOURCES) {
+  const res = await fetch(url, { headers })
+  if (!res.ok) throw new Error(`GitHub ${res.status} for ${url}`)
+  for (const r of await res.json()) all.push(Object.fromEntries(KEEP.map((k) => [k, r[k]])))
+}
+writeFileSync("src/data/repos.json", JSON.stringify(all, null, 2) + "\n")
+console.log(`wrote ${all.length} repos to src/data/repos.json`)
+```
+
+- [ ] Step 6: Write `src/data/profile.ts`:
+
+```ts
+export const profile = {
+  name: "rizki rakasiwi",
+  role: "senior Android engineer",
+  summary: "Seven years of Kotlin and Compose for banking, insurance and gaming apps. After hours: C, Rust and CUDA, all of it open source.",
+  location: "Bekasi, Indonesia",
+  email: "rizkirakasiwi09@gmail.com",
+  github: "https://github.com/rizukirr",
+  linkedin: "https://www.linkedin.com/in/rizki-rakasiwi-87029118a",
+  experience: [
+    { when: "2022-now", text: "Senior Mobile Engineer, PT Ako Media Asia (SALT). Architecture lead for banking and insurance apps, including Now by BCAlife and Dunia Games by Telkom. Security, profiling, CI/CD, mentoring." },
+    { when: "2021-2022", text: "Full-Stack Android Developer, WTDI. Android clients plus the team's backend APIs." },
+    { when: "2019-2021", text: "Android Developer, freelance. Apps shipped end to end to the Play Store." },
+  ],
+  expertise: {
+    android: [
+      ["Kotlin, Jetpack Compose", "7 years in production"],
+      ["Android SDK, app architecture", "architecture lead at SALT"],
+      ["Mobile security, OWASP Top 10", "certified 2025"],
+      ["JNI and native libraries", "audx-android"],
+      ["Profiling and benchmarking", "runtime and memory"],
+      ["CI/CD, code review", "SALT, mentoring juniors"],
+      ["Flutter, Kotlin Multiplatform", "jdart, audx-kmp"],
+    ],
+    systems: [
+      ["C (C11, C23)", "numc, libterm, arena"],
+      ["SIMD: AVX2, AVX-512, NEON", "numc, audx"],
+      ["Rust", "apic, Freyja"],
+      ["CUDA", "CUDASAI"],
+      ["x86_64 assembly", "asm_x86_64"],
+      ["Linux, shell, Hyprland", "hyprsimple"],
+      ["AI agent tooling", "vibekit, no-vibe"],
+    ],
+  },
+} as const
+```
+
+- [ ] Step 7: Run `npm run snapshot`
+- [ ] Step 8: Run `npm test`
+- [ ] Step 9: Commit `src/data src/lib scripts` with message `add repo data, categories and profile`
+
+### Task 3: Home page with man page, ticker and contact → verify: `npm run build` exits 0, and `grep -c 'class="card"' dist/index.html` is at least 1, and `dist/index.html` contains the text `EXPERTISE`
+
+**Files:**
+- Create: `src/lib/repos.ts`, `src/components/ManPage.astro`, `src/components/Ticker.astro`, `src/components/SeeAlso.astro`
+- Modify: `src/pages/index.astro` (full replacement of the Task 1 placeholder)
+
+- [ ] Step 1: Write `src/lib/repos.ts` (single build-time entry point used by pages):
+
+```ts
+import fallback from "../data/repos.json"
+import { categories } from "../data/categories"
+import type { RawRepo, Repo } from "../data/types"
+import { assertCategoriesKnown, loadRaw, normalize } from "./github"
+
+let cached: Promise<Repo[]> | undefined
+
+export function getRepos(): Promise<Repo[]> {
+  cached ??= (async () => {
+    const raw = await loadRaw(fallback as RawRepo[], fetch, import.meta.env.GITHUB_TOKEN)
+    assertCategoriesKnown(raw, categories)
+    return normalize(raw, categories)
+  })()
+  return cached
+}
+```
+
+- [ ] Step 2: Write `src/components/ManPage.astro`:
+
+```astro
+---
+import { profile } from "../data/profile"
+---
+<section id="about" class="wrap man" aria-labelledby="name-h">
+  <div class="mh dim"><span>RIZKI(1)</span><span class="mid">Portfolio Manual</span><span>RIZKI(1)</span></div>
+
+  <h2 id="name-h" class="sh">NAME</h2>
+  <div class="ind">
+    <figure class="photo">
+      <img class="tint" src="/rizki-terminal.png" width="240" height="268" alt="Portrait of Rizki Rakasiwi" />
+      <img class="color" src="/rizki.png" width="240" height="268" alt="" aria-hidden="true" loading="lazy" />
+      <figcaption class="dim">rizki.jpg</figcaption>
+    </figure>
+    <h1 class="big">{profile.name} - {profile.role}</h1>
+    <p class="lede">{profile.summary}</p>
+  </div>
+
+  <h2 class="sh">SYNOPSIS</h2>
+  <div class="ind flags">
+    <strong>rizki</strong>
+    <a class="flag primary" href="/resume.pdf">--resume <span class="kbd">r</span></a>
+    <a class="flag" href={`mailto:${profile.email}`}>--email <span class="kbd">e</span></a>
+    <a class="flag" href={profile.github}>--github <span class="kbd">g</span></a>
+  </div>
+
+  <h2 class="sh">EXPERIENCE</h2>
+  <dl class="ind exp">
+    {profile.experience.map((e) => (<><dt>{e.when}</dt><dd>{e.text}</dd></>))}
+  </dl>
+
+  <h2 class="sh">EXPERTISE</h2>
+  <div class="ind cols">
+    {(["android", "systems"] as const).map((side) => (
+      <div>
+        <h3 class:list={["side", side]}>{side}</h3>
+        <dl class="skills">
+          {profile.expertise[side].map(([skill, proof]) => (<><dt>{skill}</dt><dd class="dim">{proof}</dd></>))}
+        </dl>
+      </div>
+    ))}
+  </div>
+</section>
+<style>
+  .man { padding-top: 28px; padding-bottom: 64px; position: relative; display: flex; flex-direction: column; gap: 14px; }
+  .mh { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 16px; }
+  .sh { font-size: var(--s-15); margin-top: 16px; }
+  .ind { padding-left: 72px; }
+  .big { font-size: var(--s-46); letter-spacing: -0.02em; }
+  .lede { max-width: 860px; font-size: 17px; margin-top: 16px; }
+  .flags { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+  .flag { color: var(--fg); text-decoration: none; border: 1px solid var(--dim); padding: 9px 14px; font-weight: 700; }
+  .flag.primary { background: var(--blue); border-color: var(--blue); color: var(--bg); }
+  .flag:hover { border-color: var(--bright); color: var(--bright); }
+  .flag.primary:hover { color: var(--bg); background: var(--bright); }
+  .exp { display: grid; grid-template-columns: 150px minmax(0, 780px); gap: 14px 0; margin: 0; }
+  .exp dt { color: var(--green); font-weight: 700; }
+  .exp dd { margin: 0; }
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 64px; }
+  .side { font-size: var(--s-15); margin-bottom: 6px; }
+  .side.android { color: var(--green); }
+  .side.systems { color: var(--magenta); }
+  .skills { display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 6px 16px; margin: 0; }
+  .skills dd { margin: 0; font-size: 14px; }
+  .photo { position: absolute; right: var(--gutter); top: 286px; margin: 0; width: 240px; }
+  .photo img { display: block; width: 240px; height: 268px; object-fit: cover; transition: opacity 120ms; }
+  .photo .color { position: absolute; top: 0; left: 0; opacity: 0; }
+  .photo:hover .color { opacity: 1; }
+  .photo figcaption { font-size: var(--s-13); margin-top: 8px; }
+  @media (max-width: 1100px) { .photo { position: static; width: 112px; margin-bottom: 8px; } .photo img { width: 112px; height: 125px; } }
+  @media (max-width: 760px) {
+    .mh .mid { display: none; }
+    .ind { padding-left: 20px; }
+    .exp, .skills, .cols { grid-template-columns: minmax(0, 1fr); }
+    .skills dd { margin-bottom: 8px; }
+    .cols { gap: 28px; }
+    .photo figcaption { display: none; }
+  }
+</style>
+```
+
+- [ ] Step 3: Write `src/components/Ticker.astro`:
+
+```astro
+---
+import type { Repo } from "../data/types"
+interface Props { repos: Repo[]; total: number; stars: number; forks: number }
+const { repos, total, stars, forks } = Astro.props
+const top = repos.slice(0, 14)
+const rows = [top.slice(0, 7), top.slice(7, 14)]
+---
+<section class="ticker" aria-label="Most starred repositories">
+  <div class="wrap head"><span>{total} repositories, {stars} stars, {forks} forks</span><span class="dim hint">hover to pause</span></div>
+  {rows.map((row, i) => (
+    <div class="viewport">
+      <ul class:list={["track", { reverse: i === 1 }]}>
+        {[...row, ...row].map((r, j) => (
+          <li class="card" aria-hidden={j >= row.length ? "true" : undefined}>
+            <a href={r.url} tabindex={j >= row.length ? -1 : undefined}>{r.name}</a>
+            <p>{r.description}</p>
+            <p class="meta dim">★ {r.stars}   ⑂ {r.forks}   {r.language}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</section>
+<style>
+  .ticker { background: #090C15; border-block: 1px solid var(--sel); padding: 22px 0 28px; }
+  .head { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 18px; }
+  .viewport { overflow: hidden; margin-bottom: 16px; }
+  .track { display: flex; gap: 16px; width: max-content; list-style: none; margin: 0; padding: 0; animation: slide 60s linear infinite; }
+  .track.reverse { animation-direction: reverse; }
+  .ticker:hover .track, .ticker:focus-within .track { animation-play-state: paused; }
+  .card { width: 300px; min-height: 118px; background: var(--bg-raised); border: 1px solid var(--line); padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+  .card a { color: var(--blue); font-weight: 700; text-decoration: none; }
+  .card p { font-size: var(--s-13); color: var(--fg-soft); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .card .meta { color: var(--dim); white-space: pre; }
+  @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (hover: none) { .hint { display: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .viewport { overflow-x: auto; }
+    .track li[aria-hidden="true"] { display: none; }
+  }
+</style>
+```
+
+- [ ] Step 4: Write `src/components/SeeAlso.astro`:
+
+```astro
+---
+import { profile } from "../data/profile"
+---
+<section id="contact" class="wrap see" aria-labelledby="see-h">
+  <h2 id="see-h" class="sh">SEE ALSO</h2>
+  <div class="ind">
+    <a class="mail" href={`mailto:${profile.email}`}>{profile.email}</a>
+    <p class="links">
+      <a href={profile.github}>github.com/rizukirr</a>
+      <a href={profile.linkedin}>linkedin.com/in/rizki-rakasiwi</a>
+      <a href="/resume.pdf">resume.pdf</a>
+    </p>
+  </div>
+</section>
+<style>
+  .see { padding-top: 16px; padding-bottom: 72px; }
+  .sh { font-size: var(--s-15); margin-bottom: 14px; }
+  .ind { padding-left: 72px; display: flex; flex-direction: column; gap: 14px; }
+  .mail { color: var(--bright); font-size: 34px; font-weight: 700; overflow-wrap: anywhere; }
+  .links { display: flex; flex-wrap: wrap; gap: 8px 40px; font-size: var(--s-16); }
+  @media (max-width: 760px) { .ind { padding-left: 20px; } .mail { font-size: 19px; } .links { flex-direction: column; } }
+</style>
+```
+
+- [ ] Step 5: Replace `src/pages/index.astro`:
+
+```astro
+---
+import Terminal from "../layouts/Terminal.astro"
+import ManPage from "../components/ManPage.astro"
+import Ticker from "../components/Ticker.astro"
+import SeeAlso from "../components/SeeAlso.astro"
+import { getRepos } from "../lib/repos"
+
+const repos = await getRepos()
+const stars = repos.reduce((n, r) => n + r.stars, 0)
+const forks = repos.reduce((n, r) => n + r.forks, 0)
+---
+<Terminal
+  title="Rizki Rakasiwi, senior Android engineer"
+  description="Seven years of Kotlin and Compose for banking, insurance and gaming apps. After hours: C, Rust and CUDA."
+  active={0}
+  pager="Manual page rizki(1) line 1 (press h for help)"
+  pagerRight="built with Astro"
+>
+  <ManPage />
+  <Ticker repos={repos} total={repos.length} stars={stars} forks={forks} />
+  <SeeAlso />
+</Terminal>
+```
+
+- [ ] Step 6: Run `npm run build`
+- [ ] Step 7: Run `grep -c 'class="card"' dist/index.html`
+- [ ] Step 8: Commit `src` with message `add home page: man page, ticker, see also`
+
+### Task 4: Project picker → verify: `npm test` exits 0 and `npm run build` exits 0
+
+**Files:**
+- Create: `src/lib/filter.ts`, `src/lib/filter.test.ts`, `src/components/Picker.astro`, `src/scripts/picker.ts`
+- Modify: `src/pages/index.astro` (insert `<Picker />` between `<Ticker />` and `<SeeAlso />`)
+
+- [ ] Step 1: Write `src/lib/filter.ts`:
+
+```ts
+import type { Category, Repo } from "../data/types"
+
+export type Filter = Category | "all"
+
+export function haystack(r: Pick<Repo, "name" | "description" | "topics">): string {
+  return `${r.name} ${r.description} ${r.topics.join(" ")}`.toLowerCase()
+}
+
+export function matches(r: Pick<Repo, "name" | "description" | "topics" | "category">, query: string, cat: Filter): boolean {
+  if (cat !== "all" && r.category !== cat) return false
+  const terms = query.toLowerCase().split(/\s+/).filter(Boolean)
+  const hay = haystack(r)
+  return terms.every((t) => hay.includes(t))
+}
+
+export function inCategory<T extends Pick<Repo, "category">>(repos: T[], cat: Filter): number {
+  return cat === "all" ? repos.length : repos.filter((r) => r.category === cat).length
+}
+
+export function countLabel(shown: number, total: number): string {
+  return `${shown}/${total}`
+}
+```
+
+- [ ] Step 2: Write `src/lib/filter.test.ts` (fixture written for this test: six mobile repos, two of which mention denoising):
+
+```ts
+import { describe, expect, test } from "vitest"
+import type { Repo } from "../data/types"
+import { countLabel, inCategory, matches } from "./filter"
+
+const r = (name: string, category: Repo["category"], description = "", topics: string[] = []) =>
+  ({ name, category, description, topics }) as Pick<Repo, "name" | "description" | "topics" | "category">
+
+const fixture = [
+  r("droid-nvim", "mobile", "Android Development on Neovim!", ["neovim"]),
+  r("audx-android", "mobile", "Real-time audio denoising for Android", ["rnnoise"]),
+  r("audx-kmp", "mobile", "KMP library for real-time audio denoising"),
+  r("libmuslim-android", "mobile", "Prayer times for Android"),
+  r("jdart", "mobile", "JSON to Dart classes"),
+  r("libmuslim-dart", "mobile", "Dart binding for libmuslim"),
+  r("numc", "systems", "Tensor library in C", ["simd", "tensor"]),
+]
+
+describe("matches", () => {
+  test("denois in mobile matches exactly the two audx repos", () => {
+    const shown = fixture.filter((x) => matches(x, "denois", "mobile"))
+    expect(shown.map((x) => x.name)).toEqual(["audx-android", "audx-kmp"])
+    expect(countLabel(shown.length, inCategory(fixture, "mobile"))).toBe("2/6")
+  })
+  test("matches by topic", () => {
+    expect(fixture.filter((x) => matches(x, "simd", "all")).map((x) => x.name)).toEqual(["numc"])
+  })
+  test("is case-insensitive and needs every term", () => {
+    expect(matches(fixture[1]!, "AUDIO android", "all")).toBe(true)
+    expect(matches(fixture[1]!, "audio rust", "all")).toBe(false)
+  })
+  test("empty query shows the whole category", () => {
+    expect(fixture.filter((x) => matches(x, "  ", "systems")).length).toBe(inCategory(fixture, "systems"))
+  })
+})
+```
+
+- [ ] Step 3: Write `src/components/Picker.astro`:
+
+```astro
+---
+import type { Repo } from "../data/types"
+import { CATEGORIES } from "../data/types"
+interface Props { repos: Repo[] }
+const { repos } = Astro.props
+const color: Record<string, string> = {
+  all: "var(--fg)", mobile: "var(--green)", systems: "var(--magenta)", ai: "var(--red)",
+  "dev tools": "var(--cyan)", linux: "var(--yellow)", muslimtify: "var(--mint)", other: "var(--fg-muted)",
+}
+const cats = ["all", ...CATEGORIES].filter((c) => c === "all" || repos.some((r) => r.category === c))
+const count = (c: string) => (c === "all" ? repos.length : repos.filter((r) => r.category === c).length)
+const first = repos[0]
+---
+<section id="projects" class="wrap outer" aria-labelledby="projects-h">
+  <div class="pane picker" data-picker>
+    <h2 id="projects-h" class="pane-title">projects</h2>
+    <div class="prompt">
+      <label for="picker-q" class="sr-only">Search projects by name, description or topic</label>
+      <span class="gt" aria-hidden="true">&gt;</span>
+      <input id="picker-q" type="search" placeholder="search name, description or topic" autocomplete="off" spellcheck="false" />
+      <span class="dim count" aria-live="polite" data-count>{repos.length}/{repos.length}</span>
+    </div>
+    <div class="cats" role="group" aria-label="Category">
+      {cats.map((c, i) => (
+        <button type="button" class="chip" data-cat={c} aria-pressed={i === 0 ? "true" : "false"} style={`--c:${color[c]}`}>{c} {count(c)}</button>
+      ))}
+    </div>
+    <div class="split">
+      <div class="list">
+        <div class="hd dim" aria-hidden="true"><span>name</span><span class="lang">lang</span><span>stars</span><span>forks</span><span class="pushed">pushed</span></div>
+        <ul role="listbox" aria-label="Projects" tabindex="0" data-list>
+          {repos.map((r, i) => (
+            <li role="option" id={`repo-${i}`} aria-selected={i === 0 ? "true" : "false"} data-i={i} data-cat={r.category} style={`--c:${color[r.category]}`}>
+              <span class="name">{r.name}</span><span class="lang">{r.language}</span>
+              <span class="stars">{r.stars}</span><span>{r.forks}</span><span class="pushed dim">{r.pushedAt}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="dim empty" hidden data-empty>No project matches. Press esc to clear.</p>
+      </div>
+      <article class="preview" aria-live="polite" data-preview>
+        {first && (<>
+          <h3 data-p="name">{first.name}</h3>
+          <p data-p="description">{first.description}</p>
+          <p class="stats" data-p="stats">★ {first.stars}   ⑂ {first.forks}   {first.language}   pushed {first.pushedAt}</p>
+          <p class="topics" data-p="topics">{first.topics.slice(0, 5).join("  ")}</p>
+          <a data-p="url" href={first.url}>Open on GitHub</a>
+        </>)}
+      </article>
+    </div>
+    <p class="key-hints dim">up/down move   tab category   enter open   esc clear</p>
+  </div>
+  <script type="application/json" id="repo-data" set:html={JSON.stringify(repos)} />
+</section>
+<script>
+  import { initPicker } from "../scripts/picker"
+  initPicker()
+</script>
+<style>
+  .outer { padding-top: 64px; padding-bottom: 56px; }
+  .prompt { display: flex; align-items: center; gap: 10px; padding: 22px 20px 14px; }
+  .gt { color: var(--magenta); font-weight: 700; font-size: 18px; }
+  input { flex: 1; background: transparent; border: 0; color: var(--bright); font: inherit; font-size: 16px; caret-color: var(--bright); }
+  input::placeholder { color: var(--dim); }
+  input:focus-visible { box-shadow: none; text-decoration: none; border-bottom: 2px solid var(--bright); }
+  .cats { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 20px 18px; }
+  .chip { font: inherit; font-size: 14px; border: 0; padding: 5px 12px; background: #131828; color: var(--c); cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--c); color: var(--bg); font-weight: 700; }
+  .split { display: grid; grid-template-columns: 720px minmax(0, 1fr); border-block: 1px solid var(--line); }
+  .list { padding: 12px 0; }
+  .hd, li { display: grid; grid-template-columns: 250px 110px 80px 80px 110px; padding: 8px 20px 8px 44px; }
+  .hd { font-size: var(--s-13); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  ul:focus-visible { box-shadow: inset 2px 0 0 var(--bright); text-decoration: none; }
+  li { cursor: pointer; position: relative; }
+  li .lang { color: var(--c); }
+  li .stars { color: var(--yellow); }
+  li[aria-selected="true"] { background: var(--sel); font-weight: 700; color: var(--bright); }
+  li[aria-selected="true"]::before { content: ">"; position: absolute; left: 20px; color: var(--magenta); }
+  li[hidden] { display: none; }
+  .empty { padding: 8px 44px; }
+  .preview { background: #0D1220; border-left: 1px solid var(--line); padding: 22px 26px 24px; display: flex; flex-direction: column; gap: 14px; }
+  .preview h3 { font-size: 24px; color: var(--blue); }
+  .stats { color: var(--yellow); font-size: 14px; white-space: pre-wrap; }
+  .topics { color: var(--cyan); font-size: 14px; }
+  .key-hints { padding: 10px 20px; font-size: var(--s-13); white-space: pre; }
+  @media (max-width: 1100px) { .split { grid-template-columns: minmax(0, 1fr); } .preview { border-left: 0; border-top: 1px solid var(--line); } }
+  @media (max-width: 760px) {
+    .hd, li { grid-template-columns: minmax(0, 1fr) 60px 50px; padding: 8px 14px 8px 38px; }
+    li[aria-selected="true"]::before { left: 14px; }
+    .lang, .pushed { display: none; }
+  }
+</style>
+```
+
+- [ ] Step 4: Write `src/scripts/picker.ts`:
+
+```ts
+import type { Repo } from "../data/types"
+import { countLabel, inCategory, matches, type Filter } from "../lib/filter"
+
+export function initPicker(): void {
+  const root = document.querySelector<HTMLElement>("[data-picker]")
+  const dataEl = document.getElementById("repo-data")
+  if (!root || !dataEl) return
+  const repos = JSON.parse(dataEl.textContent ?? "[]") as Repo[]
+  const input = root.querySelector<HTMLInputElement>("#picker-q")!
+  const chips = [...root.querySelectorAll<HTMLButtonElement>(".chip")]
+  const list = root.querySelector<HTMLUListElement>("[data-list]")!
+  const items = [...list.querySelectorAll<HTMLLIElement>("li")]
+  const countEl = root.querySelector<HTMLElement>("[data-count]")!
+  const emptyEl = root.querySelector<HTMLElement>("[data-empty]")!
+  const preview = root.querySelector<HTMLElement>("[data-preview]")!
+  let cat: Filter = "all"
+  let selected = 0
+
+  const visible = () => items.filter((li) => !li.hidden)
+
+  function show(i: number): void {
+    const r = repos[i]
+    if (!r) return
+    selected = i
+    for (const li of items) li.setAttribute("aria-selected", String(Number(li.dataset.i) === i))
+    list.setAttribute("aria-activedescendant", `repo-${i}`)
+    const set = (k: string, v: string) => { const el = preview.querySelector<HTMLElement>(`[data-p="${k}"]`); if (el) el.textContent = v }
+    set("name", r.name)
+    set("description", r.description)
+    set("stats", `★ ${r.stars}   ⑂ ${r.forks}   ${r.language}   pushed ${r.pushedAt}`)
+    set("topics", r.topics.slice(0, 5).join("  "))
+    preview.querySelector<HTMLAnchorElement>('[data-p="url"]')?.setAttribute("href", r.url)
+  }
+
+  function apply(): void {
+    const q = input.value
+    for (const li of items) li.hidden = !matches(repos[Number(li.dataset.i)]!, q, cat)
+    const shown = visible()
+    countEl.textContent = countLabel(shown.length, inCategory(repos, cat))
+    emptyEl.hidden = shown.length > 0
+    if (shown.length > 0 && shown.every((li) => Number(li.dataset.i) !== selected)) show(Number(shown[0]!.dataset.i))
+  }
+
+  function setCat(next: Filter): void {
+    cat = next
+    for (const c of chips) c.setAttribute("aria-pressed", String(c.dataset.cat === next))
+    apply()
+  }
+
+  function move(delta: number): void {
+    const shown = visible()
+    const at = shown.findIndex((li) => Number(li.dataset.i) === selected)
+    const next = shown[Math.min(shown.length - 1, Math.max(0, at + delta))]
+    if (next) { show(Number(next.dataset.i)); next.scrollIntoView({ block: "nearest" }) }
+  }
+
+  input.addEventListener("input", apply)
+  for (const c of chips) c.addEventListener("click", () => setCat(c.dataset.cat as Filter))
+  for (const li of items) li.addEventListener("click", () => show(Number(li.dataset.i)))
+
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === "ArrowDown") { e.preventDefault(); move(1) }
+    else if (e.key === "ArrowUp") { e.preventDefault(); move(-1) }
+    else if (e.key === "Enter") { const r = repos[selected]; if (r) window.location.href = r.url }
+    else if (e.key === "Escape") { input.value = ""; setCat("all"); list.focus() }
+    else if (e.key === "Tab" && e.target === input && !e.shiftKey && input.value === "") {
+      const i = chips.findIndex((c) => c.dataset.cat === cat)
+      const next = chips[(i + 1) % chips.length]
+      if (next && i < chips.length - 1) { e.preventDefault(); setCat(next.dataset.cat as Filter) }
+    }
+  }
+  input.addEventListener("keydown", onKey)
+  list.addEventListener("keydown", onKey)
+}
+```
+
+- [ ] Step 5: In `src/pages/index.astro`, add `import Picker from "../components/Picker.astro"` to the frontmatter and insert `<Picker repos={repos} />` on the line after `<Ticker repos={repos} total={repos.length} stars={stars} forks={forks} />`.
+- [ ] Step 6: Run `npm test`
+- [ ] Step 7: Run `npm run build`
+- [ ] Step 8: Commit `src` with message `add project picker with search and categories`
+
+### Task 5: Notes collection, index, post page, RSS and writing list → verify: `npm test` exits 0, `npm run build` exits 0, and `dist/rss.xml` exists
+
+**Files:**
+- Create: `src/content.config.ts`, `src/content/notes/rnn-denoiser-android-jni.md`, `src/content/notes/tensor-library-in-c.md`, `src/content/notes/secure-local-storage.md`
+- Create: `src/lib/notes.ts`, `src/lib/reading.ts`, `src/lib/progress.ts`, `src/lib/notes.test.ts`
+- Create: `src/components/NoteRow.astro`, `src/components/ContentsPane.astro`, `src/scripts/notes.ts`, `src/scripts/post.ts`
+- Create: `src/pages/notes/index.astro`, `src/pages/notes/[slug].astro`, `src/pages/rss.xml.ts`
+- Modify: `src/pages/index.astro` (insert the writing pane between `<Picker repos={repos} />` and `<SeeAlso />`)
+
+- [ ] Step 1: Write `src/content.config.ts`:
+
+```ts
+import { defineCollection } from "astro:content"
+import { glob } from "astro/loaders"
+import { z } from "astro/zod"
+
+const notes = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/notes" }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    tag: z.enum(["mobile", "systems"]),
+    summary: z.string(),
+    draft: z.boolean().default(false),
+  }),
+})
+
+export const collections = { notes }
+```
+
+- [ ] Step 2: Write the three sample posts. They are the design's sample text and stay `draft: true` until replaced with real posts (spec open question). `src/content/notes/rnn-denoiser-android-jni.md`:
+
+````md
+---
+title: Running an RNN denoiser on Android through JNI
+date: 2026-11-12
+tag: mobile
+summary: "Wiring RNNoise into an Android library: the JNI boundary, SIMD builds per ABI, and an audio thread that never allocates."
+draft: true
+---
+
+audx-android wraps RNNoise, a small recurrent network that removes background noise from speech. The network is C and the app is Kotlin. This post walks through the boundary between them, and what it takes to keep it fast on a phone.
+
+## Why native
+
+A 10 ms frame at 48 kHz is 480 samples. The model has to finish well inside that window on a mid-range phone, every frame, for the whole call. So the network runs in C, and Kotlin only hands it `ShortArray` buffers.
+
+```kotlin
+val audx = Audx.Builder()
+    .inputRate(16000)
+    .resampleQuality(Audx.AUDX_RESAMPLER_QUALITY_VOIP)
+    .build()
+
+audx.process(audioData, outputBuffer) { vadProbability ->
+    if (vadProbability > 0.5f) onVoice()
+}
+```
+
+> Rule of thumb: never allocate on the audio thread. Allocate the output buffer once and reuse it for every frame.
+
+## The JNI boundary
+
+Every call across JNI has a fixed cost, so audx crosses it once per buffer, not once per sample. The native side pins the array, runs the frames, and returns a voice probability between 0 and 1.
+````
+
+`src/content/notes/tensor-library-in-c.md`:
+
+```md
+---
+title: "Writing a tensor library in C: strides, broadcasting and SIMD"
+date: 2026-10-20
+tag: systems
+summary: How numc lays out N-dimensional arrays, why strides make slicing free, and where hand-written kernels beat the compiler.
+draft: true
+---
+
+Sample post. Replace with the real article before publishing.
+
+## Strides
+```
+
+`src/content/notes/secure-local-storage.md`:
+
+```md
+---
+title: Secure local storage for regulated Android apps
+date: 2026-09-08
+tag: mobile
+summary: "What banking and insurance apps need from local storage: Keystore-backed keys, encrypted files, and what never to cache."
+draft: true
+---
+
+Sample post. Replace with the real article before publishing.
+
+## Keystore-backed keys
+```
+
+- [ ] Step 3: Write `src/lib/reading.ts`:
+
+```ts
+export function readingMinutes(body: string, wordsPerMinute = 200): number {
+  const words = body.split(/\s+/).filter(Boolean).length
+  return Math.max(1, Math.ceil(words / wordsPerMinute))
+}
+```
+
+- [ ] Step 4: Write `src/lib/progress.ts`:
+
+```ts
+export function progressLabel(scrollTop: number, viewport: number, docHeight: number, totalLines: number): string {
+  const n = Math.max(1, totalLines)
+  const h = Math.max(1, docHeight)
+  const top = Math.min(1, Math.max(0, scrollTop / h))
+  const bottom = Math.min(1, Math.max(0, (scrollTop + viewport) / h))
+  const first = Math.min(n, Math.floor(top * n) + 1)
+  const last = Math.max(first, Math.min(n, Math.ceil(bottom * n)))
+  return `lines ${first}-${last}/${n} ${Math.round(bottom * 100)}%`
+}
+```
+
+- [ ] Step 5: Write `src/lib/notes.ts`:
+
+```ts
+import { getCollection, type CollectionEntry } from "astro:content"
+
+export type Note = CollectionEntry<"notes">
+
+export async function getNotes(): Promise<Note[]> {
+  const all = await getCollection("notes", (n) => import.meta.env.DEV || !n.data.draft)
+  return all.sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+}
+
+export function isoDate(d: Date): string {
+  return d.toISOString().slice(0, 10)
+}
+```
+
+- [ ] Step 6: Write `src/lib/notes.test.ts`:
+
+```ts
+import { describe, expect, test } from "vitest"
+import { progressLabel } from "./progress"
+import { readingMinutes } from "./reading"
+
+describe("readingMinutes", () => {
+  test("never reports zero minutes", () => { expect(readingMinutes("")).toBe(1) })
+  test("rounds up partial minutes", () => { expect(readingMinutes("word ".repeat(201))).toBe(2) })
+})
+
+describe("progressLabel", () => {
+  test("starts at line 1 at the top of the page", () => {
+    expect(progressLabel(0, 800, 4000, 200)).toMatch(/^lines 1-/)
+  })
+  test("reaches the last line and 100% at the bottom", () => {
+    expect(progressLabel(3200, 800, 4000, 200)).toMatch(/-200\/200 100%$/)
+  })
+  test("never goes past the total", () => {
+    expect(progressLabel(9999, 800, 4000, 200)).toMatch(/-200\/200 100%$/)
+  })
+})
+```
+
+- [ ] Step 7: Write `src/components/NoteRow.astro`:
+
+```astro
+---
+import type { Note } from "../lib/notes"
+import { isoDate } from "../lib/notes"
+import { readingMinutes } from "../lib/reading"
+interface Props { note: Note; withSummary?: boolean }
+const { note, withSummary = true } = Astro.props
+const tagColor = note.data.tag === "mobile" ? "var(--green)" : "var(--magenta)"
+---
+<li class="row" data-tag={note.data.tag} data-text={`${note.data.title} ${note.data.summary} ${note.data.tag}`.toLowerCase()}>
+  <a href={`/notes/${note.id}/`}>
+    <span class="meta"><span class="dim">{isoDate(note.data.date)}</span><span style={`color:${tagColor}`}>{note.data.tag}</span><span class="dim">{readingMinutes(note.body ?? "")} min</span></span>
+    <span class="title">{note.data.title}</span>
+    {withSummary && <span class="summary">{note.data.summary}</span>}
+  </a>
+</li>
+<style>
+  .row { border-top: 1px solid var(--sel); }
+  a { display: grid; grid-template-columns: 350px minmax(0, 1fr); gap: 8px 0; padding: 16px; text-decoration: none; color: var(--fg); }
+  a:hover, a:focus-visible { background: var(--sel); }
+  .meta { display: grid; grid-template-columns: 150px 110px 90px; }
+  .title { color: var(--bright); font-weight: 700; font-size: 18px; }
+  .summary { grid-column: 2; color: var(--fg-muted); }
+  @media (max-width: 760px) {
+    a { grid-template-columns: minmax(0, 1fr); padding: 14px 12px; }
+    .meta { grid-template-columns: 110px 80px 70px; font-size: var(--s-13); }
+    .title { font-size: var(--s-16); }
+    .summary { grid-column: 1; font-size: 14px; }
+  }
+</style>
+```
+
+- [ ] Step 8: Write `src/scripts/notes.ts`:
+
+```ts
+export function initNotes(): void {
+  const input = document.querySelector<HTMLInputElement>("#notes-q")
+  const chips = [...document.querySelectorAll<HTMLButtonElement>("[data-note-cat]")]
+  const rows = [...document.querySelectorAll<HTMLLIElement>(".row[data-tag]")]
+  const count = document.querySelector<HTMLElement>("[data-note-count]")
+  if (!input || !count) return
+  let tag = "all"
+  const apply = () => {
+    const terms = input.value.toLowerCase().split(/\s+/).filter(Boolean)
+    let shown = 0
+    for (const row of rows) {
+      const ok = (tag === "all" || row.dataset.tag === tag) && terms.every((t) => (row.dataset.text ?? "").includes(t))
+      row.hidden = !ok
+      if (ok) shown++
+    }
+    const total = tag === "all" ? rows.length : rows.filter((r) => r.dataset.tag === tag).length
+    count.textContent = `${shown}/${total}`
+  }
+  input.addEventListener("input", apply)
+  input.addEventListener("keydown", (e) => { if (e.key === "Escape") { input.value = ""; apply() } })
+  for (const c of chips) c.addEventListener("click", () => {
+    tag = c.dataset.noteCat ?? "all"
+    for (const x of chips) x.setAttribute("aria-pressed", String(x === c))
+    apply()
+  })
+}
+```
+
+- [ ] Step 9: Write `src/pages/notes/index.astro`:
+
+```astro
+---
+import Terminal from "../../layouts/Terminal.astro"
+import NoteRow from "../../components/NoteRow.astro"
+import { getNotes } from "../../lib/notes"
+const notes = await getNotes()
+const byYear = Map.groupBy(notes, (n) => n.data.date.getUTCFullYear())
+const tags = ["all", "mobile", "systems"] as const
+const tagColor = { all: "var(--fg)", mobile: "var(--green)", systems: "var(--magenta)" }
+const count = (t: string) => (t === "all" ? notes.length : notes.filter((n) => n.data.tag === t).length)
+---
+<Terminal title="Notes, Rizki Rakasiwi" description="Notes on Android internals and low-level code." active={2} pager="notes (END)" pagerRight="press / to search, q to go back">
+  <div class="wrap head">
+    <p class="dim">~/notes</p>
+    <h1>Notes on Android internals and low-level code</h1>
+    <p>{notes.length} posts, newest first. Also available as <a href="/rss.xml">RSS</a>.</p>
+  </div>
+  <div class="wrap search">
+    <div class="prompt">
+      <label for="notes-q" class="sr-only">Search posts</label>
+      <span class="gt" aria-hidden="true">&gt;</span>
+      <input id="notes-q" type="search" placeholder="search posts" autocomplete="off" />
+    </div>
+    <div class="right">
+      <div class="cats" role="group" aria-label="Tag">
+        {tags.map((t, i) => (<button type="button" class="chip" data-note-cat={t} aria-pressed={i === 0 ? "true" : "false"} style={`--c:${tagColor[t]}`}>{t} {count(t)}</button>))}
+      </div>
+      <span class="dim" aria-live="polite" data-note-count>{notes.length}/{notes.length}</span>
+    </div>
+  </div>
+  <div class="wrap list">
+    {notes.length === 0 && <p class="dim">No posts yet.</p>}
+    {[...byYear].map(([year, items]) => (
+      <section aria-label={String(year)}>
+        <h2 class="year">{year}</h2>
+        <ul>{items.map((note) => <NoteRow note={note} />)}</ul>
+      </section>
+    ))}
+  </div>
+</Terminal>
+<script>
+  import { initNotes } from "../../scripts/notes"
+  initNotes()
+</script>
+<style>
+  .head { padding-top: 48px; padding-bottom: 28px; display: flex; flex-direction: column; gap: 14px; }
+  .head h1 { font-size: 40px; letter-spacing: -0.02em; }
+  .search { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding-bottom: 24px; flex-wrap: wrap; }
+  .prompt { display: flex; align-items: center; gap: 10px; flex: 1; }
+  .gt { color: var(--magenta); font-weight: 700; font-size: 18px; }
+  input { flex: 1; background: transparent; border: 0; color: var(--bright); font: inherit; font-size: 16px; }
+  input::placeholder { color: var(--dim); }
+  .right { display: flex; align-items: center; gap: 24px; }
+  .cats { display: flex; gap: 8px; }
+  .chip { font: inherit; font-size: 14px; border: 0; padding: 5px 12px; background: #131828; color: var(--c); cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--c); color: var(--bg); font-weight: 700; }
+  .list { padding-bottom: 64px; }
+  .year { font-size: var(--s-15); margin: 0 0 8px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  @media (max-width: 760px) { .head h1 { font-size: 28px; } .search { flex-direction: column; align-items: flex-start; } }
+</style>
+```
+
+- [ ] Step 10: Write `src/components/ContentsPane.astro`:
+
+```astro
+---
+import type { MarkdownHeading } from "astro"
+interface Props { headings: MarkdownHeading[]; totalLines: number }
+const { headings, totalLines } = Astro.props
+const h2 = headings.filter((h) => h.depth === 2)
+---
+<details class="pane contents" open>
+  <summary class="pane-title">contents</summary>
+  <ol>
+    {h2.map((h, i) => (<li><a href={`#${h.slug}`} data-toc={h.slug} aria-current={i === 0 ? "true" : undefined}>{h.text}</a></li>))}
+  </ol>
+  <p class="dim lines" data-toc-lines>{h2.length} sections, {totalLines} lines</p>
+</details>
+<style>
+  .contents { width: 300px; padding: 24px 18px 18px; align-self: flex-start; position: sticky; top: 56px; }
+  summary { list-style: none; cursor: default; }
+  summary::-webkit-details-marker { display: none; }
+  ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  a { display: block; padding: 5px 8px 5px 24px; color: var(--fg); text-decoration: none; font-size: 14px; position: relative; }
+  a[aria-current="true"] { background: var(--sel); color: var(--bright); font-weight: 700; }
+  a[aria-current="true"]::before { content: ">"; position: absolute; left: 8px; color: var(--magenta); }
+  .lines { font-size: var(--s-13); margin-top: 8px; }
+  @media (max-width: 1100px) {
+    .contents { width: auto; position: static; }
+    summary { cursor: pointer; }
+  }
+</style>
+```
+
+- [ ] Step 11: Write `src/scripts/post.ts`:
+
+```ts
+import { progressLabel } from "../lib/progress"
+
+export function initPost(totalLines: number): void {
+  const pager = document.getElementById("pager-progress")
+  const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-toc]")]
+  const contents = document.querySelector<HTMLDetailsElement>("details.contents")
+  if (contents && window.matchMedia("(max-width: 1100px)").matches) contents.open = false
+  const update = () => {
+    if (pager) pager.textContent = `${pager.dataset.file} ${progressLabel(window.scrollY, window.innerHeight, document.documentElement.scrollHeight, totalLines)}`
+  }
+  window.addEventListener("scroll", update, { passive: true })
+  update()
+  const observer = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue
+      for (const a of links) a.setAttribute("aria-current", String(a.dataset.toc === e.target.id))
+    }
+  }, { rootMargin: "0px 0px -70% 0px" })
+  for (const a of links) {
+    const target = document.getElementById(a.dataset.toc ?? "")
+    if (target) observer.observe(target)
+  }
+}
+```
+
+- [ ] Step 12: Write `src/pages/notes/[slug].astro` (create the file with the Write tool, since the `[slug]` path is a glob pattern in zsh):
+
+```astro
+---
+import Terminal from "../../layouts/Terminal.astro"
+import ContentsPane from "../../components/ContentsPane.astro"
+import { getNotes, isoDate, type Note } from "../../lib/notes"
+import { readingMinutes } from "../../lib/reading"
+import { render } from "astro:content"
+
+export async function getStaticPaths() {
+  const notes = await getNotes()
+  return notes.map((note, i) => ({ params: { slug: note.id }, props: { note, previous: notes[i + 1] } }))
+}
+interface Props { note: Note; previous?: Note }
+const { note, previous } = Astro.props
+const { Content, headings } = await render(note)
+const body = note.body ?? ""
+const totalLines = body.split("\n").length
+const file = `${note.id}.md`
+const tagColor = note.data.tag === "mobile" ? "var(--green)" : "var(--magenta)"
+---
+<Terminal title={`${note.data.title}, Rizki Rakasiwi`} description={note.data.summary} active={2} pager={`${file} lines 1-${totalLines}/${totalLines}`} pagerRight="q back to notes" pagerId="pager-progress">
+  <div class="body">
+    <article>
+      <p class="dim path">~/notes/{file}</p>
+      <h1>{note.data.title}</h1>
+      <p class="meta"><span class="dim">{isoDate(note.data.date)}</span><span style={`color:${tagColor}`}>{note.data.tag}</span><span class="dim">{readingMinutes(body)} min read</span></p>
+      <hr />
+      <div class="prose"><Content /></div>
+      <footer class="post-foot">
+        {previous && <p><span class="dim">previous</span>  <a href={`/notes/${previous.id}/`}>{previous.data.title}</a></p>}
+      </footer>
+    </article>
+    <ContentsPane headings={headings} totalLines={totalLines} />
+  </div>
+</Terminal>
+<script define:vars={{ totalLines, file }}>
+  document.getElementById("pager-progress")?.setAttribute("data-file", file)
+  window.__totalLines = totalLines
+</script>
+<script>
+  import { initPost } from "../../scripts/post"
+  initPost((window as unknown as { __totalLines: number }).__totalLines)
+</script>
+<style>
+  .body { display: flex; gap: 72px; max-width: var(--max); margin: 0 auto; padding: 48px var(--gutter) 72px 200px; }
+  article { width: 760px; max-width: 100%; display: flex; flex-direction: column; gap: 22px; }
+  .path { font-size: 14px; }
+  h1 { font-size: var(--s-38); line-height: 1.18; letter-spacing: -0.02em; }
+  .meta { display: flex; gap: 28px; }
+  hr { border: 0; border-top: 1px solid var(--sel); margin: 0; width: 100%; }
+  .prose { font-size: var(--s-16); line-height: 1.75; max-width: 72ch; display: flex; flex-direction: column; gap: 22px; }
+  .prose :global(h2) { font-size: var(--s-22); scroll-margin-top: 56px; }
+  .prose :global(h2)::before { content: "## "; color: var(--blue); }
+  .prose :global(p code) { color: var(--cyan); }
+  .prose :global(pre) { border: 1px solid var(--line); padding: 16px; font-size: 14px; line-height: 1.65; overflow-x: auto; margin: 0; }
+  .prose :global(blockquote) { margin: 0; padding-left: 18px; border-left: 2px solid var(--dim); color: var(--fg-soft); }
+  .post-foot { border-top: 1px solid var(--sel); padding-top: 24px; }
+  @media (max-width: 1100px) { .body { flex-direction: column-reverse; padding-left: var(--gutter); gap: 28px; } }
+  @media (max-width: 760px) { .prose { font-size: var(--s-15); } .prose :global(h2) { font-size: 19px; } .meta { gap: 18px; font-size: var(--s-13); } }
+</style>
+```
+
+- [ ] Step 13: Write `src/pages/rss.xml.ts`:
+
+```ts
+import rss from "@astrojs/rss"
+import type { APIContext } from "astro"
+import { getNotes } from "../lib/notes"
+
+export async function GET(context: APIContext) {
+  const notes = await getNotes()
+  return rss({
+    title: "Rizki Rakasiwi, notes",
+    description: "Notes on Android internals and low-level code.",
+    site: context.site!,
+    items: notes.map((n) => ({ title: n.data.title, pubDate: n.data.date, description: n.data.summary, link: `/notes/${n.id}/` })),
+  })
+}
+```
+
+- [ ] Step 14: In `src/pages/index.astro`, add `import NoteRow from "../components/NoteRow.astro"` and `import { getNotes } from "../lib/notes"` to the frontmatter, add `const notes = (await getNotes()).slice(0, 3)` after the `forks` line, and insert this block on the line after `<Picker repos={repos} />`:
+
+```astro
+  <section class="wrap writing" aria-labelledby="writing-h">
+    <div class="pane">
+      <h2 id="writing-h" class="pane-title">writing</h2>
+      {notes.length === 0 ? <p class="dim empty">No posts yet.</p> : <ul class="notes">{notes.map((note) => <NoteRow note={note} withSummary={false} />)}</ul>}
+    </div>
+    <style>
+      .writing { padding-top: 24px; padding-bottom: 56px; }
+      .writing .pane { padding: 24px 20px 18px; }
+      .writing ul { list-style: none; margin: 0; padding: 0; }
+      .writing .empty { padding: 8px 0; }
+    </style>
+  </section>
+```
+
+- [ ] Step 15: Run `npm test`
+- [ ] Step 16: Run `npm run build`
+- [ ] Step 17: Commit `src` with message `add notes collection, index, post page and rss`
+
+### Task 6: Keyboard shortcuts and help dialog → verify: `npm test` exits 0 and `npm run build` exits 0
+
+**Files:**
+- Create: `src/lib/keys.ts`, `src/lib/keys.test.ts`, `src/scripts/keys.ts`, `src/components/HelpDialog.astro`
+- Modify: `src/layouts/Terminal.astro` (render `<HelpDialog />` after `<Pager ... />` and load the keys script)
+
+- [ ] Step 1: Write `src/lib/keys.ts`:
+
+```ts
+export type Page = "home" | "notes" | "post"
+export type Action = "resume" | "email" | "github" | "search" | "help" | "back"
+
+export function actionFor(key: string, opts: { typing: boolean; page: Page; modifier: boolean }): Action | null {
+  if (opts.typing || opts.modifier) return null
+  switch (key) {
+    case "r": return "resume"
+    case "e": return "email"
+    case "g": return "github"
+    case "/": return "search"
+    case "h": return "help"
+    case "q": return opts.page === "post" ? "back" : null
+    default: return null
+  }
+}
+
+export function isTyping(el: Element | null): boolean {
+  if (!el) return false
+  const tag = el.tagName
+  return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (el as HTMLElement).isContentEditable === true
+}
+```
+
+- [ ] Step 2: Write `src/lib/keys.test.ts`:
+
+```ts
+import { describe, expect, test } from "vitest"
+import { actionFor } from "./keys"
+
+const base = { typing: false, modifier: false, page: "home" as const }
+
+describe("actionFor", () => {
+  test("maps the global shortcuts", () => {
+    expect(actionFor("r", base)).toBe("resume")
+    expect(actionFor("e", base)).toBe("email")
+    expect(actionFor("g", base)).toBe("github")
+    expect(actionFor("/", base)).toBe("search")
+    expect(actionFor("h", base)).toBe("help")
+  })
+  test("never fires while typing or with a modifier held", () => {
+    expect(actionFor("r", { ...base, typing: true })).toBeNull()
+    expect(actionFor("r", { ...base, modifier: true })).toBeNull()
+  })
+  test("q only goes back on a post", () => {
+    expect(actionFor("q", base)).toBeNull()
+    expect(actionFor("q", { ...base, page: "post" })).toBe("back")
+  })
+})
+```
+
+- [ ] Step 3: Write `src/components/HelpDialog.astro`:
+
+```astro
+<dialog id="help" aria-labelledby="help-h">
+  <h2 id="help-h">SUMMARY OF COMMANDS</h2>
+  <dl>
+    <dt>r</dt><dd>open resume.pdf</dd>
+    <dt>e</dt><dd>write an email</dd>
+    <dt>g</dt><dd>open GitHub</dd>
+    <dt>/</dt><dd>search projects or posts</dd>
+    <dt>h</dt><dd>show or hide this help</dd>
+    <dt>q</dt><dd>back to notes (on a post)</dd>
+    <dt>up / down</dt><dd>move in the project list</dd>
+    <dt>tab</dt><dd>next category (in an empty search box)</dd>
+    <dt>enter</dt><dd>open the selected project</dd>
+    <dt>esc</dt><dd>clear search, close this help</dd>
+  </dl>
+  <form method="dialog"><button>close</button></form>
+</dialog>
+<style>
+  dialog { background: var(--bg-raised); color: var(--fg); border: 1px solid var(--line); padding: 24px 28px; max-width: min(560px, calc(100vw - 40px)); font: inherit; }
+  dialog::backdrop { background: rgb(5 7 13 / 0.7); }
+  h2 { font-size: var(--s-15); margin-bottom: 16px; }
+  dl { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 6px 16px; margin: 0 0 20px; }
+  dt { color: var(--blue); font-weight: 700; }
+  dd { margin: 0; }
+  button { font: inherit; background: transparent; color: var(--fg); border: 1px solid var(--dim); padding: 6px 14px; cursor: pointer; }
+</style>
+```
+
+- [ ] Step 4: Write `src/scripts/keys.ts`:
+
+```ts
+import { actionFor, isTyping, type Page } from "../lib/keys"
+
+export function initKeys(page: Page, email: string, github: string): void {
+  const help = document.getElementById("help") as HTMLDialogElement | null
+  document.addEventListener("keydown", (e) => {
+    if (e.defaultPrevented) return
+    const action = actionFor(e.key, { typing: isTyping(document.activeElement), page, modifier: e.ctrlKey || e.metaKey || e.altKey })
+    if (!action) return
+    e.preventDefault()
+    if (action === "resume") window.location.href = "/resume.pdf"
+    else if (action === "email") window.location.href = `mailto:${email}`
+    else if (action === "github") window.location.href = github
+    else if (action === "back") window.location.href = "/notes/"
+    else if (action === "help" && help) { if (help.open) help.close(); else help.showModal() }
+    else if (action === "search") {
+      const box = document.querySelector<HTMLInputElement>("#picker-q, #notes-q")
+      if (box) box.focus()
+      else window.location.href = "/#projects"
+    }
+  })
+}
+```
+
+- [ ] Step 5: In `src/layouts/Terminal.astro`, add `import HelpDialog from "../components/HelpDialog.astro"` and `import { profile } from "../data/profile"` to the frontmatter, add `const page = active === 2 ? (Astro.url.pathname.replace(/\/$/, "") === "/notes" ? "notes" : "post") : "home"` after the `assertAssets()` line, and replace the `<Pager text={pager} right={pagerRight} id={pagerId} />` line with:
+
+```astro
+    <Pager text={pager} right={pagerRight} id={pagerId} />
+    <HelpDialog />
+    <script define:vars={{ page, email: profile.email, github: profile.github }}>
+      window.__keys = { page, email, github }
+    </script>
+    <script>
+      import { initKeys } from "../scripts/keys"
+      const k = (window as unknown as { __keys: { page: "home" | "notes" | "post"; email: string; github: string } }).__keys
+      initKeys(k.page, k.email, k.github)
+    </script>
+```
+
+- [ ] Step 6: Run `npm test`
+- [ ] Step 7: Run `npm run build`
+- [ ] Step 8: Commit `src` with message `add keyboard shortcuts and help dialog`
+
+### Task 7: Page size budget → verify: `npm run build` exits 0 and `npm run size` exits 0
+
+**Files:**
+- Create: `scripts/size.mjs`
+
+- [ ] Step 1: Write `scripts/size.mjs`. Budgets are gzip-compressed bytes, which is what a visitor downloads. Fonts and images are not counted (spec Goal 6):
+
+```js
+import { readdirSync, readFileSync, statSync } from "node:fs"
+import { join } from "node:path"
+import { gzipSync } from "node:zlib"
+
+const BUDGET = { html: 30 * 1024, js: 6 * 1024, css: 15 * 1024 }
+const DIST = "dist"
+const gz = (p) => gzipSync(readFileSync(p)).length
+
+function pages(dir) {
+  return readdirSync(dir).flatMap((name) => {
+    const p = join(dir, name)
+    if (statSync(p).isDirectory()) return pages(p)
+    return name === "index.html" ? [p] : []
+  })
+}
+
+let failed = false
+for (const page of pages(DIST)) {
+  const html = readFileSync(page, "utf8")
+  const assets = [...html.matchAll(/(?:src|href)="(\/_astro\/[^"]+\.(js|css))"/g)]
+  const sum = { html: gz(page), js: 0, css: 0 }
+  for (const [, url, ext] of new Map(assets.map((m) => [m[1], m])).values()) sum[ext] += gz(join(DIST, url))
+  const over = Object.keys(BUDGET).filter((k) => sum[k] > BUDGET[k])
+  const fmt = (k) => `${k} ${(sum[k] / 1024).toFixed(1)}KB/${BUDGET[k] / 1024}KB`
+  console.log(`${over.length ? "FAIL" : "ok  "} ${page}  ${["html", "js", "css"].map(fmt).join("  ")}`)
+  if (over.length) failed = true
+}
+process.exit(failed ? 1 : 0)
+```
+
+- [ ] Step 2: Run `npm run build`
+- [ ] Step 3: Run `npm run size`
+- [ ] Step 4: Commit `scripts/size.mjs` with message `add page size budget check`
+
+### Task 8: Private repo, Vercel deploy and weekly rebuild → verify: `gh repo view rizukirr/rizukirr-web --json visibility --jq .visibility` reports the repo as private, and `curl -s -o /dev/null -w "%{http_code}" <production URL>` returns HTTP 200
+
+**Files:**
+- Create: `.github/workflows/weekly-rebuild.yml`
+
+This task publishes to GitHub and Vercel. Each outward step needs the user's go-ahead at execution time.
+
+- [ ] Step 1: Write `.github/workflows/weekly-rebuild.yml`:
+
+```yaml
+name: weekly rebuild
+on:
+  schedule:
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Vercel deploy hook
+        run: curl -fsS -X POST "${{ secrets.VERCEL_DEPLOY_HOOK }}"
+```
+
+- [ ] Step 2: Commit `.github/workflows/weekly-rebuild.yml` with message `add weekly rebuild workflow`
+- [ ] Step 3: With the user's go-ahead, run `gh repo create rizukirr/rizukirr-web --private --source . --push`
+- [ ] Step 4: The user imports `rizukirr/rizukirr-web` in the Vercel dashboard (framework preset Astro, output `dist`, project name `rizukirr` so the domain is rizukirr.vercel.app), then creates a deploy hook for `main` under Settings, Git, Deploy Hooks. If Vercel reports the name as taken, stop and ask the user, because `site` in `astro.config.mjs` and the spec name rizukirr.vercel.app. The production URL used below is the one Vercel shows for the project.
+- [ ] Step 5: With the user's go-ahead, run `gh secret set VERCEL_DEPLOY_HOOK --repo rizukirr/rizukirr-web` and paste the hook URL when prompted.
+- [ ] Step 6: Run `gh repo view rizukirr/rizukirr-web --json visibility --jq .visibility`
+- [ ] Step 7: Run `curl -s -o /dev/null -w "%{http_code}" <production URL>`
+
+### Task 9: Release checks against the spec → verify: every item in the Step 5 checklist is marked pass
+
+**Files:**
+- Modify: none
+
+- [ ] Step 1: Run `npm run build` and `npm run size`
+- [ ] Step 2: Run `npm run preview` and open the local URL it prints with JavaScript disabled in the browser. Confirm the picker lists every repo and every link works (spec Goal 7).
+- [ ] Step 3: Run Lighthouse in mobile mode on `/` and on one post. Confirm accessibility 100 and performance at least 95 (spec Goal 6).
+- [ ] Step 4: Keyboard-only pass: `r`, `e`, `g`, `/`, `h`, `q` on a post, and in the picker up, down, tab, enter, esc. Confirm none fire while the search box has focus (spec Goal 8).
+- [ ] Step 5: Compare the home, notes and post pages at 1440 and 390 widths against the frames on page "v4 terminal (rethink)" in `~/Projects/Designs/rizukirr-web/portfolio.figcraft` and record a pass or fail per page (spec Goal 9).
