@@ -1672,7 +1672,7 @@ process.exit(failed ? 1 : 0)
 
 This task publishes to GitHub and Vercel. Each outward step needs the user's go-ahead at execution time.
 
-- [ ] Step 1: Write `.github/workflows/weekly-rebuild.yml`:
+- [x] Step 1: Write `.github/workflows/weekly-rebuild.yml`:
 
 ```yaml
 name: weekly rebuild
@@ -1688,11 +1688,11 @@ jobs:
         run: curl -fsS -X POST "${{ secrets.VERCEL_DEPLOY_HOOK }}"
 ```
 
-- [ ] Step 2: Commit `.github/workflows/weekly-rebuild.yml` with message `add weekly rebuild workflow`
-- [ ] Step 3: With the user's go-ahead, run `gh repo create rizukirr/rizukirr-web --private --source . --push`
+- [x] Step 2: Commit `.github/workflows/weekly-rebuild.yml` with message `add weekly rebuild workflow`
+- [x] Step 3: With the user's go-ahead, run `gh repo create rizukirr/rizukirr-web --private --source . --push`
 - [ ] Step 4: The user imports `rizukirr/rizukirr-web` in the Vercel dashboard (framework preset Astro, output `dist`, project name `rizukirr` so the domain is rizukirr.vercel.app), then creates a deploy hook for `main` under Settings, Git, Deploy Hooks. If Vercel reports the name as taken, stop and ask the user, because `site` in `astro.config.mjs` and the spec name rizukirr.vercel.app. The production URL used below is the one Vercel shows for the project.
 - [ ] Step 5: With the user's go-ahead, run `gh secret set VERCEL_DEPLOY_HOOK --repo rizukirr/rizukirr-web` and paste the hook URL when prompted.
-- [ ] Step 6: Run `gh repo view rizukirr/rizukirr-web --json visibility --jq .visibility`
+- [x] Step 6: Run `gh repo view rizukirr/rizukirr-web --json visibility --jq .visibility`
 - [ ] Step 7: Run `curl -s -o /dev/null -w "%{http_code}" <production URL>`
 
 ### Task 9: Release checks against the spec → verify: Steps 2 to 5 each record a pass
