@@ -1,0 +1,52 @@
+---
+import type { ShippedView } from "../data/types"
+interface Props { items: ShippedView[] }
+const { items } = Astro.props
+const sideColor = { android: "var(--green)", systems: "var(--magenta)", ai: "var(--red)" } as const
+---
+<section class="wrap shipped" aria-labelledby="shipped-h">
+  <div class="pane">
+    <h2 id="shipped-h" class="pane-title">shipped</h2>
+    <p class="intro">Shipped to real users. Work apps are live on Google Play, and GitHub numbers update weekly.</p>
+    <ul class="grid">
+      {items.map((it) => (
+        <li class="cell">
+          <h3><span class="name">{it.name}</span><span class="side" style={`color:${sideColor[it.side]}`}>{it.side}</span>{it.note && <span class="dim">{it.note}</span>}</h3>
+          <p class="text">{it.text}</p>
+          {it.facts.length > 0 && (
+            <p class="facts">{it.facts.map((f) => (<span class:list={["fact", f.tone]}>{f.num && <b>{f.num}</b>}{f.num ? ` ${f.text}` : f.text}</span>))}</p>
+          )}
+          {it.get.href
+            ? <p class="get"><a href={it.get.href}>{it.get.text}</a></p>
+            : <p class="get"><span class="dim">{it.get.label}</span> <code>{it.get.text}</code></p>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .shipped { padding-top: 8px; padding-bottom: 56px; }
+  .intro { padding: 24px 24px 18px; border-bottom: 1px solid var(--line); }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
+  .cell { padding: 24px; display: flex; flex-direction: column; gap: 12px; border-bottom: 1px solid var(--line); }
+  .cell:nth-child(odd) { border-right: 1px solid var(--line); }
+  .cell:nth-last-child(-n + 2) { border-bottom: 0; }
+  h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; font-size: 20px; }
+  .name { color: var(--blue); }
+  .side, h3 .dim { font-size: 14px; font-weight: 400; }
+  .text { line-height: 1.6; }
+  .facts { display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 14px; }
+  .fact.plain { color: var(--fg-muted); }
+  .fact b { color: var(--yellow); }
+  .fact.key { color: var(--yellow); font-weight: 700; }
+  .fact.ok { color: var(--green); }
+  .fact.bad { color: var(--red); }
+  .get { background: var(--bg-raised); padding: 8px 12px; font-size: 13px; overflow-x: auto; white-space: nowrap; }
+  .get code { font-family: inherit; color: var(--fg); white-space: pre; }
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .cell, .cell:nth-child(odd) { border-right: 0; }
+    .cell:nth-last-child(2) { border-bottom: 1px solid var(--line); }
+    .intro, .cell { padding: 18px 14px; }
+  }
+</style>
