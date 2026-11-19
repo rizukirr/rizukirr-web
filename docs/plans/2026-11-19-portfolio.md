@@ -2173,13 +2173,13 @@ Added 2026-11-19 at the user's request ("move ship after the repository slide").
 **Files:**
 - Modify: `src/pages/index.astro:27-28`
 
-- [ ] Step 1: In `src/pages/index.astro`, swap lines 27 and 28 so they read:
+- [x] Step 1: In `src/pages/index.astro`, swap lines 27 and 28 so they read:
 
 ```astro
   <Ticker repos={repos} total={repos.length} stars={stars} forks={forks} />
   <Shipped items={shippedItems} />
 ```
 
-- [ ] Step 2: Run `npm run build`
-- [ ] Step 3: Run `node -e 'const h=require("fs").readFileSync("dist/index.html","utf8");const t=h.indexOf("class=\"ticker\""),s=h.indexOf("id=\"shipped-h\""),p=h.indexOf("id=\"projects-h\"");process.exit(t>=0&&t<s&&s<p?0:1)'`
-- [ ] Step 4: Commit `src/pages/index.astro` with message `move shipped section after the ticker`
+- [x] Step 2: Run `npm run build`
+- [x] Step 3: Run `node -e 'const h=require("fs").readFileSync("dist/index.html","utf8");const t=h.indexOf("class=\"ticker\""),s=h.indexOf("id=\"shipped-h\""),p=h.indexOf("id=\"projects-h\"");process.exit(t>=0&&t<s&&s<p?0:1)'`
+- [x] Step 4: Commit `src/pages/index.astro` with message `move shipped section after the ticker`
