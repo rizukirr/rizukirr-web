@@ -1,0 +1,2214 @@
+{
+  "rizukirr/audx-android": {
+    "releases": [
+      {
+        "tag_name": "v3.0.0",
+        "published_at": "2026-10-07T12:26:34Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v2.1.3",
+        "published_at": "2026-09-09T06:59:08Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v2.1.2",
+        "published_at": "2026-05-15T01:43:36Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v2.1.2-alpha02",
+        "published_at": "2026-05-14T08:30:39Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v2.1.1",
+        "published_at": "2026-05-15T02:12:47Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v2.1.0",
+        "published_at": "2026-02-25T05:10:13Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v2.0.0",
+        "published_at": "2025-12-04T12:22:14Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v1.1.2",
+        "published_at": "2025-11-17T00:30:31Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v1.1.1",
+        "published_at": "2025-11-16T15:11:23Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v1.1.0",
+        "published_at": "2025-11-15T04:02:46Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v1.1.0-beta03",
+        "published_at": "2025-11-15T03:19:44Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v1.1.0-beta02",
+        "published_at": "2025-11-15T01:25:53Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v1.1.0-beta01",
+        "published_at": "2025-11-13T12:42:27Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v1.0.0",
+        "published_at": "2025-11-11T16:30:24Z",
+        "draft": false,
+        "assets": []
+      }
+    ],
+    "runs": {
+      "total_count": 0,
+      "workflow_runs": []
+    }
+  },
+  "muslimtify-org/muslimtify": {
+    "releases": [
+      {
+        "tag_name": "v0.4.5",
+        "published_at": "2026-11-10T14:10:20Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 28
+          },
+          {
+            "download_count": 40
+          },
+          {
+            "download_count": 2
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.4.4",
+        "published_at": "2026-10-17T04:43:24Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 9
+          },
+          {
+            "download_count": 12
+          },
+          {
+            "download_count": 103
+          },
+          {
+            "download_count": 275
+          },
+          {
+            "download_count": 3
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.4.3",
+        "published_at": "2026-09-28T16:22:00Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 8
+          },
+          {
+            "download_count": 102
+          },
+          {
+            "download_count": 243
+          },
+          {
+            "download_count": 2
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.4.2",
+        "published_at": "2026-09-13T11:41:14Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 7
+          },
+          {
+            "download_count": 119
+          },
+          {
+            "download_count": 242
+          },
+          {
+            "download_count": 1
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.4.1",
+        "published_at": "2026-08-20T04:01:52Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 5
+          },
+          {
+            "download_count": 141
+          },
+          {
+            "download_count": 282
+          },
+          {
+            "download_count": 3
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.4.0",
+        "published_at": "2026-07-22T05:08:48Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 8
+          },
+          {
+            "download_count": 178
+          },
+          {
+            "download_count": 268
+          },
+          {
+            "download_count": 4
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.3.2",
+        "published_at": "2026-07-17T10:40:18Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 175
+          },
+          {
+            "download_count": 209
+          },
+          {
+            "download_count": 3
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.3.1",
+        "published_at": "2026-07-13T11:32:12Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 180
+          },
+          {
+            "download_count": 205
+          },
+          {
+            "download_count": 2
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.3.0",
+        "published_at": "2026-07-09T07:50:07Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 168
+          },
+          {
+            "download_count": 188
+          },
+          {
+            "download_count": 3
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.2.5",
+        "published_at": "2026-06-27T23:25:20Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 194
+          },
+          {
+            "download_count": 3
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.2.4",
+        "published_at": "2026-06-27T14:21:32Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 8
+          },
+          {
+            "download_count": 4
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.2.3",
+        "published_at": "2026-05-26T02:38:49Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 252
+          },
+          {
+            "download_count": 2
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.2.2",
+        "published_at": "2026-05-12T12:28:11Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 248
+          },
+          {
+            "download_count": 2
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.2.1",
+        "published_at": "2026-04-01T15:27:44Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 4
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 309
+          },
+          {
+            "download_count": 4
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.2.0",
+        "published_at": "2026-03-27T07:09:43Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 287
+          },
+          {
+            "download_count": 1
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.1.6",
+        "published_at": "2026-03-20T18:35:01Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v0.1.5",
+        "published_at": "2026-03-16T05:33:46Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 1
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.1.5-rc.1",
+        "published_at": "2026-03-08T18:47:04Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v0.1.4",
+        "published_at": "2026-03-02T09:29:47Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 1
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.1.3",
+        "published_at": "2026-02-28T04:21:12Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v0.1.2",
+        "published_at": "2026-02-27T07:54:40Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 1
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.1.1",
+        "published_at": "2026-02-25T08:18:45Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 1
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.1.0",
+        "published_at": "2026-02-23T14:08:35Z",
+        "draft": false,
+        "assets": []
+      }
+    ],
+    "runs": {
+      "total_count": 286,
+      "workflow_runs": [
+        {
+          "conclusion": "success"
+        }
+      ]
+    }
+  },
+  "rizukirr/apic": {
+    "releases": [
+      {
+        "tag_name": "v1.1.0",
+        "published_at": "2026-11-15T11:18:47Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 4
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 9
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 4
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 4
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 11
+          },
+          {
+            "download_count": 65
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 4
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 9
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 4
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 40
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 11
+          }
+        ]
+      },
+      {
+        "tag_name": "v1.0.0",
+        "published_at": "2026-11-08T08:58:39Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 7
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 6
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 9
+          },
+          {
+            "download_count": 4
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 7
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 4
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 27
+          },
+          {
+            "download_count": 189
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 5
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 8
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 138
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 18
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.5.1",
+        "published_at": "2026-08-27T16:22:32Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 14
+          },
+          {
+            "download_count": 8
+          },
+          {
+            "download_count": 6
+          },
+          {
+            "download_count": 12
+          },
+          {
+            "download_count": 7
+          },
+          {
+            "download_count": 17
+          },
+          {
+            "download_count": 12
+          },
+          {
+            "download_count": 7
+          },
+          {
+            "download_count": 4
+          },
+          {
+            "download_count": 11
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 10
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 56
+          },
+          {
+            "download_count": 417
+          },
+          {
+            "download_count": 5
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 8
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 12
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 9
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 267
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 15
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.5.0",
+        "published_at": "2026-08-25T15:22:39Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 5
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 6
+          },
+          {
+            "download_count": 278
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 4
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 5
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 150
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 7
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.4.1",
+        "published_at": "2026-07-30T10:26:40Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 5
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 10
+          },
+          {
+            "download_count": 272
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 5
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 154
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 11
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.4.0",
+        "published_at": "2026-07-06T18:12:24Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 5
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 7
+          },
+          {
+            "download_count": 358
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 6
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 8
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.3.6",
+        "published_at": "2026-06-30T07:57:42Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 5
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 5
+          },
+          {
+            "download_count": 225
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 220
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 4
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.3.5",
+        "published_at": "2026-06-23T17:36:02Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 5
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 5
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 5
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 5
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.3.4",
+        "published_at": "2026-06-21T18:21:40Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.3.3",
+        "published_at": "2026-06-21T01:22:25Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 4
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 4
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 3
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.3.2",
+        "published_at": "2026-06-20T12:26:43Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 7
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 7
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 6
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 7
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.3.1",
+        "published_at": "2026-06-19T10:25:31Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 10
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 7
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 11
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 8
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 16
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 10
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.3.0",
+        "published_at": "2026-06-19T07:04:41Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 1
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.2.5",
+        "published_at": "2026-06-17T15:42:23Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.2.4",
+        "published_at": "2026-06-16T09:11:51Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.2.3",
+        "published_at": "2026-06-15T13:04:26Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.2.2",
+        "published_at": "2026-06-13T10:18:03Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.2.1",
+        "published_at": "2026-06-13T04:41:51Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.2.0",
+        "published_at": "2026-06-12T17:21:20Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.2.0-beta03",
+        "published_at": "2026-06-11T21:59:10Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.2.0-beta02",
+        "published_at": "2026-06-11T21:10:34Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.2.0-beta01",
+        "published_at": "2026-06-11T20:03:20Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.1.1",
+        "published_at": "2026-06-09T13:12:21Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.1.0-beta.2",
+        "published_at": "2026-06-04T16:38:50Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.1.0-beta.1",
+        "published_at": "2026-06-04T13:00:24Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          }
+        ]
+      }
+    ],
+    "runs": {
+      "total_count": 207,
+      "workflow_runs": [
+        {
+          "conclusion": "success"
+        }
+      ]
+    }
+  },
+  "rizukirr/no-vibe": {
+    "releases": [
+      {
+        "tag_name": "v4.1.0",
+        "published_at": "2026-11-13T10:43:04Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v4.0.0",
+        "published_at": "2026-11-03T15:39:03Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v3.6.0",
+        "published_at": "2026-11-03T12:52:24Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v3.5.1",
+        "published_at": "2026-11-03T10:49:33Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v3.5.0",
+        "published_at": "2026-11-02T12:18:43Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v3.4.0",
+        "published_at": "2026-11-01T13:29:26Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v3.3.0",
+        "published_at": "2026-11-01T09:03:05Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v3.2.0",
+        "published_at": "2026-10-31T07:44:14Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v3.1.0",
+        "published_at": "2026-10-30T05:57:09Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v3.0.0",
+        "published_at": "2026-10-22T09:46:26Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v2.0.3",
+        "published_at": "2026-05-23T02:59:01Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v2.0.3-beta01",
+        "published_at": "2026-05-20T10:51:13Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v2.0.2",
+        "published_at": "2026-05-07T16:50:35Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v2.0.1",
+        "published_at": "2026-05-07T08:09:07Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v2.0.0",
+        "published_at": "2026-05-06T18:47:49Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v1.2.4",
+        "published_at": "2026-05-05T09:28:25Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v1.2.3",
+        "published_at": "2026-05-04T13:06:45Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v1.2.2",
+        "published_at": "2026-04-30T07:29:57Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v1.2.1",
+        "published_at": "2026-04-27T12:22:32Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v1.2.0",
+        "published_at": "2026-04-25T08:33:15Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v1.1.2",
+        "published_at": "2026-04-20T10:12:07Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v1.1.1",
+        "published_at": "2026-04-18T14:39:33Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v1.1.0",
+        "published_at": "2026-04-16T08:00:59Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v1.0.5",
+        "published_at": "2026-04-16T06:28:28Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v1.0.4",
+        "published_at": "2026-04-16T06:01:25Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v1.0.3",
+        "published_at": "2026-04-15T09:21:52Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v1.0.2",
+        "published_at": "2026-04-15T04:17:37Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v1.0.1",
+        "published_at": "2026-04-14T14:59:15Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v1.0.0",
+        "published_at": "2026-04-12T17:13:56Z",
+        "draft": false,
+        "assets": []
+      }
+    ],
+    "runs": {
+      "total_count": 62,
+      "workflow_runs": [
+        {
+          "conclusion": "success"
+        }
+      ]
+    }
+  }
+}

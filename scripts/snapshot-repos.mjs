@@ -16,3 +16,22 @@ for (const url of SOURCES) {
 }
 writeFileSync("src/data/repos.json", JSON.stringify(all, null, 2) + "\n")
 console.log(`wrote ${all.length} repos to src/data/repos.json`)
+
+// vibekit: repo paths repeat the oss entries of `shipped` in src/data/profile.ts, keep both in sync
+const SHIPPED = ["rizukirr/audx-android", "muslimtify-org/muslimtify", "rizukirr/apic", "rizukirr/no-vibe"]
+const proof = {}
+for (const repo of SHIPPED) {
+  const get = async (path) => {
+    const res = await fetch(`https://api.github.com/repos/${repo}/${path}`, { headers })
+    if (!res.ok) throw new Error(`GitHub ${res.status} for ${repo}/${path}`)
+    return res.json()
+  }
+  const releases = (await get("releases?per_page=100")).map((r) => ({
+    tag_name: r.tag_name, published_at: r.published_at, draft: r.draft,
+    assets: r.assets.map((a) => ({ download_count: a.download_count })),
+  }))
+  const runs = await get("actions/runs?branch=main&status=completed&per_page=1")
+  proof[repo] = { releases, runs: { total_count: runs.total_count, workflow_runs: runs.workflow_runs.map((w) => ({ conclusion: w.conclusion })) } }
+}
+writeFileSync("src/data/proof.json", JSON.stringify(proof, null, 2) + "\n")
+console.log(`wrote proof for ${Object.keys(proof).length} repos to src/data/proof.json`)
