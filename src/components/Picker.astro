@@ -70,7 +70,7 @@ const first = repos[0]
   .list { padding: 12px 0; }
   .hd, li { display: grid; grid-template-columns: 250px 110px 80px 80px 110px; padding: 8px 20px 8px 44px; }
   .hd { font-size: var(--s-13); }
-  ul { list-style: none; margin: 0; padding: 0; }
+  ul { list-style: none; margin: 0; padding: 0; max-height: 400px; overflow-y: auto; overscroll-behavior: contain; scrollbar-color: var(--line) transparent; }
   ul:focus-visible { box-shadow: inset 2px 0 0 var(--bright); text-decoration: none; }
   li { cursor: pointer; position: relative; }
   li .lang { color: var(--c); }
@@ -79,7 +79,7 @@ const first = repos[0]
   li[aria-selected="true"]::before { content: ">"; position: absolute; left: 20px; color: var(--magenta); }
   li[hidden] { display: none; }
   .empty { padding: 8px 44px; }
-  .preview { background: #0D1220; border-left: 1px solid var(--line); padding: 22px 26px 24px; display: flex; flex-direction: column; gap: 14px; }
+  .preview { background: #0D1220; border-left: 1px solid var(--line); padding: 22px 26px 24px; display: flex; flex-direction: column; gap: 14px; max-height: 470px; overflow-y: auto; }
   .preview h3 { font-size: 24px; color: var(--blue); }
   .stats { color: var(--yellow); font-size: 14px; white-space: pre-wrap; }
   .topics { color: var(--cyan); font-size: 14px; }

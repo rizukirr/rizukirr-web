@@ -37,6 +37,7 @@ export function initPicker(): void {
     for (const li of items) li.hidden = !matches(repos[Number(li.dataset.i)]!, q, cat)
     const shown = visible()
     countEl.textContent = countLabel(shown.length, inCategory(repos, cat))
+    list.scrollTop = 0
     emptyEl.hidden = shown.length > 0
     if (shown.length > 0 && shown.every((li) => Number(li.dataset.i) !== selected)) show(Number(shown[0]!.dataset.i))
   }
