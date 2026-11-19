@@ -3,6 +3,7 @@ import Terminal from "../layouts/Terminal.astro"
 import ManPage from "../components/ManPage.astro"
 import Ticker from "../components/Ticker.astro"
 import SeeAlso from "../components/SeeAlso.astro"
+import Picker from "../components/Picker.astro"
 import { getRepos } from "../lib/repos"
 
 const repos = await getRepos()
@@ -18,5 +19,6 @@ const forks = repos.reduce((n, r) => n + r.forks, 0)
 >
   <ManPage />
   <Ticker repos={repos} total={repos.length} stars={stars} forks={forks} />
+  <Picker repos={repos} />
   <SeeAlso />
 </Terminal>
