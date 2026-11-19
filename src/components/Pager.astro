@@ -1,0 +1,13 @@
+---
+interface Props { text: string; right?: string; id?: string }
+const { text, right, id } = Astro.props
+---
+<footer class="pager">
+  <span id={id}>{text}</span>
+  {right && <span class="right">{right}</span>}
+</footer>
+<style>
+  .pager { display: flex; justify-content: space-between; background: var(--fg); color: var(--bg); padding: 6px 24px; font-size: 14px; }
+  .right { color: var(--sel); }
+  @media (max-width: 760px) { .pager { padding: 6px 12px; font-size: 12px; } .right { display: none; } }
+</style>

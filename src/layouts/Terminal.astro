@@ -1,0 +1,36 @@
+---
+import "@fontsource/jetbrains-mono/latin-400.css"
+import "@fontsource/jetbrains-mono/latin-700.css"
+import "../styles/tokens.css"
+import "../styles/base.css"
+import TmuxBar from "../components/TmuxBar.astro"
+import Pager from "../components/Pager.astro"
+import { assertAssets } from "../lib/assets"
+
+interface Props {
+  title: string
+  description: string
+  active: 0 | 1 | 2 | 3
+  pager: string
+  pagerRight?: string
+  pagerId?: string
+}
+const { title, description, active, pager, pagerRight, pagerId } = Astro.props
+assertAssets()
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="alternate" type="application/rss+xml" title="Rizki Rakasiwi notes" href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+  </head>
+  <body>
+    <TmuxBar active={active} />
+    <main><slot /></main>
+    <Pager text={pager} right={pagerRight} id={pagerId} />
+  </body>
+</html>

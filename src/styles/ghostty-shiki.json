@@ -1,0 +1,13 @@
+{
+  "name": "ghostty",
+  "type": "dark",
+  "colors": { "editor.background": "#0F1422", "editor.foreground": "#D8D9F7" },
+  "tokenColors": [
+    { "scope": ["comment", "punctuation.definition.comment"], "settings": { "foreground": "#5C6589" } },
+    { "scope": ["keyword", "storage", "storage.type", "storage.modifier"], "settings": { "foreground": "#B49CF5" } },
+    { "scope": ["constant.numeric", "constant.language", "entity.name.type", "support.type", "entity.name.class"], "settings": { "foreground": "#F2C47E" } },
+    { "scope": ["entity.name.function", "support.function", "meta.function-call"], "settings": { "foreground": "#7AA2F7" } },
+    { "scope": ["string", "string.quoted"], "settings": { "foreground": "#8BD5A8" } },
+    { "scope": ["variable", "variable.other"], "settings": { "foreground": "#D8D9F7" } }
+  ]
+}

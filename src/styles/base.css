@@ -1,0 +1,29 @@
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: var(--s-15);
+  line-height: 1.6;
+  font-synthesis: none;
+}
+a { color: var(--cyan); text-underline-offset: 3px; }
+a:hover { color: var(--bright); }
+:focus-visible { outline: none; text-decoration: underline; text-decoration-thickness: 2px; box-shadow: 0 2px 0 var(--bright); }
+h1, h2, h3 { color: var(--bright); margin: 0; line-height: 1.15; overflow-wrap: break-word; min-width: 0; }
+p { margin: 0; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
+.dim { color: var(--dim); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pane { position: relative; border: 1px solid var(--line); margin-top: 12px; }
+.pane > .pane-title {
+  position: absolute; top: -0.75em; left: 12px; padding: 0 8px;
+  background: var(--bg); font-size: var(--s-15); font-weight: 700;
+}
+.kbd { color: var(--dim); font-size: var(--s-13); }
+@media (hover: none) { .kbd, .key-hints { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

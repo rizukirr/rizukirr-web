@@ -1,0 +1,45 @@
+---
+interface Props { active: 0 | 1 | 2 | 3 }
+const { active } = Astro.props
+const windows = [
+  { n: 0, name: "about", href: "/" },
+  { n: 1, name: "projects", href: "/#projects" },
+  { n: 2, name: "writing", href: "/notes/" },
+  { n: 3, name: "contact", href: "/#contact" },
+] as const
+---
+<nav class="bar" aria-label="Main">
+  <div class="left">
+    <a class="session" href="/">rizukirr</a>
+    {windows.map((w) => (
+      <a class:list={["win", { on: w.n === active }]} href={w.href} aria-current={w.n === active ? "page" : undefined}>
+        <span>{w.n}</span><span class="name">:{w.name}</span>
+      </a>
+    ))}
+  </div>
+  <div class="right">
+    <a href="/resume.pdf">resume.pdf</a>
+    <span class="dim" id="clock">Bekasi</span>
+  </div>
+</nav>
+<script>
+  const el = document.getElementById("clock")
+  const fmt = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Jakarta" })
+  const tick = () => { if (el) el.textContent = `Bekasi ${fmt.format(new Date())}` }
+  tick()
+  setInterval(tick, 30_000)
+</script>
+<style>
+  .bar { display: flex; justify-content: space-between; align-items: center; background: var(--sel); font-size: 14px; position: sticky; top: 0; z-index: 10; }
+  .left, .right { display: flex; align-items: center; }
+  .right { gap: 24px; padding-right: 24px; }
+  .session, .win { padding: 7px 14px; text-decoration: none; color: var(--fg); }
+  .session { background: var(--green); color: var(--bg); font-weight: 700; }
+  .win.on { background: var(--blue); color: var(--bg); font-weight: 700; }
+  @media (max-width: 760px) {
+    .win { padding: 7px 9px; }
+    .win:not(.on) .name { display: none; }
+    .right a { display: none; }
+    .right { padding-right: 12px; }
+  }
+</style>
