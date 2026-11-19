@@ -2183,3 +2183,302 @@ Added 2026-11-19 at the user's request ("move ship after the repository slide").
 - [x] Step 2: Run `npm run build`
 - [x] Step 3: Run `node -e 'const h=require("fs").readFileSync("dist/index.html","utf8");const t=h.indexOf("class=\"ticker\""),s=h.indexOf("id=\"shipped-h\""),p=h.indexOf("id=\"projects-h\"");process.exit(t>=0&&t<s&&s<p?0:1)'`
 - [x] Step 4: Commit `src/pages/index.astro` with message `move shipped section after the ticker`
+
+### Task 15: Shipped section as release swimlanes → verify: `npm test` exits 0, `npm run build` exits 0, `grep -q "releases in the last 12 months" dist/index.html` exits 0, `grep -o 'class="tick"' dist/index.html | wc -l` prints a number at least 1, and `grep -c "data-strip" dist/index.html` prints 0
+
+Added 2026-11-19: the user picked sketch C ("Release swimlanes") on the "shipped sketches" Figcraft page. Spec Goal 10 was rewritten to match. This task replaces the horizontal strip and deletes the code only the strip and the old fact lines used. Run before Task 9.
+
+**Files:**
+- Modify: `src/data/types.ts:41-59`, `src/pages/index.astro:11`, `src/pages/index.astro:16`, `src/pages/index.astro:28`
+- Replace whole file: `src/lib/proof.ts`, `src/lib/proof.test.ts`, `src/lib/shipped.ts`, `src/components/Shipped.astro`
+- Delete: `src/scripts/strip.ts`, `src/lib/strip.ts`, `src/lib/strip.test.ts`
+
+- [ ] Step 1: In `src/data/types.ts`, replace lines 41 to 59 (from `export interface ProofRaw {` through the closing `}` of `export interface ShippedView`) with:
+
+```ts
+export interface ProofRaw {
+  dates: string[]
+  ci: "success" | "failure" | "none"
+}
+
+export interface Lane {
+  name: string
+  side: Side
+  url: string
+  ticks: number[]
+  ci: ProofRaw["ci"]
+  site?: { href: string; text: string }
+}
+
+export interface Releases {
+  total: number
+  axis: string[]
+  lanes: Lane[]
+  work: { name: string; proof: string; store: string }[]
+}
+```
+
+- [ ] Step 2: Replace `src/lib/proof.ts` with:
+
+```ts
+import type { GhRelease, GhRuns, Lane, ProofRaw, ProofSnapshot, Releases, Repo, ShippedItem } from "../data/types"
+
+const YEAR = 365 * 24 * 60 * 60 * 1000
+
+export function summarize(releases: GhRelease[], runs: GhRuns): ProofRaw {
+  const conclusion = runs.workflow_runs[0]?.conclusion
+  return {
+    dates: releases.flatMap((r) => (!r.draft && r.published_at ? [r.published_at.slice(0, 10)] : [])),
+    ci: runs.total_count === 0 || conclusion == null ? "none" : conclusion === "success" ? "success" : "failure",
+  }
+}
+
+export function laneTicks(dates: string[], now: Date): number[] {
+  const start = now.getTime() - YEAR
+  return dates.map((d) => (Date.parse(d) - start) / YEAR).filter((f) => f >= 0 && f <= 1).sort((a, b) => a - b)
+}
+
+export function axisLabels(now: Date): string[] {
+  const fmt = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" })
+  return [12, 9, 6, 3, 0].map((m) => fmt.format(new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - m, 1))))
+}
+
+export function shortUrl(href: string): string {
+  const url = new URL(href)
+  return url.pathname.split("/").filter(Boolean).at(-1) ?? url.hostname
+}
+
+async function fetchSnapshot(repo: string, fetchImpl: typeof fetch, token?: string): Promise<{ releases: GhRelease[]; runs: GhRuns }> {
+  const headers: Record<string, string> = { Accept: "application/vnd.github+json" }
+  if (token) headers.Authorization = `Bearer ${token}`
+  const get = async (path: string) => {
+    const res = await fetchImpl(`https://api.github.com/repos/${repo}/${path}`, { headers })
+    if (!res.ok) throw new Error(`GitHub ${res.status} for ${repo}/${path}`)
+    return res.json()
+  }
+  const [releases, runs] = await Promise.all([get("releases?per_page=100"), get("actions/runs?branch=main&status=completed&per_page=1")])
+  return { releases: releases as GhRelease[], runs: runs as GhRuns }
+}
+
+export async function loadProof(repos: string[], fallback: ProofSnapshot, fetchImpl: typeof fetch = fetch, token?: string): Promise<Record<string, ProofRaw>> {
+  let snap: ProofSnapshot
+  try {
+    const entries = await Promise.all(repos.map(async (r) => [r, await fetchSnapshot(r, fetchImpl, token)] as const))
+    snap = Object.fromEntries(entries)
+  } catch (err) {
+    console.warn(`[github] using proof.json fallback: ${(err as Error).message}`)
+    snap = fallback
+  }
+  return Object.fromEntries(Object.entries(snap).map(([r, s]) => [r, summarize(s.releases, s.runs)]))
+}
+
+export function assertShippedKnown(repoPaths: string[], listedNames: string[]): void {
+  const names = new Set(listedNames)
+  const unknown = repoPaths.filter((p) => !names.has(p.split("/")[1] ?? ""))
+  if (unknown.length > 0) throw new Error(`shipped lists repos not in the repo list: ${unknown.join(", ")}`)
+}
+
+export function buildReleases(items: ShippedItem[], proofs: Record<string, ProofRaw>, repos: Pick<Repo, "name" | "url" | "homepage">[], now: Date): Releases {
+  const lanes: Lane[] = items.flatMap((it) => {
+    if (it.kind !== "oss") return []
+    const p = proofs[it.repo]
+    const repo = repos.find((r) => r.name === it.repo.split("/")[1])
+    const lane: Lane = { name: it.name, side: it.side, url: repo?.url ?? `https://github.com/${it.repo}`, ticks: laneTicks(p?.dates ?? [], now), ci: p?.ci ?? "none" }
+    if (repo?.homepage) lane.site = { href: repo.homepage, text: shortUrl(repo.homepage) }
+    return [lane]
+  })
+  const work = items.flatMap((it) => (it.kind === "work" ? [{ name: it.name, proof: it.proof.at(-1) ?? "", store: it.store }] : []))
+  return { total: lanes.reduce((n, l) => n + l.ticks.length, 0), axis: axisLabels(now), lanes, work }
+}
+```
+
+- [ ] Step 3: Replace `src/lib/proof.test.ts` with:
+
+```ts
+import { describe, expect, test } from "vitest"
+import type { GhRelease, GhRuns, ShippedItem } from "../data/types"
+import { assertShippedKnown, axisLabels, buildReleases, laneTicks, loadProof, shortUrl, summarize } from "./proof"
+
+const rel = (date: string | null, draft = false): GhRelease => ({ tag_name: "v1", published_at: date ? `${date}T00:00:00Z` : null, draft, assets: [] })
+const runs = (conclusion: string | null, total = 1): GhRuns => ({ total_count: total, workflow_runs: total ? [{ conclusion }] : [] })
+const now = new Date("2026-11-19T00:00:00Z")
+
+describe("summarize", () => {
+  test("keeps published release dates and skips drafts and undated releases", () => {
+    expect(summarize([rel("2026-11-15"), rel("2026-12-01", true), rel(null), rel("2026-10-01")], runs("success")))
+      .toEqual({ dates: ["2026-11-15", "2026-10-01"], ci: "success" })
+  })
+  test("reports no CI when the repo has no runs, failure for any unsuccessful run", () => {
+    expect(summarize([], runs(null, 0)).ci).toBe("none")
+    expect(summarize([], runs("failure")).ci).toBe("failure")
+  })
+})
+
+describe("laneTicks", () => {
+  test("places dates inside the last 12 months on a 0 to 1 scale, sorted", () => {
+    const ticks = laneTicks(["2026-11-19", "2025-11-19", "2026-05-20"], now)
+    expect(ticks[0]).toBe(0)
+    expect(ticks.at(-1)).toBe(1)
+    expect(ticks).toHaveLength(3)
+    expect(ticks[1]!).toBeGreaterThan(0.49)
+    expect(ticks[1]!).toBeLessThan(0.51)
+  })
+  test("drops releases older than 12 months or in the future", () => {
+    expect(laneTicks(["2024-01-01", "2027-01-01"], now)).toEqual([])
+  })
+})
+
+test("axisLabels runs from 12 months ago to the build month", () => {
+  expect(axisLabels(now)).toEqual(["Nov 2025", "Feb 2026", "May 2026", "Aug 2026", "Nov 2026"])
+})
+
+test("shortUrl shows the last path segment, or the host for a bare domain", () => {
+  expect(shortUrl("https://rizukirr.github.io/apic-web")).toBe("apic-web")
+  expect(shortUrl("https://rizukirr.github.io/hyprsimple-web/")).toBe("hyprsimple-web")
+  expect(shortUrl("https://muslimtify.org")).toBe("muslimtify.org")
+})
+
+describe("loadProof", () => {
+  test("uses the snapshot when GitHub fails", async () => {
+    const failing = (async () => new Response("", { status: 403 })) as unknown as typeof fetch
+    const out = await loadProof(["rizukirr/apic"], { "rizukirr/apic": { releases: [rel("2026-11-15")], runs: runs("success") } }, failing)
+    expect(out["rizukirr/apic"]).toEqual({ dates: ["2026-11-15"], ci: "success" })
+  })
+})
+
+test("assertShippedKnown throws for a repo that is not listed", () => {
+  expect(() => assertShippedKnown(["rizukirr/apic", "rizukirr/gone"], ["apic"])).toThrow(/rizukirr\/gone/)
+})
+
+describe("buildReleases", () => {
+  const items: ShippedItem[] = [
+    { kind: "work", name: "App", side: "android", note: "work at SALT", text: "t", proof: ["UI revamp", "XML to Jetpack Compose"], store: "https://play.google.com/x" },
+    { kind: "oss", name: "lib", repo: "rizukirr/lib", side: "systems", text: "t", getLabel: "$", get: "x" },
+    { kind: "oss", name: "old", repo: "rizukirr/old", side: "linux", text: "t", getLabel: "$", get: "x" },
+  ]
+  const proofs = {
+    "rizukirr/lib": { dates: ["2026-11-01", "2026-06-01", "2020-01-01"], ci: "success" as const },
+    "rizukirr/old": { dates: ["2019-01-01"], ci: "none" as const },
+  }
+  const repos = [
+    { name: "lib", url: "https://github.com/rizukirr/lib", homepage: "https://rizukirr.github.io/lib-web" },
+    { name: "old", url: "https://github.com/rizukirr/old", homepage: "" },
+  ]
+  const out = buildReleases(items, proofs, repos, now)
+  test("totals only releases inside the window", () => { expect(out.total).toBe(2) })
+  test("pins work apps with their last proof word and store link", () => {
+    expect(out.work).toEqual([{ name: "App", proof: "XML to Jetpack Compose", store: "https://play.google.com/x" }])
+  })
+  test("builds one lane per open source item, with a site only when there is a homepage", () => {
+    expect(out.lanes.map((l) => [l.name, l.ticks.length, l.ci])).toEqual([["lib", 2, "success"], ["old", 0, "none"]])
+    expect(out.lanes[0]?.site).toEqual({ href: "https://rizukirr.github.io/lib-web", text: "lib-web" })
+    expect(out.lanes[1]?.site).toBeUndefined()
+  })
+})
+```
+
+- [ ] Step 4: Replace `src/lib/shipped.ts` with:
+
+```ts
+import fallback from "../data/proof.json"
+import { shipped } from "../data/profile"
+import type { ProofSnapshot, Releases, Repo } from "../data/types"
+import { assertShippedKnown, buildReleases, loadProof } from "./proof"
+
+let cached: Promise<Releases> | undefined
+
+export function getReleases(repos: Repo[]): Promise<Releases> {
+  cached ??= (async () => {
+    const paths = shipped.flatMap((s) => (s.kind === "oss" ? [s.repo] : []))
+    assertShippedKnown(paths, repos.map((r) => r.name))
+    const proofs = await loadProof(paths, fallback as ProofSnapshot, fetch, import.meta.env.GITHUB_TOKEN)
+    return buildReleases(shipped, proofs, repos, new Date())
+  })()
+  return cached
+}
+```
+
+- [ ] Step 5: Replace `src/components/Shipped.astro` with:
+
+```astro
+---
+import type { Releases } from "../data/types"
+interface Props { data: Releases }
+const { data } = Astro.props
+const sideColor = { android: "var(--green)", systems: "var(--magenta)", ai: "var(--red)", linux: "var(--yellow)" } as const
+const pct = (f: number) => `${(f * 100).toFixed(2)}%`
+const plural = (n: number) => `${n} ${n === 1 ? "release" : "releases"}`
+---
+<section class="wrap shipped" aria-labelledby="shipped-h">
+  <div class="pane">
+    <h2 id="shipped-h" class="pane-title">shipped</h2>
+    <div class="head">
+      <p class="big"><b>{data.total}</b> releases in the last 12 months</p>
+      <p class="sub">across {data.lanes.length} open source projects, plus {data.work.length} Android apps live on Google Play</p>
+    </div>
+    <p class="work">
+      <span class="dim">on Google Play</span>
+      {data.work.map((w) => (<span class="app"><a href={w.store}>{w.name}</a><b>{w.proof}</b></span>))}
+    </p>
+    <ul class="lanes">
+      {data.lanes.map((l) => (
+        <li class="lane">
+          <p class="who"><a class="name" href={l.url}>{l.name}</a><span style={`color:${sideColor[l.side]}`}>{l.side}</span></p>
+          <div class="track" aria-hidden="true">
+            {l.ticks.map((f) => (<span class="tick" style={`left:${pct(f)};background:${sideColor[l.side]}`} />))}
+          </div>
+          <p class="count">{l.ticks.length > 0 ? plural(l.ticks.length) : "none this year"}</p>
+          <p class="meta">
+            {l.ci === "success" && <span class="ok">tests passing</span>}
+            {l.ci === "failure" && <span class="bad">tests failing</span>}
+            {l.site && <a href={l.site.href}>{l.site.text}</a>}
+          </p>
+        </li>
+      ))}
+      <li class="lane axis-row" aria-hidden="true">
+        <span></span>
+        <p class="axis">{data.axis.map((a) => <span>{a}</span>)}</p>
+      </li>
+    </ul>
+  </div>
+</section>
+<style>
+  .shipped { padding-top: 8px; padding-bottom: 56px; }
+  .head { padding: 28px 24px 18px; display: flex; flex-direction: column; gap: 6px; }
+  .big { font-size: var(--s-38); font-weight: 700; color: var(--bright); letter-spacing: -0.02em; line-height: 1.15; }
+  .big b { color: var(--yellow); }
+  .sub { color: var(--fg-muted); }
+  .work { display: flex; flex-wrap: wrap; gap: 8px 40px; margin: 0 24px; padding: 14px 20px; background: var(--bg-raised); font-size: 14px; }
+  .work b { color: var(--yellow); margin-left: 10px; }
+  .lanes { list-style: none; margin: 16px 24px 0; padding: 0; }
+  .lane { display: grid; grid-template-columns: 220px minmax(0, 1fr) 110px 240px; column-gap: 24px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--sel); }
+  .who { white-space: nowrap; display: flex; gap: 10px; align-items: baseline; }
+  .name { color: var(--blue); font-weight: 700; text-decoration: none; }
+  .name:hover { text-decoration: underline; }
+  .who span { font-size: var(--s-13); }
+  .track { position: relative; height: 18px; background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat; }
+  .tick { position: absolute; top: 0; width: 2px; height: 18px; transform: translateX(-1px); }
+  .count { font-size: 14px; }
+  .meta { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 4px 16px; font-size: var(--s-13); }
+  .ok { color: var(--green); }
+  .bad { color: var(--red); }
+  .axis-row { border-bottom: 0; padding-bottom: 20px; }
+  .axis { grid-column: 2; display: flex; justify-content: space-between; font-size: 12px; color: var(--dim); }
+  @media (max-width: 760px) {
+    .head { padding: 18px 14px 14px; }
+    .big { font-size: 26px; }
+    .work, .lanes { margin-inline: 14px; }
+    .lane { grid-template-columns: minmax(0, 1fr) auto; row-gap: 8px; }
+    .track, .meta, .axis { grid-column: 1 / -1; }
+    .meta { justify-content: flex-start; }
+    .axis-row > span { display: none; }
+  }
+</style>
+```
+
+- [ ] Step 6: In `src/pages/index.astro`, replace line 11 `import { getShipped } from "../lib/shipped"` with `import { getReleases } from "../lib/shipped"`, line 16 `const shippedItems = await getShipped(repos)` with `const releases = await getReleases(repos)`, and line 28 `  <Shipped items={shippedItems} />` with `  <Shipped data={releases} />`.
+- [ ] Step 7: Run `git rm -q src/scripts/strip.ts src/lib/strip.ts src/lib/strip.test.ts`
+- [ ] Step 8: Run `npm test`
+- [ ] Step 9: Run `npm run build`
+- [ ] Step 10: Run `grep -q "releases in the last 12 months" dist/index.html`, `grep -o 'class="tick"' dist/index.html | wc -l` and `grep -c "data-strip" dist/index.html`
+- [ ] Step 11: Commit `src` with message `shipped section as release swimlanes`
