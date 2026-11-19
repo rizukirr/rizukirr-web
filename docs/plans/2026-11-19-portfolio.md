@@ -1781,3 +1781,387 @@ with:
 - [x] Step 3: Run `npm run build`
 - [x] Step 4: Run `grep -qE '"name":"no-vibe"[^}]*"category":"ai"' dist/index.html` and `grep -qE '"name":"vibekit"[^}]*"category":"ai"' dist/index.html`
 - [x] Step 5: Commit `src/data/categories.ts` with message `move no-vibe and vibekit to the ai category`
+
+### Task 12: Shipped data, proof fetching and fact rules → verify: `npm test` exits 0, `npm run build` exits 0, and `src/data/proof.json` exists
+
+Added 2026-11-19 for spec Goal 10. Run before Task 9. API shapes observed on 2026-11-19: the releases list is newest first with `tag_name`, `published_at`, `draft` and `assets[].download_count`. The runs endpoint returns `total_count` (0 for a repo with no CI, for example audx-android) and `workflow_runs[0].conclusion`.
+
+**Files:**
+- Modify: `src/data/types.ts` (append), `src/data/profile.ts:1` (insert an import above it), `src/data/profile.ts:10`, `src/data/profile.ts` (append after the last line), `scripts/snapshot-repos.mjs:18` (append after it)
+- Create: `src/lib/proof.ts`, `src/lib/proof.test.ts`, `src/lib/shipped.ts`, `src/data/proof.json` (generated)
+
+- [ ] Step 1: Append to `src/data/types.ts`:
+
+```ts
+
+export type Side = "android" | "systems" | "ai"
+
+export type ShippedItem =
+  | { kind: "work"; name: string; side: Side; note: string; text: string; proof: string[]; store: string }
+  | { kind: "oss"; name: string; repo: string; side: Side; text: string; extra?: string[]; getLabel: string; get: string }
+
+export interface GhRelease { tag_name: string; published_at: string | null; draft: boolean; assets: { download_count: number }[] }
+export interface GhRuns { total_count: number; workflow_runs: { conclusion: string | null }[] }
+export type ProofSnapshot = Record<string, { releases: GhRelease[]; runs: GhRuns }>
+
+export interface ProofRaw {
+  releases: number
+  latestTag: string | null
+  latestDate: string | null
+  downloads: number
+  ci: "success" | "failure" | "none"
+}
+
+export interface Fact { num?: string; text: string; tone: "plain" | "key" | "ok" | "bad" }
+
+export interface ShippedView {
+  name: string
+  side: Side
+  note?: string
+  text: string
+  facts: Fact[]
+  get: { href?: string; label?: string; text: string }
+}
+```
+
+- [ ] Step 2: In `src/data/profile.ts`, insert this line above line 1 (`export const profile = {`):
+
+```ts
+import type { ShippedItem } from "./types"
+
+```
+
+- [ ] Step 3: In `src/data/profile.ts`, replace the SALT experience line (line 10 before Step 2, line 12 after it):
+
+```ts
+    { when: "2022-now", text: "Senior Mobile Engineer, PT Ako Media Asia (SALT). Architecture lead for banking and insurance apps, including Now by BCAlife and Dunia Games by Telkom. Security, profiling, CI/CD, mentoring." },
+```
+
+with:
+
+```ts
+    { when: "2022-now", text: "Senior Mobile Engineer, PT Ako Media Asia (SALT). Built NOW by BCA Life from scratch, and revamped the Dunia Games by Telkom UI while migrating it from XML to Jetpack Compose. Security, profiling, CI/CD, mentoring." },
+```
+
+- [ ] Step 4: Append to the end of `src/data/profile.ts`:
+
+```ts
+
+export const shipped: ShippedItem[] = [
+  { kind: "work", name: "NOW by BCA Life", side: "android", note: "work at SALT",
+    text: "The BCA Life insurance app for customers. I built it from scratch, from the first commit to its release on Google Play.",
+    proof: ["built from scratch"], store: "https://play.google.com/store/apps/details?id=com.bcalife.now" },
+  { kind: "work", name: "Dunia Games", side: "android", note: "work at SALT",
+    text: "Telkom's gaming app. I worked on its UI revamp and migrated legacy XML screens to Jetpack Compose.",
+    proof: ["UI revamp", "XML to Jetpack Compose"], store: "https://play.google.com/store/apps/details?id=id.co.duniagames" },
+  { kind: "oss", name: "audx-android", repo: "rizukirr/audx-android", side: "android",
+    text: "An Android library that removes background noise from voice in real time, for calls and voice recording.",
+    extra: ["on JitPack"], getLabel: "gradle", get: 'implementation("com.github.rizukirr.audx-android:audx:{tag}")' },
+  { kind: "oss", name: "muslimtify", repo: "muslimtify-org/muslimtify", side: "systems",
+    text: "A prayer-time notifier for Windows and Linux, with its own website and installers.",
+    getLabel: "$", get: "winget install muslimtify    yay -S muslimtify" },
+  { kind: "oss", name: "apic", repo: "rizukirr/apic", side: "systems",
+    text: "A tool for designing and reviewing API contracts inside a Git repo, as a command line tool and a desktop app.",
+    getLabel: "$", get: "brew install rizukirr/tap/apic    winget install rizukirr.apic" },
+  { kind: "oss", name: "no-vibe", repo: "rizukirr/no-vibe", side: "ai",
+    text: "A plugin that turns an AI coding assistant into a tutor that teaches you instead of writing the code.",
+    getLabel: "claude code", get: "/plugin install no-vibe@no-vibe" },
+]
+```
+
+- [ ] Step 5: Write `src/lib/proof.ts`:
+
+```ts
+import type { Fact, GhRelease, GhRuns, ProofRaw, ProofSnapshot, Repo, ShippedItem, ShippedView } from "../data/types"
+
+const fmt = new Intl.NumberFormat("en-US")
+
+export function summarize(releases: GhRelease[], runs: GhRuns): ProofRaw {
+  const published = releases.filter((r) => !r.draft)
+  const latest = published[0]
+  const conclusion = runs.workflow_runs[0]?.conclusion
+  return {
+    releases: published.length,
+    latestTag: latest?.tag_name ?? null,
+    latestDate: latest?.published_at?.slice(0, 10) ?? null,
+    downloads: published.reduce((n, r) => n + r.assets.reduce((m, a) => m + a.download_count, 0), 0),
+    ci: runs.total_count === 0 || conclusion == null ? "none" : conclusion === "success" ? "success" : "failure",
+  }
+}
+
+export function proofFacts(p: ProofRaw | undefined, stars: number): Fact[] {
+  const facts: Fact[] = []
+  if (p && p.downloads > 0) facts.push({ num: fmt.format(p.downloads), text: "downloads", tone: "plain" })
+  else if (stars > 0) facts.push({ num: fmt.format(stars), text: "stars", tone: "plain" })
+  if (p && p.releases >= 1) facts.push({ num: fmt.format(p.releases), text: p.releases === 1 ? "release" : "releases", tone: "plain" })
+  if (p?.latestTag) facts.push({ text: `latest ${p.latestTag}${p.latestDate ? `, ${p.latestDate}` : ""}`, tone: "plain" })
+  if (p?.ci === "success") facts.push({ text: "tests passing", tone: "ok" })
+  if (p?.ci === "failure") facts.push({ text: "tests failing", tone: "bad" })
+  return facts
+}
+
+async function fetchSnapshot(repo: string, fetchImpl: typeof fetch, token?: string): Promise<{ releases: GhRelease[]; runs: GhRuns }> {
+  const headers: Record<string, string> = { Accept: "application/vnd.github+json" }
+  if (token) headers.Authorization = `Bearer ${token}`
+  const get = async (path: string) => {
+    const res = await fetchImpl(`https://api.github.com/repos/${repo}/${path}`, { headers })
+    if (!res.ok) throw new Error(`GitHub ${res.status} for ${repo}/${path}`)
+    return res.json()
+  }
+  const [releases, runs] = await Promise.all([get("releases?per_page=100"), get("actions/runs?branch=main&status=completed&per_page=1")])
+  return { releases: releases as GhRelease[], runs: runs as GhRuns }
+}
+
+export async function loadProof(repos: string[], fallback: ProofSnapshot, fetchImpl: typeof fetch = fetch, token?: string): Promise<Record<string, ProofRaw>> {
+  let snap: ProofSnapshot
+  try {
+    const entries = await Promise.all(repos.map(async (r) => [r, await fetchSnapshot(r, fetchImpl, token)] as const))
+    snap = Object.fromEntries(entries)
+  } catch (err) {
+    console.warn(`[github] using proof.json fallback: ${(err as Error).message}`)
+    snap = fallback
+  }
+  return Object.fromEntries(Object.entries(snap).map(([r, s]) => [r, summarize(s.releases, s.runs)]))
+}
+
+export function assertShippedKnown(repoPaths: string[], listedNames: string[]): void {
+  const names = new Set(listedNames)
+  const unknown = repoPaths.filter((p) => !names.has(p.split("/")[1] ?? ""))
+  if (unknown.length > 0) throw new Error(`shipped lists repos not in the repo list: ${unknown.join(", ")}`)
+}
+
+export function buildShipped(items: ShippedItem[], proofs: Record<string, ProofRaw>, repos: Pick<Repo, "name" | "stars">[]): ShippedView[] {
+  return items.map((it) => {
+    if (it.kind === "work") {
+      return {
+        name: it.name, side: it.side, note: it.note, text: it.text,
+        facts: [...it.proof.map((t): Fact => ({ text: t, tone: "key" })), { text: "live on Google Play", tone: "ok" }],
+        get: { href: it.store, text: "Get it on Google Play" },
+      }
+    }
+    const p = proofs[it.repo]
+    const stars = repos.find((r) => r.name === it.repo.split("/")[1])?.stars ?? 0
+    return {
+      name: it.name, side: it.side, text: it.text,
+      facts: [...proofFacts(p, stars), ...(it.extra ?? []).map((t): Fact => ({ text: t, tone: "plain" }))],
+      get: { label: it.getLabel, text: it.get.replace("{tag}", p?.latestTag ?? "latest") },
+    }
+  })
+}
+```
+
+- [ ] Step 6: Write `src/lib/proof.test.ts`:
+
+```ts
+import { describe, expect, test } from "vitest"
+import type { GhRelease, GhRuns, ProofRaw, ShippedItem } from "../data/types"
+import { assertShippedKnown, buildShipped, loadProof, proofFacts, summarize } from "./proof"
+
+const rel = (tag: string, date: string, downloads: number[], draft = false): GhRelease =>
+  ({ tag_name: tag, published_at: `${date}T00:00:00Z`, draft, assets: downloads.map((d) => ({ download_count: d })) })
+const runs = (conclusion: string | null, total = 1): GhRuns => ({ total_count: total, workflow_runs: total ? [{ conclusion }] : [] })
+const texts = (p: ProofRaw | undefined, stars: number) => proofFacts(p, stars).map((f) => `${f.num ? `${f.num} ` : ""}${f.text}`)
+
+describe("summarize", () => {
+  test("skips drafts, sums downloads, takes the newest tag", () => {
+    const s = summarize([rel("v0.0.9", "2026-12-01", [99], true), rel("v1.1.0", "2026-11-15", [10, 5]), rel("v1.0.0", "2026-10-01", [3])], runs("success"))
+    expect(s).toEqual({ releases: 2, latestTag: "v1.1.0", latestDate: "2026-11-15", downloads: 18, ci: "success" })
+  })
+  test("reports no CI when the repo has no runs", () => {
+    expect(summarize([], runs(null, 0)).ci).toBe("none")
+  })
+  test("reports failure for any finished run that did not succeed", () => {
+    expect(summarize([], runs("failure")).ci).toBe("failure")
+  })
+})
+
+describe("proofFacts", () => {
+  test("downloads, releases, latest and passing tests, without stars", () => {
+    const p: ProofRaw = { releases: 23, latestTag: "v0.4.5", latestDate: "2026-11-10", downloads: 4588, ci: "success" }
+    expect(texts(p, 20)).toEqual(["4,588 downloads", "23 releases", "latest v0.4.5, 2026-11-10", "tests passing"])
+  })
+  test("shows stars when there are no downloads, and nothing for missing CI", () => {
+    const p: ProofRaw = { releases: 14, latestTag: "v3.0.0", latestDate: "2026-10-07", downloads: 0, ci: "none" }
+    expect(texts(p, 16)).toEqual(["16 stars", "14 releases", "latest v3.0.0, 2026-10-07"])
+  })
+  test("marks failing tests with the bad tone", () => {
+    const p: ProofRaw = { releases: 1, latestTag: "v0.1.0", latestDate: "2026-01-01", downloads: 0, ci: "failure" }
+    expect(proofFacts(p, 0).at(-1)).toEqual({ text: "tests failing", tone: "bad" })
+    expect(texts(p, 0)).toContain("1 release")
+  })
+  test("omits release facts when there are no releases and never shows zero", () => {
+    const p: ProofRaw = { releases: 0, latestTag: null, latestDate: null, downloads: 0, ci: "none" }
+    expect(texts(p, 0)).toEqual([])
+  })
+})
+
+describe("loadProof", () => {
+  test("uses the snapshot when GitHub fails", async () => {
+    const failing = (async () => new Response("", { status: 403 })) as unknown as typeof fetch
+    const out = await loadProof(["rizukirr/apic"], { "rizukirr/apic": { releases: [rel("v1.1.0", "2026-11-15", [7])], runs: runs("success") } }, failing)
+    expect(out["rizukirr/apic"]?.downloads).toBe(7)
+  })
+})
+
+describe("assertShippedKnown", () => {
+  test("throws for a repo that is not listed", () => {
+    expect(() => assertShippedKnown(["rizukirr/apic", "rizukirr/gone"], ["apic"])).toThrow(/rizukirr\/gone/)
+  })
+})
+
+describe("buildShipped", () => {
+  const items: ShippedItem[] = [
+    { kind: "work", name: "App", side: "android", note: "work at SALT", text: "t", proof: ["built from scratch"], store: "https://play.google.com/x" },
+    { kind: "oss", name: "lib", repo: "rizukirr/lib", side: "android", text: "t", extra: ["on JitPack"], getLabel: "gradle", get: 'impl("x:{tag}")' },
+  ]
+  const proofs = { "rizukirr/lib": { releases: 2, latestTag: "v2.0.0", latestDate: "2026-01-01", downloads: 0, ci: "none" as const } }
+  test("work apps link to Google Play and say they are live", () => {
+    const [work] = buildShipped(items, proofs, [])
+    expect(work?.get).toEqual({ href: "https://play.google.com/x", text: "Get it on Google Play" })
+    expect(work?.facts.map((f) => f.text)).toEqual(["built from scratch", "live on Google Play"])
+  })
+  test("open source items fill the latest tag into the install line", () => {
+    const [, lib] = buildShipped(items, proofs, [{ name: "lib", stars: 3 }])
+    expect(lib?.get.text).toBe('impl("x:v2.0.0")')
+    expect(lib?.facts.map((f) => f.text)).toEqual(["stars", "releases", "latest v2.0.0, 2026-01-01", "on JitPack"])
+  })
+})
+```
+
+- [ ] Step 7: Write `src/lib/shipped.ts`:
+
+```ts
+import fallback from "../data/proof.json"
+import { shipped } from "../data/profile"
+import type { ProofSnapshot, Repo, ShippedView } from "../data/types"
+import { assertShippedKnown, buildShipped, loadProof } from "./proof"
+
+let cached: Promise<ShippedView[]> | undefined
+
+export function getShipped(repos: Repo[]): Promise<ShippedView[]> {
+  cached ??= (async () => {
+    const paths = shipped.flatMap((s) => (s.kind === "oss" ? [s.repo] : []))
+    assertShippedKnown(paths, repos.map((r) => r.name))
+    const proofs = await loadProof(paths, fallback as ProofSnapshot, fetch, import.meta.env.GITHUB_TOKEN)
+    return buildShipped(shipped, proofs, repos)
+  })()
+  return cached
+}
+```
+
+- [ ] Step 8: Append to the end of `scripts/snapshot-repos.mjs` (after line 18):
+
+```js
+
+// vibekit: repo paths repeat the oss entries of `shipped` in src/data/profile.ts, keep both in sync
+const SHIPPED = ["rizukirr/audx-android", "muslimtify-org/muslimtify", "rizukirr/apic", "rizukirr/no-vibe"]
+const proof = {}
+for (const repo of SHIPPED) {
+  const get = async (path) => {
+    const res = await fetch(`https://api.github.com/repos/${repo}/${path}`, { headers })
+    if (!res.ok) throw new Error(`GitHub ${res.status} for ${repo}/${path}`)
+    return res.json()
+  }
+  const releases = (await get("releases?per_page=100")).map((r) => ({
+    tag_name: r.tag_name, published_at: r.published_at, draft: r.draft,
+    assets: r.assets.map((a) => ({ download_count: a.download_count })),
+  }))
+  const runs = await get("actions/runs?branch=main&status=completed&per_page=1")
+  proof[repo] = { releases, runs: { total_count: runs.total_count, workflow_runs: runs.workflow_runs.map((w) => ({ conclusion: w.conclusion })) } }
+}
+writeFileSync("src/data/proof.json", JSON.stringify(proof, null, 2) + "\n")
+console.log(`wrote proof for ${Object.keys(proof).length} repos to src/data/proof.json`)
+```
+
+- [ ] Step 9: Run `npm run snapshot`
+- [ ] Step 10: Run `npm test`
+- [ ] Step 11: Run `npm run build`
+- [ ] Step 12: Commit `src/data src/lib scripts/snapshot-repos.mjs` with message `add shipped data, proof fetching and fact rules`
+
+### Task 13: Shipped section on the home page → verify: `npm run build` exits 0, `grep -q 'id="shipped-h"' dist/index.html` exits 0, and `grep -o 'play.google.com/store/apps/details' dist/index.html | wc -l` prints a number at least 2
+
+Added 2026-11-19 for spec Goal 10. Run after Task 12 and before Task 9.
+
+**Files:**
+- Create: `src/components/Shipped.astro`
+- Modify: `src/pages/index.astro:9`, `src/pages/index.astro:13`, `src/pages/index.astro:23`
+
+- [ ] Step 1: Write `src/components/Shipped.astro`:
+
+```astro
+---
+import type { ShippedView } from "../data/types"
+interface Props { items: ShippedView[] }
+const { items } = Astro.props
+const sideColor = { android: "var(--green)", systems: "var(--magenta)", ai: "var(--red)" } as const
+---
+<section class="wrap shipped" aria-labelledby="shipped-h">
+  <div class="pane">
+    <h2 id="shipped-h" class="pane-title">shipped</h2>
+    <p class="intro">Shipped to real users. Work apps are live on Google Play, and GitHub numbers update weekly.</p>
+    <ul class="grid">
+      {items.map((it) => (
+        <li class="cell">
+          <h3><span class="name">{it.name}</span><span class="side" style={`color:${sideColor[it.side]}`}>{it.side}</span>{it.note && <span class="dim">{it.note}</span>}</h3>
+          <p class="text">{it.text}</p>
+          {it.facts.length > 0 && (
+            <p class="facts">{it.facts.map((f) => (<span class:list={["fact", f.tone]}>{f.num && <b>{f.num}</b>}{f.num ? ` ${f.text}` : f.text}</span>))}</p>
+          )}
+          {it.get.href
+            ? <p class="get"><a href={it.get.href}>{it.get.text}</a></p>
+            : <p class="get"><span class="dim">{it.get.label}</span> <code>{it.get.text}</code></p>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .shipped { padding-top: 8px; padding-bottom: 56px; }
+  .intro { padding: 24px 24px 18px; border-bottom: 1px solid var(--line); }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); list-style: none; margin: 0; padding: 0; }
+  .cell { padding: 24px; display: flex; flex-direction: column; gap: 12px; border-bottom: 1px solid var(--line); }
+  .cell:nth-child(odd) { border-right: 1px solid var(--line); }
+  .cell:nth-last-child(-n + 2) { border-bottom: 0; }
+  h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; font-size: 20px; }
+  .name { color: var(--blue); }
+  .side, h3 .dim { font-size: 14px; font-weight: 400; }
+  .text { line-height: 1.6; }
+  .facts { display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 14px; }
+  .fact.plain { color: var(--fg-muted); }
+  .fact b { color: var(--yellow); }
+  .fact.key { color: var(--yellow); font-weight: 700; }
+  .fact.ok { color: var(--green); }
+  .fact.bad { color: var(--red); }
+  .get { background: var(--bg-raised); padding: 8px 12px; font-size: 13px; overflow-x: auto; white-space: nowrap; }
+  .get code { font-family: inherit; color: var(--fg); white-space: pre; }
+  @media (max-width: 760px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .cell, .cell:nth-child(odd) { border-right: 0; }
+    .cell:nth-last-child(2) { border-bottom: 1px solid var(--line); }
+    .intro, .cell { padding: 18px 14px; }
+  }
+</style>
+```
+
+- [ ] Step 2: In `src/pages/index.astro`, insert these two lines after line 9 (`import { getNotes } from "../lib/notes"`):
+
+```astro
+import Shipped from "../components/Shipped.astro"
+import { getShipped } from "../lib/shipped"
+```
+
+- [ ] Step 3: In `src/pages/index.astro`, insert this line after the line `const forks = repos.reduce((n, r) => n + r.forks, 0)` (line 13 before Step 2):
+
+```astro
+const shippedItems = await getShipped(repos)
+```
+
+- [ ] Step 4: In `src/pages/index.astro`, insert this line after the line `  <ManPage />` (line 23 before Steps 2 and 3):
+
+```astro
+  <Shipped items={shippedItems} />
+```
+
+- [ ] Step 5: Run `npm run build`
+- [ ] Step 6: Run `grep -q 'id="shipped-h"' dist/index.html` and `grep -o 'play.google.com/store/apps/details' dist/index.html | wc -l`
+- [ ] Step 7: Commit `src/components/Shipped.astro src/pages/index.astro` with message `add shipped section to the home page`
