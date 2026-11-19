@@ -1755,3 +1755,29 @@ with these two lines, so a new search or category starts the list at its top:
 - [x] Step 5: Run `npm run build`
 - [x] Step 6: Run `grep -rlE "max-height: ?400px" dist`
 - [x] Step 7: Commit `src/components/Picker.astro src/scripts/picker.ts` with message `cap project list height and scroll inside the pane`
+
+### Task 11: Move no-vibe and vibekit to the ai category → verify: `npm test` exits 0, `npm run build` exits 0, and both `grep -qE '"name":"no-vibe"[^}]*"category":"ai"' dist/index.html` and `grep -qE '"name":"vibekit"[^}]*"category":"ai"' dist/index.html` exit 0
+
+Added 2026-11-19 at the user's request ("no vibe and vibekit belongs to ai"). Run it before Task 9.
+
+**Files:**
+- Modify: `src/data/categories.ts:9-10`
+
+- [ ] Step 1: In `src/data/categories.ts`, replace lines 9 and 10:
+
+```ts
+  "CUDASAI": "ai", "Freyja": "ai", "ctorch": "ai", "audx-realtime": "ai",
+  "apic": "dev tools", "homebrew-tap": "dev tools", "mmcli": "dev tools", "no-vibe": "dev tools", "vibekit": "dev tools",
+```
+
+with:
+
+```ts
+  "CUDASAI": "ai", "Freyja": "ai", "ctorch": "ai", "audx-realtime": "ai", "no-vibe": "ai", "vibekit": "ai",
+  "apic": "dev tools", "homebrew-tap": "dev tools", "mmcli": "dev tools",
+```
+
+- [ ] Step 2: Run `npm test`
+- [ ] Step 3: Run `npm run build`
+- [ ] Step 4: Run `grep -qE '"name":"no-vibe"[^}]*"category":"ai"' dist/index.html` and `grep -qE '"name":"vibekit"[^}]*"category":"ai"' dist/index.html`
+- [ ] Step 5: Commit `src/data/categories.ts` with message `move no-vibe and vibekit to the ai category`
