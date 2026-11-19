@@ -2165,3 +2165,21 @@ const shippedItems = await getShipped(repos)
 - [x] Step 5: Run `npm run build`
 - [x] Step 6: Run `grep -q 'id="shipped-h"' dist/index.html` and `grep -o 'play.google.com/store/apps/details' dist/index.html | wc -l`
 - [x] Step 7: Commit `src/components/Shipped.astro src/pages/index.astro` with message `add shipped section to the home page`
+
+### Task 14: Move the shipped section after the ticker → verify: `npm run build` exits 0, and in `dist/index.html` the first match of `id="shipped-h"` comes after the first match of `class="ticker"` and before the first match of `id="projects-h"`
+
+Added 2026-11-19 at the user's request ("move ship after the repository slide"). Run before Task 9.
+
+**Files:**
+- Modify: `src/pages/index.astro:27-28`
+
+- [ ] Step 1: In `src/pages/index.astro`, swap lines 27 and 28 so they read:
+
+```astro
+  <Ticker repos={repos} total={repos.length} stars={stars} forks={forks} />
+  <Shipped items={shippedItems} />
+```
+
+- [ ] Step 2: Run `npm run build`
+- [ ] Step 3: Run `node -e 'const h=require("fs").readFileSync("dist/index.html","utf8");const t=h.indexOf("class=\"ticker\""),s=h.indexOf("id=\"shipped-h\""),p=h.indexOf("id=\"projects-h\"");process.exit(t>=0&&t<s&&s<p?0:1)'`
+- [ ] Step 4: Commit `src/pages/index.astro` with message `move shipped section after the ticker`
