@@ -1695,7 +1695,7 @@ jobs:
 - [ ] Step 6: Run `gh repo view rizukirr/rizukirr-web --json visibility --jq .visibility`
 - [ ] Step 7: Run `curl -s -o /dev/null -w "%{http_code}" <production URL>`
 
-### Task 9: Release checks against the spec → verify: every item in the Step 5 checklist is marked pass
+### Task 9: Release checks against the spec → verify: Steps 2 to 5 each record a pass
 
 **Files:**
 - Modify: none
