@@ -5,10 +5,13 @@ import Ticker from "../components/Ticker.astro"
 import SeeAlso from "../components/SeeAlso.astro"
 import Picker from "../components/Picker.astro"
 import { getRepos } from "../lib/repos"
+import NoteRow from "../components/NoteRow.astro"
+import { getNotes } from "../lib/notes"
 
 const repos = await getRepos()
 const stars = repos.reduce((n, r) => n + r.stars, 0)
 const forks = repos.reduce((n, r) => n + r.forks, 0)
+const notes = (await getNotes()).slice(0, 3)
 ---
 <Terminal
   title="Rizki Rakasiwi, senior Android engineer"
@@ -20,5 +23,17 @@ const forks = repos.reduce((n, r) => n + r.forks, 0)
   <ManPage />
   <Ticker repos={repos} total={repos.length} stars={stars} forks={forks} />
   <Picker repos={repos} />
+  <section class="wrap writing" aria-labelledby="writing-h">
+    <div class="pane">
+      <h2 id="writing-h" class="pane-title">writing</h2>
+      {notes.length === 0 ? <p class="dim empty">No posts yet.</p> : <ul class="notes">{notes.map((note) => <NoteRow note={note} withSummary={false} />)}</ul>}
+    </div>
+    <style>
+      .writing { padding-top: 24px; padding-bottom: 56px; }
+      .writing .pane { padding: 24px 20px 18px; }
+      .writing ul { list-style: none; margin: 0; padding: 0; }
+      .writing .empty { padding: 8px 0; }
+    </style>
+  </section>
   <SeeAlso />
 </Terminal>

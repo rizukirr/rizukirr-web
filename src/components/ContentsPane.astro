@@ -1,0 +1,27 @@
+---
+import type { MarkdownHeading } from "astro"
+interface Props { headings: MarkdownHeading[]; totalLines: number }
+const { headings, totalLines } = Astro.props
+const h2 = headings.filter((h) => h.depth === 2)
+---
+<details class="pane contents" open>
+  <summary class="pane-title">contents</summary>
+  <ol>
+    {h2.map((h, i) => (<li><a href={`#${h.slug}`} data-toc={h.slug} aria-current={i === 0 ? "true" : undefined}>{h.text}</a></li>))}
+  </ol>
+  <p class="dim lines" data-toc-lines>{h2.length} sections, {totalLines} lines</p>
+</details>
+<style>
+  .contents { width: 300px; padding: 24px 18px 18px; align-self: flex-start; position: sticky; top: 56px; }
+  summary { list-style: none; cursor: default; }
+  summary::-webkit-details-marker { display: none; }
+  ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  a { display: block; padding: 5px 8px 5px 24px; color: var(--fg); text-decoration: none; font-size: 14px; position: relative; }
+  a[aria-current="true"] { background: var(--sel); color: var(--bright); font-weight: 700; }
+  a[aria-current="true"]::before { content: ">"; position: absolute; left: 8px; color: var(--magenta); }
+  .lines { font-size: var(--s-13); margin-top: 8px; }
+  @media (max-width: 1100px) {
+    .contents { width: auto; position: static; }
+    summary { cursor: pointer; }
+  }
+</style>

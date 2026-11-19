@@ -1,0 +1,60 @@
+---
+import Terminal from "../../layouts/Terminal.astro"
+import NoteRow from "../../components/NoteRow.astro"
+import { getNotes } from "../../lib/notes"
+const notes = await getNotes()
+const byYear = Map.groupBy(notes, (n) => n.data.date.getUTCFullYear())
+const tags = ["all", "mobile", "systems"] as const
+const tagColor = { all: "var(--fg)", mobile: "var(--green)", systems: "var(--magenta)" }
+const count = (t: string) => (t === "all" ? notes.length : notes.filter((n) => n.data.tag === t).length)
+---
+<Terminal title="Notes, Rizki Rakasiwi" description="Notes on Android internals and low-level code." active={2} pager="notes (END)" pagerRight="press / to search, q to go back">
+  <div class="wrap head">
+    <p class="dim">~/notes</p>
+    <h1>Notes on Android internals and low-level code</h1>
+    <p>{notes.length} posts, newest first. Also available as <a href="/rss.xml">RSS</a>.</p>
+  </div>
+  <div class="wrap search">
+    <div class="prompt">
+      <label for="notes-q" class="sr-only">Search posts</label>
+      <span class="gt" aria-hidden="true">&gt;</span>
+      <input id="notes-q" type="search" placeholder="search posts" autocomplete="off" />
+    </div>
+    <div class="right">
+      <div class="cats" role="group" aria-label="Tag">
+        {tags.map((t, i) => (<button type="button" class="chip" data-note-cat={t} aria-pressed={i === 0 ? "true" : "false"} style={`--c:${tagColor[t]}`}>{t} {count(t)}</button>))}
+      </div>
+      <span class="dim" aria-live="polite" data-note-count>{notes.length}/{notes.length}</span>
+    </div>
+  </div>
+  <div class="wrap list">
+    {notes.length === 0 && <p class="dim">No posts yet.</p>}
+    {[...byYear].map(([year, items]) => (
+      <section aria-label={String(year)}>
+        <h2 class="year">{year}</h2>
+        <ul>{items.map((note) => <NoteRow note={note} />)}</ul>
+      </section>
+    ))}
+  </div>
+</Terminal>
+<script>
+  import { initNotes } from "../../scripts/notes"
+  initNotes()
+</script>
+<style>
+  .head { padding-top: 48px; padding-bottom: 28px; display: flex; flex-direction: column; gap: 14px; }
+  .head h1 { font-size: 40px; letter-spacing: -0.02em; }
+  .search { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding-bottom: 24px; flex-wrap: wrap; }
+  .prompt { display: flex; align-items: center; gap: 10px; flex: 1; }
+  .gt { color: var(--magenta); font-weight: 700; font-size: 18px; }
+  input { flex: 1; background: transparent; border: 0; color: var(--bright); font: inherit; font-size: 16px; }
+  input::placeholder { color: var(--dim); }
+  .right { display: flex; align-items: center; gap: 24px; }
+  .cats { display: flex; gap: 8px; }
+  .chip { font: inherit; font-size: 14px; border: 0; padding: 5px 12px; background: #131828; color: var(--c); cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--c); color: var(--bg); font-weight: 700; }
+  .list { padding-bottom: 64px; }
+  .year { font-size: var(--s-15); margin: 0 0 8px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  @media (max-width: 760px) { .head h1 { font-size: 28px; } .search { flex-direction: column; align-items: flex-start; } }
+</style>

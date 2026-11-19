@@ -1,0 +1,29 @@
+---
+import type { Note } from "../lib/notes"
+import { isoDate } from "../lib/notes"
+import { readingMinutes } from "../lib/reading"
+interface Props { note: Note; withSummary?: boolean }
+const { note, withSummary = true } = Astro.props
+const tagColor = note.data.tag === "mobile" ? "var(--green)" : "var(--magenta)"
+---
+<li class="row" data-tag={note.data.tag} data-text={`${note.data.title} ${note.data.summary} ${note.data.tag}`.toLowerCase()}>
+  <a href={`/notes/${note.id}/`}>
+    <span class="meta"><span class="dim">{isoDate(note.data.date)}</span><span style={`color:${tagColor}`}>{note.data.tag}</span><span class="dim">{readingMinutes(note.body ?? "")} min</span></span>
+    <span class="title">{note.data.title}</span>
+    {withSummary && <span class="summary">{note.data.summary}</span>}
+  </a>
+</li>
+<style>
+  .row { border-top: 1px solid var(--sel); }
+  a { display: grid; grid-template-columns: 350px minmax(0, 1fr); gap: 8px 0; padding: 16px; text-decoration: none; color: var(--fg); }
+  a:hover, a:focus-visible { background: var(--sel); }
+  .meta { display: grid; grid-template-columns: 150px 110px 90px; }
+  .title { color: var(--bright); font-weight: 700; font-size: 18px; }
+  .summary { grid-column: 2; color: var(--fg-muted); }
+  @media (max-width: 760px) {
+    a { grid-template-columns: minmax(0, 1fr); padding: 14px 12px; }
+    .meta { grid-template-columns: 110px 80px 70px; font-size: var(--s-13); }
+    .title { font-size: var(--s-16); }
+    .summary { grid-column: 1; font-size: 14px; }
+  }
+</style>

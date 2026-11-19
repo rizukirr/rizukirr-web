@@ -1,0 +1,59 @@
+---
+import Terminal from "../../layouts/Terminal.astro"
+import ContentsPane from "../../components/ContentsPane.astro"
+import { getNotes, isoDate, type Note } from "../../lib/notes"
+import { readingMinutes } from "../../lib/reading"
+import { render } from "astro:content"
+
+export async function getStaticPaths() {
+  const notes = await getNotes()
+  return notes.map((note, i) => ({ params: { slug: note.id }, props: { note, previous: notes[i + 1] } }))
+}
+interface Props { note: Note; previous?: Note }
+const { note, previous } = Astro.props
+const { Content, headings } = await render(note)
+const body = note.body ?? ""
+const totalLines = body.split("\n").length
+const file = `${note.id}.md`
+const tagColor = note.data.tag === "mobile" ? "var(--green)" : "var(--magenta)"
+---
+<Terminal title={`${note.data.title}, Rizki Rakasiwi`} description={note.data.summary} active={2} pager={`${file} lines 1-${totalLines}/${totalLines}`} pagerRight="q back to notes" pagerId="pager-progress">
+  <div class="body">
+    <article>
+      <p class="dim path">~/notes/{file}</p>
+      <h1>{note.data.title}</h1>
+      <p class="meta"><span class="dim">{isoDate(note.data.date)}</span><span style={`color:${tagColor}`}>{note.data.tag}</span><span class="dim">{readingMinutes(body)} min read</span></p>
+      <hr />
+      <div class="prose"><Content /></div>
+      <footer class="post-foot">
+        {previous && <p><span class="dim">previous</span>  <a href={`/notes/${previous.id}/`}>{previous.data.title}</a></p>}
+      </footer>
+    </article>
+    <ContentsPane headings={headings} totalLines={totalLines} />
+  </div>
+</Terminal>
+<script define:vars={{ totalLines, file }}>
+  document.getElementById("pager-progress")?.setAttribute("data-file", file)
+  window.__totalLines = totalLines
+</script>
+<script>
+  import { initPost } from "../../scripts/post"
+  initPost((window as unknown as { __totalLines: number }).__totalLines)
+</script>
+<style>
+  .body { display: flex; gap: 72px; max-width: var(--max); margin: 0 auto; padding: 48px var(--gutter) 72px 200px; }
+  article { width: 760px; max-width: 100%; display: flex; flex-direction: column; gap: 22px; }
+  .path { font-size: 14px; }
+  h1 { font-size: var(--s-38); line-height: 1.18; letter-spacing: -0.02em; }
+  .meta { display: flex; gap: 28px; }
+  hr { border: 0; border-top: 1px solid var(--sel); margin: 0; width: 100%; }
+  .prose { font-size: var(--s-16); line-height: 1.75; max-width: 72ch; display: flex; flex-direction: column; gap: 22px; }
+  .prose :global(h2) { font-size: var(--s-22); scroll-margin-top: 56px; }
+  .prose :global(h2)::before { content: "## "; color: var(--blue); }
+  .prose :global(p code) { color: var(--cyan); }
+  .prose :global(pre) { border: 1px solid var(--line); padding: 16px; font-size: 14px; line-height: 1.65; overflow-x: auto; margin: 0; }
+  .prose :global(blockquote) { margin: 0; padding-left: 18px; border-left: 2px solid var(--dim); color: var(--fg-soft); }
+  .post-foot { border-top: 1px solid var(--sel); padding-top: 24px; }
+  @media (max-width: 1100px) { .body { flex-direction: column-reverse; padding-left: var(--gutter); gap: 28px; } }
+  @media (max-width: 760px) { .prose { font-size: var(--s-15); } .prose :global(h2) { font-size: 19px; } .meta { gap: 18px; font-size: var(--s-13); } }
+</style>
