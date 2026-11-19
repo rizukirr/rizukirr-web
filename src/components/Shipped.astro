@@ -1,68 +1,73 @@
 ---
-import type { ShippedView } from "../data/types"
-interface Props { items: ShippedView[] }
-const { items } = Astro.props
+import type { Releases } from "../data/types"
+interface Props { data: Releases }
+const { data } = Astro.props
 const sideColor = { android: "var(--green)", systems: "var(--magenta)", ai: "var(--red)", linux: "var(--yellow)" } as const
+const pct = (f: number) => `${(f * 100).toFixed(2)}%`
+const plural = (n: number) => `${n} ${n === 1 ? "release" : "releases"}`
 ---
-<section class="wrap shipped" aria-labelledby="shipped-h" data-strip>
+<section class="wrap shipped" aria-labelledby="shipped-h">
   <div class="pane">
     <h2 id="shipped-h" class="pane-title">shipped</h2>
-    <div class="intro">
-      <p>Shipped to real users. Work apps are live on Google Play, and GitHub numbers update weekly.</p>
-      <div class="controls" hidden data-controls>
-        <button type="button" aria-label="Previous project" data-prev>‹</button>
-        <span aria-live="polite" data-count>1/{items.length}</span>
-        <button type="button" aria-label="Next project" data-next>›</button>
-      </div>
+    <div class="head">
+      <p class="big"><b>{data.total}</b> releases in the last 12 months</p>
+      <p class="sub">across {data.lanes.length} open source projects, plus {data.work.length} Android apps live on Google Play</p>
     </div>
-    <ul class="strip" tabindex="0" aria-label="Shipped projects, scroll sideways" data-track>
-      {items.map((it) => (
-        <li class="panel">
-          <h3><span class="name">{it.name}</span><span class="side" style={`color:${sideColor[it.side]}`}>{it.side}</span>{it.note && <span class="dim">{it.note}</span>}</h3>
-          <p class="text">{it.text}</p>
-          {it.facts.length > 0 && (
-            <p class="facts">{it.facts.map((f) => (<span class:list={["fact", f.tone]}>{f.num && <b>{f.num}</b>}{f.num ? ` ${f.text}` : f.text}</span>))}</p>
-          )}
-          {it.site && <p class="site"><span class="dim">site</span> <a href={it.site.href}>{it.site.text}</a></p>}
-          {it.get.href
-            ? <p class="get"><a href={it.get.href}>{it.get.text}</a></p>
-            : <p class="get"><span class="dim">{it.get.label}</span> <code>{it.get.text}</code></p>}
+    <p class="work">
+      <span class="dim">on Google Play</span>
+      {data.work.map((w) => (<span class="app"><a href={w.store}>{w.name}</a><b>{w.proof}</b></span>))}
+    </p>
+    <ul class="lanes">
+      {data.lanes.map((l) => (
+        <li class="lane">
+          <p class="who"><a class="name" href={l.url}>{l.name}</a><span style={`color:${sideColor[l.side]}`}>{l.side}</span></p>
+          <div class="track" aria-hidden="true">
+            {l.ticks.map((f) => (<span class="tick" style={`left:${pct(f)};background:${sideColor[l.side]}`} />))}
+          </div>
+          <p class="count">{l.ticks.length > 0 ? plural(l.ticks.length) : "none this year"}</p>
+          <p class="meta">
+            {l.ci === "success" && <span class="ok">tests passing</span>}
+            {l.ci === "failure" && <span class="bad">tests failing</span>}
+            {l.site && <a href={l.site.href}>{l.site.text}</a>}
+          </p>
         </li>
       ))}
+      <li class="lane axis-row" aria-hidden="true">
+        <span></span>
+        <p class="axis">{data.axis.map((a) => <span>{a}</span>)}</p>
+      </li>
     </ul>
   </div>
 </section>
-<script>
-  import { initStrip } from "../scripts/strip"
-  initStrip()
-</script>
 <style>
   .shipped { padding-top: 8px; padding-bottom: 56px; }
-  .intro { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 24px 18px; border-bottom: 1px solid var(--line); }
-  .controls { display: flex; align-items: center; gap: 14px; font-size: 14px; flex-shrink: 0; }
-  .controls[hidden] { display: none; }
-  .controls button { font: inherit; font-size: 16px; line-height: 1; background: transparent; color: var(--bright); border: 1px solid var(--fg); padding: 4px 10px; cursor: pointer; }
-  .controls button:disabled { color: var(--dim); border-color: var(--line); cursor: default; }
-  .strip { display: flex; list-style: none; margin: 0; padding: 0; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; scrollbar-color: var(--line) transparent; }
-  .strip:focus-visible { box-shadow: inset 0 -2px 0 var(--bright); text-decoration: none; }
-  .panel { flex: 0 0 380px; scroll-snap-align: start; padding: 24px; display: flex; flex-direction: column; gap: 12px; border-right: 1px solid var(--line); }
-  h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; font-size: 20px; }
-  .name { color: var(--blue); }
-  .side, h3 .dim { font-size: 14px; font-weight: 400; }
-  .text { line-height: 1.6; }
-  .facts { display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 14px; }
-  .fact.plain { color: var(--fg-muted); }
-  .fact b { color: var(--yellow); }
-  .fact.key { color: var(--yellow); font-weight: 700; }
-  .fact.ok { color: var(--green); }
-  .fact.bad { color: var(--red); }
-  .site { font-size: 14px; display: flex; gap: 12px; min-width: 0; }
-  .site a { overflow-wrap: anywhere; }
-  .get { margin-top: auto; background: var(--bg-raised); padding: 8px 12px; font-size: 13px; overflow-x: auto; white-space: nowrap; }
-  .get code { font-family: inherit; color: var(--fg); white-space: pre; }
+  .head { padding: 28px 24px 18px; display: flex; flex-direction: column; gap: 6px; }
+  .big { font-size: var(--s-38); font-weight: 700; color: var(--bright); letter-spacing: -0.02em; line-height: 1.15; }
+  .big b { color: var(--yellow); }
+  .sub { color: var(--fg-muted); }
+  .work { display: flex; flex-wrap: wrap; gap: 8px 40px; margin: 0 24px; padding: 14px 20px; background: var(--bg-raised); font-size: 14px; }
+  .work b { color: var(--yellow); margin-left: 10px; }
+  .lanes { list-style: none; margin: 16px 24px 0; padding: 0; }
+  .lane { display: grid; grid-template-columns: 220px minmax(0, 1fr) 110px 240px; column-gap: 24px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--sel); }
+  .who { white-space: nowrap; display: flex; gap: 10px; align-items: baseline; }
+  .name { color: var(--blue); font-weight: 700; text-decoration: none; }
+  .name:hover { text-decoration: underline; }
+  .who span { font-size: var(--s-13); }
+  .track { position: relative; height: 18px; background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat; }
+  .tick { position: absolute; top: 0; width: 2px; height: 18px; transform: translateX(-1px); }
+  .count { font-size: 14px; }
+  .meta { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 4px 16px; font-size: var(--s-13); }
+  .ok { color: var(--green); }
+  .bad { color: var(--red); }
+  .axis-row { border-bottom: 0; padding-bottom: 20px; }
+  .axis { grid-column: 2; display: flex; justify-content: space-between; font-size: 12px; color: var(--dim); }
   @media (max-width: 760px) {
-    .intro { padding: 18px 14px; }
-    .panel { flex-basis: calc(100% - 32px); padding: 18px 14px; }
+    .head { padding: 18px 14px 14px; }
+    .big { font-size: 26px; }
+    .work, .lanes { margin-inline: 14px; }
+    .lane { grid-template-columns: minmax(0, 1fr) auto; row-gap: 8px; }
+    .track, .meta, .axis { grid-column: 1 / -1; }
+    .meta { justify-content: flex-start; }
+    .axis-row > span { display: none; }
   }
-  @media (prefers-reduced-motion: reduce) { .strip { scroll-behavior: auto; } }
 </style>

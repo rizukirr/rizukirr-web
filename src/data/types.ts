@@ -39,21 +39,22 @@ export interface GhRuns { total_count: number; workflow_runs: { conclusion: stri
 export type ProofSnapshot = Record<string, { releases: GhRelease[]; runs: GhRuns }>
 
 export interface ProofRaw {
-  releases: number
-  latestTag: string | null
-  latestDate: string | null
-  downloads: number
+  dates: string[]
   ci: "success" | "failure" | "none"
 }
 
-export interface Fact { num?: string; text: string; tone: "plain" | "key" | "ok" | "bad" }
-
-export interface ShippedView {
+export interface Lane {
   name: string
   side: Side
-  note?: string
-  text: string
-  facts: Fact[]
-  get: { href?: string; label?: string; text: string }
+  url: string
+  ticks: number[]
+  ci: ProofRaw["ci"]
   site?: { href: string; text: string }
+}
+
+export interface Releases {
+  total: number
+  axis: string[]
+  lanes: Lane[]
+  work: { name: string; proof: string; store: string }[]
 }

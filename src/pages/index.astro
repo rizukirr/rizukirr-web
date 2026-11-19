@@ -8,12 +8,12 @@ import { getRepos } from "../lib/repos"
 import NoteRow from "../components/NoteRow.astro"
 import { getNotes } from "../lib/notes"
 import Shipped from "../components/Shipped.astro"
-import { getShipped } from "../lib/shipped"
+import { getReleases } from "../lib/shipped"
 
 const repos = await getRepos()
 const stars = repos.reduce((n, r) => n + r.stars, 0)
 const forks = repos.reduce((n, r) => n + r.forks, 0)
-const shippedItems = await getShipped(repos)
+const releases = await getReleases(repos)
 const notes = (await getNotes()).slice(0, 3)
 ---
 <Terminal
@@ -25,7 +25,7 @@ const notes = (await getNotes()).slice(0, 3)
 >
   <ManPage />
   <Ticker repos={repos} total={repos.length} stars={stars} forks={forks} />
-  <Shipped items={shippedItems} />
+  <Shipped data={releases} />
   <Picker repos={repos} />
   <section class="wrap writing" aria-labelledby="writing-h">
     <div class="pane">
