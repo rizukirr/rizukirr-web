@@ -573,7 +573,7 @@ export const profile = {
 - Create: `src/lib/repos.ts`, `src/components/ManPage.astro`, `src/components/Ticker.astro`, `src/components/SeeAlso.astro`
 - Modify: `src/pages/index.astro` (full replacement of the Task 1 placeholder)
 
-- [ ] Step 1: Write `src/lib/repos.ts` (single build-time entry point used by pages):
+- [x] Step 1: Write `src/lib/repos.ts` (single build-time entry point used by pages):
 
 ```ts
 import fallback from "../data/repos.json"
@@ -593,7 +593,7 @@ export function getRepos(): Promise<Repo[]> {
 }
 ```
 
-- [ ] Step 2: Write `src/components/ManPage.astro`:
+- [x] Step 2: Write `src/components/ManPage.astro`:
 
 ```astro
 ---
@@ -676,7 +676,7 @@ import { profile } from "../data/profile"
 </style>
 ```
 
-- [ ] Step 3: Write `src/components/Ticker.astro`:
+- [x] Step 3: Write `src/components/Ticker.astro`:
 
 ```astro
 ---
@@ -722,7 +722,7 @@ const rows = [top.slice(0, 7), top.slice(7, 14)]
 </style>
 ```
 
-- [ ] Step 4: Write `src/components/SeeAlso.astro`:
+- [x] Step 4: Write `src/components/SeeAlso.astro`:
 
 ```astro
 ---
@@ -749,7 +749,7 @@ import { profile } from "../data/profile"
 </style>
 ```
 
-- [ ] Step 5: Replace `src/pages/index.astro`:
+- [x] Step 5: Replace `src/pages/index.astro`:
 
 ```astro
 ---
@@ -776,9 +776,9 @@ const forks = repos.reduce((n, r) => n + r.forks, 0)
 </Terminal>
 ```
 
-- [ ] Step 6: Run `npm run build`
-- [ ] Step 7: Run `grep -c 'class="card"' dist/index.html`
-- [ ] Step 8: Commit `src` with message `add home page: man page, ticker, see also`
+- [x] Step 6: Run `npm run build`
+- [x] Step 7: Run `grep -c 'class="card"' dist/index.html`
+- [x] Step 8: Commit `src` with message `add home page: man page, ticker, see also`
 
 ### Task 4: Project picker → verify: `npm test` exits 0 and `npm run build` exits 0
 
