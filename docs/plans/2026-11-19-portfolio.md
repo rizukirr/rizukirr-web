@@ -2986,3 +2986,59 @@ const n = data.tabs.length
 - [x] Step 13: Run `npm run build`
 - [x] Step 14: Run `grep -q "projects shipped to real users" dist/index.html`, `grep -q 'role="tablist"' dist/index.html` and `grep -o 'role="tabpanel"' dist/index.html | wc -l`
 - [x] Step 15: Commit `src` with message `shipped section as tmux windows with numbers`
+
+### Task 17: Three more shipped tabs and more top spacing → verify: `npm test` exits 0, `npm run build` exits 0, `grep -o 'role="tabpanel"' dist/index.html | wc -l` prints a number at least 11, `grep -q "1 to 9" dist/index.html` exits 0, and `grep -rqE "padding-top: ?56px" dist/_astro` exits 0
+
+Added 2026-11-20 at the user's request: more space between the shipped section and the ticker above it, and droid-nvim, ccompose and vibekit added to the shipped tabs. Spec Goal 10 was updated to match. Install lines were read from each project's README. None of the three has a GitHub homepage, so they show a repo link only. Run before Task 9.
+
+**Files:**
+- Modify: `src/data/profile.ts:49-67`, `src/components/Shipped.astro:53`, `src/components/Shipped.astro:63`, `src/components/HelpDialog.astro:13`, `scripts/snapshot-repos.mjs:21`
+- Regenerate: `src/data/proof.json`, `src/data/repos.json` (by `npm run snapshot`)
+
+- [ ] Step 1: In `src/data/profile.ts`, replace lines 49 to 67 (from `  { kind: "oss", tab: "audx",` through the closing `]` at the end of the file) with:
+
+```ts
+  { kind: "oss", tab: "audx", name: "audx-android", repo: "rizukirr/audx-android", side: "android",
+    text: "An Android library that removes background noise from voice in real time, for calls and voice recording.",
+    getLabel: "gradle", get: 'implementation("com.github.rizukirr.audx-android:audx:{tag}")' },
+  { kind: "oss", tab: "droid", name: "droid-nvim", repo: "rizukirr/droid-nvim", side: "android",
+    text: "Build, run and debug Android apps from Neovim, without leaving the editor.",
+    getLabel: "lazy.nvim", get: '{ "rizukirr/droid-nvim" }' },
+  { kind: "oss", tab: "muslimtify", name: "muslimtify", repo: "muslimtify-org/muslimtify", side: "systems",
+    text: "A prayer-time notifier for Windows and Linux, with its own website and installers.",
+    getLabel: "$", get: "winget install muslimtify    yay -S muslimtify" },
+  { kind: "oss", tab: "apic", name: "apic", repo: "rizukirr/apic", side: "systems",
+    text: "A tool for designing and reviewing API contracts inside a Git repo, as a command line tool and a desktop app.",
+    getLabel: "$", get: "brew install rizukirr/tap/apic    winget install rizukirr.apic" },
+  { kind: "oss", tab: "ccompose", name: "ccompose", repo: "rizukirr/ccompose", side: "systems",
+    text: "A Jetpack Compose-like UI library in C, built on Clay with a raylib renderer.",
+    getLabel: "cmake", get: "cmake -S . -B build && cmake --build build" },
+  { kind: "oss", tab: "libterm", name: "libterm", repo: "rizukirr/libterm", side: "systems",
+    text: "A cross-platform terminal UI library in C, compatible with termbox2, with native Windows support.",
+    getLabel: "cmake", get: "find_package(Libterm)" },
+  { kind: "oss", tab: "no-vibe", name: "no-vibe", repo: "rizukirr/no-vibe", side: "ai",
+    text: "A plugin that turns an AI coding assistant into a tutor that teaches you instead of writing the code.",
+    getLabel: "claude code", get: "/plugin install no-vibe@no-vibe" },
+  { kind: "oss", tab: "vibekit", name: "vibekit", repo: "rizukirr/vibekit", side: "ai",
+    text: "An evidence-based coding pipeline for AI agents: an approved design, an approved plan, then code and a verdict backed by real output.",
+    getLabel: "claude code", get: "/plugin install vibekit@vibekit-marketplace" },
+  { kind: "oss", tab: "hyprsimple", name: "hyprsimple", repo: "rizukirr/hyprsimple", side: "linux",
+    text: "A minimal Arch Linux and Hyprland desktop setup, installed with one script.",
+    getLabel: "$", get: "git clone https://github.com/rizukirr/hyprsimple && cd hyprsimple && ./install.sh" },
+]
+```
+
+- [ ] Step 2: In `src/components/Shipped.astro`, replace line 53 `      <span class="dim hint">arrows or 1-{n} to switch</span>` with `      <span class="dim hint">arrows or 1-{Math.min(n, 9)} to switch</span>`.
+- [ ] Step 3: In `src/components/Shipped.astro`, replace line 63 `  .shipped { padding-top: 8px; padding-bottom: 56px; }` with `  .shipped { padding-top: 56px; padding-bottom: 56px; }`.
+- [ ] Step 4: In `src/components/HelpDialog.astro`, replace line 13 `    <dt>1 to 8</dt><dd>switch the shipped project</dd>` with `    <dt>1 to 9</dt><dd>switch the shipped project</dd>`.
+- [ ] Step 5: In `scripts/snapshot-repos.mjs`, replace line 21 with:
+
+```js
+const SHIPPED = ["rizukirr/audx-android", "rizukirr/droid-nvim", "muslimtify-org/muslimtify", "rizukirr/apic", "rizukirr/ccompose", "rizukirr/libterm", "rizukirr/no-vibe", "rizukirr/vibekit", "rizukirr/hyprsimple"]
+```
+
+- [ ] Step 6: Run `npm run snapshot`
+- [ ] Step 7: Run `npm test`
+- [ ] Step 8: Run `npm run build`
+- [ ] Step 9: Run `grep -o 'role="tabpanel"' dist/index.html | wc -l`, `grep -q "1 to 9" dist/index.html` and `grep -rqE "padding-top: ?56px" dist/_astro`
+- [ ] Step 10: Commit `src scripts/snapshot-repos.mjs` with message `shipped: add droid-nvim, ccompose and vibekit, more top spacing`
