@@ -2492,7 +2492,7 @@ Added 2026-11-20: the user approved the Figcraft page "shipped A (tmux, numbers)
 - Replace whole file: `src/lib/proof.ts`, `src/lib/proof.test.ts`, `src/lib/shipped.ts`, `src/components/Shipped.astro`
 - Create: `src/lib/tabs.ts`, `src/lib/tabs.test.ts`, `src/scripts/tabs.ts`
 
-- [ ] Step 1: In `src/data/types.ts`, replace everything from line 33 (`export type ShippedItem =`) to the end of the file with:
+- [x] Step 1: In `src/data/types.ts`, replace everything from line 33 (`export type ShippedItem =`) to the end of the file with:
 
 ```ts
 export type ShippedItem =
@@ -2533,7 +2533,7 @@ export interface Shipped {
 }
 ```
 
-- [ ] Step 2: In `src/data/profile.ts`, replace everything from line 38 (`export const shipped: ShippedItem[] = [`) to the end of the file with:
+- [x] Step 2: In `src/data/profile.ts`, replace everything from line 38 (`export const shipped: ShippedItem[] = [`) to the end of the file with:
 
 ```ts
 export const shipped: ShippedItem[] = [
@@ -2568,7 +2568,7 @@ export const shipped: ShippedItem[] = [
 ]
 ```
 
-- [ ] Step 3: Replace `src/lib/proof.ts` with:
+- [x] Step 3: Replace `src/lib/proof.ts` with:
 
 ```ts
 import type { GhRelease, GhRuns, ProofRaw, ProofSnapshot, Repo, Shipped, ShippedItem, Stat, Tab } from "../data/types"
@@ -2670,7 +2670,7 @@ export function buildShipped(items: ShippedItem[], proofs: Record<string, ProofR
 }
 ```
 
-- [ ] Step 4: Replace `src/lib/proof.test.ts` with:
+- [x] Step 4: Replace `src/lib/proof.test.ts` with:
 
 ```ts
 import { describe, expect, test } from "vitest"
@@ -2755,7 +2755,7 @@ describe("buildShipped", () => {
 })
 ```
 
-- [ ] Step 5: Replace `src/lib/shipped.ts` with:
+- [x] Step 5: Replace `src/lib/shipped.ts` with:
 
 ```ts
 import fallback from "../data/proof.json"
@@ -2776,7 +2776,7 @@ export function getShipped(repos: Repo[]): Promise<Shipped> {
 }
 ```
 
-- [ ] Step 6: Write `src/lib/tabs.ts`:
+- [x] Step 6: Write `src/lib/tabs.ts`:
 
 ```ts
 export function nextIndex(key: string, current: number, count: number): number | null {
@@ -2794,7 +2794,7 @@ export function digitIndex(key: string, count: number): number | null {
 }
 ```
 
-- [ ] Step 7: Write `src/lib/tabs.test.ts`:
+- [x] Step 7: Write `src/lib/tabs.test.ts`:
 
 ```ts
 import { expect, test } from "vitest"
@@ -2818,7 +2818,7 @@ test("digit keys pick a tab by its number", () => {
 })
 ```
 
-- [ ] Step 8: Write `src/scripts/tabs.ts`:
+- [x] Step 8: Write `src/scripts/tabs.ts`:
 
 ```ts
 import { isTyping } from "../lib/keys"
@@ -2862,7 +2862,7 @@ export function initTabs(): void {
 }
 ```
 
-- [ ] Step 9: Replace `src/components/Shipped.astro` with:
+- [x] Step 9: Replace `src/components/Shipped.astro` with:
 
 ```astro
 ---
@@ -2975,14 +2975,14 @@ const n = data.tabs.length
 </style>
 ```
 
-- [ ] Step 10: In `src/pages/index.astro`, replace line 11 `import { getReleases } from "../lib/shipped"` with `import { getShipped } from "../lib/shipped"`, line 16 `const releases = await getReleases(repos)` with `const shipped = await getShipped(repos)`, and line 28 `  <Shipped data={releases} />` with `  <Shipped data={shipped} />`.
-- [ ] Step 11: In `src/components/HelpDialog.astro`, insert this line after line 12 (`    <dt>enter</dt><dd>open the selected project</dd>`):
+- [x] Step 10: In `src/pages/index.astro`, replace line 11 `import { getReleases } from "../lib/shipped"` with `import { getShipped } from "../lib/shipped"`, line 16 `const releases = await getReleases(repos)` with `const shipped = await getShipped(repos)`, and line 28 `  <Shipped data={releases} />` with `  <Shipped data={shipped} />`.
+- [x] Step 11: In `src/components/HelpDialog.astro`, insert this line after line 12 (`    <dt>enter</dt><dd>open the selected project</dd>`):
 
 ```astro
     <dt>1 to 8</dt><dd>switch the shipped project</dd>
 ```
 
-- [ ] Step 12: Run `npm test`
-- [ ] Step 13: Run `npm run build`
-- [ ] Step 14: Run `grep -q "projects shipped to real users" dist/index.html`, `grep -q 'role="tablist"' dist/index.html` and `grep -o 'role="tabpanel"' dist/index.html | wc -l`
-- [ ] Step 15: Commit `src` with message `shipped section as tmux windows with numbers`
+- [x] Step 12: Run `npm test`
+- [x] Step 13: Run `npm run build`
+- [x] Step 14: Run `grep -q "projects shipped to real users" dist/index.html`, `grep -q 'role="tablist"' dist/index.html` and `grep -o 'role="tabpanel"' dist/index.html | wc -l`
+- [x] Step 15: Commit `src` with message `shipped section as tmux windows with numbers`
