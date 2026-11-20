@@ -2482,3 +2482,507 @@ const plural = (n: number) => `${n} ${n === 1 ? "release" : "releases"}`
 - [x] Step 9: Run `npm run build`
 - [x] Step 10: Run `grep -q "releases in the last 12 months" dist/index.html`, `grep -o 'class="tick"' dist/index.html | wc -l` and `grep -c "data-strip" dist/index.html`
 - [x] Step 11: Commit `src` with message `shipped section as release swimlanes`
+
+### Task 16: Shipped section as tmux windows with numbers → verify: `npm test` exits 0, `npm run build` exits 0, `grep -q "projects shipped to real users" dist/index.html` exits 0, `grep -q 'role="tablist"' dist/index.html` exits 0, and `grep -o 'role="tabpanel"' dist/index.html | wc -l` prints a number at least 8
+
+Added 2026-11-20: the user approved the Figcraft page "shipped A (tmux, numbers)" and spec Goal 10 was rewritten to match. This replaces the release swimlanes. Run before Task 9.
+
+**Files:**
+- Modify: `src/data/types.ts:33-60` (from `export type ShippedItem =` to the end of the file), `src/data/profile.ts:38-63` (from `export const shipped: ShippedItem[] = [` to the end of the file), `src/pages/index.astro:11`, `src/pages/index.astro:16`, `src/pages/index.astro:28`, `src/components/HelpDialog.astro:12` (insert after it)
+- Replace whole file: `src/lib/proof.ts`, `src/lib/proof.test.ts`, `src/lib/shipped.ts`, `src/components/Shipped.astro`
+- Create: `src/lib/tabs.ts`, `src/lib/tabs.test.ts`, `src/scripts/tabs.ts`
+
+- [ ] Step 1: In `src/data/types.ts`, replace everything from line 33 (`export type ShippedItem =`) to the end of the file with:
+
+```ts
+export type ShippedItem =
+  | { kind: "work"; tab: string; name: string; side: Side; note: string; text: string; headline: { value: string; label: string }; details: [string, string][]; store: string }
+  | { kind: "oss"; tab: string; name: string; repo: string; side: Side; text: string; getLabel: string; get: string }
+
+export interface GhRelease { tag_name: string; published_at: string | null; draft: boolean; assets: { download_count: number }[] }
+export interface GhRuns { total_count: number; workflow_runs: { conclusion: string | null }[] }
+export type ProofSnapshot = Record<string, { releases: GhRelease[]; runs: GhRuns }>
+
+export interface ProofRaw {
+  dates: string[]
+  downloads: number
+  latestTag: string | null
+  ci: "success" | "failure" | "none"
+}
+
+export interface Stat { label: string; value: string; tone?: "ok" | "bad" }
+
+export interface Tab {
+  key: string
+  name: string
+  side: Side
+  note?: string
+  text: string
+  headline: { value: string; label: string }
+  stats: Stat[]
+  ticks?: number[]
+  links: { label: string; href: string; text: string }[]
+  get?: { label: string; text: string }
+  store?: string
+}
+
+export interface Shipped {
+  tabs: Tab[]
+  totals: { downloads: number; stars: number; forks: number; releases: number }
+  axis: string[]
+}
+```
+
+- [ ] Step 2: In `src/data/profile.ts`, replace everything from line 38 (`export const shipped: ShippedItem[] = [`) to the end of the file with:
+
+```ts
+export const shipped: ShippedItem[] = [
+  { kind: "work", tab: "now", name: "NOW by BCA Life", side: "android", note: "work at SALT",
+    text: "The BCA Life insurance app for customers. I built it from scratch, from the first commit to its release on Google Play.",
+    headline: { value: "from scratch", label: "built" },
+    details: [["built at", "SALT"], ["scope", "first commit to release"], ["status", "live on Google Play"]],
+    store: "https://play.google.com/store/apps/details?id=com.bcalife.now" },
+  { kind: "work", tab: "dunia", name: "Dunia Games", side: "android", note: "work at SALT",
+    text: "Telkom's gaming app. I worked on its UI revamp and migrated legacy XML screens to Jetpack Compose.",
+    headline: { value: "XML to Compose", label: "migrated" },
+    details: [["worked at", "SALT"], ["scope", "UI revamp, Compose migration"], ["status", "live on Google Play"]],
+    store: "https://play.google.com/store/apps/details?id=id.co.duniagames" },
+  { kind: "oss", tab: "audx", name: "audx-android", repo: "rizukirr/audx-android", side: "android",
+    text: "An Android library that removes background noise from voice in real time, for calls and voice recording.",
+    getLabel: "gradle", get: 'implementation("com.github.rizukirr.audx-android:audx:{tag}")' },
+  { kind: "oss", tab: "muslimtify", name: "muslimtify", repo: "muslimtify-org/muslimtify", side: "systems",
+    text: "A prayer-time notifier for Windows and Linux, with its own website and installers.",
+    getLabel: "$", get: "winget install muslimtify    yay -S muslimtify" },
+  { kind: "oss", tab: "apic", name: "apic", repo: "rizukirr/apic", side: "systems",
+    text: "A tool for designing and reviewing API contracts inside a Git repo, as a command line tool and a desktop app.",
+    getLabel: "$", get: "brew install rizukirr/tap/apic    winget install rizukirr.apic" },
+  { kind: "oss", tab: "no-vibe", name: "no-vibe", repo: "rizukirr/no-vibe", side: "ai",
+    text: "A plugin that turns an AI coding assistant into a tutor that teaches you instead of writing the code.",
+    getLabel: "claude code", get: "/plugin install no-vibe@no-vibe" },
+  { kind: "oss", tab: "libterm", name: "libterm", repo: "rizukirr/libterm", side: "systems",
+    text: "A cross-platform terminal UI library in C, compatible with termbox2, with native Windows support.",
+    getLabel: "cmake", get: "find_package(Libterm)" },
+  { kind: "oss", tab: "hyprsimple", name: "hyprsimple", repo: "rizukirr/hyprsimple", side: "linux",
+    text: "A minimal Arch Linux and Hyprland desktop setup, installed with one script.",
+    getLabel: "$", get: "git clone https://github.com/rizukirr/hyprsimple && cd hyprsimple && ./install.sh" },
+]
+```
+
+- [ ] Step 3: Replace `src/lib/proof.ts` with:
+
+```ts
+import type { GhRelease, GhRuns, ProofRaw, ProofSnapshot, Repo, Shipped, ShippedItem, Stat, Tab } from "../data/types"
+
+const YEAR = 365 * 24 * 60 * 60 * 1000
+const fmt = new Intl.NumberFormat("en-US")
+
+export function summarize(releases: GhRelease[], runs: GhRuns): ProofRaw {
+  const published = releases.filter((r) => !r.draft)
+  const conclusion = runs.workflow_runs[0]?.conclusion
+  return {
+    dates: published.flatMap((r) => (r.published_at ? [r.published_at.slice(0, 10)] : [])),
+    downloads: published.reduce((n, r) => n + r.assets.reduce((m, a) => m + a.download_count, 0), 0),
+    latestTag: published[0]?.tag_name ?? null,
+    ci: runs.total_count === 0 || conclusion == null ? "none" : conclusion === "success" ? "success" : "failure",
+  }
+}
+
+export function laneTicks(dates: string[], now: Date): number[] {
+  const start = now.getTime() - YEAR
+  return dates.map((d) => (Date.parse(d) - start) / YEAR).filter((f) => f >= 0 && f <= 1).sort((a, b) => a - b)
+}
+
+export function axisLabels(now: Date): string[] {
+  const label = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" })
+  return [12, 6, 0].map((m) => label.format(new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - m, 1))))
+}
+
+export function stripScheme(href: string): string {
+  return href.replace(/^https?:\/\//, "").replace(/\/$/, "")
+}
+
+async function fetchSnapshot(repo: string, fetchImpl: typeof fetch, token?: string): Promise<{ releases: GhRelease[]; runs: GhRuns }> {
+  const headers: Record<string, string> = { Accept: "application/vnd.github+json" }
+  if (token) headers.Authorization = `Bearer ${token}`
+  const get = async (path: string) => {
+    const res = await fetchImpl(`https://api.github.com/repos/${repo}/${path}`, { headers })
+    if (!res.ok) throw new Error(`GitHub ${res.status} for ${repo}/${path}`)
+    return res.json()
+  }
+  const [releases, runs] = await Promise.all([get("releases?per_page=100"), get("actions/runs?branch=main&status=completed&per_page=1")])
+  return { releases: releases as GhRelease[], runs: runs as GhRuns }
+}
+
+export async function loadProof(repos: string[], fallback: ProofSnapshot, fetchImpl: typeof fetch = fetch, token?: string): Promise<Record<string, ProofRaw>> {
+  let snap: ProofSnapshot
+  try {
+    const entries = await Promise.all(repos.map(async (r) => [r, await fetchSnapshot(r, fetchImpl, token)] as const))
+    snap = Object.fromEntries(entries)
+  } catch (err) {
+    console.warn(`[github] using proof.json fallback: ${(err as Error).message}`)
+    snap = fallback
+  }
+  return Object.fromEntries(Object.entries(snap).map(([r, s]) => [r, summarize(s.releases, s.runs)]))
+}
+
+export function assertShippedKnown(repoPaths: string[], listedNames: string[]): void {
+  const names = new Set(listedNames)
+  const unknown = repoPaths.filter((p) => !names.has(p.split("/")[1] ?? ""))
+  if (unknown.length > 0) throw new Error(`shipped lists repos not in the repo list: ${unknown.join(", ")}`)
+}
+
+export function buildShipped(items: ShippedItem[], proofs: Record<string, ProofRaw>, repos: Pick<Repo, "name" | "url" | "homepage" | "stars" | "forks">[], now: Date): Shipped {
+  const totals = { downloads: 0, stars: 0, forks: 0, releases: 0 }
+  const tabs: Tab[] = items.map((it): Tab => {
+    if (it.kind === "work") {
+      return {
+        key: it.tab, name: it.name, side: it.side, note: it.note, text: it.text, headline: it.headline,
+        stats: it.details.map(([label, value]): Stat => (label === "status" ? { label, value, tone: "ok" } : { label, value })),
+        links: [], store: it.store,
+      }
+    }
+    const p = proofs[it.repo]
+    const repo = repos.find((r) => r.name === it.repo.split("/")[1])
+    const stars = repo?.stars ?? 0
+    const forks = repo?.forks ?? 0
+    const downloads = p?.downloads ?? 0
+    const releases = p?.dates.length ?? 0
+    totals.downloads += downloads
+    totals.stars += stars
+    totals.forks += forks
+    totals.releases += releases
+    const stats: Stat[] = [{ label: "stars", value: `★ ${fmt.format(stars)}` }, { label: "forks", value: `⑂ ${fmt.format(forks)}` }]
+    if (releases > 0) stats.push({ label: "releases", value: fmt.format(releases) })
+    if (p?.latestTag) stats.push({ label: "latest", value: p.dates[0] ? `${p.latestTag}, ${p.dates[0]}` : p.latestTag })
+    if (p?.ci === "success") stats.push({ label: "tests", value: "passing", tone: "ok" })
+    if (p?.ci === "failure") stats.push({ label: "tests", value: "failing", tone: "bad" })
+    const url = repo?.url ?? `https://github.com/${it.repo}`
+    const links = repo?.homepage ? [{ label: "site", href: repo.homepage, text: stripScheme(repo.homepage) }] : []
+    links.push({ label: "repo", href: url, text: stripScheme(url) })
+    return {
+      key: it.tab, name: it.name, side: it.side, text: it.text,
+      headline: downloads > 0 ? { value: fmt.format(downloads), label: "downloads" } : { value: fmt.format(stars), label: "stars" },
+      stats, ticks: laneTicks(p?.dates ?? [], now), links,
+      get: { label: it.getLabel, text: it.get.replace("{tag}", p?.latestTag ?? "latest") },
+    }
+  })
+  return { tabs, totals, axis: axisLabels(now) }
+}
+```
+
+- [ ] Step 4: Replace `src/lib/proof.test.ts` with:
+
+```ts
+import { describe, expect, test } from "vitest"
+import type { GhRelease, GhRuns, ShippedItem } from "../data/types"
+import { assertShippedKnown, axisLabels, buildShipped, laneTicks, loadProof, stripScheme, summarize } from "./proof"
+
+const rel = (tag: string, date: string | null, downloads: number[] = [], draft = false): GhRelease =>
+  ({ tag_name: tag, published_at: date ? `${date}T00:00:00Z` : null, draft, assets: downloads.map((d) => ({ download_count: d })) })
+const runs = (conclusion: string | null, total = 1): GhRuns => ({ total_count: total, workflow_runs: total ? [{ conclusion }] : [] })
+const now = new Date("2026-11-20T00:00:00Z")
+
+describe("summarize", () => {
+  test("skips drafts, sums downloads, keeps dates and the newest tag", () => {
+    expect(summarize([rel("v9", "2026-12-01", [99], true), rel("v2", "2026-11-15", [10, 5]), rel("v1", "2026-10-01", [3])], runs("success")))
+      .toEqual({ dates: ["2026-11-15", "2026-10-01"], downloads: 18, latestTag: "v2", ci: "success" })
+  })
+  test("reports no CI when there are no runs, failure for an unsuccessful run", () => {
+    expect(summarize([], runs(null, 0)).ci).toBe("none")
+    expect(summarize([], runs("failure")).ci).toBe("failure")
+  })
+})
+
+test("laneTicks keeps only the last 12 months, on a 0 to 1 scale", () => {
+  expect(laneTicks(["2026-11-20", "2025-11-20", "2024-01-01"], now)).toEqual([0, 1])
+})
+
+test("axisLabels gives 12 months ago, 6 months ago and the build month", () => {
+  expect(axisLabels(now)).toEqual(["Nov 2025", "May 2026", "Nov 2026"])
+})
+
+test("stripScheme drops the scheme and a trailing slash", () => {
+  expect(stripScheme("https://rizukirr.github.io/hyprsimple-web/")).toBe("rizukirr.github.io/hyprsimple-web")
+  expect(stripScheme("https://muslimtify.org")).toBe("muslimtify.org")
+})
+
+test("loadProof uses the snapshot when GitHub fails", async () => {
+  const failing = (async () => new Response("", { status: 403 })) as unknown as typeof fetch
+  const out = await loadProof(["rizukirr/apic"], { "rizukirr/apic": { releases: [rel("v1.1.0", "2026-11-15", [7])], runs: runs("success") } }, failing)
+  expect(out["rizukirr/apic"]).toEqual({ dates: ["2026-11-15"], downloads: 7, latestTag: "v1.1.0", ci: "success" })
+})
+
+test("assertShippedKnown throws for a repo that is not listed", () => {
+  expect(() => assertShippedKnown(["rizukirr/apic", "rizukirr/gone"], ["apic"])).toThrow(/rizukirr\/gone/)
+})
+
+describe("buildShipped", () => {
+  const items: ShippedItem[] = [
+    { kind: "work", tab: "now", name: "App", side: "android", note: "work at SALT", text: "t",
+      headline: { value: "from scratch", label: "built" }, details: [["built at", "SALT"], ["status", "live on Google Play"]], store: "https://play.google.com/x" },
+    { kind: "oss", tab: "dl", name: "dl", repo: "rizukirr/dl", side: "systems", text: "t", getLabel: "$", get: "x" },
+    { kind: "oss", tab: "lib", name: "lib", repo: "rizukirr/lib", side: "android", text: "t", getLabel: "gradle", get: 'impl("x:{tag}")' },
+  ]
+  const proofs = {
+    "rizukirr/dl": { dates: ["2026-11-01", "2026-05-01"], downloads: 4598, latestTag: "v0.4.5", ci: "success" as const },
+    "rizukirr/lib": { dates: ["2026-10-07"], downloads: 0, latestTag: "v3.0.0", ci: "none" as const },
+  }
+  const repos = [
+    { name: "dl", url: "https://github.com/rizukirr/dl", homepage: "https://dl.org", stars: 20, forks: 1 },
+    { name: "lib", url: "https://github.com/rizukirr/lib", homepage: "", stars: 16, forks: 2 },
+  ]
+  const out = buildShipped(items, proofs, repos, now)
+  const [work, dl, lib] = out.tabs
+  test("sums totals over open source tabs only", () => {
+    expect(out.totals).toEqual({ downloads: 4598, stars: 36, forks: 3, releases: 3 })
+  })
+  test("work tabs keep their phrase, mark the status line ok and link to the store", () => {
+    expect(work?.headline).toEqual({ value: "from scratch", label: "built" })
+    expect(work?.stats.at(-1)).toEqual({ label: "status", value: "live on Google Play", tone: "ok" })
+    expect(work?.store).toBe("https://play.google.com/x")
+  })
+  test("downloads lead when GitHub counts any, with the full stat list", () => {
+    expect(dl?.headline).toEqual({ value: "4,598", label: "downloads" })
+    expect(dl?.stats.map((s) => s.value)).toEqual(["★ 20", "⑂ 1", "2", "v0.4.5, 2026-11-01", "passing"])
+    expect(dl?.links.map((l) => l.label)).toEqual(["site", "repo"])
+  })
+  test("stars lead when there are no downloads, and missing CI adds no tests line", () => {
+    expect(lib?.headline).toEqual({ value: "16", label: "stars" })
+    expect(lib?.stats.map((s) => s.label)).toEqual(["stars", "forks", "releases", "latest"])
+    expect(lib?.links.map((l) => l.label)).toEqual(["repo"])
+    expect(lib?.get?.text).toBe('impl("x:v3.0.0")')
+  })
+})
+```
+
+- [ ] Step 5: Replace `src/lib/shipped.ts` with:
+
+```ts
+import fallback from "../data/proof.json"
+import { shipped } from "../data/profile"
+import type { ProofSnapshot, Repo, Shipped } from "../data/types"
+import { assertShippedKnown, buildShipped, loadProof } from "./proof"
+
+let cached: Promise<Shipped> | undefined
+
+export function getShipped(repos: Repo[]): Promise<Shipped> {
+  cached ??= (async () => {
+    const paths = shipped.flatMap((s) => (s.kind === "oss" ? [s.repo] : []))
+    assertShippedKnown(paths, repos.map((r) => r.name))
+    const proofs = await loadProof(paths, fallback as ProofSnapshot, fetch, import.meta.env.GITHUB_TOKEN)
+    return buildShipped(shipped, proofs, repos, new Date())
+  })()
+  return cached
+}
+```
+
+- [ ] Step 6: Write `src/lib/tabs.ts`:
+
+```ts
+export function nextIndex(key: string, current: number, count: number): number | null {
+  if (count <= 0) return null
+  if (key === "ArrowRight") return (current + 1) % count
+  if (key === "ArrowLeft") return (current - 1 + count) % count
+  if (key === "Home") return 0
+  if (key === "End") return count - 1
+  return null
+}
+
+export function digitIndex(key: string, count: number): number | null {
+  const d = Number(key)
+  return Number.isInteger(d) && d >= 1 && d <= count ? d - 1 : null
+}
+```
+
+- [ ] Step 7: Write `src/lib/tabs.test.ts`:
+
+```ts
+import { expect, test } from "vitest"
+import { digitIndex, nextIndex } from "./tabs"
+
+test("arrows wrap around both ends", () => {
+  expect(nextIndex("ArrowRight", 7, 8)).toBe(0)
+  expect(nextIndex("ArrowLeft", 0, 8)).toBe(7)
+})
+test("Home and End jump to the ends, other keys do nothing", () => {
+  expect(nextIndex("Home", 5, 8)).toBe(0)
+  expect(nextIndex("End", 0, 8)).toBe(7)
+  expect(nextIndex("Tab", 3, 8)).toBeNull()
+})
+test("digit keys pick a tab by its number", () => {
+  expect(digitIndex("1", 8)).toBe(0)
+  expect(digitIndex("8", 8)).toBe(7)
+  expect(digitIndex("9", 8)).toBeNull()
+  expect(digitIndex("0", 8)).toBeNull()
+  expect(digitIndex("x", 8)).toBeNull()
+})
+```
+
+- [ ] Step 8: Write `src/scripts/tabs.ts`:
+
+```ts
+import { isTyping } from "../lib/keys"
+import { digitIndex, nextIndex } from "../lib/tabs"
+
+export function initTabs(): void {
+  const root = document.querySelector<HTMLElement>("[data-tabs]")
+  const list = root?.querySelector<HTMLElement>("[data-tablist]")
+  const foot = root?.querySelector<HTMLElement>("[data-foot]")
+  if (!root || !list || !foot) return
+  const tabs = [...list.querySelectorAll<HTMLButtonElement>('[role="tab"]')]
+  const panels = [...root.querySelectorAll<HTMLElement>("[data-panel]")]
+  const pos = foot.querySelector<HTMLElement>("[data-pos]")
+  let current = 0
+
+  const show = (i: number, focus = false) => {
+    current = i
+    tabs.forEach((t, j) => { t.setAttribute("aria-selected", String(j === i)); t.tabIndex = j === i ? 0 : -1 })
+    panels.forEach((p, j) => { p.hidden = j !== i })
+    if (pos) pos.textContent = `${i + 1} of ${tabs.length}`
+    const t = tabs[i]
+    if (t) list.scrollTo({ left: t.offsetLeft - list.clientWidth / 2 + t.clientWidth / 2 })
+    if (focus) t?.focus()
+  }
+
+  list.hidden = false
+  foot.hidden = false
+  tabs.forEach((t, i) => t.addEventListener("click", () => show(i)))
+  list.addEventListener("keydown", (e) => {
+    const k = nextIndex(e.key, current, tabs.length)
+    if (k !== null) { e.preventDefault(); show(k, true) }
+  })
+  foot.querySelector("[data-prev]")?.addEventListener("click", () => show(nextIndex("ArrowLeft", current, tabs.length) ?? 0))
+  foot.querySelector("[data-next]")?.addEventListener("click", () => show(nextIndex("ArrowRight", current, tabs.length) ?? 0))
+  document.addEventListener("keydown", (e) => {
+    if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || isTyping(document.activeElement)) return
+    const d = digitIndex(e.key, tabs.length)
+    if (d !== null) { show(d); root.scrollIntoView({ block: "nearest" }) }
+  })
+  show(0)
+}
+```
+
+- [ ] Step 9: Replace `src/components/Shipped.astro` with:
+
+```astro
+---
+import type { Shipped } from "../data/types"
+interface Props { data: Shipped }
+const { data } = Astro.props
+const sideColor = { android: "var(--green)", systems: "var(--magenta)", ai: "var(--red)", linux: "var(--yellow)" } as const
+const fmt = new Intl.NumberFormat("en-US")
+const pct = (f: number) => `${(f * 100).toFixed(2)}%`
+const n = data.tabs.length
+---
+<section class="wrap shipped" aria-labelledby="shipped-h" data-tabs>
+  <div class="pane">
+    <h2 id="shipped-h" class="pane-title">shipped</h2>
+    <div class="totals">
+      <p><b>{n}</b> projects shipped to real users</p>
+      <p class="sums">
+        <span><b>{fmt.format(data.totals.downloads)}</b> downloads</span>
+        <span><b>{fmt.format(data.totals.stars)}</b> stars</span>
+        <span><b>{fmt.format(data.totals.forks)}</b> forks</span>
+        <span><b>{fmt.format(data.totals.releases)}</b> releases</span>
+      </p>
+    </div>
+    <div class="tabbar" role="tablist" aria-label="Shipped projects" hidden data-tablist>
+      {data.tabs.map((t, i) => (
+        <button type="button" role="tab" id={`tab-${t.key}`} aria-controls={`panel-${t.key}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{i + 1}:{t.key}</button>
+      ))}
+    </div>
+    {data.tabs.map((t) => (
+      <article class="panel" id={`panel-${t.key}`} role="tabpanel" aria-labelledby={`tab-${t.key}`} data-panel>
+        <h3 class="head"><span class="name">{t.name}</span><span style={`color:${sideColor[t.side]}`}>{t.side}</span>{t.note && <span class="dim">{t.note}</span>}</h3>
+        <div class="stats">
+          <p class="big">{t.headline.value}</p>
+          <p class="dim label">{t.headline.label}</p>
+          <dl>{t.stats.map((s) => (<><dt>{s.label}</dt><dd class={s.tone}>{s.value}</dd></>))}</dl>
+        </div>
+        <div class="main">
+          <p class="text">{t.text}</p>
+          {t.ticks && (
+            <div class="history">
+              <p class="dim small">releases, last 12 months</p>
+              <div class="track" aria-hidden="true">{t.ticks.map((f) => (<span class="tick" style={`left:${pct(f)};background:${sideColor[t.side]}`} />))}</div>
+              <p class="axis" aria-hidden="true">{data.axis.map((a) => <span>{a}</span>)}</p>
+            </div>
+          )}
+          {t.links.length > 0 && <p class="links">{t.links.map((l) => (<span><span class="dim">{l.label}</span> <a href={l.href}>{l.text}</a></span>))}</p>}
+          {t.get && <p class="get"><span class="dim">{t.get.label}</span> <code>{t.get.text}</code></p>}
+          {t.store && <p class="get"><a href={t.store}>Get it on Google Play</a></p>}
+        </div>
+      </article>
+    ))}
+    <div class="foot" hidden data-foot>
+      <button type="button" data-prev aria-label="Previous project">‹ prev</button>
+      <span aria-live="polite" data-pos>1 of {n}</span>
+      <span class="dim hint">arrows or 1-{n} to switch</span>
+      <button type="button" data-next aria-label="Next project">next ›</button>
+    </div>
+  </div>
+</section>
+<script>
+  import { initTabs } from "../scripts/tabs"
+  initTabs()
+</script>
+<style>
+  .shipped { padding-top: 8px; padding-bottom: 56px; }
+  .totals { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 24px; padding: 22px 24px 16px; }
+  .totals b { color: var(--yellow); }
+  .sums { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; color: var(--fg-muted); }
+  .tabbar { display: flex; background: var(--sel); overflow-x: auto; scrollbar-width: none; }
+  .tabbar[hidden], .foot[hidden], .panel[hidden] { display: none; }
+  .tabbar button { font: inherit; font-size: 14px; background: transparent; color: var(--fg); border: 0; padding: 9px 14px; white-space: nowrap; cursor: pointer; }
+  .tabbar button:hover { color: var(--bright); }
+  .tabbar button[aria-selected="true"] { background: var(--blue); color: var(--bg); font-weight: 700; }
+  .panel { display: grid; grid-template-columns: minmax(0, 1fr) 420px; grid-template-areas: "head stats" "main stats"; grid-template-rows: auto 1fr; border-top: 1px solid var(--line); }
+  .head { grid-area: head; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; font-size: 34px; padding: 32px 32px 0; }
+  .head .name { color: var(--blue); }
+  .head span:not(.name) { font-size: 15px; font-weight: 400; }
+  .main { grid-area: main; padding: 16px 32px 32px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .text { font-size: 17px; line-height: 1.6; }
+  .small { font-size: 12px; }
+  .history { display: flex; flex-direction: column; gap: 6px; max-width: 640px; }
+  .track { position: relative; height: 18px; background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat; }
+  .tick { position: absolute; top: 0; width: 2px; height: 18px; transform: translateX(-1px); }
+  .axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--dim); }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 15px; }
+  .links a { overflow-wrap: anywhere; }
+  .get { background: var(--bg-raised); padding: 10px 14px; font-size: 14px; overflow-x: auto; white-space: nowrap; }
+  .get code { font-family: inherit; color: var(--fg); white-space: pre; }
+  .stats { grid-area: stats; padding: 32px; border-left: 1px solid var(--line); }
+  .big { font-size: 64px; line-height: 1.05; font-weight: 700; color: var(--yellow); overflow-wrap: break-word; }
+  .label { font-size: 16px; margin-bottom: 20px; }
+  dl { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 8px 16px; margin: 0; font-size: 15px; }
+  dt { color: var(--dim); }
+  dd { margin: 0; }
+  dd.ok { color: var(--green); }
+  dd.bad { color: var(--red); }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 20px; border-top: 1px solid var(--line); font-size: 13px; }
+  .foot button { font: inherit; font-size: 13px; background: transparent; color: var(--fg); border: 0; cursor: pointer; padding: 0; }
+  @media (max-width: 1100px) {
+    .panel { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "stats" "main"; grid-template-rows: auto; }
+    .stats { border-left: 0; padding-top: 16px; padding-bottom: 0; }
+  }
+  @media (max-width: 760px) {
+    .totals, .head, .main, .stats, .foot { padding-left: 14px; padding-right: 14px; }
+    .head { font-size: 24px; padding-top: 20px; }
+    .big { font-size: 40px; }
+    .hint { display: none; }
+  }
+  @media (hover: none) { .hint { display: none; } }
+</style>
+```
+
+- [ ] Step 10: In `src/pages/index.astro`, replace line 11 `import { getReleases } from "../lib/shipped"` with `import { getShipped } from "../lib/shipped"`, line 16 `const releases = await getReleases(repos)` with `const shipped = await getShipped(repos)`, and line 28 `  <Shipped data={releases} />` with `  <Shipped data={shipped} />`.
+- [ ] Step 11: In `src/components/HelpDialog.astro`, insert this line after line 12 (`    <dt>enter</dt><dd>open the selected project</dd>`):
+
+```astro
+    <dt>1 to 8</dt><dd>switch the shipped project</dd>
+```
+
+- [ ] Step 12: Run `npm test`
+- [ ] Step 13: Run `npm run build`
+- [ ] Step 14: Run `grep -q "projects shipped to real users" dist/index.html`, `grep -q 'role="tablist"' dist/index.html` and `grep -o 'role="tabpanel"' dist/index.html | wc -l`
+- [ ] Step 15: Commit `src` with message `shipped section as tmux windows with numbers`
