@@ -1,11 +1,15 @@
-import type { GhRelease, GhRuns, Lane, ProofRaw, ProofSnapshot, Releases, Repo, ShippedItem } from "../data/types"
+import type { GhRelease, GhRuns, ProofRaw, ProofSnapshot, Repo, Shipped, ShippedItem, Stat, Tab } from "../data/types"
 
 const YEAR = 365 * 24 * 60 * 60 * 1000
+const fmt = new Intl.NumberFormat("en-US")
 
 export function summarize(releases: GhRelease[], runs: GhRuns): ProofRaw {
+  const published = releases.filter((r) => !r.draft)
   const conclusion = runs.workflow_runs[0]?.conclusion
   return {
-    dates: releases.flatMap((r) => (!r.draft && r.published_at ? [r.published_at.slice(0, 10)] : [])),
+    dates: published.flatMap((r) => (r.published_at ? [r.published_at.slice(0, 10)] : [])),
+    downloads: published.reduce((n, r) => n + r.assets.reduce((m, a) => m + a.download_count, 0), 0),
+    latestTag: published[0]?.tag_name ?? null,
     ci: runs.total_count === 0 || conclusion == null ? "none" : conclusion === "success" ? "success" : "failure",
   }
 }
@@ -16,13 +20,12 @@ export function laneTicks(dates: string[], now: Date): number[] {
 }
 
 export function axisLabels(now: Date): string[] {
-  const fmt = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" })
-  return [12, 9, 6, 3, 0].map((m) => fmt.format(new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - m, 1))))
+  const label = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" })
+  return [12, 6, 0].map((m) => label.format(new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - m, 1))))
 }
 
-export function shortUrl(href: string): string {
-  const url = new URL(href)
-  return url.pathname.split("/").filter(Boolean).at(-1) ?? url.hostname
+export function stripScheme(href: string): string {
+  return href.replace(/^https?:\/\//, "").replace(/\/$/, "")
 }
 
 async function fetchSnapshot(repo: string, fetchImpl: typeof fetch, token?: string): Promise<{ releases: GhRelease[]; runs: GhRuns }> {
@@ -55,15 +58,40 @@ export function assertShippedKnown(repoPaths: string[], listedNames: string[]): 
   if (unknown.length > 0) throw new Error(`shipped lists repos not in the repo list: ${unknown.join(", ")}`)
 }
 
-export function buildReleases(items: ShippedItem[], proofs: Record<string, ProofRaw>, repos: Pick<Repo, "name" | "url" | "homepage">[], now: Date): Releases {
-  const lanes: Lane[] = items.flatMap((it) => {
-    if (it.kind !== "oss") return []
+export function buildShipped(items: ShippedItem[], proofs: Record<string, ProofRaw>, repos: Pick<Repo, "name" | "url" | "homepage" | "stars" | "forks">[], now: Date): Shipped {
+  const totals = { downloads: 0, stars: 0, forks: 0, releases: 0 }
+  const tabs: Tab[] = items.map((it): Tab => {
+    if (it.kind === "work") {
+      return {
+        key: it.tab, name: it.name, side: it.side, note: it.note, text: it.text, headline: it.headline,
+        stats: it.details.map(([label, value]): Stat => (label === "status" ? { label, value, tone: "ok" } : { label, value })),
+        links: [], store: it.store,
+      }
+    }
     const p = proofs[it.repo]
     const repo = repos.find((r) => r.name === it.repo.split("/")[1])
-    const lane: Lane = { name: it.name, side: it.side, url: repo?.url ?? `https://github.com/${it.repo}`, ticks: laneTicks(p?.dates ?? [], now), ci: p?.ci ?? "none" }
-    if (repo?.homepage) lane.site = { href: repo.homepage, text: shortUrl(repo.homepage) }
-    return [lane]
+    const stars = repo?.stars ?? 0
+    const forks = repo?.forks ?? 0
+    const downloads = p?.downloads ?? 0
+    const releases = p?.dates.length ?? 0
+    totals.downloads += downloads
+    totals.stars += stars
+    totals.forks += forks
+    totals.releases += releases
+    const stats: Stat[] = [{ label: "stars", value: `★ ${fmt.format(stars)}` }, { label: "forks", value: `⑂ ${fmt.format(forks)}` }]
+    if (releases > 0) stats.push({ label: "releases", value: fmt.format(releases) })
+    if (p?.latestTag) stats.push({ label: "latest", value: p.dates[0] ? `${p.latestTag}, ${p.dates[0]}` : p.latestTag })
+    if (p?.ci === "success") stats.push({ label: "tests", value: "passing", tone: "ok" })
+    if (p?.ci === "failure") stats.push({ label: "tests", value: "failing", tone: "bad" })
+    const url = repo?.url ?? `https://github.com/${it.repo}`
+    const links = repo?.homepage ? [{ label: "site", href: repo.homepage, text: stripScheme(repo.homepage) }] : []
+    links.push({ label: "repo", href: url, text: stripScheme(url) })
+    return {
+      key: it.tab, name: it.name, side: it.side, text: it.text,
+      headline: downloads > 0 ? { value: fmt.format(downloads), label: "downloads" } : { value: fmt.format(stars), label: "stars" },
+      stats, ticks: laneTicks(p?.dates ?? [], now), links,
+      get: { label: it.getLabel, text: it.get.replace("{tag}", p?.latestTag ?? "latest") },
+    }
   })
-  const work = items.flatMap((it) => (it.kind === "work" ? [{ name: it.name, proof: it.proof.at(-1) ?? "", store: it.store }] : []))
-  return { total: lanes.reduce((n, l) => n + l.ticks.length, 0), axis: axisLabels(now), lanes, work }
+  return { tabs, totals, axis: axisLabels(now) }
 }

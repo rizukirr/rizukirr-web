@@ -1,73 +1,108 @@
 ---
-import type { Releases } from "../data/types"
-interface Props { data: Releases }
+import type { Shipped } from "../data/types"
+interface Props { data: Shipped }
 const { data } = Astro.props
 const sideColor = { android: "var(--green)", systems: "var(--magenta)", ai: "var(--red)", linux: "var(--yellow)" } as const
+const fmt = new Intl.NumberFormat("en-US")
 const pct = (f: number) => `${(f * 100).toFixed(2)}%`
-const plural = (n: number) => `${n} ${n === 1 ? "release" : "releases"}`
+const n = data.tabs.length
 ---
-<section class="wrap shipped" aria-labelledby="shipped-h">
+<section class="wrap shipped" aria-labelledby="shipped-h" data-tabs>
   <div class="pane">
     <h2 id="shipped-h" class="pane-title">shipped</h2>
-    <div class="head">
-      <p class="big"><b>{data.total}</b> releases in the last 12 months</p>
-      <p class="sub">across {data.lanes.length} open source projects, plus {data.work.length} Android apps live on Google Play</p>
+    <div class="totals">
+      <p><b>{n}</b> projects shipped to real users</p>
+      <p class="sums">
+        <span><b>{fmt.format(data.totals.downloads)}</b> downloads</span>
+        <span><b>{fmt.format(data.totals.stars)}</b> stars</span>
+        <span><b>{fmt.format(data.totals.forks)}</b> forks</span>
+        <span><b>{fmt.format(data.totals.releases)}</b> releases</span>
+      </p>
     </div>
-    <p class="work">
-      <span class="dim">on Google Play</span>
-      {data.work.map((w) => (<span class="app"><a href={w.store}>{w.name}</a><b>{w.proof}</b></span>))}
-    </p>
-    <ul class="lanes">
-      {data.lanes.map((l) => (
-        <li class="lane">
-          <p class="who"><a class="name" href={l.url}>{l.name}</a><span style={`color:${sideColor[l.side]}`}>{l.side}</span></p>
-          <div class="track" aria-hidden="true">
-            {l.ticks.map((f) => (<span class="tick" style={`left:${pct(f)};background:${sideColor[l.side]}`} />))}
-          </div>
-          <p class="count">{l.ticks.length > 0 ? plural(l.ticks.length) : "none this year"}</p>
-          <p class="meta">
-            {l.ci === "success" && <span class="ok">tests passing</span>}
-            {l.ci === "failure" && <span class="bad">tests failing</span>}
-            {l.site && <a href={l.site.href}>{l.site.text}</a>}
-          </p>
-        </li>
+    <div class="tabbar" role="tablist" aria-label="Shipped projects" hidden data-tablist>
+      {data.tabs.map((t, i) => (
+        <button type="button" role="tab" id={`tab-${t.key}`} aria-controls={`panel-${t.key}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{i + 1}:{t.key}</button>
       ))}
-      <li class="lane axis-row" aria-hidden="true">
-        <span></span>
-        <p class="axis">{data.axis.map((a) => <span>{a}</span>)}</p>
-      </li>
-    </ul>
+    </div>
+    {data.tabs.map((t) => (
+      <article class="panel" id={`panel-${t.key}`} role="tabpanel" aria-labelledby={`tab-${t.key}`} data-panel>
+        <h3 class="head"><span class="name">{t.name}</span><span style={`color:${sideColor[t.side]}`}>{t.side}</span>{t.note && <span class="dim">{t.note}</span>}</h3>
+        <div class="stats">
+          <p class="big">{t.headline.value}</p>
+          <p class="dim label">{t.headline.label}</p>
+          <dl>{t.stats.map((s) => (<><dt>{s.label}</dt><dd class={s.tone}>{s.value}</dd></>))}</dl>
+        </div>
+        <div class="main">
+          <p class="text">{t.text}</p>
+          {t.ticks && (
+            <div class="history">
+              <p class="dim small">releases, last 12 months</p>
+              <div class="track" aria-hidden="true">{t.ticks.map((f) => (<span class="tick" style={`left:${pct(f)};background:${sideColor[t.side]}`} />))}</div>
+              <p class="axis" aria-hidden="true">{data.axis.map((a) => <span>{a}</span>)}</p>
+            </div>
+          )}
+          {t.links.length > 0 && <p class="links">{t.links.map((l) => (<span><span class="dim">{l.label}</span> <a href={l.href}>{l.text}</a></span>))}</p>}
+          {t.get && <p class="get"><span class="dim">{t.get.label}</span> <code>{t.get.text}</code></p>}
+          {t.store && <p class="get"><a href={t.store}>Get it on Google Play</a></p>}
+        </div>
+      </article>
+    ))}
+    <div class="foot" hidden data-foot>
+      <button type="button" data-prev aria-label="Previous project">‹ prev</button>
+      <span aria-live="polite" data-pos>1 of {n}</span>
+      <span class="dim hint">arrows or 1-{n} to switch</span>
+      <button type="button" data-next aria-label="Next project">next ›</button>
+    </div>
   </div>
 </section>
+<script>
+  import { initTabs } from "../scripts/tabs"
+  initTabs()
+</script>
 <style>
   .shipped { padding-top: 8px; padding-bottom: 56px; }
-  .head { padding: 28px 24px 18px; display: flex; flex-direction: column; gap: 6px; }
-  .big { font-size: var(--s-38); font-weight: 700; color: var(--bright); letter-spacing: -0.02em; line-height: 1.15; }
-  .big b { color: var(--yellow); }
-  .sub { color: var(--fg-muted); }
-  .work { display: flex; flex-wrap: wrap; gap: 8px 40px; margin: 0 24px; padding: 14px 20px; background: var(--bg-raised); font-size: 14px; }
-  .work b { color: var(--yellow); margin-left: 10px; }
-  .lanes { list-style: none; margin: 16px 24px 0; padding: 0; }
-  .lane { display: grid; grid-template-columns: 220px minmax(0, 1fr) 110px 240px; column-gap: 24px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--sel); }
-  .who { white-space: nowrap; display: flex; gap: 10px; align-items: baseline; }
-  .name { color: var(--blue); font-weight: 700; text-decoration: none; }
-  .name:hover { text-decoration: underline; }
-  .who span { font-size: var(--s-13); }
+  .totals { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 24px; padding: 22px 24px 16px; }
+  .totals b { color: var(--yellow); }
+  .sums { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; color: var(--fg-muted); }
+  .tabbar { display: flex; background: var(--sel); overflow-x: auto; scrollbar-width: none; }
+  .tabbar[hidden], .foot[hidden], .panel[hidden] { display: none; }
+  .tabbar button { font: inherit; font-size: 14px; background: transparent; color: var(--fg); border: 0; padding: 9px 14px; white-space: nowrap; cursor: pointer; }
+  .tabbar button:hover { color: var(--bright); }
+  .tabbar button[aria-selected="true"] { background: var(--blue); color: var(--bg); font-weight: 700; }
+  .panel { display: grid; grid-template-columns: minmax(0, 1fr) 420px; grid-template-areas: "head stats" "main stats"; grid-template-rows: auto 1fr; border-top: 1px solid var(--line); }
+  .head { grid-area: head; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; font-size: 34px; padding: 32px 32px 0; }
+  .head .name { color: var(--blue); }
+  .head span:not(.name) { font-size: 15px; font-weight: 400; }
+  .main { grid-area: main; padding: 16px 32px 32px; display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .text { font-size: 17px; line-height: 1.6; }
+  .small { font-size: 12px; }
+  .history { display: flex; flex-direction: column; gap: 6px; max-width: 640px; }
   .track { position: relative; height: 18px; background: linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat; }
   .tick { position: absolute; top: 0; width: 2px; height: 18px; transform: translateX(-1px); }
-  .count { font-size: 14px; }
-  .meta { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 4px 16px; font-size: var(--s-13); }
-  .ok { color: var(--green); }
-  .bad { color: var(--red); }
-  .axis-row { border-bottom: 0; padding-bottom: 20px; }
-  .axis { grid-column: 2; display: flex; justify-content: space-between; font-size: 12px; color: var(--dim); }
-  @media (max-width: 760px) {
-    .head { padding: 18px 14px 14px; }
-    .big { font-size: 26px; }
-    .work, .lanes { margin-inline: 14px; }
-    .lane { grid-template-columns: minmax(0, 1fr) auto; row-gap: 8px; }
-    .track, .meta, .axis { grid-column: 1 / -1; }
-    .meta { justify-content: flex-start; }
-    .axis-row > span { display: none; }
+  .axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--dim); }
+  .links { display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 15px; }
+  .links a { overflow-wrap: anywhere; }
+  .get { background: var(--bg-raised); padding: 10px 14px; font-size: 14px; overflow-x: auto; white-space: nowrap; }
+  .get code { font-family: inherit; color: var(--fg); white-space: pre; }
+  .stats { grid-area: stats; padding: 32px; border-left: 1px solid var(--line); }
+  .big { font-size: 64px; line-height: 1.05; font-weight: 700; color: var(--yellow); overflow-wrap: break-word; }
+  .label { font-size: 16px; margin-bottom: 20px; }
+  dl { display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 8px 16px; margin: 0; font-size: 15px; }
+  dt { color: var(--dim); }
+  dd { margin: 0; }
+  dd.ok { color: var(--green); }
+  dd.bad { color: var(--red); }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 10px 20px; border-top: 1px solid var(--line); font-size: 13px; }
+  .foot button { font: inherit; font-size: 13px; background: transparent; color: var(--fg); border: 0; cursor: pointer; padding: 0; }
+  @media (max-width: 1100px) {
+    .panel { grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "stats" "main"; grid-template-rows: auto; }
+    .stats { border-left: 0; padding-top: 16px; padding-bottom: 0; }
   }
+  @media (max-width: 760px) {
+    .totals, .head, .main, .stats, .foot { padding-left: 14px; padding-right: 14px; }
+    .head { font-size: 24px; padding-top: 20px; }
+    .big { font-size: 40px; }
+    .hint { display: none; }
+  }
+  @media (hover: none) { .hint { display: none; } }
 </style>

@@ -1,80 +1,80 @@
 import { describe, expect, test } from "vitest"
 import type { GhRelease, GhRuns, ShippedItem } from "../data/types"
-import { assertShippedKnown, axisLabels, buildReleases, laneTicks, loadProof, shortUrl, summarize } from "./proof"
+import { assertShippedKnown, axisLabels, buildShipped, laneTicks, loadProof, stripScheme, summarize } from "./proof"
 
-const rel = (date: string | null, draft = false): GhRelease => ({ tag_name: "v1", published_at: date ? `${date}T00:00:00Z` : null, draft, assets: [] })
+const rel = (tag: string, date: string | null, downloads: number[] = [], draft = false): GhRelease =>
+  ({ tag_name: tag, published_at: date ? `${date}T00:00:00Z` : null, draft, assets: downloads.map((d) => ({ download_count: d })) })
 const runs = (conclusion: string | null, total = 1): GhRuns => ({ total_count: total, workflow_runs: total ? [{ conclusion }] : [] })
-const now = new Date("2026-11-19T00:00:00Z")
+const now = new Date("2026-11-20T00:00:00Z")
 
 describe("summarize", () => {
-  test("keeps published release dates and skips drafts and undated releases", () => {
-    expect(summarize([rel("2026-11-15"), rel("2026-12-01", true), rel(null), rel("2026-10-01")], runs("success")))
-      .toEqual({ dates: ["2026-11-15", "2026-10-01"], ci: "success" })
+  test("skips drafts, sums downloads, keeps dates and the newest tag", () => {
+    expect(summarize([rel("v9", "2026-12-01", [99], true), rel("v2", "2026-11-15", [10, 5]), rel("v1", "2026-10-01", [3])], runs("success")))
+      .toEqual({ dates: ["2026-11-15", "2026-10-01"], downloads: 18, latestTag: "v2", ci: "success" })
   })
-  test("reports no CI when the repo has no runs, failure for any unsuccessful run", () => {
+  test("reports no CI when there are no runs, failure for an unsuccessful run", () => {
     expect(summarize([], runs(null, 0)).ci).toBe("none")
     expect(summarize([], runs("failure")).ci).toBe("failure")
   })
 })
 
-describe("laneTicks", () => {
-  test("places dates inside the last 12 months on a 0 to 1 scale, sorted", () => {
-    const ticks = laneTicks(["2026-11-19", "2025-11-19", "2026-05-20"], now)
-    expect(ticks[0]).toBe(0)
-    expect(ticks.at(-1)).toBe(1)
-    expect(ticks).toHaveLength(3)
-    expect(ticks[1]!).toBeGreaterThan(0.49)
-    expect(ticks[1]!).toBeLessThan(0.51)
-  })
-  test("drops releases older than 12 months or in the future", () => {
-    expect(laneTicks(["2024-01-01", "2027-01-01"], now)).toEqual([])
-  })
+test("laneTicks keeps only the last 12 months, on a 0 to 1 scale", () => {
+  expect(laneTicks(["2026-11-20", "2025-11-20", "2024-01-01"], now)).toEqual([0, 1])
 })
 
-test("axisLabels runs from 12 months ago to the build month", () => {
-  expect(axisLabels(now)).toEqual(["Nov 2025", "Feb 2026", "May 2026", "Aug 2026", "Nov 2026"])
+test("axisLabels gives 12 months ago, 6 months ago and the build month", () => {
+  expect(axisLabels(now)).toEqual(["Nov 2025", "May 2026", "Nov 2026"])
 })
 
-test("shortUrl shows the last path segment, or the host for a bare domain", () => {
-  expect(shortUrl("https://rizukirr.github.io/apic-web")).toBe("apic-web")
-  expect(shortUrl("https://rizukirr.github.io/hyprsimple-web/")).toBe("hyprsimple-web")
-  expect(shortUrl("https://muslimtify.org")).toBe("muslimtify.org")
+test("stripScheme drops the scheme and a trailing slash", () => {
+  expect(stripScheme("https://rizukirr.github.io/hyprsimple-web/")).toBe("rizukirr.github.io/hyprsimple-web")
+  expect(stripScheme("https://muslimtify.org")).toBe("muslimtify.org")
 })
 
-describe("loadProof", () => {
-  test("uses the snapshot when GitHub fails", async () => {
-    const failing = (async () => new Response("", { status: 403 })) as unknown as typeof fetch
-    const out = await loadProof(["rizukirr/apic"], { "rizukirr/apic": { releases: [rel("2026-11-15")], runs: runs("success") } }, failing)
-    expect(out["rizukirr/apic"]).toEqual({ dates: ["2026-11-15"], ci: "success" })
-  })
+test("loadProof uses the snapshot when GitHub fails", async () => {
+  const failing = (async () => new Response("", { status: 403 })) as unknown as typeof fetch
+  const out = await loadProof(["rizukirr/apic"], { "rizukirr/apic": { releases: [rel("v1.1.0", "2026-11-15", [7])], runs: runs("success") } }, failing)
+  expect(out["rizukirr/apic"]).toEqual({ dates: ["2026-11-15"], downloads: 7, latestTag: "v1.1.0", ci: "success" })
 })
 
 test("assertShippedKnown throws for a repo that is not listed", () => {
   expect(() => assertShippedKnown(["rizukirr/apic", "rizukirr/gone"], ["apic"])).toThrow(/rizukirr\/gone/)
 })
 
-describe("buildReleases", () => {
+describe("buildShipped", () => {
   const items: ShippedItem[] = [
-    { kind: "work", name: "App", side: "android", note: "work at SALT", text: "t", proof: ["UI revamp", "XML to Jetpack Compose"], store: "https://play.google.com/x" },
-    { kind: "oss", name: "lib", repo: "rizukirr/lib", side: "systems", text: "t", getLabel: "$", get: "x" },
-    { kind: "oss", name: "old", repo: "rizukirr/old", side: "linux", text: "t", getLabel: "$", get: "x" },
+    { kind: "work", tab: "now", name: "App", side: "android", note: "work at SALT", text: "t",
+      headline: { value: "from scratch", label: "built" }, details: [["built at", "SALT"], ["status", "live on Google Play"]], store: "https://play.google.com/x" },
+    { kind: "oss", tab: "dl", name: "dl", repo: "rizukirr/dl", side: "systems", text: "t", getLabel: "$", get: "x" },
+    { kind: "oss", tab: "lib", name: "lib", repo: "rizukirr/lib", side: "android", text: "t", getLabel: "gradle", get: 'impl("x:{tag}")' },
   ]
   const proofs = {
-    "rizukirr/lib": { dates: ["2026-11-01", "2026-06-01", "2020-01-01"], ci: "success" as const },
-    "rizukirr/old": { dates: ["2019-01-01"], ci: "none" as const },
+    "rizukirr/dl": { dates: ["2026-11-01", "2026-05-01"], downloads: 4598, latestTag: "v0.4.5", ci: "success" as const },
+    "rizukirr/lib": { dates: ["2026-10-07"], downloads: 0, latestTag: "v3.0.0", ci: "none" as const },
   }
   const repos = [
-    { name: "lib", url: "https://github.com/rizukirr/lib", homepage: "https://rizukirr.github.io/lib-web" },
-    { name: "old", url: "https://github.com/rizukirr/old", homepage: "" },
+    { name: "dl", url: "https://github.com/rizukirr/dl", homepage: "https://dl.org", stars: 20, forks: 1 },
+    { name: "lib", url: "https://github.com/rizukirr/lib", homepage: "", stars: 16, forks: 2 },
   ]
-  const out = buildReleases(items, proofs, repos, now)
-  test("totals only releases inside the window", () => { expect(out.total).toBe(2) })
-  test("pins work apps with their last proof word and store link", () => {
-    expect(out.work).toEqual([{ name: "App", proof: "XML to Jetpack Compose", store: "https://play.google.com/x" }])
+  const out = buildShipped(items, proofs, repos, now)
+  const [work, dl, lib] = out.tabs
+  test("sums totals over open source tabs only", () => {
+    expect(out.totals).toEqual({ downloads: 4598, stars: 36, forks: 3, releases: 3 })
   })
-  test("builds one lane per open source item, with a site only when there is a homepage", () => {
-    expect(out.lanes.map((l) => [l.name, l.ticks.length, l.ci])).toEqual([["lib", 2, "success"], ["old", 0, "none"]])
-    expect(out.lanes[0]?.site).toEqual({ href: "https://rizukirr.github.io/lib-web", text: "lib-web" })
-    expect(out.lanes[1]?.site).toBeUndefined()
+  test("work tabs keep their phrase, mark the status line ok and link to the store", () => {
+    expect(work?.headline).toEqual({ value: "from scratch", label: "built" })
+    expect(work?.stats.at(-1)).toEqual({ label: "status", value: "live on Google Play", tone: "ok" })
+    expect(work?.store).toBe("https://play.google.com/x")
+  })
+  test("downloads lead when GitHub counts any, with the full stat list", () => {
+    expect(dl?.headline).toEqual({ value: "4,598", label: "downloads" })
+    expect(dl?.stats.map((s) => s.value)).toEqual(["★ 20", "⑂ 1", "2", "v0.4.5, 2026-11-01", "passing"])
+    expect(dl?.links.map((l) => l.label)).toEqual(["site", "repo"])
+  })
+  test("stars lead when there are no downloads, and missing CI adds no tests line", () => {
+    expect(lib?.headline).toEqual({ value: "16", label: "stars" })
+    expect(lib?.stats.map((s) => s.label)).toEqual(["stars", "forks", "releases", "latest"])
+    expect(lib?.links.map((l) => l.label)).toEqual(["repo"])
+    expect(lib?.get?.text).toBe('impl("x:v3.0.0")')
   })
 })
