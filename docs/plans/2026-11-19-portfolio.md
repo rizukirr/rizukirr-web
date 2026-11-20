@@ -2995,7 +2995,7 @@ Added 2026-11-20 at the user's request: more space between the shipped section a
 - Modify: `src/data/profile.ts:49-67`, `src/components/Shipped.astro:53`, `src/components/Shipped.astro:63`, `src/components/HelpDialog.astro:13`, `scripts/snapshot-repos.mjs:21`
 - Regenerate: `src/data/proof.json`, `src/data/repos.json` (by `npm run snapshot`)
 
-- [ ] Step 1: In `src/data/profile.ts`, replace lines 49 to 67 (from `  { kind: "oss", tab: "audx",` through the closing `]` at the end of the file) with:
+- [x] Step 1: In `src/data/profile.ts`, replace lines 49 to 67 (from `  { kind: "oss", tab: "audx",` through the closing `]` at the end of the file) with:
 
 ```ts
   { kind: "oss", tab: "audx", name: "audx-android", repo: "rizukirr/audx-android", side: "android",
@@ -3028,17 +3028,17 @@ Added 2026-11-20 at the user's request: more space between the shipped section a
 ]
 ```
 
-- [ ] Step 2: In `src/components/Shipped.astro`, replace line 53 `      <span class="dim hint">arrows or 1-{n} to switch</span>` with `      <span class="dim hint">arrows or 1-{Math.min(n, 9)} to switch</span>`.
-- [ ] Step 3: In `src/components/Shipped.astro`, replace line 63 `  .shipped { padding-top: 8px; padding-bottom: 56px; }` with `  .shipped { padding-top: 56px; padding-bottom: 56px; }`.
-- [ ] Step 4: In `src/components/HelpDialog.astro`, replace line 13 `    <dt>1 to 8</dt><dd>switch the shipped project</dd>` with `    <dt>1 to 9</dt><dd>switch the shipped project</dd>`.
-- [ ] Step 5: In `scripts/snapshot-repos.mjs`, replace line 21 with:
+- [x] Step 2: In `src/components/Shipped.astro`, replace line 53 `      <span class="dim hint">arrows or 1-{n} to switch</span>` with `      <span class="dim hint">arrows or 1-{Math.min(n, 9)} to switch</span>`.
+- [x] Step 3: In `src/components/Shipped.astro`, replace line 63 `  .shipped { padding-top: 8px; padding-bottom: 56px; }` with `  .shipped { padding-top: 56px; padding-bottom: 56px; }`.
+- [x] Step 4: In `src/components/HelpDialog.astro`, replace line 13 `    <dt>1 to 8</dt><dd>switch the shipped project</dd>` with `    <dt>1 to 9</dt><dd>switch the shipped project</dd>`.
+- [x] Step 5: In `scripts/snapshot-repos.mjs`, replace line 21 with:
 
 ```js
 const SHIPPED = ["rizukirr/audx-android", "rizukirr/droid-nvim", "muslimtify-org/muslimtify", "rizukirr/apic", "rizukirr/ccompose", "rizukirr/libterm", "rizukirr/no-vibe", "rizukirr/vibekit", "rizukirr/hyprsimple"]
 ```
 
-- [ ] Step 6: Run `npm run snapshot`
-- [ ] Step 7: Run `npm test`
-- [ ] Step 8: Run `npm run build`
-- [ ] Step 9: Run `grep -o 'role="tabpanel"' dist/index.html | wc -l`, `grep -q "1 to 9" dist/index.html` and `grep -rqE "padding-top: ?56px" dist/_astro`
-- [ ] Step 10: Commit `src scripts/snapshot-repos.mjs` with message `shipped: add droid-nvim, ccompose and vibekit, more top spacing`
+- [x] Step 6: Run `npm run snapshot`
+- [x] Step 7: Run `npm test`
+- [x] Step 8: Run `npm run build`
+- [x] Step 9: Run `grep -o 'role="tabpanel"' dist/index.html | wc -l`, `grep -q "1 to 9" dist/index.html` and `grep -rqE "padding-top: ?56px" dist/_astro`
+- [x] Step 10: Commit `src scripts/snapshot-repos.mjs` with message `shipped: add droid-nvim, ccompose and vibekit, more top spacing`
