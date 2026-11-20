@@ -18,7 +18,7 @@ writeFileSync("src/data/repos.json", JSON.stringify(all, null, 2) + "\n")
 console.log(`wrote ${all.length} repos to src/data/repos.json`)
 
 // vibekit: repo paths repeat the oss entries of `shipped` in src/data/profile.ts, keep both in sync
-const SHIPPED = ["rizukirr/audx-android", "muslimtify-org/muslimtify", "rizukirr/apic", "rizukirr/no-vibe", "rizukirr/libterm", "rizukirr/hyprsimple"]
+const SHIPPED = ["rizukirr/audx-android", "rizukirr/droid-nvim", "muslimtify-org/muslimtify", "rizukirr/apic", "rizukirr/ccompose", "rizukirr/libterm", "rizukirr/no-vibe", "rizukirr/vibekit", "rizukirr/hyprsimple"]
 const proof = {}
 for (const repo of SHIPPED) {
   const get = async (path) => {
