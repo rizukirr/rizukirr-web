@@ -1691,7 +1691,7 @@ jobs:
 - [x] Step 2: Commit `.github/workflows/weekly-rebuild.yml` with message `add weekly rebuild workflow`
 - [x] Step 3: With the user's go-ahead, run `gh repo create rizukirr/rizukirr-web --private --source . --push`
 - [x] Step 4: The user imports `rizukirr/rizukirr-web` in the Vercel dashboard (framework preset Astro, output `dist`, project name `rizukirr` so the domain is rizukirr.vercel.app), then creates a deploy hook for `main` under Settings, Git, Deploy Hooks. If Vercel reports the name as taken, stop and ask the user, because `site` in `astro.config.mjs` and the spec name rizukirr.vercel.app. The production URL used below is the one Vercel shows for the project.
-- [ ] Step 5: With the user's go-ahead, run `gh secret set VERCEL_DEPLOY_HOOK --repo rizukirr/rizukirr-web` and paste the hook URL when prompted.
+- [ ] Step 5: With the user's go-ahead, run `gh secret set VERCEL_DEPLOY_HOOK --repo rizukirr/rizukirr-web` and paste the hook URL when prompted. Superseded on 2026-11-22 by Task 20, which deletes this workflow.
 - [x] Step 6: Run `gh repo view rizukirr/rizukirr-web --json visibility --jq .visibility`
 - [x] Step 7: Run `curl -s -o /dev/null -w "%{http_code}" <production URL>`
 
@@ -3257,3 +3257,238 @@ with:
 - [x] Step 3: Run `npm run build`
 - [x] Step 4: Run `grep -rliF "5c6589" src` and `grep -rliF "828CB4" dist`
 - [x] Step 5: Commit `src/styles/tokens.css src/styles/ghostty-shiki.json` with message `lighten dim colour to pass WCAG AA contrast`
+
+### Task 20: JitPack count for audx-android and a weekly data refresh workflow → verify: `npm test` exits 0, `npm run build` exits 0, `grep -c "downloads last month" dist/index.html` prints at least 1, `jq -e '.["com.github.rizukirr/audx-android"] > 0' src/data/jitpack.json` exits 0, `test ! -e .github/workflows/weekly-rebuild.yml` exits 0, and `python3 -c "import yaml,sys; yaml.safe_load(open(sys.argv[1]))" .github/workflows/weekly-refresh.yml` exits 0
+
+Added 2026-11-22 at the user's request. Observed on 2026-11-22: `GET https://jitpack.io/api/downloads/com.github.rizukirr/audx-android` returned `{"week":115,"month":704}`. An unknown repo returns `{"week":0,"month":0}` with status 200. The per-artifact path `com.github.rizukirr.audx-android/audx` returned zeros, so the repo-level path is the one to use. `actions/checkout` and `actions/setup-node` both have a `v7` tag. The user's GitHub noreply address is `230007457+rizukirr@users.noreply.github.com`. Run before Task 9.
+
+**Files:**
+- Rename: `src/lib/npm.ts` to `src/lib/counts.ts` (whole file replaced), `src/lib/npm.test.ts` to `src/lib/counts.test.ts`
+- Modify: `src/data/types.ts:35`, `src/data/profile.ts:51`, `src/lib/proof.ts:61`, `src/lib/proof.ts:77`, `src/lib/proof.ts:93`, `src/lib/proof.test.ts` (append), `src/lib/shipped.ts` (whole file), `src/lib/counts.test.ts:2` and append, `scripts/snapshot-repos.mjs` (append after line 52)
+- Create: `src/data/jitpack.json` (generated), `.github/workflows/weekly-refresh.yml`
+- Delete: `.github/workflows/weekly-rebuild.yml`
+
+- [ ] Step 1: In `src/data/types.ts`, replace line 35:
+
+```ts
+  | { kind: "oss"; tab: string; name: string; repo: string; side: Side; text: string; getLabel: string; get: string; npm?: string }
+```
+
+with:
+
+```ts
+  | { kind: "oss"; tab: string; name: string; repo: string; side: Side; text: string; getLabel: string; get: string; npm?: string; jitpack?: string }
+```
+
+- [ ] Step 2: In `src/data/profile.ts`, replace line 51:
+
+```ts
+    getLabel: "gradle", get: 'implementation("com.github.rizukirr.audx-android:audx:{tag}")' },
+```
+
+with:
+
+```ts
+    getLabel: "gradle", get: 'implementation("com.github.rizukirr.audx-android:audx:{tag}")', jitpack: "com.github.rizukirr/audx-android" },
+```
+
+- [ ] Step 3: Run `git mv src/lib/npm.ts src/lib/counts.ts && git mv src/lib/npm.test.ts src/lib/counts.test.ts`, then replace the whole of `src/lib/counts.ts` with:
+
+```ts
+const DAY = 86_400_000
+
+// vibekit: one 530-day window (npm caps a range near 18 months), sum yearly windows once a package is older than that
+export function npmRange(now: Date): string {
+  const end = now.toISOString().slice(0, 10)
+  const start = new Date(now.getTime() - 530 * DAY).toISOString().slice(0, 10)
+  return `${start}:${end}`
+}
+
+async function loadCounts(source: string, keys: string[], url: (key: string) => string, field: string, fallback: Record<string, number>, fetchImpl: typeof fetch): Promise<Record<string, number>> {
+  try {
+    const entries = await Promise.all(keys.map(async (k) => {
+      const res = await fetchImpl(url(k))
+      if (!res.ok) throw new Error(`${source} ${res.status} for ${k}`)
+      const n = ((await res.json()) as Record<string, unknown>)[field]
+      if (typeof n !== "number") throw new Error(`${source} returned no count for ${k}`)
+      return [k, n] as const
+    }))
+    return Object.fromEntries(entries)
+  } catch (err) {
+    console.warn(`[${source}] using ${source}.json fallback: ${(err as Error).message}`)
+    return fallback
+  }
+}
+
+export function loadNpm(pkgs: string[], fallback: Record<string, number>, now: Date, fetchImpl: typeof fetch = fetch): Promise<Record<string, number>> {
+  return loadCounts("npm", pkgs, (p) => `https://api.npmjs.org/downloads/point/${npmRange(now)}/${p}`, "downloads", fallback, fetchImpl)
+}
+
+// JitPack only reports the last week and month, so this returns the month
+export function loadJitpack(repos: string[], fallback: Record<string, number>, fetchImpl: typeof fetch = fetch): Promise<Record<string, number>> {
+  return loadCounts("jitpack", repos, (r) => `https://jitpack.io/api/downloads/${r}`, "month", fallback, fetchImpl)
+}
+```
+
+- [ ] Step 4: In `src/lib/counts.test.ts`, replace line 2 `import { loadNpm, npmRange } from "./npm"` with `import { loadJitpack, loadNpm, npmRange } from "./counts"`, then append:
+
+```ts
+
+describe("loadJitpack", () => {
+  test("returns the last month's count", async () => {
+    const ok = (async () => new Response(JSON.stringify({ week: 115, month: 704 }))) as unknown as typeof fetch
+    expect(await loadJitpack(["com.github.rizukirr/audx-android"], {}, ok)).toEqual({ "com.github.rizukirr/audx-android": 704 })
+  })
+  test("uses the fallback on an HTTP error", async () => {
+    const bad = (async () => new Response("", { status: 503 })) as unknown as typeof fetch
+    expect(await loadJitpack(["x"], { x: 9 }, bad)).toEqual({ x: 9 })
+  })
+})
+```
+
+- [ ] Step 5: In `src/lib/proof.ts`, replace line 61:
+
+```ts
+export function buildShipped(items: ShippedItem[], proofs: Record<string, ProofRaw>, repos: Pick<Repo, "name" | "url" | "homepage" | "stars" | "forks">[], now: Date, npmDownloads: Record<string, number> = {}): Shipped {
+```
+
+with:
+
+```ts
+export function buildShipped(items: ShippedItem[], proofs: Record<string, ProofRaw>, repos: Pick<Repo, "name" | "url" | "homepage" | "stars" | "forks">[], now: Date, npmDownloads: Record<string, number> = {}, jitpackMonth: Record<string, number> = {}): Shipped {
+```
+
+- [ ] Step 6: In `src/lib/proof.ts`, replace line 77:
+
+```ts
+    const npmCount = it.npm ? npmDownloads[it.npm] ?? 0 : 0
+```
+
+with:
+
+```ts
+    const npmCount = it.npm ? npmDownloads[it.npm] ?? 0 : 0
+    // a monthly count, so it stays out of the all-time downloads total
+    const monthCount = it.jitpack ? jitpackMonth[it.jitpack] ?? 0 : 0
+```
+
+- [ ] Step 7: In `src/lib/proof.ts`, replace the npm headline line (line 93 before Step 6, line 95 after it):
+
+```ts
+        : npmCount > 0 ? { value: fmt.format(npmCount), label: "npm downloads" }
+```
+
+with:
+
+```ts
+        : npmCount > 0 ? { value: fmt.format(npmCount), label: "npm downloads" }
+        : monthCount > 0 ? { value: fmt.format(monthCount), label: "downloads last month" }
+```
+
+- [ ] Step 8: Append to `src/lib/proof.test.ts`:
+
+```ts
+
+describe("buildShipped with JitPack counts", () => {
+  const items: ShippedItem[] = [{ kind: "oss", tab: "ax", name: "ax", repo: "rizukirr/ax", side: "android", text: "t", getLabel: "$", get: "x", jitpack: "com.github.rizukirr/ax" }]
+  const proofs = { "rizukirr/ax": { dates: ["2026-10-07"], downloads: 0, latestTag: "v3.0.0", ci: "none" as const } }
+  const repos = [{ name: "ax", url: "https://github.com/rizukirr/ax", homepage: "", stars: 16, forks: 2 }]
+  test("last month's count leads but stays out of the all-time total", () => {
+    const out = buildShipped(items, proofs, repos, now, {}, { "com.github.rizukirr/ax": 704 })
+    expect(out.tabs[0]?.headline).toEqual({ value: "704", label: "downloads last month" })
+    expect(out.totals.downloads).toBe(0)
+  })
+})
+```
+
+- [ ] Step 9: Replace `src/lib/shipped.ts` with:
+
+```ts
+import fallback from "../data/proof.json"
+import jitpackFallback from "../data/jitpack.json"
+import npmFallback from "../data/npm.json"
+import { shipped } from "../data/profile"
+import type { ProofSnapshot, Repo, Shipped } from "../data/types"
+import { loadJitpack, loadNpm } from "./counts"
+import { assertShippedKnown, buildShipped, loadProof } from "./proof"
+
+let cached: Promise<Shipped> | undefined
+
+export function getShipped(repos: Repo[]): Promise<Shipped> {
+  cached ??= (async () => {
+    const now = new Date()
+    const paths = shipped.flatMap((s) => (s.kind === "oss" ? [s.repo] : []))
+    const pkgs = shipped.flatMap((s) => (s.kind === "oss" && s.npm ? [s.npm] : []))
+    const jitpacks = shipped.flatMap((s) => (s.kind === "oss" && s.jitpack ? [s.jitpack] : []))
+    assertShippedKnown(paths, repos.map((r) => r.name))
+    const [proofs, npm, jitpack] = await Promise.all([
+      loadProof(paths, fallback as ProofSnapshot, fetch, import.meta.env.GITHUB_TOKEN),
+      loadNpm(pkgs, npmFallback as Record<string, number>, now),
+      loadJitpack(jitpacks, jitpackFallback as Record<string, number>),
+    ])
+    return buildShipped(shipped, proofs, repos, now, npm, jitpack)
+  })()
+  return cached
+}
+```
+
+- [ ] Step 10: Append to the end of `scripts/snapshot-repos.mjs` (after line 52):
+
+```js
+
+// vibekit: repo paths repeat the jitpack fields of `shipped` in src/data/profile.ts, keep both in sync
+const JITPACK = ["com.github.rizukirr/audx-android"]
+const jitpack = {}
+for (const r of JITPACK) {
+  const res = await fetch(`https://jitpack.io/api/downloads/${r}`)
+  if (!res.ok) throw new Error(`jitpack ${res.status} for ${r}`)
+  const body = await res.json()
+  if (typeof body.month !== "number") throw new Error(`jitpack returned no count for ${r}`)
+  jitpack[r] = body.month
+}
+writeFileSync("src/data/jitpack.json", JSON.stringify(jitpack, null, 2) + "\n")
+console.log(`wrote JitPack counts for ${Object.keys(jitpack).length} repos to src/data/jitpack.json`)
+```
+
+- [ ] Step 11: Run `git rm -q .github/workflows/weekly-rebuild.yml`, then write `.github/workflows/weekly-refresh.yml`:
+
+```yaml
+name: weekly data refresh
+on:
+  schedule:
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run snapshot
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Vercel Hobby only deploys private-repo commits it can match to the owner, so commit as the owner's noreply identity
+      - name: Commit changed data
+        run: |
+          git add src/data
+          if git diff --cached --quiet; then echo "no data changes"; exit 0; fi
+          git config user.name "rizuki"
+          git config user.email "230007457+rizukirr@users.noreply.github.com"
+          git commit -m "data: weekly snapshot"
+          git push origin HEAD:main
+```
+
+- [ ] Step 12: Run `GITHUB_TOKEN="$(gh auth token)" npm run snapshot`
+- [ ] Step 13: Run `npm test`
+- [ ] Step 14: Run `npm run build`
+- [ ] Step 15: Run `grep -c "downloads last month" dist/index.html` and `jq -e '.["com.github.rizukirr/audx-android"] > 0' src/data/jitpack.json`
+- [ ] Step 16: Run `test ! -e .github/workflows/weekly-rebuild.yml` and `python3 -c "import yaml,sys; yaml.safe_load(open(sys.argv[1]))" .github/workflows/weekly-refresh.yml`
+- [ ] Step 17: Commit `src scripts/snapshot-repos.mjs .github/workflows` with message `shipped: JitPack count for audx-android, weekly data refresh workflow`
