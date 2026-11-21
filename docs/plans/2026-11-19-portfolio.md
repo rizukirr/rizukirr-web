@@ -3233,3 +3233,27 @@ console.log(`wrote npm counts for ${Object.keys(npm).length} packages to src/dat
 - [x] Step 13: Run `npm run build`
 - [x] Step 14: Run `grep -c "npm downloads" dist/index.html`
 - [x] Step 15: Commit `src scripts/snapshot-repos.mjs` with message `shipped: npm download counts for no-vibe and vibekit`
+
+### Task 19: Lighten the dim colour for WCAG AA contrast → verify: `npm run build` exits 0, `grep -rliF "5c6589" src` prints no file, and `grep -rlF "828CB4" dist/_astro` lists at least 1 file
+
+Added 2026-11-22. Task 9's Lighthouse run (2026-11-20) scored accessibility 97 on `/` and 96 on `/notes/`, and every failing node used `#5C6589`, measured at 3.35:1 on `#0B0F19`, 3.22:1 on `#0F1422` and 2.70:1 on `#1E2437`. `#828CB4` measures 5.80:1, 5.56:1 and 4.67:1 on those backgrounds, all above WCAG AA's 4.5:1. The user approved the change. `grep` found the old value in exactly the two lines below. Run before Task 9.
+
+**Files:**
+- Modify: `src/styles/tokens.css:10`, `src/styles/ghostty-shiki.json:6`
+
+- [ ] Step 1: In `src/styles/tokens.css`, replace line 10 `  --dim: #5C6589;` with `  --dim: #828CB4;`.
+- [ ] Step 2: In `src/styles/ghostty-shiki.json`, replace line 6:
+
+```json
+    { "scope": ["comment", "punctuation.definition.comment"], "settings": { "foreground": "#5C6589" } },
+```
+
+with:
+
+```json
+    { "scope": ["comment", "punctuation.definition.comment"], "settings": { "foreground": "#828CB4" } },
+```
+
+- [ ] Step 3: Run `npm run build`
+- [ ] Step 4: Run `grep -rliF "5c6589" src` and `grep -rlF "828CB4" dist/_astro`
+- [ ] Step 5: Commit `src/styles/tokens.css src/styles/ghostty-shiki.json` with message `lighten dim colour to pass WCAG AA contrast`
