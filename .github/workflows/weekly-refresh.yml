@@ -1,0 +1,31 @@
+name: weekly data refresh
+on:
+  schedule:
+    - cron: "0 0 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run snapshot
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # Vercel Hobby only deploys private-repo commits it can match to the owner, so commit as the owner's noreply identity
+      - name: Commit changed data
+        run: |
+          git add src/data
+          if git diff --cached --quiet; then echo "no data changes"; exit 0; fi
+          git config user.name "rizuki"
+          git config user.email "230007457+rizukirr@users.noreply.github.com"
+          git commit -m "data: weekly snapshot"
+          git push origin HEAD:main

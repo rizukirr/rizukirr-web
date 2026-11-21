@@ -92,3 +92,14 @@ describe("buildShipped with npm counts", () => {
     expect(buildShipped(items, proofs, repos, now, {}).tabs[0]?.headline).toEqual({ value: "49", label: "stars" })
   })
 })
+
+describe("buildShipped with JitPack counts", () => {
+  const items: ShippedItem[] = [{ kind: "oss", tab: "ax", name: "ax", repo: "rizukirr/ax", side: "android", text: "t", getLabel: "$", get: "x", jitpack: "com.github.rizukirr/ax" }]
+  const proofs = { "rizukirr/ax": { dates: ["2026-10-07"], downloads: 0, latestTag: "v3.0.0", ci: "none" as const } }
+  const repos = [{ name: "ax", url: "https://github.com/rizukirr/ax", homepage: "", stars: 16, forks: 2 }]
+  test("last month's count leads but stays out of the all-time total", () => {
+    const out = buildShipped(items, proofs, repos, now, {}, { "com.github.rizukirr/ax": 704 })
+    expect(out.tabs[0]?.headline).toEqual({ value: "704", label: "downloads last month" })
+    expect(out.totals.downloads).toBe(0)
+  })
+})

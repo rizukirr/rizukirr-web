@@ -48,7 +48,7 @@ export const shipped: ShippedItem[] = [
     store: "https://play.google.com/store/apps/details?id=id.co.duniagames" },
   { kind: "oss", tab: "audx", name: "audx-android", repo: "rizukirr/audx-android", side: "android",
     text: "An Android library that removes background noise from voice in real time, for calls and voice recording.",
-    getLabel: "gradle", get: 'implementation("com.github.rizukirr.audx-android:audx:{tag}")' },
+    getLabel: "gradle", get: 'implementation("com.github.rizukirr.audx-android:audx:{tag}")', jitpack: "com.github.rizukirr/audx-android" },
   { kind: "oss", tab: "droid", name: "droid-nvim", repo: "rizukirr/droid-nvim", side: "android",
     text: "Build, run and debug Android apps from Neovim, without leaving the editor.",
     getLabel: "lazy.nvim", get: '{ "rizukirr/droid-nvim" }' },

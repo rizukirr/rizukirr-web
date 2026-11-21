@@ -50,3 +50,16 @@ for (const p of NPM) {
 }
 writeFileSync("src/data/npm.json", JSON.stringify(npm, null, 2) + "\n")
 console.log(`wrote npm counts for ${Object.keys(npm).length} packages to src/data/npm.json`)
+
+// vibekit: repo paths repeat the jitpack fields of `shipped` in src/data/profile.ts, keep both in sync
+const JITPACK = ["com.github.rizukirr/audx-android"]
+const jitpack = {}
+for (const r of JITPACK) {
+  const res = await fetch(`https://jitpack.io/api/downloads/${r}`)
+  if (!res.ok) throw new Error(`jitpack ${res.status} for ${r}`)
+  const body = await res.json()
+  if (typeof body.month !== "number") throw new Error(`jitpack returned no count for ${r}`)
+  jitpack[r] = body.month
+}
+writeFileSync("src/data/jitpack.json", JSON.stringify(jitpack, null, 2) + "\n")
+console.log(`wrote JitPack counts for ${Object.keys(jitpack).length} repos to src/data/jitpack.json`)
