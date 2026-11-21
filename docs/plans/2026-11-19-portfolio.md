@@ -3051,7 +3051,7 @@ Added 2026-11-22 at the user's request. Observed on 2026-11-22: npm package `no-
 - Modify: `src/data/types.ts:35`, `src/data/profile.ts:69`, `src/data/profile.ts:72`, `src/lib/proof.ts:61`, `src/lib/proof.ts:76-77`, `src/lib/proof.ts:91`, `src/lib/shipped.ts` (whole file), `src/lib/proof.test.ts` (append), `scripts/snapshot-repos.mjs` (append after line 37)
 - Create: `src/lib/npm.ts`, `src/lib/npm.test.ts`, `src/data/npm.json` (generated)
 
-- [ ] Step 1: In `src/data/types.ts`, replace line 35:
+- [x] Step 1: In `src/data/types.ts`, replace line 35:
 
 ```ts
   | { kind: "oss"; tab: string; name: string; repo: string; side: Side; text: string; getLabel: string; get: string }
@@ -3063,9 +3063,9 @@ with:
   | { kind: "oss"; tab: string; name: string; repo: string; side: Side; text: string; getLabel: string; get: string; npm?: string }
 ```
 
-- [ ] Step 2: In `src/data/profile.ts`, replace line 69 `    getLabel: "claude code", get: "/plugin install no-vibe@no-vibe" },` with `    getLabel: "claude code", get: "/plugin install no-vibe@no-vibe", npm: "no-vibe" },` and line 72 `    getLabel: "claude code", get: "/plugin install vibekit@vibekit-marketplace" },` with `    getLabel: "claude code", get: "/plugin install vibekit@vibekit-marketplace", npm: "@rizukirr/vibekit" },`.
+- [x] Step 2: In `src/data/profile.ts`, replace line 69 `    getLabel: "claude code", get: "/plugin install no-vibe@no-vibe" },` with `    getLabel: "claude code", get: "/plugin install no-vibe@no-vibe", npm: "no-vibe" },` and line 72 `    getLabel: "claude code", get: "/plugin install vibekit@vibekit-marketplace" },` with `    getLabel: "claude code", get: "/plugin install vibekit@vibekit-marketplace", npm: "@rizukirr/vibekit" },`.
 
-- [ ] Step 3: Write `src/lib/npm.ts`:
+- [x] Step 3: Write `src/lib/npm.ts`:
 
 ```ts
 const DAY = 86_400_000
@@ -3094,7 +3094,7 @@ export async function loadNpm(pkgs: string[], fallback: Record<string, number>, 
 }
 ```
 
-- [ ] Step 4: Write `src/lib/npm.test.ts`:
+- [x] Step 4: Write `src/lib/npm.test.ts`:
 
 ```ts
 import { describe, expect, test } from "vitest"
@@ -3120,7 +3120,7 @@ describe("loadNpm", () => {
 })
 ```
 
-- [ ] Step 5: In `src/lib/proof.ts`, replace line 61:
+- [x] Step 5: In `src/lib/proof.ts`, replace line 61:
 
 ```ts
 export function buildShipped(items: ShippedItem[], proofs: Record<string, ProofRaw>, repos: Pick<Repo, "name" | "url" | "homepage" | "stars" | "forks">[], now: Date): Shipped {
@@ -3132,7 +3132,7 @@ with:
 export function buildShipped(items: ShippedItem[], proofs: Record<string, ProofRaw>, repos: Pick<Repo, "name" | "url" | "homepage" | "stars" | "forks">[], now: Date, npmDownloads: Record<string, number> = {}): Shipped {
 ```
 
-- [ ] Step 6: In `src/lib/proof.ts`, replace lines 76 and 77:
+- [x] Step 6: In `src/lib/proof.ts`, replace lines 76 and 77:
 
 ```ts
     const releases = p?.dates.length ?? 0
@@ -3147,7 +3147,7 @@ with:
     totals.downloads += downloads + npmCount
 ```
 
-- [ ] Step 7: In `src/lib/proof.ts`, replace the headline line (line 91 before Step 6, line 92 after it):
+- [x] Step 7: In `src/lib/proof.ts`, replace the headline line (line 91 before Step 6, line 92 after it):
 
 ```ts
       headline: downloads > 0 ? { value: fmt.format(downloads), label: "downloads" } : { value: fmt.format(stars), label: "stars" },
@@ -3161,7 +3161,7 @@ with:
         : { value: fmt.format(stars), label: "stars" },
 ```
 
-- [ ] Step 8: Append to `src/lib/proof.test.ts`:
+- [x] Step 8: Append to `src/lib/proof.test.ts`:
 
 ```ts
 
@@ -3180,7 +3180,7 @@ describe("buildShipped with npm counts", () => {
 })
 ```
 
-- [ ] Step 9: Replace `src/lib/shipped.ts` with:
+- [x] Step 9: Replace `src/lib/shipped.ts` with:
 
 ```ts
 import fallback from "../data/proof.json"
@@ -3208,7 +3208,7 @@ export function getShipped(repos: Repo[]): Promise<Shipped> {
 }
 ```
 
-- [ ] Step 10: Append to the end of `scripts/snapshot-repos.mjs` (after line 37):
+- [x] Step 10: Append to the end of `scripts/snapshot-repos.mjs` (after line 37):
 
 ```js
 
@@ -3228,8 +3228,8 @@ writeFileSync("src/data/npm.json", JSON.stringify(npm, null, 2) + "\n")
 console.log(`wrote npm counts for ${Object.keys(npm).length} packages to src/data/npm.json`)
 ```
 
-- [ ] Step 11: Run `npm run snapshot`
-- [ ] Step 12: Run `npm test`
-- [ ] Step 13: Run `npm run build`
-- [ ] Step 14: Run `grep -c "npm downloads" dist/index.html`
-- [ ] Step 15: Commit `src scripts/snapshot-repos.mjs` with message `shipped: npm download counts for no-vibe and vibekit`
+- [x] Step 11: Run `npm run snapshot`
+- [x] Step 12: Run `npm test`
+- [x] Step 13: Run `npm run build`
+- [x] Step 14: Run `grep -c "npm downloads" dist/index.html`
+- [x] Step 15: Commit `src scripts/snapshot-repos.mjs` with message `shipped: npm download counts for no-vibe and vibekit`
