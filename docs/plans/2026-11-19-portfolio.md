@@ -3042,3 +3042,194 @@ const SHIPPED = ["rizukirr/audx-android", "rizukirr/droid-nvim", "muslimtify-org
 - [x] Step 8: Run `npm run build`
 - [x] Step 9: Run `grep -o 'role="tabpanel"' dist/index.html | wc -l`, `grep -q "1 to 9" dist/index.html` and `grep -rqE "padding-top: ?56px" dist/_astro`
 - [x] Step 10: Commit `src scripts/snapshot-repos.mjs` with message `shipped: add droid-nvim, ccompose and vibekit, more top spacing`
+
+### Task 18: npm download counts for no-vibe and vibekit → verify: `npm test` exits 0, `npm run build` exits 0, `src/data/npm.json` exists, and `grep -c "npm downloads" dist/index.html` prints a number at least 1
+
+Added 2026-11-22 at the user's request. Observed on 2026-11-22: npm package `no-vibe` and `@rizukirr/vibekit` are both maintained by `rizukirr` with repository URLs pointing at the user's repos. The unscoped `vibekit` package belongs to someone else and must never be used. `GET https://api.npmjs.org/downloads/point/<start>:<end>/<package>` returned `{"downloads":…,"start":…,"end":…,"package":…}` for a 539-day range, so this task uses a 530-day window. Run before Task 9.
+
+**Files:**
+- Modify: `src/data/types.ts:35`, `src/data/profile.ts:69`, `src/data/profile.ts:72`, `src/lib/proof.ts:61`, `src/lib/proof.ts:76-77`, `src/lib/proof.ts:91`, `src/lib/shipped.ts` (whole file), `src/lib/proof.test.ts` (append), `scripts/snapshot-repos.mjs` (append after line 37)
+- Create: `src/lib/npm.ts`, `src/lib/npm.test.ts`, `src/data/npm.json` (generated)
+
+- [ ] Step 1: In `src/data/types.ts`, replace line 35:
+
+```ts
+  | { kind: "oss"; tab: string; name: string; repo: string; side: Side; text: string; getLabel: string; get: string }
+```
+
+with:
+
+```ts
+  | { kind: "oss"; tab: string; name: string; repo: string; side: Side; text: string; getLabel: string; get: string; npm?: string }
+```
+
+- [ ] Step 2: In `src/data/profile.ts`, replace line 69 `    getLabel: "claude code", get: "/plugin install no-vibe@no-vibe" },` with `    getLabel: "claude code", get: "/plugin install no-vibe@no-vibe", npm: "no-vibe" },` and line 72 `    getLabel: "claude code", get: "/plugin install vibekit@vibekit-marketplace" },` with `    getLabel: "claude code", get: "/plugin install vibekit@vibekit-marketplace", npm: "@rizukirr/vibekit" },`.
+
+- [ ] Step 3: Write `src/lib/npm.ts`:
+
+```ts
+const DAY = 86_400_000
+
+// vibekit: one 530-day window (npm caps a range near 18 months), sum yearly windows once a package is older than that
+export function npmRange(now: Date): string {
+  const end = now.toISOString().slice(0, 10)
+  const start = new Date(now.getTime() - 530 * DAY).toISOString().slice(0, 10)
+  return `${start}:${end}`
+}
+
+export async function loadNpm(pkgs: string[], fallback: Record<string, number>, now: Date, fetchImpl: typeof fetch = fetch): Promise<Record<string, number>> {
+  try {
+    const entries = await Promise.all(pkgs.map(async (p) => {
+      const res = await fetchImpl(`https://api.npmjs.org/downloads/point/${npmRange(now)}/${p}`)
+      if (!res.ok) throw new Error(`npm ${res.status} for ${p}`)
+      const body = (await res.json()) as { downloads?: unknown }
+      if (typeof body.downloads !== "number") throw new Error(`npm returned no count for ${p}`)
+      return [p, body.downloads] as const
+    }))
+    return Object.fromEntries(entries)
+  } catch (err) {
+    console.warn(`[npm] using npm.json fallback: ${(err as Error).message}`)
+    return fallback
+  }
+}
+```
+
+- [ ] Step 4: Write `src/lib/npm.test.ts`:
+
+```ts
+import { describe, expect, test } from "vitest"
+import { loadNpm, npmRange } from "./npm"
+
+const now = new Date("2026-11-22T00:00:00Z")
+
+test("npmRange covers 530 days ending today", () => {
+  expect(npmRange(now)).toBe("2025-06-10:2026-11-22")
+})
+
+describe("loadNpm", () => {
+  test("returns counts keyed by package", async () => {
+    const ok = (async (url: string) => new Response(JSON.stringify({ downloads: url.endsWith("/no-vibe") ? 1054 : 1633 }))) as unknown as typeof fetch
+    expect(await loadNpm(["no-vibe", "@rizukirr/vibekit"], {}, now, ok)).toEqual({ "no-vibe": 1054, "@rizukirr/vibekit": 1633 })
+  })
+  test("uses the fallback on an HTTP error or a missing count", async () => {
+    const bad = (async () => new Response("", { status: 503 })) as unknown as typeof fetch
+    const empty = (async () => new Response(JSON.stringify({ error: "not found" }))) as unknown as typeof fetch
+    expect(await loadNpm(["no-vibe"], { "no-vibe": 7 }, now, bad)).toEqual({ "no-vibe": 7 })
+    expect(await loadNpm(["no-vibe"], { "no-vibe": 7 }, now, empty)).toEqual({ "no-vibe": 7 })
+  })
+})
+```
+
+- [ ] Step 5: In `src/lib/proof.ts`, replace line 61:
+
+```ts
+export function buildShipped(items: ShippedItem[], proofs: Record<string, ProofRaw>, repos: Pick<Repo, "name" | "url" | "homepage" | "stars" | "forks">[], now: Date): Shipped {
+```
+
+with:
+
+```ts
+export function buildShipped(items: ShippedItem[], proofs: Record<string, ProofRaw>, repos: Pick<Repo, "name" | "url" | "homepage" | "stars" | "forks">[], now: Date, npmDownloads: Record<string, number> = {}): Shipped {
+```
+
+- [ ] Step 6: In `src/lib/proof.ts`, replace lines 76 and 77:
+
+```ts
+    const releases = p?.dates.length ?? 0
+    totals.downloads += downloads
+```
+
+with:
+
+```ts
+    const releases = p?.dates.length ?? 0
+    const npmCount = it.npm ? npmDownloads[it.npm] ?? 0 : 0
+    totals.downloads += downloads + npmCount
+```
+
+- [ ] Step 7: In `src/lib/proof.ts`, replace the headline line (line 91 before Step 6, line 92 after it):
+
+```ts
+      headline: downloads > 0 ? { value: fmt.format(downloads), label: "downloads" } : { value: fmt.format(stars), label: "stars" },
+```
+
+with:
+
+```ts
+      headline: downloads > 0 ? { value: fmt.format(downloads), label: "downloads" }
+        : npmCount > 0 ? { value: fmt.format(npmCount), label: "npm downloads" }
+        : { value: fmt.format(stars), label: "stars" },
+```
+
+- [ ] Step 8: Append to `src/lib/proof.test.ts`:
+
+```ts
+
+describe("buildShipped with npm counts", () => {
+  const items: ShippedItem[] = [{ kind: "oss", tab: "nv", name: "nv", repo: "rizukirr/nv", side: "ai", text: "t", getLabel: "$", get: "x", npm: "nv" }]
+  const proofs = { "rizukirr/nv": { dates: ["2026-11-13"], downloads: 0, latestTag: "v4.1.0", ci: "success" as const } }
+  const repos = [{ name: "nv", url: "https://github.com/rizukirr/nv", homepage: "", stars: 49, forks: 1 }]
+  test("npm downloads lead when GitHub counts none, and join the total", () => {
+    const out = buildShipped(items, proofs, repos, now, { nv: 1054 })
+    expect(out.tabs[0]?.headline).toEqual({ value: "1,054", label: "npm downloads" })
+    expect(out.totals.downloads).toBe(1054)
+  })
+  test("without an npm count the tab falls back to stars", () => {
+    expect(buildShipped(items, proofs, repos, now, {}).tabs[0]?.headline).toEqual({ value: "49", label: "stars" })
+  })
+})
+```
+
+- [ ] Step 9: Replace `src/lib/shipped.ts` with:
+
+```ts
+import fallback from "../data/proof.json"
+import npmFallback from "../data/npm.json"
+import { shipped } from "../data/profile"
+import type { ProofSnapshot, Repo, Shipped } from "../data/types"
+import { loadNpm } from "./npm"
+import { assertShippedKnown, buildShipped, loadProof } from "./proof"
+
+let cached: Promise<Shipped> | undefined
+
+export function getShipped(repos: Repo[]): Promise<Shipped> {
+  cached ??= (async () => {
+    const now = new Date()
+    const paths = shipped.flatMap((s) => (s.kind === "oss" ? [s.repo] : []))
+    const pkgs = shipped.flatMap((s) => (s.kind === "oss" && s.npm ? [s.npm] : []))
+    assertShippedKnown(paths, repos.map((r) => r.name))
+    const [proofs, npm] = await Promise.all([
+      loadProof(paths, fallback as ProofSnapshot, fetch, import.meta.env.GITHUB_TOKEN),
+      loadNpm(pkgs, npmFallback as Record<string, number>, now),
+    ])
+    return buildShipped(shipped, proofs, repos, now, npm)
+  })()
+  return cached
+}
+```
+
+- [ ] Step 10: Append to the end of `scripts/snapshot-repos.mjs` (after line 37):
+
+```js
+
+// vibekit: package names repeat the npm fields of `shipped` in src/data/profile.ts, keep both in sync
+const NPM = ["no-vibe", "@rizukirr/vibekit"]
+const now = new Date()
+const range = `${new Date(now.getTime() - 530 * 86_400_000).toISOString().slice(0, 10)}:${now.toISOString().slice(0, 10)}`
+const npm = {}
+for (const p of NPM) {
+  const res = await fetch(`https://api.npmjs.org/downloads/point/${range}/${p}`)
+  if (!res.ok) throw new Error(`npm ${res.status} for ${p}`)
+  const body = await res.json()
+  if (typeof body.downloads !== "number") throw new Error(`npm returned no count for ${p}`)
+  npm[p] = body.downloads
+}
+writeFileSync("src/data/npm.json", JSON.stringify(npm, null, 2) + "\n")
+console.log(`wrote npm counts for ${Object.keys(npm).length} packages to src/data/npm.json`)
+```
+
+- [ ] Step 11: Run `npm run snapshot`
+- [ ] Step 12: Run `npm test`
+- [ ] Step 13: Run `npm run build`
+- [ ] Step 14: Run `grep -c "npm downloads" dist/index.html`
+- [ ] Step 15: Commit `src scripts/snapshot-repos.mjs` with message `shipped: npm download counts for no-vibe and vibekit`
