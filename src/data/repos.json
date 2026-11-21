@@ -674,7 +674,7 @@
       "vibe-coding",
       "vibecoding"
     ],
-    "pushed_at": "2026-11-13T10:43:03Z",
+    "pushed_at": "2026-11-21T16:54:07Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/no-vibe",
@@ -847,7 +847,7 @@
     "forks_count": 0,
     "language": "JavaScript",
     "topics": [],
-    "pushed_at": "2026-11-19T07:01:32Z",
+    "pushed_at": "2026-11-21T06:49:37Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/rizukirr",
@@ -895,7 +895,7 @@
   {
     "name": "vibekit",
     "description": "Efficient, Evidence-based, Opinionated vibe-coding pipeline for CC / Codex / OpenCode / Antigravity / Pi",
-    "stargazers_count": 22,
+    "stargazers_count": 23,
     "forks_count": 1,
     "language": "JavaScript",
     "topics": [
@@ -913,7 +913,7 @@
       "vibe-coding",
       "vibecoding"
     ],
-    "pushed_at": "2026-11-17T04:06:59Z",
+    "pushed_at": "2026-11-21T17:02:57Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/vibekit",

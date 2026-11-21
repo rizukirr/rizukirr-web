@@ -35,3 +35,18 @@ for (const repo of SHIPPED) {
 }
 writeFileSync("src/data/proof.json", JSON.stringify(proof, null, 2) + "\n")
 console.log(`wrote proof for ${Object.keys(proof).length} repos to src/data/proof.json`)
+
+// vibekit: package names repeat the npm fields of `shipped` in src/data/profile.ts, keep both in sync
+const NPM = ["no-vibe", "@rizukirr/vibekit"]
+const now = new Date()
+const range = `${new Date(now.getTime() - 530 * 86_400_000).toISOString().slice(0, 10)}:${now.toISOString().slice(0, 10)}`
+const npm = {}
+for (const p of NPM) {
+  const res = await fetch(`https://api.npmjs.org/downloads/point/${range}/${p}`)
+  if (!res.ok) throw new Error(`npm ${res.status} for ${p}`)
+  const body = await res.json()
+  if (typeof body.downloads !== "number") throw new Error(`npm returned no count for ${p}`)
+  npm[p] = body.downloads
+}
+writeFileSync("src/data/npm.json", JSON.stringify(npm, null, 2) + "\n")
+console.log(`wrote npm counts for ${Object.keys(npm).length} packages to src/data/npm.json`)

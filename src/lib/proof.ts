@@ -58,7 +58,7 @@ export function assertShippedKnown(repoPaths: string[], listedNames: string[]): 
   if (unknown.length > 0) throw new Error(`shipped lists repos not in the repo list: ${unknown.join(", ")}`)
 }
 
-export function buildShipped(items: ShippedItem[], proofs: Record<string, ProofRaw>, repos: Pick<Repo, "name" | "url" | "homepage" | "stars" | "forks">[], now: Date): Shipped {
+export function buildShipped(items: ShippedItem[], proofs: Record<string, ProofRaw>, repos: Pick<Repo, "name" | "url" | "homepage" | "stars" | "forks">[], now: Date, npmDownloads: Record<string, number> = {}): Shipped {
   const totals = { downloads: 0, stars: 0, forks: 0, releases: 0 }
   const tabs: Tab[] = items.map((it): Tab => {
     if (it.kind === "work") {
@@ -74,7 +74,8 @@ export function buildShipped(items: ShippedItem[], proofs: Record<string, ProofR
     const forks = repo?.forks ?? 0
     const downloads = p?.downloads ?? 0
     const releases = p?.dates.length ?? 0
-    totals.downloads += downloads
+    const npmCount = it.npm ? npmDownloads[it.npm] ?? 0 : 0
+    totals.downloads += downloads + npmCount
     totals.stars += stars
     totals.forks += forks
     totals.releases += releases
@@ -88,7 +89,9 @@ export function buildShipped(items: ShippedItem[], proofs: Record<string, ProofR
     links.push({ label: "repo", href: url, text: stripScheme(url) })
     return {
       key: it.tab, name: it.name, side: it.side, text: it.text,
-      headline: downloads > 0 ? { value: fmt.format(downloads), label: "downloads" } : { value: fmt.format(stars), label: "stars" },
+      headline: downloads > 0 ? { value: fmt.format(downloads), label: "downloads" }
+        : npmCount > 0 ? { value: fmt.format(npmCount), label: "npm downloads" }
+        : { value: fmt.format(stars), label: "stars" },
       stats, ticks: laneTicks(p?.dates ?? [], now), links,
       get: { label: it.getLabel, text: it.get.replace("{tag}", p?.latestTag ?? "latest") },
     }
