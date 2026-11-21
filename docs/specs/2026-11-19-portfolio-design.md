@@ -105,6 +105,5 @@ Content source of truth: role titles and dates follow the 2026 "NEW" resume (SAL
 ## Open questions
 
 - Which resume dates are correct (WTDI 2020 or 2021 start, freelance end 2020 or 2021) and the exact university name. The site uses the NEW resume until confirmed.
-- Whether Dunia Games was work at SALT. The user described the role but not the employer, so the site labels it "work at SALT" from the resume summary until confirmed.
 - The three post titles, dates and bodies in the design are sample text. Real posts will replace them before launch.
 - Repo categories were assigned by Claude. The user may regroup any repo in `categories.ts`.
