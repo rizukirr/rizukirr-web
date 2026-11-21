@@ -3268,7 +3268,7 @@ Added 2026-11-22 at the user's request. Observed on 2026-11-22: `GET https://jit
 - Create: `src/data/jitpack.json` (generated), `.github/workflows/weekly-refresh.yml`
 - Delete: `.github/workflows/weekly-rebuild.yml`
 
-- [ ] Step 1: In `src/data/types.ts`, replace line 35:
+- [x] Step 1: In `src/data/types.ts`, replace line 35:
 
 ```ts
   | { kind: "oss"; tab: string; name: string; repo: string; side: Side; text: string; getLabel: string; get: string; npm?: string }
@@ -3280,7 +3280,7 @@ with:
   | { kind: "oss"; tab: string; name: string; repo: string; side: Side; text: string; getLabel: string; get: string; npm?: string; jitpack?: string }
 ```
 
-- [ ] Step 2: In `src/data/profile.ts`, replace line 51:
+- [x] Step 2: In `src/data/profile.ts`, replace line 51:
 
 ```ts
     getLabel: "gradle", get: 'implementation("com.github.rizukirr.audx-android:audx:{tag}")' },
@@ -3292,7 +3292,7 @@ with:
     getLabel: "gradle", get: 'implementation("com.github.rizukirr.audx-android:audx:{tag}")', jitpack: "com.github.rizukirr/audx-android" },
 ```
 
-- [ ] Step 3: Run `git mv src/lib/npm.ts src/lib/counts.ts && git mv src/lib/npm.test.ts src/lib/counts.test.ts`, then replace the whole of `src/lib/counts.ts` with:
+- [x] Step 3: Run `git mv src/lib/npm.ts src/lib/counts.ts && git mv src/lib/npm.test.ts src/lib/counts.test.ts`, then replace the whole of `src/lib/counts.ts` with:
 
 ```ts
 const DAY = 86_400_000
@@ -3330,7 +3330,7 @@ export function loadJitpack(repos: string[], fallback: Record<string, number>, f
 }
 ```
 
-- [ ] Step 4: In `src/lib/counts.test.ts`, replace line 2 `import { loadNpm, npmRange } from "./npm"` with `import { loadJitpack, loadNpm, npmRange } from "./counts"`, then append:
+- [x] Step 4: In `src/lib/counts.test.ts`, replace line 2 `import { loadNpm, npmRange } from "./npm"` with `import { loadJitpack, loadNpm, npmRange } from "./counts"`, then append:
 
 ```ts
 
@@ -3346,7 +3346,7 @@ describe("loadJitpack", () => {
 })
 ```
 
-- [ ] Step 5: In `src/lib/proof.ts`, replace line 61:
+- [x] Step 5: In `src/lib/proof.ts`, replace line 61:
 
 ```ts
 export function buildShipped(items: ShippedItem[], proofs: Record<string, ProofRaw>, repos: Pick<Repo, "name" | "url" | "homepage" | "stars" | "forks">[], now: Date, npmDownloads: Record<string, number> = {}): Shipped {
@@ -3358,7 +3358,7 @@ with:
 export function buildShipped(items: ShippedItem[], proofs: Record<string, ProofRaw>, repos: Pick<Repo, "name" | "url" | "homepage" | "stars" | "forks">[], now: Date, npmDownloads: Record<string, number> = {}, jitpackMonth: Record<string, number> = {}): Shipped {
 ```
 
-- [ ] Step 6: In `src/lib/proof.ts`, replace line 77:
+- [x] Step 6: In `src/lib/proof.ts`, replace line 77:
 
 ```ts
     const npmCount = it.npm ? npmDownloads[it.npm] ?? 0 : 0
@@ -3372,7 +3372,7 @@ with:
     const monthCount = it.jitpack ? jitpackMonth[it.jitpack] ?? 0 : 0
 ```
 
-- [ ] Step 7: In `src/lib/proof.ts`, replace the npm headline line (line 93 before Step 6, line 95 after it):
+- [x] Step 7: In `src/lib/proof.ts`, replace the npm headline line (line 93 before Step 6, line 95 after it):
 
 ```ts
         : npmCount > 0 ? { value: fmt.format(npmCount), label: "npm downloads" }
@@ -3385,7 +3385,7 @@ with:
         : monthCount > 0 ? { value: fmt.format(monthCount), label: "downloads last month" }
 ```
 
-- [ ] Step 8: Append to `src/lib/proof.test.ts`:
+- [x] Step 8: Append to `src/lib/proof.test.ts`:
 
 ```ts
 
@@ -3401,7 +3401,7 @@ describe("buildShipped with JitPack counts", () => {
 })
 ```
 
-- [ ] Step 9: Replace `src/lib/shipped.ts` with:
+- [x] Step 9: Replace `src/lib/shipped.ts` with:
 
 ```ts
 import fallback from "../data/proof.json"
@@ -3432,7 +3432,7 @@ export function getShipped(repos: Repo[]): Promise<Shipped> {
 }
 ```
 
-- [ ] Step 10: Append to the end of `scripts/snapshot-repos.mjs` (after line 52):
+- [x] Step 10: Append to the end of `scripts/snapshot-repos.mjs` (after line 52):
 
 ```js
 
@@ -3450,7 +3450,7 @@ writeFileSync("src/data/jitpack.json", JSON.stringify(jitpack, null, 2) + "\n")
 console.log(`wrote JitPack counts for ${Object.keys(jitpack).length} repos to src/data/jitpack.json`)
 ```
 
-- [ ] Step 11: Run `git rm -q .github/workflows/weekly-rebuild.yml`, then write `.github/workflows/weekly-refresh.yml`:
+- [x] Step 11: Run `git rm -q .github/workflows/weekly-rebuild.yml`, then write `.github/workflows/weekly-refresh.yml`:
 
 ```yaml
 name: weekly data refresh
@@ -3486,9 +3486,9 @@ jobs:
           git push origin HEAD:main
 ```
 
-- [ ] Step 12: Run `GITHUB_TOKEN="$(gh auth token)" npm run snapshot`
-- [ ] Step 13: Run `npm test`
-- [ ] Step 14: Run `npm run build`
-- [ ] Step 15: Run `grep -c "downloads last month" dist/index.html` and `jq -e '.["com.github.rizukirr/audx-android"] > 0' src/data/jitpack.json`
-- [ ] Step 16: Run `test ! -e .github/workflows/weekly-rebuild.yml` and `python3 -c "import yaml,sys; yaml.safe_load(open(sys.argv[1]))" .github/workflows/weekly-refresh.yml`
-- [ ] Step 17: Commit `src scripts/snapshot-repos.mjs .github/workflows` with message `shipped: JitPack count for audx-android, weekly data refresh workflow`
+- [x] Step 12: Run `GITHUB_TOKEN="$(gh auth token)" npm run snapshot`
+- [x] Step 13: Run `npm test`
+- [x] Step 14: Run `npm run build`
+- [x] Step 15: Run `grep -c "downloads last month" dist/index.html` and `jq -e '.["com.github.rizukirr/audx-android"] > 0' src/data/jitpack.json`
+- [x] Step 16: Run `test ! -e .github/workflows/weekly-rebuild.yml` and `python3 -c "import yaml,sys; yaml.safe_load(open(sys.argv[1]))" .github/workflows/weekly-refresh.yml`
+- [x] Step 17: Commit `src scripts/snapshot-repos.mjs .github/workflows` with message `shipped: JitPack count for audx-android, weekly data refresh workflow`
