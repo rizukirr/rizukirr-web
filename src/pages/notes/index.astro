@@ -2,11 +2,10 @@
 import Terminal from "../../layouts/Terminal.astro"
 import NoteRow from "../../components/NoteRow.astro"
 import { getNotes } from "../../lib/notes"
+import { tagColor, tagCounts } from "../../lib/tags"
 const notes = await getNotes()
 const byYear = Map.groupBy(notes, (n) => n.data.date.getUTCFullYear())
-const tags = ["all", "mobile", "systems"] as const
-const tagColor = { all: "var(--fg)", mobile: "var(--green)", systems: "var(--magenta)" }
-const count = (t: string) => (t === "all" ? notes.length : notes.filter((n) => n.data.tag === t).length)
+const chips: [string, number, string][] = [["all", notes.length, "var(--fg)"], ...tagCounts(notes.map((n) => n.data.tag)).map(([t, c]): [string, number, string] => [t, c, tagColor(t)])]
 ---
 <Terminal title="Notes, Rizki Rakasiwi" description="Notes on Android internals and low-level code." active={2} pager="notes (END)" pagerRight="press / to search, q to go back">
   <div class="wrap head">
@@ -22,7 +21,7 @@ const count = (t: string) => (t === "all" ? notes.length : notes.filter((n) => n
     </div>
     <div class="right">
       <div class="cats" role="group" aria-label="Tag">
-        {tags.map((t, i) => (<button type="button" class="chip" data-note-cat={t} aria-pressed={i === 0 ? "true" : "false"} style={`--c:${tagColor[t]}`}>{t} {count(t)}</button>))}
+        {chips.map(([t, n, c], i) => (<button type="button" class="chip" data-note-cat={t} aria-pressed={i === 0 ? "true" : "false"} style={`--c:${c}`}>{t} {n}</button>))}
       </div>
       <span class="dim" aria-live="polite" data-note-count>{notes.length}/{notes.length}</span>
     </div>
@@ -50,7 +49,7 @@ const count = (t: string) => (t === "all" ? notes.length : notes.filter((n) => n
   input { flex: 1; background: transparent; border: 0; color: var(--bright); font: inherit; font-size: 16px; }
   input::placeholder { color: var(--dim); }
   .right { display: flex; align-items: center; gap: 24px; }
-  .cats { display: flex; gap: 8px; }
+  .cats { display: flex; gap: 8px; flex-wrap: wrap; }
   .chip { font: inherit; font-size: 14px; border: 0; padding: 5px 12px; background: #131828; color: var(--c); cursor: pointer; }
   .chip[aria-pressed="true"] { background: var(--c); color: var(--bg); font-weight: 700; }
   .list { padding-bottom: 64px; }
