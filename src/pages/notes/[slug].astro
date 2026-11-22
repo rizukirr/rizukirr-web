@@ -3,6 +3,7 @@ import Terminal from "../../layouts/Terminal.astro"
 import ContentsPane from "../../components/ContentsPane.astro"
 import { getNotes, isoDate, type Note } from "../../lib/notes"
 import { readingMinutes } from "../../lib/reading"
+import { tagColor } from "../../lib/tags"
 import { render } from "astro:content"
 
 export async function getStaticPaths() {
@@ -15,14 +16,13 @@ const { Content, headings } = await render(note)
 const body = note.body ?? ""
 const totalLines = body.split("\n").length
 const file = `${note.id}.md`
-const tagColor = note.data.tag === "mobile" ? "var(--green)" : "var(--magenta)"
 ---
 <Terminal title={`${note.data.title}, Rizki Rakasiwi`} description={note.data.summary} active={2} pager={`${file} lines 1-${totalLines}/${totalLines}`} pagerRight="q back to notes" pagerId="pager-progress">
   <div class="body">
     <article>
       <p class="dim path">~/notes/{file}</p>
       <h1>{note.data.title}</h1>
-      <p class="meta"><span class="dim">{isoDate(note.data.date)}</span><span style={`color:${tagColor}`}>{note.data.tag}</span><span class="dim">{readingMinutes(body)} min read</span></p>
+      <p class="meta"><span class="dim">{isoDate(note.data.date)}</span><span class="tags">{note.data.tag.map((t) => <span style={`color:${tagColor(t)}`}>{t}</span>)}</span><span class="dim">{readingMinutes(body)} min read</span></p>
       <hr />
       <div class="prose"><Content /></div>
       <footer class="post-foot">
@@ -45,7 +45,8 @@ const tagColor = note.data.tag === "mobile" ? "var(--green)" : "var(--magenta)"
   article { width: 760px; max-width: 100%; display: flex; flex-direction: column; gap: 22px; }
   .path { font-size: 14px; }
   h1 { font-size: var(--s-38); line-height: 1.18; letter-spacing: -0.02em; }
-  .meta { display: flex; gap: 28px; }
+  .meta { display: flex; gap: 28px; flex-wrap: wrap; }
+  .tags { display: flex; gap: 10px; flex-wrap: wrap; }
   hr { border: 0; border-top: 1px solid var(--sel); margin: 0; width: 100%; }
   .prose { font-size: var(--s-16); line-height: 1.75; max-width: 72ch; display: flex; flex-direction: column; gap: 22px; }
   .prose :global(h2) { font-size: var(--s-22); scroll-margin-top: 56px; }

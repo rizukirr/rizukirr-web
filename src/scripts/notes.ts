@@ -9,11 +9,11 @@ export function initNotes(): void {
     const terms = input.value.toLowerCase().split(/\s+/).filter(Boolean)
     let shown = 0
     for (const row of rows) {
-      const ok = (tag === "all" || row.dataset.tag === tag) && terms.every((t) => (row.dataset.text ?? "").includes(t))
+      const ok = (tag === "all" || hasTag(row, tag)) && terms.every((t) => (row.dataset.text ?? "").includes(t))
       row.hidden = !ok
       if (ok) shown++
     }
-    const total = tag === "all" ? rows.length : rows.filter((r) => r.dataset.tag === tag).length
+    const total = tag === "all" ? rows.length : rows.filter((r) => hasTag(r, tag)).length
     count.textContent = `${shown}/${total}`
   }
   input.addEventListener("input", apply)
@@ -23,4 +23,8 @@ export function initNotes(): void {
     for (const x of chips) x.setAttribute("aria-pressed", String(x === c))
     apply()
   })
+}
+
+function hasTag(row: HTMLElement, tag: string): boolean {
+  return (row.dataset.tag ?? "").split(" ").includes(tag)
 }
