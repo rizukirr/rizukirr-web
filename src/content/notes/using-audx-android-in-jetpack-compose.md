@@ -3,7 +3,7 @@ title: "Real-time audio denoising in Jetpack Compose with audx-android"
 date: 2026-11-23
 tag: [android, compose, audio]
 summary: "A step-by-step guide to capturing microphone audio, removing noise with audx-android, and displaying voice activity in Jetpack Compose."
-draft: true
+draft: false
 ---
 
 Suppose you are building a voice recorder. The microphone captures your voice, but it also captures the fan beside your desk. Before saving or sending that recording, you want to reduce the background noise.
