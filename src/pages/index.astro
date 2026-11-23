@@ -1,5 +1,6 @@
 ---
 import Terminal from "../layouts/Terminal.astro"
+import CursorField from "../components/CursorField.astro"
 import ManPage from "../components/ManPage.astro"
 import Ticker from "../components/Ticker.astro"
 import SeeAlso from "../components/SeeAlso.astro"
@@ -23,6 +24,7 @@ const notes = (await getNotes()).slice(0, 3)
   pager="Manual page rizki(1) line 1 (press h for help)"
   pagerRight="built with Astro"
 >
+  <CursorField slot="backdrop" />
   <ManPage />
   <Ticker repos={repos} total={repos.length} stars={stars} forks={forks} />
   <Shipped data={shipped} />

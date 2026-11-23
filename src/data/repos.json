@@ -14,7 +14,7 @@
       "rest-api",
       "rust"
     ],
-    "pushed_at": "2026-11-17T04:07:07Z",
+    "pushed_at": "2026-11-23T05:50:17Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/apic",
@@ -27,7 +27,7 @@
     "forks_count": 0,
     "language": "CSS",
     "topics": [],
-    "pushed_at": "2026-11-17T03:22:05Z",
+    "pushed_at": "2026-11-23T05:26:19Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/apic-web",
@@ -510,7 +510,7 @@
   {
     "name": "libterm",
     "description": "Cross-platform, Native, Modern terminal UI library, termbox2-compatible API on POSIX and native Windows (Win32 Console API).",
-    "stargazers_count": 4,
+    "stargazers_count": 5,
     "forks_count": 2,
     "language": "C",
     "topics": [
@@ -528,7 +528,7 @@
       "terminal-ui",
       "tui"
     ],
-    "pushed_at": "2026-11-09T13:06:52Z",
+    "pushed_at": "2026-11-22T18:23:28Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/libterm",
@@ -674,7 +674,7 @@
       "vibe-coding",
       "vibecoding"
     ],
-    "pushed_at": "2026-11-21T16:54:07Z",
+    "pushed_at": "2026-11-21T17:54:13Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/no-vibe",
@@ -847,7 +847,7 @@
     "forks_count": 0,
     "language": "JavaScript",
     "topics": [],
-    "pushed_at": "2026-11-21T06:49:37Z",
+    "pushed_at": "2026-11-22T06:21:53Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/rizukirr",
@@ -913,7 +913,7 @@
       "vibe-coding",
       "vibecoding"
     ],
-    "pushed_at": "2026-11-21T17:02:57Z",
+    "pushed_at": "2026-11-23T05:40:28Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/vibekit",
