@@ -24,21 +24,7 @@ export interface Pointer {
   active: boolean
 }
 
-export interface FieldConfig {
-  radius: number
-  repel: number
-  swirl: number
-  wake: number
-  damping: number
-  baseSpeed: number
-  minParticles: number
-  maxParticles: number
-  cellArea: number
-  margin: number
-  mutateRate: number
-}
-
-export const DEFAULT_CONFIG: FieldConfig = {
+export const DEFAULT_CONFIG = {
   radius: 170,
   repel: 220,
   swirl: 130,
@@ -50,17 +36,17 @@ export const DEFAULT_CONFIG: FieldConfig = {
   cellArea: 18000,
   margin: 24,
   mutateRate: 3.2,
-}
+} as const
 
-export function particleCount(width: number, height: number, cfg: FieldConfig = DEFAULT_CONFIG): number {
+export function particleCount(width: number, height: number): number {
   if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0) return 0
-  const scaled = Math.floor((width * height) / cfg.cellArea)
-  return Math.max(cfg.minParticles, Math.min(cfg.maxParticles, scaled))
+  const scaled = Math.floor((width * height) / DEFAULT_CONFIG.cellArea)
+  return Math.max(DEFAULT_CONFIG.minParticles, Math.min(DEFAULT_CONFIG.maxParticles, scaled))
 }
 
-function makeParticle(width: number, height: number, rand: () => number, cfg: FieldConfig): Particle {
+function makeParticle(width: number, height: number, rand: () => number): Particle {
   const angle = rand() * Math.PI * 2
-  const speed = cfg.baseSpeed * (0.45 + rand() * 0.9)
+  const speed = DEFAULT_CONFIG.baseSpeed * (0.45 + rand() * 0.9)
   return {
     x: rand() * width,
     y: rand() * height,
@@ -80,11 +66,10 @@ export function createField(
   width: number,
   height: number,
   rand: () => number = Math.random,
-  cfg: FieldConfig = DEFAULT_CONFIG,
 ): Particle[] {
-  const count = particleCount(width, height, cfg)
+  const count = particleCount(width, height)
   const list: Particle[] = []
-  for (let i = 0; i < count; i++) list.push(makeParticle(width, height, rand, cfg))
+  for (let i = 0; i < count; i++) list.push(makeParticle(width, height, rand))
   return list
 }
 
@@ -99,17 +84,16 @@ export function stepField(
   height: number,
   dt: number,
   rand: () => number = Math.random,
-  cfg: FieldConfig = DEFAULT_CONFIG,
 ): void {
   if (width <= 0 || height <= 0 || !Number.isFinite(dt)) return
   const step = Math.min(Math.max(dt, 0), 0.05)
   if (step === 0) return
 
-  const decay = Math.exp(-cfg.damping * step)
+  const decay = Math.exp(-DEFAULT_CONFIG.damping * step)
   const energyDecay = Math.exp(-2.8 * step)
-  const r2 = cfg.radius * cfg.radius
-  const spanX = width + cfg.margin * 2
-  const spanY = height + cfg.margin * 2
+  const r2 = DEFAULT_CONFIG.radius * DEFAULT_CONFIG.radius
+  const spanX = width + DEFAULT_CONFIG.margin * 2
+  const spanY = height + DEFAULT_CONFIG.margin * 2
 
   for (const p of particles) {
     if (pointer.active) {
@@ -118,15 +102,15 @@ export function stepField(
       const distSq = dx * dx + dy * dy
       if (distSq < r2) {
         const dist = Math.sqrt(distSq)
-        const falloff = 1 - dist / cfg.radius
+        const falloff = 1 - dist / DEFAULT_CONFIG.radius
         const nx = dist > 0.001 ? dx / dist : 1
         const ny = dist > 0.001 ? dy / dist : 0
         const tx = -ny
         const ty = nx
-        p.vx += (nx * cfg.repel + tx * cfg.swirl + pointer.vx * cfg.wake) * falloff * step
-        p.vy += (ny * cfg.repel + ty * cfg.swirl + pointer.vy * cfg.wake) * falloff * step
+        p.vx += (nx * DEFAULT_CONFIG.repel + tx * DEFAULT_CONFIG.swirl + pointer.vx * DEFAULT_CONFIG.wake) * falloff * step
+        p.vy += (ny * DEFAULT_CONFIG.repel + ty * DEFAULT_CONFIG.swirl + pointer.vy * DEFAULT_CONFIG.wake) * falloff * step
         p.energy = Math.max(p.energy * energyDecay, falloff)
-        if (falloff > 0.25 && rand() < cfg.mutateRate * falloff * step) {
+        if (falloff > 0.25 && rand() < DEFAULT_CONFIG.mutateRate * falloff * step) {
           p.glyph = (p.glyph + 1 + Math.floor(rand() * (GLYPHS.length - 1))) % GLYPHS.length
         }
       } else {
@@ -140,8 +124,8 @@ export function stepField(
 
     p.vx *= decay
     p.vy *= decay
-    p.x = wrap(p.x + (p.baseVx + p.vx) * step, spanX, cfg.margin)
-    p.y = wrap(p.y + (p.baseVy + p.vy) * step, spanY, cfg.margin)
+    p.x = wrap(p.x + (p.baseVx + p.vx) * step, spanX, DEFAULT_CONFIG.margin)
+    p.y = wrap(p.y + (p.baseVy + p.vy) * step, spanY, DEFAULT_CONFIG.margin)
   }
 }
 
@@ -152,9 +136,8 @@ export function resizeField(
   newWidth: number,
   newHeight: number,
   rand: () => number = Math.random,
-  cfg: FieldConfig = DEFAULT_CONFIG,
 ): Particle[] {
-  const target = particleCount(newWidth, newHeight, cfg)
+  const target = particleCount(newWidth, newHeight)
   if (target === 0) return []
   const sx = oldWidth > 0 ? newWidth / oldWidth : 1
   const sy = oldHeight > 0 ? newHeight / oldHeight : 1
@@ -163,6 +146,6 @@ export function resizeField(
     x: oldWidth > 0 ? p.x * sx : rand() * newWidth,
     y: oldHeight > 0 ? p.y * sy : rand() * newHeight,
   }))
-  while (next.length < target) next.push(makeParticle(newWidth, newHeight, rand, cfg))
+  while (next.length < target) next.push(makeParticle(newWidth, newHeight, rand))
   return next
 }
