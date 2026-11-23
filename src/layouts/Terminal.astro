@@ -32,6 +32,7 @@ const page = active === 2 ? (Astro.url.pathname.replace(/\/$/, "") === "/notes" 
     <link rel="sitemap" href="/sitemap-index.xml" />
   </head>
   <body>
+    <slot name="backdrop" />
     <TmuxBar active={active} />
     <main><slot /></main>
     <Pager text={pager} right={pagerRight} id={pagerId} />
