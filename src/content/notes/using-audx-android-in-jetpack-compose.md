@@ -20,7 +20,7 @@ There are two results to keep separate: cleaned audio samples and a VAD probabil
 
 Read this diagram from top to bottom. Each arrow passes data to the next step:
 
-<img width="2752" height="1536" alt="Gemini_Generated_Image_6wri9j6wri9j6wri" src="https://github.com/user-attachments/assets/6514799b-7005-451c-aa8d-8dacad088ad8" />
+<img width="2752" height="1536" alt="Audio flows from the microphone through AudioRecord and a ShortArray into Audx, which produces cleaned samples and a VAD probability for Compose." src="/images/notes/using-audx-android-in-jetpack-compose/audio-pipeline.jpeg" decoding="async" />
 
 `AudioRecord` is Android's microphone recording API. Audx processes audio that we give it. It does not open the microphone or draw the interface.
 
@@ -369,7 +369,7 @@ Pressing Start calls `startRecording()`. It checks permission and rejects a seco
 
 `collect` receives each array emitted by `MicRecorder.frames()`. Suppose a 160-sample input produces a VAD probability of `0.82f`:
 
-<img width="2752" height="1536" alt="Gemini_Generated_Image_b31slcb31slcb31s" src="https://github.com/user-attachments/assets/f2aa7b24-e8c8-4ab2-b20a-89240b215d56" />
+<img width="2752" height="1536" alt="MicRecorder emits 160 samples. Audx cleans them and reports 0.82 VAD probability. The ViewModel updates state, and Compose displays the result." src="/images/notes/using-audx-android-in-jetpack-compose/chunk-to-ui-state.jpeg" loading="lazy" decoding="async" />
 
 `it.copy(...)` creates a new `DenoiseUiState` with the changed fields. Fields we do not mention, such as `hasPermission`, retain their values. The next chunk adds another 160 to the sample count.
 

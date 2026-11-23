@@ -52,6 +52,7 @@ const file = `${note.id}.md`
   .prose :global(h2) { font-size: var(--s-22); scroll-margin-top: 56px; }
   .prose :global(h2)::before { content: "## "; color: var(--blue); }
   .prose :global(p code) { color: var(--cyan); }
+  .prose :global(img) { display: block; max-width: 100%; height: auto; }
   .prose :global(pre) { border: 1px solid var(--line); padding: 16px; font-size: 14px; line-height: 1.65; overflow-x: auto; margin: 0; }
   .prose :global(blockquote) { margin: 0; padding-left: 18px; border-left: 2px solid var(--dim); color: var(--fg-soft); }
   .post-foot { border-top: 1px solid var(--sel); padding-top: 24px; }
