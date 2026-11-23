@@ -22,7 +22,7 @@
 - Create: `src/lib/particles.ts`
 - Create: `src/lib/particles.test.ts`
 
-- [ ] Step 1: Write `src/lib/particles.ts`:
+- [x] Step 1: Write `src/lib/particles.ts`:
 
 ```ts
 export const GLYPHS = [
@@ -195,7 +195,7 @@ export function resizeField(
 }
 ```
 
-- [ ] Step 2: Write `src/lib/particles.test.ts`:
+- [x] Step 2: Write `src/lib/particles.test.ts`:
 
 ```ts
 import { expect, test } from "vitest"
@@ -299,8 +299,8 @@ test("resizeField rescales existing coordinates and adjusts particle count", () 
 })
 ```
 
-- [ ] Step 3: Run `npx vitest run src/lib/particles.test.ts` and `npm run build`
-- [ ] Step 4: Commit `src/lib/particles.ts` and `src/lib/particles.test.ts` with message `feat: add terminal cursor particle simulation and tests`
+- [x] Step 3: Run `npx vitest run src/lib/particles.test.ts` and `npm run build`
+- [x] Step 4: Commit `src/lib/particles.ts` and `src/lib/particles.test.ts` with message `feat: add terminal cursor particle simulation and tests`
 
 ### Task 2: Add canvas controller, component and landing page wiring → verify: `npm test && npm run build && npm run size` exits 0, `grep -q data-cursor-field dist/index.html` exits 0, and `! grep -q data-cursor-field dist/notes/index.html` exits 0
 
