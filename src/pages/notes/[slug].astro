@@ -41,14 +41,14 @@ const file = `${note.id}.md`
   initPost((window as unknown as { __totalLines: number }).__totalLines)
 </script>
 <style>
-  .body { display: flex; gap: 72px; max-width: var(--max); margin: 0 auto; padding: 48px var(--gutter) 72px 200px; }
-  article { width: 760px; max-width: 100%; display: flex; flex-direction: column; gap: 22px; }
+  .body { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 48px; max-width: 1560px; margin: 0 auto; padding: 48px var(--gutter) 72px; }
+  article { min-width: 0; width: 100%; display: flex; flex-direction: column; gap: 22px; }
   .path { font-size: 14px; }
   h1 { font-size: var(--s-38); line-height: 1.18; letter-spacing: -0.02em; }
   .meta { display: flex; gap: 28px; flex-wrap: wrap; }
   .tags { display: flex; gap: 10px; flex-wrap: wrap; }
   hr { border: 0; border-top: 1px solid var(--sel); margin: 0; width: 100%; }
-  .prose { font-size: var(--s-16); line-height: 1.75; max-width: 72ch; display: flex; flex-direction: column; gap: 22px; }
+  .prose { font-size: var(--s-16); line-height: 1.75; display: flex; flex-direction: column; gap: 22px; }
   .prose :global(h2) { font-size: var(--s-22); scroll-margin-top: 56px; }
   .prose :global(h2)::before { content: "## "; color: var(--blue); }
   .prose :global(p code) { color: var(--cyan); }
@@ -56,6 +56,6 @@ const file = `${note.id}.md`
   .prose :global(pre) { border: 1px solid var(--line); padding: 16px; font-size: 14px; line-height: 1.65; overflow-x: auto; margin: 0; }
   .prose :global(blockquote) { margin: 0; padding-left: 18px; border-left: 2px solid var(--dim); color: var(--fg-soft); }
   .post-foot { border-top: 1px solid var(--sel); padding-top: 24px; }
-  @media (max-width: 1100px) { .body { flex-direction: column-reverse; padding-left: var(--gutter); gap: 28px; } }
+  @media (max-width: 1100px) { .body { display: flex; flex-direction: column-reverse; gap: 28px; } }
   @media (max-width: 760px) { .prose { font-size: var(--s-15); } .prose :global(h2) { font-size: 19px; } .meta { gap: 18px; font-size: var(--s-13); } }
 </style>
