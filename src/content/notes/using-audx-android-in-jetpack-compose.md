@@ -20,22 +20,7 @@ There are two results to keep separate: cleaned audio samples and a VAD probabil
 
 Read this diagram from top to bottom. Each arrow passes data to the next step:
 
-```text
-Microphone
-    |
-    v
-AudioRecord: capture a short piece of sound
-    |
-    v
-ShortArray: hold the captured samples
-    |
-    v
-Audx: reduce noise and estimate voice activity
-    |
-    +--> ShortArray: cleaned audio, ready for saving or streaming
-    |
-    +--> Float: VAD probability, used by the Compose screen
-```
+<img width="2752" height="1536" alt="Gemini_Generated_Image_6wri9j6wri9j6wri" src="https://github.com/user-attachments/assets/6514799b-7005-451c-aa8d-8dacad088ad8" />
 
 `AudioRecord` is Android's microphone recording API. Audx processes audio that we give it. It does not open the microphone or draw the interface.
 
@@ -102,9 +87,7 @@ We will use these settings throughout the example:
 The chunk size comes from the sample rate:
 
 ```text
-16,000 samples per second
-x 0.010 seconds per chunk
-= 160 samples per chunk
+16,000 samples per second x 0.010 seconds per chunk = 160 samples per chunk
 
 160 samples x 2 bytes per Short = 320 bytes per chunk
 ```
@@ -386,21 +369,7 @@ Pressing Start calls `startRecording()`. It checks permission and rejects a seco
 
 `collect` receives each array emitted by `MicRecorder.frames()`. Suppose a 160-sample input produces a VAD probability of `0.82f`:
 
-```text
-MicRecorder emits 160 samples
-    |
-    v
-Audx writes 160 cleaned samples into output
-    |
-    v
-The callback receives 0.82f
-    |
-    v
-state becomes vadProbability = 0.82f, denoisedSamples = 160
-    |
-    v
-Compose displays VAD: 0.82 and Speech detected
-```
+<img width="2752" height="1536" alt="Gemini_Generated_Image_b31slcb31slcb31s" src="https://github.com/user-attachments/assets/f2aa7b24-e8c8-4ab2-b20a-89240b215d56" />
 
 `it.copy(...)` creates a new `DenoiseUiState` with the changed fields. Fields we do not mention, such as `hasPermission`, retain their values. The next chunk adds another 160 to the sample count.
 
