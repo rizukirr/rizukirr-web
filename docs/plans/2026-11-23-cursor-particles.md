@@ -314,7 +314,7 @@ test("resizeField rescales existing coordinates and adjusts particle count", () 
 - Modify: `src/components/Pager.astro:9-13`
 - Modify: `src/pages/index.astro:1-26`
 
-- [ ] Step 1: Write `src/scripts/particles.ts`:
+- [x] Step 1: Write `src/scripts/particles.ts`:
 
 ```ts
 import { createField, GLYPHS, resizeField, stepField, type Particle, type Pointer } from "../lib/particles"
@@ -463,7 +463,7 @@ export function initCursorField(canvas: HTMLCanvasElement): () => void {
 }
 ```
 
-- [ ] Step 2: Write `src/components/CursorField.astro`:
+- [x] Step 2: Write `src/components/CursorField.astro`:
 
 ```astro
 <canvas class="cursor-field" aria-hidden="true" data-cursor-field></canvas>
@@ -487,7 +487,7 @@ export function initCursorField(canvas: HTMLCanvasElement): () => void {
 </style>
 ```
 
-- [ ] Step 3: Update `src/layouts/Terminal.astro:34-39` to expose `<slot name="backdrop" />` before `<TmuxBar>`:
+- [x] Step 3: Update `src/layouts/Terminal.astro:34-39` to expose `<slot name="backdrop" />` before `<TmuxBar>`:
 
 ```astro
   <body>
@@ -498,13 +498,13 @@ export function initCursorField(canvas: HTMLCanvasElement): () => void {
     <HelpDialog />
 ```
 
-- [ ] Step 4: Update `src/styles/base.css:1-12` to elevate `main` above the fixed `z-index: 0` backdrop:
+- [x] Step 4: Update `src/styles/base.css:1-12` to elevate `main` above the fixed `z-index: 0` backdrop:
 
 ```css
 main { position: relative; z-index: 1; }
 ```
 
-- [ ] Step 5: Update `src/components/Pager.astro:9-13` so `.pager` sits above the fixed `z-index: 0` backdrop:
+- [x] Step 5: Update `src/components/Pager.astro:9-13` so `.pager` sits above the fixed `z-index: 0` backdrop:
 
 ```css
 <style>
@@ -514,7 +514,7 @@ main { position: relative; z-index: 1; }
 </style>
 ```
 
-- [ ] Step 6: Update `src/pages/index.astro:1-26` to import and mount `<CursorField slot="backdrop" />`:
+- [x] Step 6: Update `src/pages/index.astro:1-26` to import and mount `<CursorField slot="backdrop" />`:
 
 ```astro
 ---
@@ -547,5 +547,5 @@ const notes = (await getNotes()).slice(0, 3)
   <ManPage />
 ```
 
-- [ ] Step 7: Run `npm test && npm run build && npm run size` and verify `grep -q data-cursor-field dist/index.html && ! grep -q data-cursor-field dist/notes/index.html`
-- [ ] Step 8: Commit all modified and created files in this task with message `feat: mount cursor particle field on landing page`
+- [x] Step 7: Run `npm test && npm run build && npm run size` and verify `grep -q data-cursor-field dist/index.html && ! grep -q data-cursor-field dist/notes/index.html`
+- [x] Step 8: Commit all modified and created files in this task with message `feat: mount cursor particle field on landing page`
