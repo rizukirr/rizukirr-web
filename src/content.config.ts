@@ -11,6 +11,10 @@ const notes = defineCollection({
       date: z.coerce.date(),
       tag: z.union([z.string(), z.array(z.string())]).default([]).transform(parseTags),
       summary: z.string().default(""),
+      // Series title, for notes in a folder. Optional, the folder name is used without it.
+      series: z.string().optional(),
+      // Position in the series. Optional, parts without it are ordered by date.
+      part: z.number().int().positive().optional(),
       draft: z.boolean().default(false),
     })
     // Drafts may leave these empty, a published note may not.

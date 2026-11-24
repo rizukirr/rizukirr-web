@@ -1,0 +1,30 @@
+---
+import Terminal from "../../../layouts/Terminal.astro"
+import NoteRow from "../../../components/NoteRow.astro"
+import { getSeries, type Note } from "../../../lib/notes"
+import type { Series } from "../../../lib/series"
+
+export async function getStaticPaths() {
+  return [...(await getSeries()).values()].map((series) => ({ params: { series: series.id }, props: { series } }))
+}
+interface Props { series: Series<Note> }
+const { series } = Astro.props
+const first = series.parts[0]
+---
+<Terminal title={`${series.title}, Rizki Rakasiwi`} description={first.data.summary || series.title} active={2} pager={`${series.id}/ (END)`} pagerRight={`${series.parts.length} parts`}>
+  <div class="wrap head">
+    <p class="dim">~/notes/{series.id}/</p>
+    <h1>{series.title}</h1>
+    <p>A series in {series.parts.length} parts, read in order. <a href="/notes/">All notes</a></p>
+  </div>
+  <div class="wrap list">
+    <ol>{series.parts.map((note) => <NoteRow note={note} />)}</ol>
+  </div>
+</Terminal>
+<style>
+  .head { padding-top: 48px; padding-bottom: 28px; display: flex; flex-direction: column; gap: 14px; }
+  .head h1 { font-size: 40px; letter-spacing: -0.02em; }
+  .list { padding-bottom: 64px; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  @media (max-width: 760px) { .head h1 { font-size: 28px; } }
+</style>
