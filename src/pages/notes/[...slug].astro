@@ -1,7 +1,7 @@
 ---
 import Terminal from "../../layouts/Terminal.astro"
 import ContentsPane from "../../components/ContentsPane.astro"
-import { getNotes, isoDate, type Note } from "../../lib/notes"
+import { getNotes, getSeries, isoDate, partOf, type Note } from "../../lib/notes"
 import { readingMinutes } from "../../lib/reading"
 import { tagColor } from "../../lib/tags"
 import { render } from "astro:content"
@@ -16,6 +16,7 @@ const { Content, headings } = await render(note)
 const body = note.body ?? ""
 const totalLines = body.split("\n").length
 const file = `${note.id}.md`
+const part = partOf(note, await getSeries())
 ---
 <Terminal title={`${note.data.title}, Rizki Rakasiwi`} description={note.data.summary} active={2} pager={`${file} lines 1-${totalLines}/${totalLines}`} pagerRight="q back to notes" pagerId="pager-progress">
   <div class="body">
@@ -23,10 +24,22 @@ const file = `${note.id}.md`
       <p class="dim path">~/notes/{file}</p>
       <h1>{note.data.title}</h1>
       <p class="meta"><span class="dim">{isoDate(note.data.date)}</span><span class="tags">{note.data.tag.map((t) => <span style={`color:${tagColor(t)}`}>{t}</span>)}</span><span class="dim">{readingMinutes(body)} min read</span></p>
+      {part && (
+        <nav class="series" aria-label="Series">
+          <p><span class="dim">series</span> <a href={`/notes/${part.series.id}/`}>{part.series.title}</a> <span class="dim">part {part.n} of {part.total}</span></p>
+          <ol>{part.series.parts.map((p) => (<li>{p.id === note.id ? <span aria-current="page">{p.data.title}</span> : <a href={`/notes/${p.id}/`}>{p.data.title}</a>}</li>))}</ol>
+        </nav>
+      )}
       <hr />
       <div class="prose"><Content /></div>
       <footer class="post-foot">
-        {previous && <p><span class="dim">previous</span>  <a href={`/notes/${previous.id}/`}>{previous.data.title}</a></p>}
+        {part ? (
+          <>
+            {part.prev && <p><span class="dim">previous part</span>  <a href={`/notes/${part.prev.id}/`}>{part.prev.data.title}</a></p>}
+            {part.next && <p><span class="dim">next part</span>  <a href={`/notes/${part.next.id}/`}>{part.next.data.title}</a></p>}
+            {!part.next && <p><span class="dim">last part of</span>  <a href={`/notes/${part.series.id}/`}>{part.series.title}</a></p>}
+          </>
+        ) : previous && <p><span class="dim">previous</span>  <a href={`/notes/${previous.id}/`}>{previous.data.title}</a></p>}
       </footer>
     </article>
     <ContentsPane headings={headings} totalLines={totalLines} />
@@ -55,7 +68,11 @@ const file = `${note.id}.md`
   .prose :global(img) { display: block; max-width: 100%; height: auto; }
   .prose :global(pre) { border: 1px solid var(--line); padding: 16px; font-size: 14px; line-height: 1.65; overflow-x: auto; margin: 0; }
   .prose :global(blockquote) { margin: 0; padding-left: 18px; border-left: 2px solid var(--dim); color: var(--fg-soft); }
-  .post-foot { border-top: 1px solid var(--sel); padding-top: 24px; }
+  .series { border: 1px solid var(--sel); padding: 14px 18px; display: flex; flex-direction: column; gap: 8px; }
+  .series ol { margin: 0; padding-left: 28px; display: flex; flex-direction: column; gap: 4px; }
+  .series li::marker { color: var(--dim); }
+  .series [aria-current] { color: var(--bright); font-weight: 700; }
+  .post-foot { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--sel); padding-top: 24px; }
   @media (max-width: 1100px) { .body { display: flex; flex-direction: column-reverse; gap: 28px; } }
   @media (max-width: 760px) { .prose { font-size: var(--s-15); } .prose :global(h2) { font-size: 19px; } .meta { gap: 18px; font-size: var(--s-13); } }
 </style>

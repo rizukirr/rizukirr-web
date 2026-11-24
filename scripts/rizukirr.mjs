@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// rizukirr new notes --title "Some title" [--tags systems, terminal, c] [--summary "..."] [--slug some-title]
-import { existsSync, writeFileSync } from "node:fs"
+// rizukirr new notes --title "Some title" [--tags systems, terminal, c] [--summary "..."] [--slug some-title] [--series folder-name]
+import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs"
 import { dirname, join, relative } from "node:path"
 import { fileURLToPath } from "node:url"
 import { parseTags } from "../src/lib/tags.ts"
@@ -8,15 +8,17 @@ import { parseTags } from "../src/lib/tags.ts"
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..")
 const NOTES = join(ROOT, "src/content/notes")
 
-const USAGE = `usage: rizukirr new notes --title "Some title" [--tags systems, terminal, c] [--summary "One sentence."] [--slug some-title]
+const USAGE = `usage: rizukirr new notes --title "Some title" [--tags systems, terminal, c] [--summary "One sentence."] [--slug some-title] [--series folder-name]
 
   --title     required
   --tags      optional, comma or space separated, brackets allowed: [systems, terminal, c]
               (zsh/bash: quote brackets, "[systems, c]", or leave them off)
   --summary   optional
   --slug      optional, defaults to the title in kebab case
+  --series    optional, folder name: puts the note in src/content/notes/<series>/ as the next part (part: N)
+              the series is shown as the folder name in words, add series: "..." to a part to change it
 
-Creates src/content/notes/<slug>.md dated today with draft: true.`
+Creates src/content/notes/[<series>/]<slug>.md dated today with draft: true.`
 
 function fail(msg) {
   console.error(`error: ${msg}\n\n${USAGE}`)
@@ -54,13 +56,19 @@ if (cmd !== "new" || (kind !== "notes" && kind !== "note")) fail(`unknown comman
 
 const flags = parseFlags(rest)
 if (flags.tag !== undefined) { flags.tags = [flags.tags, flags.tag].filter(Boolean).join(", "); delete flags.tag }
-const known = ["title", "tags", "summary", "slug"]
+const known = ["title", "tags", "summary", "slug", "series"]
 for (const k of Object.keys(flags)) if (!known.includes(k)) fail(`unknown flag --${k}`)
 if (!flags.title) fail("--title is required")
 
 const slug = slugify(flags.slug || flags.title)
 if (!slug) fail("could not make a file name from the title, pass --slug")
-const file = join(NOTES, `${slug}.md`)
+const seriesDir = flags.series ? slugify(flags.series) : ""
+if (flags.series && !seriesDir) fail("could not make a folder name from --series")
+const dir = join(NOTES, seriesDir)
+const newSeries = Boolean(seriesDir) && !existsSync(dir)
+const file = join(dir, `${slug}.md`)
+// Next part number: one past the parts already in the folder.
+const part = seriesDir ? (newSeries ? 0 : readdirSync(dir).filter((f) => f.endsWith(".md")).length) + 1 : 0
 if (existsSync(file)) fail(`${relative(ROOT, file)} already exists`)
 
 // Commas or spaces separate tags: `systems, c`, `systems c` and `[systems,c]` are the same.
@@ -72,6 +80,7 @@ const lines = [
   `date: ${today()}`,
   `tag: [${tags.join(", ")}]`,
   `summary: ${JSON.stringify(flags.summary ?? "")}`,
+  ...(part ? [`part: ${part}`] : []),
   "draft: true",
   "---",
   "",
@@ -80,6 +89,7 @@ const lines = [
   "## First section",
   "",
 ]
+mkdirSync(dir, { recursive: true })
 writeFileSync(file, lines.join("\n"))
 console.log(`created ${relative(ROOT, file)}`)
 if (!tags.length || !flags.summary) console.log("add tags and a summary before setting draft: false")
