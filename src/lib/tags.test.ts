@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest"
-import { parseTags, tagColor, tagCounts } from "./tags"
+import { parseTags, tagColor, tagCounts, tagHref } from "./tags"
 
 describe("parseTags", () => {
   test("splits a comma list", () => { expect(parseTags("systems, terminal, c")).toEqual(["systems", "terminal", "c"]) })
@@ -19,4 +19,8 @@ describe("tagCounts", () => {
   test("orders by use, then name", () => {
     expect(tagCounts([["c", "systems"], ["systems"], ["b"]])).toEqual([["systems", 2], ["b", 1], ["c", 1]])
   })
+})
+
+describe("tagHref", () => {
+  test("links to the notes list filtered by the tag", () => { expect(tagHref("c++")).toBe("/blog/?tag=c%2B%2B") })
 })

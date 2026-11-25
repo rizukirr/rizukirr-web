@@ -4,7 +4,8 @@ import { z } from "astro/zod"
 import { parseTags } from "./lib/tags"
 
 const notes = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/notes" }),
+  // init.md is a series' name and description, not a note.
+  loader: glob({ pattern: ["**/*.md", "!**/init.md"], base: "./src/content/notes" }),
   schema: z
     .object({
       title: z.string(),
@@ -25,4 +26,13 @@ const notes = defineCollection({
     }),
 })
 
-export const collections = { notes }
+// notes/<series>/init.md: optional name and description for that series.
+const seriesMeta = defineCollection({
+  loader: glob({ pattern: "**/init.md", base: "./src/content/notes" }),
+  schema: z.object({
+    name: z.string().trim().min(1),
+    description: z.string().trim().default(""),
+  }),
+})
+
+export const collections = { notes, seriesMeta }

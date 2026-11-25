@@ -50,6 +50,7 @@ const data = repos.map((r) => ({ name: r.name, description: r.description, topic
   .gt { color: var(--magenta); font-weight: 700; font-size: 18px; }
   input { flex: 1; min-width: 0; background: transparent; border: 0; color: var(--bright); font: inherit; font-size: 15px; caret-color: var(--bright); }
   input::placeholder { color: var(--dim); }
+  /* Focused: a line under the whole box, but no underline on the typed text. */
   input:focus-visible { box-shadow: none; text-decoration: none; border-bottom: 2px solid var(--bright); }
   .cats { display: flex; gap: 4px; padding-bottom: 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
   .chip { flex: none; font: inherit; font-size: var(--s-13); border: 0; padding: 4px 10px; background: #131828; color: var(--c); cursor: pointer; }

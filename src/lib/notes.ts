@@ -1,5 +1,5 @@
 import { getCollection, type CollectionEntry } from "astro:content"
-import { groupSeries, seriesId, type Series } from "./series"
+import { groupSeries, seriesId, type Series, type SeriesMeta } from "./series"
 
 export type Note = CollectionEntry<"notes">
 
@@ -9,7 +9,12 @@ export async function getNotes(): Promise<Note[]> {
 }
 
 export async function getSeries(): Promise<Map<string, Series<Note>>> {
-  return groupSeries(await getNotes())
+  const meta: SeriesMeta = new Map()
+  for (const m of await getCollection("seriesMeta")) {
+    const id = seriesId(m.id)
+    if (id) meta.set(id, m.data)
+  }
+  return groupSeries(await getNotes(), meta)
 }
 
 // Where a note sits in its series, or undefined for a standalone note.

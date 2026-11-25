@@ -22,3 +22,8 @@ export function tagCounts(lists: string[][]): [string, number][] {
   for (const tags of lists) for (const t of tags) counts.set(t, (counts.get(t) ?? 0) + 1)
   return [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
 }
+
+// The notes list filtered to one tag. The notes page reads ?tag= on load.
+export function tagHref(tag: string): string {
+  return `/blog/?tag=${encodeURIComponent(tag)}`
+}

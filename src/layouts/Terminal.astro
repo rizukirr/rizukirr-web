@@ -19,7 +19,7 @@ interface Props {
 }
 const { title, description, active, pager, pagerRight, pagerId } = Astro.props
 assertAssets()
-const page = active === 1 ? (Astro.url.pathname.replace(/\/$/, "") === "/notes" ? "notes" : "post") : "home"
+const page = active === 1 ? (Astro.url.pathname.replace(/\/$/, "") === "/blog" ? "notes" : "post") : "home"
 ---
 <!doctype html>
 <html lang="en">
@@ -28,7 +28,7 @@ const page = active === 1 ? (Astro.url.pathname.replace(/\/$/, "") === "/notes" 
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="alternate" type="application/rss+xml" title="Rizki Rakasiwi notes" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="Rizki Rakasiwi blog" href="/rss.xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
   </head>
   <body>
