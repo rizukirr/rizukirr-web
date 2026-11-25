@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="390" viewBox="0 0 960 390" role="img" aria-label="How a terminal emulator, terminal interface, and shell work together">
+  <defs>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8BD5A8"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="388" rx="12" fill="#0B0F19" stroke="#2A3150" stroke-width="1.5"/>
+
+  <line x1="1" y1="44" x2="959" y2="44" stroke="#2A3150" stroke-width="1"/>
+  <circle cx="24" cy="22" r="5" fill="#F27A9B"/>
+  <circle cx="42" cy="22" r="5" fill="#F2C47E"/>
+  <circle cx="60" cy="22" r="5" fill="#8BD5A8"/>
+  <text x="82" y="27" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">terminal emulator, terminal interface, and shell</text>
+
+  <!-- Box 1: Terminal Emulator -->
+  <rect x="28" y="68" width="252" height="224" rx="10" fill="#0F1422" stroke="#B49CF5" stroke-width="1.5"/>
+  <rect x="44" y="84" width="166" height="24" rx="5" fill="#1E2437"/>
+  <text x="54" y="100" fill="#B49CF5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">PRESENTATION LAYER</text>
+  <text x="44" y="132" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700">Terminal Emulator</text>
+  <text x="44" y="154" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">Kitty, Alacritty, Ghostty</text>
+  <line x1="44" y1="168" x2="264" y2="168" stroke="#2A3150" stroke-width="1"/>
+  <text x="44" y="192" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">- Captures keys &amp; mouse</text>
+  <text x="44" y="216" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">- Parses escape codes</text>
+  <text x="44" y="240" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">- Draws text &amp; colors</text>
+  <text x="44" y="264" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Does not run shell commands</text>
+
+  <!-- Box 2: Terminal -->
+  <rect x="354" y="68" width="252" height="224" rx="10" fill="#0F1422" stroke="#38BDF8" stroke-width="1.5"/>
+  <rect x="370" y="84" width="196" height="24" rx="5" fill="#1E2437"/>
+  <text x="380" y="100" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">COMMUNICATION INTERFACE</text>
+  <text x="370" y="132" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700">Terminal (PTY)</text>
+  <text x="370" y="154" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">/dev/pts/3  (or CON)</text>
+  <line x1="370" y1="168" x2="590" y2="168" stroke="#2A3150" stroke-width="1"/>
+  <text x="370" y="192" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">- Exposed as a device file</text>
+  <text x="370" y="216" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">- Managed by OS kernel</text>
+  <text x="370" y="240" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">- Carries raw bytes</text>
+  <text x="370" y="264" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Shared OS abstraction</text>
+
+  <!-- Box 3: Shell or App -->
+  <rect x="680" y="68" width="252" height="224" rx="10" fill="#0F1422" stroke="#8BD5A8" stroke-width="1.5"/>
+  <rect x="696" y="84" width="154" height="24" rx="5" fill="#1E2437"/>
+  <text x="706" y="100" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">APPLICATION LAYER</text>
+  <text x="696" y="132" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700">Shell or TUI App</text>
+  <text x="696" y="154" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">Bash, Zsh, Vim, htop</text>
+  <line x1="696" y1="168" x2="916" y2="168" stroke="#2A3150" stroke-width="1"/>
+  <text x="696" y="192" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">- Reads input bytes</text>
+  <text x="696" y="216" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">- Runs commands (ls)</text>
+  <text x="696" y="240" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">- Writes text + ANSI</text>
+  <text x="696" y="264" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Apps can run without a shell</text>
+
+  <!-- Gap 1 arrows (x=280..354) -->
+  <line x1="284" y1="154" x2="346" y2="154" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow-cyan)"/>
+  <text x="317" y="144" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">"ls\n"</text>
+  <line x1="350" y1="226" x2="288" y2="226" stroke="#8BD5A8" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="317" y="246" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">output</text>
+
+  <!-- Gap 2 arrows (x=606..680) -->
+  <line x1="610" y1="154" x2="672" y2="154" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow-cyan)"/>
+  <text x="643" y="144" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">input</text>
+  <line x1="676" y1="226" x2="614" y2="226" stroke="#8BD5A8" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="643" y="246" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">bytes</text>
+
+  <!-- Bottom flow summary -->
+  <rect x="28" y="314" width="904" height="56" rx="8" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="48" y="337" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">
+    <tspan fill="#38BDF8">You type "ls"</tspan>
+    <tspan fill="#8C93BA">  -&gt;  </tspan>
+    <tspan fill="#B49CF5">Emulator sends bytes</tspan>
+    <tspan fill="#8C93BA">  -&gt;  </tspan>
+    <tspan fill="#F2C47E">/dev/pts/3</tspan>
+    <tspan fill="#8C93BA">  -&gt;  </tspan>
+    <tspan fill="#8BD5A8">Shell executes ls</tspan>
+    <tspan fill="#8C93BA">  -&gt;  </tspan>
+    <tspan fill="#B49CF5">Emulator draws screen</tspan>
+  </text>
+  <text x="48" y="358" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Your program never draws pixels. It writes bytes to the terminal and lets the emulator render them.</text>
+</svg>

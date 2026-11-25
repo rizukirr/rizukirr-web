@@ -1,7 +1,7 @@
 ---
 title: "Real-time audio denoising in Jetpack Compose with audx-android"
 date: 2026-11-23
-tag: [android, compose, audio]
+tag: [android, compose, audio, audx]
 summary: "A step-by-step guide to capturing microphone audio, removing noise with audx-android, and displaying voice activity in Jetpack Compose."
 draft: false
 ---
