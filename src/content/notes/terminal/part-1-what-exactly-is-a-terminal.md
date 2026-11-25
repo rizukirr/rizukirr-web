@@ -13,7 +13,7 @@ Throughout the development of [libterm](rizukirr.github.io/libterm-web), I learn
 
 In this article series, I want to share what I have learned. We will start with the fundamentals, explore the history and architecture of terminals, understand escape sequences, manipulate the terminal screen, handle keyboard and mouse input, and eventually build our own terminal UI library from scratch.
 
-<img width="1774" height="887" alt="Cozy Terminal Night Study" src="https://github.com/user-attachments/assets/157bf31a-8f0b-4c46-86cd-b56b3148bd48" />
+<img width="1774" height="887" alt="Cozy Terminal Night Study" src="/images/notes/terminal/cozy-terminal-night-study.png" />
 
 ## What exactly is a terminal?
 
@@ -78,8 +78,6 @@ Instead of creating a graphical window, drawing pixels, or using a graphical UI 
 But how exactly does this communication happen? How can a simple stream of bytes represent colors, cursor movements, and even an entire user interface?
 
 To understand that, we first need to understand TTY and PTY.
-
-<img width="148" height="150" alt="terminal-termina-emulator-shell" src="https://github.com/user-attachments/assets/48a3fe71-03b9-40c2-84d2-649318fb0526" />
 
 ## Understanding TTY and PTY
 
