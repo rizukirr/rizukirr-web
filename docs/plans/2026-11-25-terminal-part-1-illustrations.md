@@ -115,7 +115,7 @@
 **Files:**
 - Create: `public/images/notes/terminal/tty-pty-flow.svg`
 
-- [ ] Step 1: Create `public/images/notes/terminal/tty-pty-flow.svg` with the following SVG markup:
+- [x] Step 1: Create `public/images/notes/terminal/tty-pty-flow.svg` with the following SVG markup:
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" role="img" aria-label="Pseudoterminal bidirectional flow through PTY master, OS kernel, and PTY slave, plus writing directly to /dev/pts/3 from another terminal">
@@ -217,8 +217,8 @@
 </svg>
 ```
 
-- [ ] Step 2: Run `python3 -c "import xml.etree.ElementTree as ET; r = ET.parse('public/images/notes/terminal/tty-pty-flow.svg').getroot(); assert r.attrib['width']=='960' and r.attrib['height']=='470' and r.attrib['viewBox']=='0 0 960 470'" && rsvg-convert public/images/notes/terminal/tty-pty-flow.svg -o /tmp/check-tty-pty-flow.png && test -s /tmp/check-tty-pty-flow.png`
-- [ ] Step 3: Commit `public/images/notes/terminal/tty-pty-flow.svg` with message `docs(terminal): add tty-pty-flow diagram`.
+- [x] Step 2: Run `python3 -c "import xml.etree.ElementTree as ET; r = ET.parse('public/images/notes/terminal/tty-pty-flow.svg').getroot(); assert r.attrib['width']=='960' and r.attrib['height']=='470' and r.attrib['viewBox']=='0 0 960 470'" && rsvg-convert public/images/notes/terminal/tty-pty-flow.svg -o /tmp/check-tty-pty-flow.png && test -s /tmp/check-tty-pty-flow.png`
+- [x] Step 3: Commit `public/images/notes/terminal/tty-pty-flow.svg` with message `docs(terminal): add tty-pty-flow diagram`.
 
 ### Task 3: Create standard-streams.svg → verify: XML parse and rsvg-convert export exit 0 and output PNG is non-empty
 
