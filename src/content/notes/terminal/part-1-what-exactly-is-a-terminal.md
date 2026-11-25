@@ -19,7 +19,7 @@ In this article series, I want to share what I have learned. We will start with 
 
 A computer terminal is an electronic or electromechanical hardware device that can be used for entering data into, and transcribing data from, a computer or a computing system. [wikipedia](https://en.wikipedia.org/wiki/Computer_terminal)
 
-Let me make it easier for you to understand. On Unix and Unix-like operating systems (e.g., Linux and macOS), a terminal is essentially exposed as a file. You can type `tty`` in your terminal, and you will see a path printed, such as `/dev/pts/3`. That path represents your terminal.
+Let me make it easier for you to understand. On Unix and Unix-like operating systems (e.g., Linux and macOS), a terminal is essentially exposed as a file. You can type `tty` in your terminal, and you will see a path printed, such as `/dev/pts/3`. That path represents your terminal.
 
 Your terminal emulator communicates with this terminal through a pair of connected devices called a **pseudoterminal** (PTY). It reads output, interprets escape sequences, and renders the result into a human-readable interface. It also takes your input, such as keyboard presses, and sends it back as bytes that applications can understand.
 
@@ -35,51 +35,29 @@ Before we go any further, we need to understand the difference between a termina
 
 Originally, a terminal was a physical device consisting of a keyboard and a display that allowed users to communicate with a computer. The terminal itself was primarily responsible for sending input and displaying output, while the actual computation happened on the connected computer.
 
-Today, we no longer need dedicated physical terminals. Modern operating systems provide software-based mechanisms that serve a similar purpose.
-
-On Unix-like systems, a terminal provides a communication interface between an application and a user. As we saw earlier, this interface can be accessed through a device file such as `/dev/pts/3`.
+Today, we no longer need dedicated physical terminals. Modern operating systems provide software-based mechanisms that serve a similar purpose, on Unix-like systems, a terminal provides a communication interface between an application and a user. As we saw earlier, this interface can be accessed through a device file such as `/dev/pts/3`.
 
 ### Terminal Emulator
 
-A terminal emulator is a software application that emulates the behavior of a physical terminal.
+A terminal emulator is a software application that emulates the behavior of a physical terminal, if you are using [Kitty](https://github.com/kovidgoyal/kitty), [Alacritty](https://github.com/alacritty/alacritty), [Ghostty](https://github.com/ghostty-org/ghostty), [GNOME Terminal](https://github.com/GNOME/gnome-terminal), or [Windows Terminal](https://github.com/microsoft/terminal), you are using a terminal emulator.
 
-If you are using [Kitty](https://github.com/kovidgoyal/kitty), [Alacritty](https://github.com/alacritty/alacritty), [Ghostty](https://github.com/ghostty-org/ghostty), [GNOME Terminal](https://github.com/GNOME/gnome-terminal), or [Windows Terminal](https://github.com/microsoft/terminal), you are using a terminal emulator.
-
-A terminal emulator is responsible for displaying text, interpreting escape sequences, rendering colors, managing cursor positions, and forwarding keyboard and mouse input to applications.
-
-For example, when an application sends an escape sequence to change the text color to red, the terminal emulator interprets that sequence and renders the following text in red.
-
-The application does not need to know how to draw text on your monitor. It simply communicates with the terminal using an agreed-upon protocol.
-
-This is an important concept that we will use extensively when building our own terminal UI library.
+A terminal emulator is responsible for displaying text, interpreting escape sequences, rendering colors, managing cursor positions, and forwarding keyboard and mouse input to applications, for example, when an application sends an escape sequence to change the text color to red, the terminal emulator interprets that sequence and renders the following text in red, the application does not need to know how to draw text on your monitor. It simply communicates with the terminal using an agreed-upon protocol, this is an important concept that we will use extensively when building our own terminal UI library.
 
 ### Shell
 
-A shell is a program that provides an interface for interacting with the operating system.
+A shell is a program that provides an interface for interacting with the operating system, `Bash`, `Zsh`, `Fish`, and `PowerShell` are examples of shells.
 
-Bash, Zsh, Fish, and PowerShell are examples of shells.
+When you type a command such as `ls`, your terminal emulator forwards your input through the terminal interface. The shell receives that input, interprets the command, executes the appropriate program, and the resulting output is sent back to the terminal, the terminal emulator then renders that output on your screen.
 
-When you type a command such as `ls`, your terminal emulator forwards your input through the terminal interface. The shell receives that input, interprets the command, executes the appropriate program, and the resulting output is sent back to the terminal.
-
-The terminal emulator then renders that output on your screen.
-
-One important thing to understand is that a terminal emulator does not execute shell commands itself. That is the responsibility of the shell.
-
-A shell is also not a requirement for a terminal application. A terminal emulator can launch an application such as Vim or htop directly without running an interactive shell.
+One important thing to understand is that a terminal emulator does not execute shell commands itself. That is the responsibility of the shell, a shell is also not a requirement for a terminal application. A terminal emulator can launch an application such as Vim or htop directly without running an interactive shell.
 
 ### How do they work together?
 
-To simplify things, think of the terminal emulator as the presentation layer, the terminal as the communication interface, and the shell as an application that interprets your commands.
-
-When we build a terminal UI application, we are essentially building another kind of application that communicates with the terminal.
-
-Instead of creating a graphical window, drawing pixels, or using a graphical UI framework, we send characters and control sequences to the terminal and let the terminal emulator handle the rendering.
-
-But how exactly does this communication happen? How can a simple stream of bytes represent colors, cursor movements, and even an entire user interface?
-
-To understand that, we first need to understand TTY and PTY.
+To simplify things, think of the terminal emulator as the presentation layer, the terminal as the communication interface, and the shell as an application that interprets your commands, when we build a terminal UI application, we are essentially building another kind of application that communicates with the terminal, instead of creating a graphical window, drawing pixels, or using a graphical UI framework, we send characters and control sequences to the terminal and let the terminal emulator handle the rendering.
 
 <img width="960" height="390" alt="How a terminal emulator, terminal interface (/dev/pts/3), and shell or TUI application pass commands and rendered output back and forth." src="/images/notes/terminal/terminal-emulator-shell.svg" loading="lazy" decoding="async" />
+
+But how exactly does this communication happen? How can a simple stream of bytes represent colors, cursor movements, and even an entire user interface? to understand that, we first need to understand TTY and PTY.
 
 ## Understanding TTY and PTY
 
@@ -87,11 +65,7 @@ If you have spent some time working with Linux, you have probably encountered th
 
 ### What is TTY?
 
-TTY stands for **Teletypewriter**, a name that comes from the early days of computing, when users interacted with computers through physical electromechanical devices.
-
-Unlike modern terminals, early teletypewriters did not have a screen. They had a keyboard for entering data and a printer for displaying the output on paper.
-
-Although technology has evolved significantly since then, Unix has preserved the concept of TTY as an abstraction for terminal communication.
+TTY stands for **Teletypewriter**, a name that comes from the early days of computing, when users interacted with computers through physical electromechanical devices, unlike modern terminals, early teletypewriters did not have a screen. They had a keyboard for entering data and a printer for displaying the output on paper, although technology has evolved significantly since then, Unix has preserved the concept of TTY as an abstraction for terminal communication.
 
 In modern Unix-like operating systems, a TTY is a terminal device managed by the operating system kernel. It provides an interface through which applications can receive input and send output.
 
@@ -104,15 +78,11 @@ On Linux, you can find terminal devices under the `/dev` directory, such as:
 /dev/tty3
 ```
 
-On most Linux desktop systems, you can switch to a virtual console by pressing `Ctrl + Alt + F3`. You can interact with the operating system without using a graphical terminal emulator.
-
-This is an example of a virtual terminal provided directly by the Linux kernel.
+On most Linux desktop systems, you can switch to a virtual console by pressing `Ctrl + Alt + F3`. You can interact with the operating system without using a graphical terminal emulator, this is an example of a virtual terminal provided directly by the Linux kernel.
 
 ### What is PTY?
 
-PTY stands for **Pseudoterminal**. As the name suggests, it is a software-based mechanism that emulates the behavior of a terminal device.
-
-When you open a terminal emulator such as [Kitty](https://github.com/kovidgoyal/kitty), [Alacritty](https://github.com/alacritty/alacritty) or [Ghostty](https://github.com/ghostty-org/ghostty), you are typically interacting with a pseudoterminal.
+PTY stands for **Pseudoterminal**. As the name suggests, it is a software-based mechanism that emulates the behavior of a terminal device, when you open a terminal emulator such as [Kitty](https://github.com/kovidgoyal/kitty), [Alacritty](https://github.com/alacritty/alacritty) or [Ghostty](https://github.com/ghostty-org/ghostty), you are typically interacting with a pseudoterminal.
 
 Try running the following command:
 
@@ -137,21 +107,13 @@ Both endpoints are managed by the operating system kernel.
 
 ### How does a PTY work?
 
-When you press a key on your keyboard, your terminal emulator converts that input into bytes and writes them to the PTY master.
+When you press a key on your keyboard, your terminal emulator converts that input into bytes and writes them to the PTY master, the kernel processes those bytes according to the terminal's current configuration and makes the input available through the PTY slave, where the shell or terminal application can read it.
 
-The kernel processes those bytes according to the terminal's current configuration and makes the input available through the PTY slave, where the shell or terminal application can read it.
-
-When an application wants to display something, it writes bytes to the PTY slave. Those bytes become available through the PTY master, where the terminal emulator reads, interprets, and renders them on your screen.
-
-This communication happens in both directions.
-
-The interesting part is that the application does not need to know which terminal emulator you are using. Whether you are using Kitty, Alacritty, or Ghostty, the application communicates through the same operating system abstraction.
+When an application wants to display something, it writes bytes to the PTY slave. Those bytes become available through the PTY master, where the terminal emulator reads, interprets, and renders them on your screen, this communication happens in both directions, the interesting part is that the application does not need to know which terminal emulator you are using. Whether you are using Kitty, Alacritty, or Ghostty, the application communicates through the same operating system abstraction.
 
 ### Talking directly to a PTY
 
-Let's try a simple experiment.
-
-Open two terminal windows. In the first terminal, run:
+Let's try a simple experiment, open two terminal windows. In the first terminal, run:
 
 ```sh
 tty
@@ -169,9 +131,7 @@ Now, in the second terminal, run:
 echo "Hello from another terminal!" > /dev/pts/3
 ```
 
-You should see the message appear in your first terminal, assuming you have permission to write to that device.
-
-Notice that we did not send a command to the shell in the first terminal. Instead, we wrote directly to its terminal device, and the terminal emulator displayed the output.
+You should see the message appear in your first terminal, assuming you have permission to write to that device, notice that we did not send a command to the shell in the first terminal. Instead, we wrote directly to its terminal device, and the terminal emulator displayed the output.
 
 This demonstrates one of the fundamental concepts of terminal programming: we can communicate with a terminal by writing bytes to its device.
 
@@ -190,21 +150,15 @@ On Linux, there are several terminal-related devices worth knowing:
 
 ### Why does this matter for terminal UI programming?
 
-When we build our own terminal UI library, we do not need to implement a terminal emulator or create a pseudoterminal ourselves.
+When we build our own terminal UI library, we do not need to implement a terminal emulator or create a pseudoterminal ourselves, instead, we can use the existing terminal interface provided by the operating system to receive input, display text, change colors, move the cursor, and eventually render an entire user interface.
 
-Instead, we can use the existing terminal interface provided by the operating system to receive input, display text, change colors, move the cursor, and eventually render an entire user interface.
-
-However, before we can do that, we need to understand how an application reads and writes data through this interface.
-
-This brings us to our next topic: **Standard Input, Output, and Error.**
+However, before we can do that, we need to understand how an application reads and writes data through this interface, this brings us to our next topic: **Standard Input, Output, and Error.**
 
 ## Understanding Standard Input, Output, and Error
 
 Now that we understand how terminals and pseudoterminals work, let's explore how an application actually communicates with them.
 
-When you run a program, it typically has three standard communication streams available: standard input (`stdin`), standard output (`stdout`), and standard error (`stderr`).
-
-These streams provide a standard way for applications to receive input and produce output without needing to know exactly where the data comes from or where it goes.
+When you run a program, it typically has three standard communication streams available: standard input (`stdin`), standard output (`stdout`), and standard error (`stderr`), these streams provide a standard way for applications to receive input and produce output without needing to know exactly where the data comes from or where it goes.
 
 ### Understanding File Descriptors
 
@@ -228,9 +182,7 @@ STDOUT_FILENO  // 1
 STDERR_FILENO  // 2
 ```
 
-When you launch an application from your terminal, these file descriptors are typically connected to the slave side of your pseudoterminal.
-
-However, they are not necessarily connected to a terminal. They can also be redirected to files, pipes, or other resources.
+When you launch an application from your terminal, these file descriptors are typically connected to the slave side of your pseudoterminal, however, they are not necessarily connected to a terminal. They can also be redirected to files, pipes, or other resources.
 
 ### Writing to the Terminal
 
@@ -259,11 +211,7 @@ int main(void) {
 }
 ```
 
-Both programs produce the same visible output, but they operate at different levels of abstraction.
-
-`printf()` is a C standard library function that provides formatting and buffering. On the other hand, `write()` is a lower-level POSIX interface that writes bytes to a file descriptor without C standard I/O buffering.
-
-For terminal UI programming, having direct control over the bytes we send and when we send them is particularly useful.
+Both programs produce the same visible output, but they operate at different levels of abstraction, `printf()` is a C standard library function that provides formatting and buffering. On the other hand, `write()` is a lower-level POSIX interface that writes bytes to a file descriptor without C standard I/O buffering, for terminal UI programming, having direct control over the bytes we send and when we send them is particularly useful.
 
 Later, we will use this mechanism to change colors, move the cursor, clear the screen, and render our own user interface.
 
@@ -289,11 +237,7 @@ int main(void) {
 
 This simple program reads input from standard input and writes it back to standard output.
 
-Try running it and typing something. You will probably notice that the program waits until you press Enter before it receives your input.
-
-Why does this happen? Why can applications like Vim respond immediately when you press a key, while our application cannot?
-
-This behavior is controlled by the terminal's line discipline and its configuration. We will explore this in a later section when we discuss canonical mode and raw mode.
+Try running it and typing something. You will probably notice that the program waits until you press Enter before it receives your input, why does this happen? Why can applications like Vim respond immediately when you press a key, while our application cannot?, this behavior is controlled by the terminal's line discipline and its configuration. We will explore this in a later section when we discuss canonical mode and raw mode.
 
 ### Standard Streams Are Not Always Connected to a Terminal
 
@@ -315,17 +259,13 @@ echo "Hello, world!" | cat
 
 In this case, the standard output of `echo` is connected through a pipe to the standard input of `cat`.
 
-Neither application needs to know how the other application works. They simply read and write data through their standard streams.
-
-This flexibility is one of the fundamental design principles of Unix.
+Neither application needs to know how the other application works. They simply read and write data through their standard streams, this flexibility is one of the fundamental design principles of Unix.
 
 <img width="960" height="490" alt="Standard file descriptors 0 (stdin), 1 (stdout), and 2 (stderr) wired to a terminal (isatty 1), redirected to output.txt (isatty 0), and connected across a kernel pipe between echo and cat." src="/images/notes/terminal/standard-streams.svg" loading="lazy" decoding="async" />
 
 ### Is Our Application Running Inside a Terminal?
 
-Since standard streams are not always connected to a terminal, how can our application determine whether it is actually communicating with one?
-
-POSIX provides a function called `isatty()`.
+Since standard streams are not always connected to a terminal, how can our application determine whether it is actually communicating with one?, POSIX provides a function called `isatty()`.
 
 ```c
 #include <stdio.h>
@@ -348,11 +288,7 @@ This function will become useful when building our terminal UI library. We gener
 
 At this point, we have learned that an application can communicate with a terminal simply by reading and writing bytes through file descriptors.
 
-We do not need a graphical rendering API, a window manager, or even direct access to the display hardware.
-
-But if all we are doing is writing bytes, how can we tell the terminal to change colors, move the cursor, or clear the screen?
-
-The answer lies in how the terminal interprets those bytes.
+We do not need a graphical rendering API, a window manager, or even direct access to the display hardware, but if all we are doing is writing bytes, how can we tell the terminal to change colors, move the cursor, or clear the screen?, the answer lies in how the terminal interprets those bytes.
 
 This brings us to our next topic: **The Terminal Is a Stream of Bytes.**
 
@@ -412,9 +348,7 @@ Both examples produce the same output. From the terminal's perspective, there is
 
 ### Printable Characters and Control Characters
 
-Not all ASCII characters represent something that can be displayed on a screen.
-
-ASCII contains 95 printable characters and 33 control characters. Control characters were originally designed to control communication equipment such as teletypewriters.
+Not all ASCII characters represent something that can be displayed on a screen, ASCII contains 95 printable characters and 33 control characters. Control characters were originally designed to control communication equipment such as teletypewriters.
 
 Many of these characters are still relevant in modern terminal programming.
 
@@ -429,9 +363,7 @@ Many of these characters are still relevant in modern terminal programming.
 | Escape (ESC) | 27 | 0x1B | `\x1b` |
 | Delete (DEL) | 127 | 0x7F | `\x7f` |
 
-Unlike printable characters, control characters can instruct the terminal to perform certain actions.
-
-For example, a carriage return moves the cursor back to the beginning of the current line.
+Unlike printable characters, control characters can instruct the terminal to perform certain actions, for example, a carriage return moves the cursor back to the beginning of the current line.
 
 Let's try it ourselves:
 
@@ -459,11 +391,7 @@ We have just manipulated the terminal screen without using any graphical API or 
 
 ### Beyond ASCII: Understanding UTF-8
 
-ASCII is sufficient for representing basic English characters, but what about Arabic, Japanese, Chinese, or emojis?
-
-Modern terminals commonly use UTF-8, a variable-length character encoding capable of representing Unicode characters.
-
-Unlike ASCII, a Unicode character encoded in UTF-8 can occupy between one and four bytes.
+ASCII is sufficient for representing basic English characters, but what about Arabic, Japanese, Chinese, or emojis? modern terminals commonly use UTF-8, a variable-length character encoding capable of representing Unicode characters, unlike ASCII, a Unicode character encoded in UTF-8 can occupy between one and four bytes.
 
 | Character | Unicode | UTF-8 Bytes | Byte Count |
 |---|---|---|---:|
@@ -493,17 +421,13 @@ Assuming the string is encoded in UTF-8, the output is:
 4
 ```
 
-Even though we see a single emoji, it occupies four bytes in memory and typically two character cells on the terminal screen.
-
-This distinction will become particularly important when we build our terminal rendering engine. We cannot simply use the length of a string to determine how much space it occupies on the screen.
+Even though we see a single emoji, it occupies four bytes in memory and typically two character cells on the terminal screen, this distinction will become particularly important when we build our terminal rendering engine. We cannot simply use the length of a string to determine how much space it occupies on the screen.
 
 We will explore Unicode and character width in greater detail later in this series.
 
 ### The Escape Character
 
-Among all ASCII control characters, there is one that is particularly important for terminal programming: the Escape character.
-
-It has a decimal value of 27, or `0x1B` in hexadecimal.
+Among all ASCII control characters, there is one that is particularly important for terminal programming: the Escape character, it has a decimal value of 27, or `0x1B` in hexadecimal.
 
 In C, we can represent it as:
 
@@ -527,28 +451,16 @@ int main(void) {
 }
 ```
 
-If you run this program in a compatible terminal emulator, you will see the word `Hello` displayed in red.
-
-Notice that we did not call a function to change the text color. We simply sent a specific sequence of bytes to the terminal, and the terminal emulator interpreted those bytes as instructions.
-
-This is the foundation of modern terminal UI programming.
+If you run this program in a compatible terminal emulator, you will see the word `Hello` displayed in red, notice that we did not call a function to change the text color. We simply sent a specific sequence of bytes to the terminal, and the terminal emulator interpreted those bytes as instructions. this is the foundation of modern terminal UI programming.
 
 <img width="960" height="540" alt="Three ways a terminal interprets raw bytes: ASCII text with carriage return overwriting Hello with World, UTF-8 byte counts compared to screen cell widths for A, CJK, and rocket emoji, and ANSI escape bytes turning Hello red." src="/images/notes/terminal/byte-stream-and-escape.svg" loading="lazy" decoding="async" />
 
 ### The Terminal as a Communication Protocol
 
-At this point, we can start thinking about the terminal as more than just a place to display text.
+At this point, we can start thinking about the terminal as more than just a place to display text, it is an environment that understands a communication protocol. Our application sends bytes, and the terminal interprets those bytes according to a set of rules, by understanding these rules, we can change colors, move the cursor, clear parts of the screen, and eventually build complex interactive user interfaces, the terminal emulator handles the actual rendering. Our responsibility is to send the correct instructions.
 
-It is an environment that understands a communication protocol. Our application sends bytes, and the terminal interprets those bytes according to a set of rules.
-
-By understanding these rules, we can change colors, move the cursor, clear parts of the screen, and eventually build complex interactive user interfaces.
-
-The terminal emulator handles the actual rendering. Our responsibility is to send the correct instructions.
-
-So, what are these instructions, how are they structured, and what can we do with them?
-
-This brings us to our next topic: **ANSI Escape Sequences: Speaking the Terminal's Language.** on the next part 2 article in this series.
+So, what are these instructions, how are they structured, and what can we do with them? see you on the next part from this series.
 
 ---
 
-Thank you for reading this article, please share if you think this article is interesting or send me a feedback to my email, or githb or linkedin, thank you.
+Thanks for reading. If you found this useful, share it with someone who is curious about how terminals work. Questions, corrections or feedback are always welcome: reach me by [email](mailto:rizkirakasiwi09@gmail.com), on [GitHub](https://github.com/rizukirr) or on [LinkedIn](https://www.linkedin.com/in/rizki-rakasiwi-87029118a).
