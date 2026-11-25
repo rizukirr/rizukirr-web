@@ -227,7 +227,7 @@
 **Files:**
 - Create: `public/images/notes/terminal/standard-streams.svg`
 
-- [ ] Step 1: Create `public/images/notes/terminal/standard-streams.svg` with the following SVG markup:
+- [x] Step 1: Create `public/images/notes/terminal/standard-streams.svg` with the following SVG markup:
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="490" viewBox="0 0 960 490" role="img" aria-label="Standard input, output, and error file descriptors connected to a terminal, redirected to a file, or piped between programs">
@@ -333,8 +333,8 @@
 </svg>
 ```
 
-- [ ] Step 2: Run `python3 -c "import xml.etree.ElementTree as ET; r = ET.parse('public/images/notes/terminal/standard-streams.svg').getroot(); assert r.attrib['width']=='960' and r.attrib['height']=='490' and r.attrib['viewBox']=='0 0 960 490'" && rsvg-convert public/images/notes/terminal/standard-streams.svg -o /tmp/check-standard-streams.png && test -s /tmp/check-standard-streams.png`
-- [ ] Step 3: Commit `public/images/notes/terminal/standard-streams.svg` with message `docs(terminal): add standard-streams diagram`.
+- [x] Step 2: Run `python3 -c "import xml.etree.ElementTree as ET; r = ET.parse('public/images/notes/terminal/standard-streams.svg').getroot(); assert r.attrib['width']=='960' and r.attrib['height']=='490' and r.attrib['viewBox']=='0 0 960 490'" && rsvg-convert public/images/notes/terminal/standard-streams.svg -o /tmp/check-standard-streams.png && test -s /tmp/check-standard-streams.png`
+- [x] Step 3: Commit `public/images/notes/terminal/standard-streams.svg` with message `docs(terminal): add standard-streams diagram`.
 
 ### Task 4: Create byte-stream-and-escape.svg → verify: XML parse and rsvg-convert export exit 0 and output PNG is non-empty
 
