@@ -1,10 +1,9 @@
 export type Page = "home" | "notes" | "post"
-export type Action = "resume" | "email" | "github" | "search" | "help" | "back"
+export type Action = "email" | "github" | "search" | "help" | "back"
 
 export function actionFor(key: string, opts: { typing: boolean; page: Page; modifier: boolean }): Action | null {
   if (opts.typing || opts.modifier) return null
   switch (key) {
-    case "r": return "resume"
     case "e": return "email"
     case "g": return "github"
     case "/": return "search"

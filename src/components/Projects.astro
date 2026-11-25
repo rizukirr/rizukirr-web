@@ -1,0 +1,73 @@
+---
+import { CATEGORIES } from "../data/types"
+import type { PickerRepo } from "../lib/picker"
+interface Props { repos: PickerRepo[] }
+const { repos } = Astro.props
+const color: Record<string, string> = {
+  all: "var(--fg)", published: "var(--yellow)", mobile: "var(--green)", systems: "var(--magenta)", ai: "var(--red)",
+  "dev tools": "var(--cyan)", linux: "var(--yellow)", muslimtify: "var(--mint)", other: "var(--fg-muted)",
+}
+const isOn = (c: string, r: PickerRepo) => c === "all" || (c === "published" ? Boolean(r.shipped) : r.category === c)
+const cats = ["all", "published", ...CATEGORIES].filter((c) => repos.some((r) => isOn(c, r)))
+const count = (c: string) => repos.filter((r) => isOn(c, r)).length
+const data = repos.map((r) => ({ name: r.name, description: r.description, topics: r.topics, category: r.category, shipped: Boolean(r.shipped) }))
+---
+<section class="projects" aria-label="Projects" data-projects>
+  <div class="head">
+    <div class="prompt">
+      <label for="picker-q" class="sr-only">Search projects by name, description or topic</label>
+      <span class="gt" aria-hidden="true">&gt;</span>
+      <input id="picker-q" type="search" placeholder="search projects" autocomplete="off" spellcheck="false" />
+      <span class="dim count" aria-live="polite" data-count>{repos.length}/{repos.length}</span>
+    </div>
+    <div class="cats" role="group" aria-label="Category">
+      {cats.map((c, i) => (
+        <button type="button" class="chip" data-cat={c} aria-pressed={i === 0 ? "true" : "false"} style={`--c:${color[c]}`}>{c} {count(c)}</button>
+      ))}
+    </div>
+  </div>
+  <ul class="list" data-list>
+    {repos.map((r, i) => (
+      <li data-i={i} style={`--c:${color[r.category]}`}>
+        <a href={r.url}>
+          <span class="top"><span class="name">{r.name}{r.shipped && <span class="mark" title="published"> *</span>}</span><span class="lang">{r.language}</span><span class="stars">★ {r.stars}</span></span>
+          <span class="desc">{r.description}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="dim empty" hidden data-empty>No project matches. Press esc to clear.</p>
+  <script type="application/json" id="repo-data" set:html={JSON.stringify(data)} />
+</section>
+<script>
+  import { initProjects } from "../scripts/projects"
+  initProjects()
+</script>
+<style>
+  /* Sized for the side panel: compact header, one sideways row of chips, a scrolling row list. */
+  .head { display: flex; flex-direction: column; gap: 12px; padding: 22px 20px 14px; }
+  .prompt { display: flex; align-items: center; gap: 10px; }
+  .gt { color: var(--magenta); font-weight: 700; font-size: 18px; }
+  input { flex: 1; min-width: 0; background: transparent; border: 0; color: var(--bright); font: inherit; font-size: 15px; caret-color: var(--bright); }
+  input::placeholder { color: var(--dim); }
+  input:focus-visible { box-shadow: none; text-decoration: none; border-bottom: 2px solid var(--bright); }
+  .cats { display: flex; gap: 4px; padding-bottom: 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  .chip { flex: none; font: inherit; font-size: var(--s-13); border: 0; padding: 4px 10px; background: #131828; color: var(--c); cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--c); color: var(--bg); font-weight: 700; }
+
+  .projects { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+  /* Beside the intro the list takes all the space left in the panel and scrolls. Stacked, it has a fixed height. */
+  .list { flex: 1 1 0; min-height: 160px; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  .list li[hidden], .empty[hidden] { display: none; }
+  .list li + li { border-top: 1px solid var(--sel); }
+  .list a { display: flex; flex-direction: column; gap: 2px; padding: 9px 20px 9px 17px; border-left: 3px solid transparent; text-decoration: none; color: var(--fg); }
+  .list a:hover, .list a:focus-visible { background: var(--sel); border-left-color: var(--c); }
+  .top { display: flex; align-items: baseline; gap: 12px; }
+  .name { flex: 1; min-width: 0; color: var(--blue); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mark { color: var(--yellow); }
+  .lang { color: var(--c); font-size: var(--s-13); }
+  .stars { color: var(--yellow); font-size: var(--s-13); min-width: 4ch; text-align: right; }
+  .desc { color: var(--fg-muted); font-size: var(--s-13); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .empty { padding: 16px 20px; border-top: 1px solid var(--line); }
+  @media (max-width: 1100px) { .projects, .list { flex: none; } .list { max-height: 440px; } }
+</style>

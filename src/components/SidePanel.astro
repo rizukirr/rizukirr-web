@@ -1,0 +1,100 @@
+---
+import type { Shipped as ShippedData } from "../data/types"
+import Shipped from "./Shipped.astro"
+import Projects from "./Projects.astro"
+import type { PickerRepo } from "../lib/picker"
+import { getSeries, isoDate, partOf, type Note } from "../lib/notes"
+import { readingMinutes } from "../lib/reading"
+import { tagColor } from "../lib/tags"
+interface Props { shipped: ShippedData; projects: PickerRepo[]; notes: Note[] }
+const { shipped, projects, notes } = Astro.props
+const series = await getSeries()
+---
+<div class="pane side" data-side>
+  <div class="pane-title tabs" role="tablist" aria-label="Published, projects or writing">
+    <button type="button" role="tab" id="side-tab-published" aria-controls="side-published" aria-selected="true">published</button>
+    <button type="button" role="tab" id="side-tab-projects" aria-controls="side-projects" aria-selected="false" tabindex="-1">projects</button>
+    <button type="button" role="tab" id="side-tab-writing" aria-controls="side-writing" aria-selected="false" tabindex="-1">writing</button>
+  </div>
+  <div id="side-published" class="tp" role="tabpanel" aria-labelledby="side-tab-published">
+    <Shipped data={shipped} />
+  </div>
+  <div id="side-projects" class="tp fill" role="tabpanel" aria-labelledby="side-tab-projects" hidden>
+    <Projects repos={projects} />
+  </div>
+  <div id="side-writing" class="tp" role="tabpanel" aria-labelledby="side-tab-writing" hidden>
+    {notes.length === 0 ? <p class="dim empty">No posts yet.</p> : (
+      <ol class="notes">
+        {notes.map((note) => {
+          const part = partOf(note, series)
+          return (
+            <li>
+              <a class="title" href={`/notes/${note.id}/`}>{note.data.title}</a>
+              {part && <span class="part">{part.series.title} · part {part.n}/{part.total}</span>}
+              <span class="meta"><span class="dim">{isoDate(note.data.date)}</span>{note.data.tag.map((t) => <span style={`color:${tagColor(t)}`}>{t}</span>)}<span class="dim">{readingMinutes(note.body ?? "")} min</span></span>
+            </li>
+          )
+        })}
+      </ol>
+    )}
+    <p class="foot"><a href="/notes/">all notes ›</a><a class="dim" href="/rss.xml">rss</a></p>
+  </div>
+</div>
+<script>
+  import { isTyping } from "../lib/keys"
+  const root = document.querySelector<HTMLElement>("[data-side]")
+  // Only this panel's own two tabs. The published projects have their own tabs further in.
+  const tabs = [...(root?.querySelectorAll<HTMLButtonElement>(':scope > [role="tablist"] > [role="tab"]') ?? [])]
+  const show = (i: number, focus = false) => {
+    tabs.forEach((t, j) => {
+      t.setAttribute("aria-selected", String(j === i))
+      t.tabIndex = j === i ? 0 : -1
+      document.getElementById(t.getAttribute("aria-controls")!)!.hidden = j !== i
+    })
+    if (focus) tabs[i]?.focus()
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => show(i))
+    t.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") { e.preventDefault(); show((i + 1) % tabs.length, true) }
+      if (e.key === "ArrowLeft") { e.preventDefault(); show((i + tabs.length - 1) % tabs.length, true) }
+    })
+  })
+  const byName = (name: string) => tabs.findIndex((t) => t.id === `side-tab-${name}`)
+  // Runs before the page-wide shortcuts (capture phase): 1-9 pick a published project and / searches
+  // projects, so bring that tab forward first.
+  document.addEventListener("keydown", (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || isTyping(document.activeElement)) return
+    if (/^[1-9]$/.test(e.key)) show(byName("published"))
+    else if (e.key === "/") show(byName("projects"))
+  }, true)
+  // /#projects (the top bar's projects window) and /#writing open that tab.
+  const fromHash = () => { const i = byName(location.hash.slice(1)); if (i !== -1) show(i) }
+  fromHash()
+  window.addEventListener("hashchange", fromHash)
+</script>
+<style>
+  .tabs { display: flex; gap: 4px; padding: 0 4px; }
+  .tabs button { font: inherit; font-weight: 700; background: transparent; border: 0; color: var(--dim); padding: 0 6px; cursor: pointer; }
+  .tabs button:hover { color: var(--fg); }
+  .tabs button[aria-selected="true"] { color: var(--bright); }
+  .tabs button[aria-selected="true"]::before { content: "["; color: var(--blue); }
+  .tabs button[aria-selected="true"]::after { content: "]"; color: var(--blue); }
+  /* The panel fills the side column. Each tab grows to the bottom edge; the projects list
+     takes only the leftover space (basis 0), so it never makes the row taller than the intro. */
+  .side { flex: 1; display: flex; flex-direction: column; }
+  .tp { flex: 1 0 auto; display: flex; flex-direction: column; }
+  .tp.fill { flex: 1 1 0; min-height: 0; }
+  .tp[hidden] { display: none; }
+  #side-writing .foot { margin-top: auto; }
+  @media (max-width: 1100px) { .tp.fill { flex: none; } }
+  .notes { list-style: none; margin: 0; padding: 14px 0 0; }
+  .notes li { display: flex; flex-direction: column; gap: 4px; padding: 14px 20px; border-top: 1px solid var(--sel); }
+  .notes li:first-child { border-top: 0; }
+  .title { color: var(--bright); font-weight: 700; text-decoration: none; line-height: 1.4; }
+  .title:hover, .title:focus-visible { text-decoration: underline; }
+  .part { color: var(--blue); font-size: var(--s-13); }
+  .meta { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: var(--s-13); }
+  .empty { padding: 24px 20px; }
+  .foot { display: flex; justify-content: space-between; padding: 12px 20px; border-top: 1px solid var(--line); font-size: var(--s-13); }
+</style>

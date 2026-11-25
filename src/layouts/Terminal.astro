@@ -12,14 +12,14 @@ import { profile } from "../data/profile"
 interface Props {
   title: string
   description: string
-  active: 0 | 1 | 2 | 3
+  active: 0 | 1
   pager: string
   pagerRight?: string
   pagerId?: string
 }
 const { title, description, active, pager, pagerRight, pagerId } = Astro.props
 assertAssets()
-const page = active === 2 ? (Astro.url.pathname.replace(/\/$/, "") === "/notes" ? "notes" : "post") : "home"
+const page = active === 1 ? (Astro.url.pathname.replace(/\/$/, "") === "/notes" ? "notes" : "post") : "home"
 ---
 <!doctype html>
 <html lang="en">
