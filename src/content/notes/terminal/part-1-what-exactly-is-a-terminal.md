@@ -79,6 +79,8 @@ But how exactly does this communication happen? How can a simple stream of bytes
 
 To understand that, we first need to understand TTY and PTY.
 
+<img width="960" height="390" alt="How a terminal emulator, terminal interface (/dev/pts/3), and shell or TUI application pass commands and rendered output back and forth." src="/images/notes/terminal/terminal-emulator-shell.svg" loading="lazy" decoding="async" />
+
 ## Understanding TTY and PTY
 
 If you have spent some time working with Linux, you have probably encountered the term TTY. But what exactly does it mean, and why is it important for terminal programming?
@@ -172,6 +174,8 @@ You should see the message appear in your first terminal, assuming you have perm
 Notice that we did not send a command to the shell in the first terminal. Instead, we wrote directly to its terminal device, and the terminal emulator displayed the output.
 
 This demonstrates one of the fundamental concepts of terminal programming: we can communicate with a terminal by writing bytes to its device.
+
+<img width="960" height="470" alt="Bidirectional pseudoterminal byte flow across Terminal 1, PTY Master, the OS kernel line discipline, PTY Slave (/dev/pts/3), and the shell, plus a second terminal writing directly to /dev/pts/3." src="/images/notes/terminal/tty-pty-flow.svg" loading="lazy" decoding="async" />
 
 ### Common terminal devices
 
@@ -314,6 +318,8 @@ In this case, the standard output of `echo` is connected through a pipe to the s
 Neither application needs to know how the other application works. They simply read and write data through their standard streams.
 
 This flexibility is one of the fundamental design principles of Unix.
+
+<img width="960" height="490" alt="Standard file descriptors 0 (stdin), 1 (stdout), and 2 (stderr) wired to a terminal (isatty 1), redirected to output.txt (isatty 0), and connected across a kernel pipe between echo and cat." src="/images/notes/terminal/standard-streams.svg" loading="lazy" decoding="async" />
 
 ### Is Our Application Running Inside a Terminal?
 
@@ -526,6 +532,8 @@ If you run this program in a compatible terminal emulator, you will see the word
 Notice that we did not call a function to change the text color. We simply sent a specific sequence of bytes to the terminal, and the terminal emulator interpreted those bytes as instructions.
 
 This is the foundation of modern terminal UI programming.
+
+<img width="960" height="540" alt="Three ways a terminal interprets raw bytes: ASCII text with carriage return overwriting Hello with World, UTF-8 byte counts compared to screen cell widths for A, CJK, and rocket emoji, and ANSI escape bytes turning Hello red." src="/images/notes/terminal/byte-stream-and-escape.svg" loading="lazy" decoding="async" />
 
 ### The Terminal as a Communication Protocol
 
