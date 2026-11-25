@@ -4,7 +4,7 @@ date: 2026-11-25
 tag: ["terminal", "libterm", "c"]
 summary: "Explore the fundamentals of terminal programming, from TTY, PTY, and standard streams to character encoding and ANSI escape sequences. Learn how terminals work under the hood and build your first terminal UI from scratch using C, without external libraries."
 part: 1
-draft: true
+draft: false
 ---
 
 Most developers use a terminal every day. We use it to write code, manage files, run applications, and interact with our operating systems. But have you ever wondered how does a terminal display colors? How does it move the cursor, capture keyboard input, or detect mouse events? How do applications like Vim, htop, and other terminal-based applications render complex interfaces without a traditional graphical window?.
