@@ -504,30 +504,30 @@
 - Modify: `src/content/notes/terminal/part-1-what-exactly-is-a-terminal.md:316-322`
 - Modify: `src/content/notes/terminal/part-1-what-exactly-is-a-terminal.md:528-534`
 
-- [ ] Step 1: In `src/content/notes/terminal/part-1-what-exactly-is-a-terminal.md`, replace line 82 (`<img width="148" height="150" alt="terminal-termina-emulator-shell" src="https://github.com/user-attachments/assets/48a3fe71-03b9-40c2-84d2-649318fb0526" />`) with:
+- [x] Step 1: In `src/content/notes/terminal/part-1-what-exactly-is-a-terminal.md`, replace line 82 (`<img width="148" height="150" alt="terminal-termina-emulator-shell" src="https://github.com/user-attachments/assets/48a3fe71-03b9-40c2-84d2-649318fb0526" />`) with:
 
 ```html
 <img width="960" height="390" alt="How a terminal emulator, terminal interface (/dev/pts/3), and shell or TUI application pass commands and rendered output back and forth." src="/images/notes/terminal/terminal-emulator-shell.svg" loading="lazy" decoding="async" />
 ```
 
-- [ ] Step 2: After line 176 (`This demonstrates one of the fundamental concepts of terminal programming: we can communicate with a terminal by writing bytes to its device.`), add a blank line and:
+- [x] Step 2: After line 176 (`This demonstrates one of the fundamental concepts of terminal programming: we can communicate with a terminal by writing bytes to its device.`), add a blank line and:
 
 ```html
 <img width="960" height="470" alt="Bidirectional pseudoterminal byte flow across Terminal 1, PTY Master, the OS kernel line discipline, PTY Slave (/dev/pts/3), and the shell, plus a second terminal writing directly to /dev/pts/3." src="/images/notes/terminal/tty-pty-flow.svg" loading="lazy" decoding="async" />
 ```
 
-- [ ] Step 3: After line 318 (`This flexibility is one of the fundamental design principles of Unix.`), add a blank line and:
+- [x] Step 3: After line 318 (`This flexibility is one of the fundamental design principles of Unix.`), add a blank line and:
 
 ```html
 <img width="960" height="490" alt="Standard file descriptors 0 (stdin), 1 (stdout), and 2 (stderr) wired to a terminal (isatty 1), redirected to output.txt (isatty 0), and connected across a kernel pipe between echo and cat." src="/images/notes/terminal/standard-streams.svg" loading="lazy" decoding="async" />
 ```
 
-- [ ] Step 4: After line 530 (`This is the foundation of modern terminal UI programming.`), add a blank line and:
+- [x] Step 4: After line 530 (`This is the foundation of modern terminal UI programming.`), add a blank line and:
 
 ```html
 <img width="960" height="540" alt="Three ways a terminal interprets raw bytes: ASCII text with carriage return overwriting Hello with World, UTF-8 byte counts compared to screen cell widths for A, CJK, and rocket emoji, and ANSI escape bytes turning Hello red." src="/images/notes/terminal/byte-stream-and-escape.svg" loading="lazy" decoding="async" />
 ```
 
-- [ ] Step 5: Run `npm test && npm run build && npm run size`
-- [ ] Step 6: Run `python3 -c "import pathlib, re; md = pathlib.Path('src/content/notes/terminal/part-1-what-exactly-is-a-terminal.md').read_text(); srcs = re.findall(r'src=\"(/images/notes/terminal/[^\"]+\.svg)\"', md); assert len(srcs) >= 4 and all((pathlib.Path('dist') / s.lstrip('/')).is_file() for s in srcs)"`
-- [ ] Step 7: Commit `src/content/notes/terminal/part-1-what-exactly-is-a-terminal.md` with message `docs(terminal): embed part-1 SVG illustrations`.
+- [x] Step 5: Run `npm test && npm run build && npm run size`
+- [x] Step 6: Run `python3 -c "import pathlib, re; md = pathlib.Path('src/content/notes/terminal/part-1-what-exactly-is-a-terminal.md').read_text(); srcs = re.findall(r'src=\"(/images/notes/terminal/[^\"]+\.svg)\"', md); assert len(srcs) >= 4 and all((pathlib.Path('dist') / s.lstrip('/')).is_file() for s in srcs)"`
+- [x] Step 7: Commit `src/content/notes/terminal/part-1-what-exactly-is-a-terminal.md` with message `docs(terminal): embed part-1 SVG illustrations`.
