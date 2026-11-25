@@ -9,10 +9,10 @@ export function initKeys(page: Page, email: string, github: string): void {
     e.preventDefault()
     if (action === "email") window.location.href = `mailto:${email}`
     else if (action === "github") window.location.href = github
-    else if (action === "back") window.location.href = "/notes/"
+    else if (action === "back") window.location.href = "/blog/"
     else if (action === "help" && help) { if (help.open) help.close(); else help.showModal() }
     else if (action === "search") {
-      const box = document.querySelector<HTMLInputElement>("#picker-q, #notes-q")
+      const box = document.querySelector<HTMLInputElement>("#picker-q, #notes-q, #series-q")
       if (box) box.focus()
       else window.location.href = "/#projects"
     }

@@ -1,0 +1,10 @@
+---
+import { tagColor, tagHref } from "../lib/tags"
+interface Props { tag: string }
+const { tag } = Astro.props
+---
+<a class="tag" href={tagHref(tag)} data-tag-link={tag} style={`color:${tagColor(tag)}`}>#{tag}</a>
+<style>
+  .tag { text-decoration: none; position: relative; z-index: 1; }
+  .tag:hover, .tag:focus-visible { text-decoration: underline; }
+</style>
