@@ -343,7 +343,7 @@
 **Files:**
 - Create: `public/images/notes/terminal/byte-stream-and-escape.svg`
 
-- [ ] Step 1: Create `public/images/notes/terminal/byte-stream-and-escape.svg` with the following SVG markup:
+- [x] Step 1: Create `public/images/notes/terminal/byte-stream-and-escape.svg` with the following SVG markup:
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" role="img" aria-label="How a terminal interprets a byte stream: ASCII text and carriage return overwrite, UTF-8 byte length versus terminal cell width, and ANSI escape sequences for red text">
@@ -491,8 +491,8 @@
 </svg>
 ```
 
-- [ ] Step 2: Run `python3 -c "import xml.etree.ElementTree as ET; r = ET.parse('public/images/notes/terminal/byte-stream-and-escape.svg').getroot(); assert r.attrib['width']=='960' and r.attrib['height']=='540' and r.attrib['viewBox']=='0 0 960 540'" && rsvg-convert public/images/notes/terminal/byte-stream-and-escape.svg -o /tmp/check-byte-stream-and-escape.png && test -s /tmp/check-byte-stream-and-escape.png`
-- [ ] Step 3: Commit `public/images/notes/terminal/byte-stream-and-escape.svg` with message `docs(terminal): add byte-stream-and-escape diagram`.
+- [x] Step 2: Run `python3 -c "import xml.etree.ElementTree as ET; r = ET.parse('public/images/notes/terminal/byte-stream-and-escape.svg').getroot(); assert r.attrib['width']=='960' and r.attrib['height']=='540' and r.attrib['viewBox']=='0 0 960 540'" && rsvg-convert public/images/notes/terminal/byte-stream-and-escape.svg -o /tmp/check-byte-stream-and-escape.png && test -s /tmp/check-byte-stream-and-escape.png`
+- [x] Step 3: Commit `public/images/notes/terminal/byte-stream-and-escape.svg` with message `docs(terminal): add byte-stream-and-escape diagram`.
 
 ### Task 5: Embed all four diagrams in Part 1 and verify build → verify: npm test, npm run build, npm run size, and dist asset presence check all exit 0
 
