@@ -1,0 +1,32 @@
+---
+import { profile } from "../data/profile"
+const gh = (repo: string) => `https://github.com/${repo}`
+---
+<section id="about" class="wrap intro" aria-labelledby="name-h">
+  <div class="text">
+    <h1 id="name-h">RIZKI RAKASIWI</h1>
+    <div class="prose">
+      <p>I'm a software engineer living in {profile.location}. I've been building Android apps for about seven years, and I'm currently a senior mobile engineer at SALT.</p>
+      <p>At SALT I built <a href="https://play.google.com/store/apps/details?id=com.bcalife.now">NOW by BCA Life</a>, the BCA Life insurance app, from its first commit to its release on Google Play. I also worked on the UI revamp of <a href="https://play.google.com/store/apps/details?id=id.co.duniagames">Dunia Games</a> by Telkom, moving its screens from XML to Jetpack Compose. Before that I built Android apps and their backend APIs at WTDI, and freelanced for two years.</p>
+      <p>Outside work I mostly write C. I started <a href={gh("rizukirr/libterm")}>libterm</a>, a terminal UI library, and <a href={gh("rizukirr/ccompose")}>ccompose</a>, a Jetpack Compose-like UI library. I also made <a href={gh("rizukirr/audx-android")}>audx</a>, which removes background noise from voice in real time on Android, and <a href={gh("rizukirr/numc")}>numc</a>, a tensor library with hand-written SIMD kernels.</p>
+      <p>I also build tools I use every day: <a href={gh("rizukirr/apic")}>apic</a> for designing API contracts in a Git repo, <a href={gh("muslimtify-org/muslimtify")}>muslimtify</a>, a prayer-time notifier for Windows and Linux, and <a href={gh("rizukirr/vibekit")}>vibekit</a> and <a href={gh("rizukirr/no-vibe")}>no-vibe</a> for working with AI coding agents.</p>
+      <p>I write about Android internals and low-level code in my <a href="/notes/">notes</a>. You can reach me by <a href={`mailto:${profile.email}`}>email</a>, or find me on <a href={profile.github}>GitHub</a> and <a href={profile.linkedin}>LinkedIn</a>.</p>
+    </div>
+  </div>
+  <aside class="side"><slot name="aside" /></aside>
+</section>
+<style>
+  /* Intro text on the left, the shipped showcase beside it. Stacked below 1100px. */
+  .intro { padding-top: 56px; padding-bottom: 24px; display: grid; grid-template-columns: minmax(0, 760px) minmax(0, 1fr); gap: 64px; }
+  .text { display: flex; flex-direction: column; gap: 40px; min-width: 0; }
+  /* The side column is as tall as the intro text, and the panel inside fills it. */
+  .side { min-width: 0; display: flex; flex-direction: column; }
+  h1 { font-size: var(--s-22); letter-spacing: 0.04em; }
+  .prose { max-width: 760px; display: flex; flex-direction: column; gap: 20px; font-size: 17px; line-height: 1.75; }
+  .prose a { color: var(--green); text-underline-offset: 3px; }
+  .prose a:hover { color: var(--bright); }
+  /* Short screens (laptops): tighter spacing so the whole page fits without scrolling. */
+  @media (min-width: 1101px) and (max-height: 900px) { .intro { padding-top: 28px; padding-bottom: 12px; } .text { gap: 24px; } .prose { gap: 14px; font-size: 16px; line-height: 1.65; } }
+  @media (max-width: 1100px) { .intro { grid-template-columns: minmax(0, 1fr); gap: 48px; } }
+  @media (max-width: 760px) { .intro { padding-top: 36px; } .text { gap: 28px; } .prose { font-size: var(--s-15); } }
+</style>

@@ -1,45 +1,26 @@
 ---
 import Terminal from "../layouts/Terminal.astro"
 import CursorField from "../components/CursorField.astro"
-import ManPage from "../components/ManPage.astro"
-import Ticker from "../components/Ticker.astro"
-import SeeAlso from "../components/SeeAlso.astro"
-import Picker from "../components/Picker.astro"
+import Intro from "../components/Intro.astro"
+import SidePanel from "../components/SidePanel.astro"
 import { getRepos } from "../lib/repos"
-import NoteRow from "../components/NoteRow.astro"
 import { getNotes } from "../lib/notes"
-import Shipped from "../components/Shipped.astro"
 import { getShipped } from "../lib/shipped"
+import { withShipped } from "../lib/picker"
+import { shipped as showcase } from "../data/profile"
 
 const repos = await getRepos()
-const stars = repos.reduce((n, r) => n + r.stars, 0)
-const forks = repos.reduce((n, r) => n + r.forks, 0)
 const shipped = await getShipped(repos)
-const notes = (await getNotes()).slice(0, 3)
+const projects = withShipped(repos, showcase, shipped.tabs)
+const notes = (await getNotes()).slice(0, 5)
 ---
 <Terminal
-  title="Rizki Rakasiwi, senior Android engineer"
-  description="Seven years of Kotlin and Compose for banking, insurance and gaming apps. After hours: C, Rust and CUDA."
+  title="Rizki Rakasiwi"
+  description="Software engineer in Bekasi, Indonesia. Android apps at work, C and open-source tools after hours."
   active={0}
-  pager="Manual page rizki(1) line 1 (press h for help)"
+  pager="~/about.md (press h for help)"
   pagerRight="built with Astro"
 >
   <CursorField slot="backdrop" />
-  <ManPage />
-  <Ticker repos={repos} total={repos.length} stars={stars} forks={forks} />
-  <Shipped data={shipped} />
-  <Picker repos={repos} />
-  <section class="wrap writing" aria-labelledby="writing-h">
-    <div class="pane">
-      <h2 id="writing-h" class="pane-title">writing</h2>
-      {notes.length === 0 ? <p class="dim empty">No posts yet.</p> : <ul class="notes">{notes.map((note) => <NoteRow note={note} withSummary={false} />)}</ul>}
-    </div>
-    <style>
-      .writing { padding-top: 24px; padding-bottom: 56px; }
-      .writing .pane { padding: 24px 20px 18px; }
-      .writing ul { list-style: none; margin: 0; padding: 0; }
-      .writing .empty { padding: 8px 0; }
-    </style>
-  </section>
-  <SeeAlso />
+  <Intro><SidePanel slot="aside" shipped={shipped} projects={projects} notes={notes} /></Intro>
 </Terminal>

@@ -32,3 +32,11 @@ describe("matches", () => {
     expect(fixture.filter((x) => matches(x, "  ", "systems")).length).toBe(inCategory(fixture, "systems"))
   })
 })
+
+describe("published filter", () => {
+  const withShipped = [{ ...fixture[1]!, shipped: true }, fixture[6]!]
+  test("keeps only published repos", () => {
+    expect(withShipped.filter((x) => matches(x, "", "published")).map((x) => x.name)).toEqual(["audx-android"])
+    expect(inCategory(withShipped, "published")).toBe(1)
+  })
+})

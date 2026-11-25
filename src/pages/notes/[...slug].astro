@@ -18,7 +18,7 @@ const totalLines = body.split("\n").length
 const file = `${note.id}.md`
 const part = partOf(note, await getSeries())
 ---
-<Terminal title={`${note.data.title}, Rizki Rakasiwi`} description={note.data.summary} active={2} pager={`${file} lines 1-${totalLines}/${totalLines}`} pagerRight="q back to notes" pagerId="pager-progress">
+<Terminal title={`${note.data.title}, Rizki Rakasiwi`} description={note.data.summary} active={1} pager={`${file} lines 1-${totalLines}/${totalLines}`} pagerRight="q back to notes" pagerId="pager-progress">
   <div class="body">
     <article>
       <p class="dim path">~/notes/{file}</p>

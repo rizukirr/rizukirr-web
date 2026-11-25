@@ -56,7 +56,8 @@ function makeParticle(width: number, height: number, rand: () => number): Partic
     baseVy: Math.sin(angle) * speed,
     glyph: Math.floor(rand() * GLYPHS.length),
     size: 11 + Math.floor(rand() * 5),
-    baseAlpha: 0.09 + rand() * 0.08,
+    // Resting glyphs at 40%, under the cursor glow (up to 0.7, in color).
+    baseAlpha: 0.4,
     tone: Math.floor(rand() * 4),
     energy: 0,
   }

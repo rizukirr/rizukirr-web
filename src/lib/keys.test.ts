@@ -5,7 +5,7 @@ const base = { typing: false, modifier: false, page: "home" as const }
 
 describe("actionFor", () => {
   test("maps the global shortcuts", () => {
-    expect(actionFor("r", base)).toBe("resume")
+    expect(actionFor("r", base)).toBeNull()
     expect(actionFor("e", base)).toBe("email")
     expect(actionFor("g", base)).toBe("github")
     expect(actionFor("/", base)).toBe("search")

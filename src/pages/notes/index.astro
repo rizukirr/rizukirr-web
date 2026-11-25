@@ -7,7 +7,7 @@ const notes = await getNotes()
 const byYear = Map.groupBy(notes, (n) => n.data.date.getUTCFullYear())
 const chips: [string, number, string][] = [["all", notes.length, "var(--fg)"], ...tagCounts(notes.map((n) => n.data.tag)).map(([t, c]): [string, number, string] => [t, c, tagColor(t)])]
 ---
-<Terminal title="Notes, Rizki Rakasiwi" description="Notes on Android internals and low-level code." active={2} pager="notes (END)" pagerRight="press / to search, q to go back">
+<Terminal title="Notes, Rizki Rakasiwi" description="Notes on Android internals and low-level code." active={1} pager="notes (END)" pagerRight="press / to search, q to go back">
   <div class="wrap head">
     <p class="dim">~/notes</p>
     <h1>Notes on Android internals and low-level code</h1>

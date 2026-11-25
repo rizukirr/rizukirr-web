@@ -11,7 +11,7 @@ interface Props { series: Series<Note> }
 const { series } = Astro.props
 const first = series.parts[0]
 ---
-<Terminal title={`${series.title}, Rizki Rakasiwi`} description={first.data.summary || series.title} active={2} pager={`${series.id}/ (END)`} pagerRight={`${series.parts.length} parts`}>
+<Terminal title={`${series.title}, Rizki Rakasiwi`} description={first.data.summary || series.title} active={1} pager={`${series.id}/ (END)`} pagerRight={`${series.parts.length} parts`}>
   <div class="wrap head">
     <p class="dim">~/notes/{series.id}/</p>
     <h1>{series.title}</h1>
