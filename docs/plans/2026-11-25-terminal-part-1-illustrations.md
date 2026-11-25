@@ -19,7 +19,7 @@
 **Files:**
 - Create: `public/images/notes/terminal/terminal-emulator-shell.svg`
 
-- [ ] Step 1: Create `public/images/notes/terminal/terminal-emulator-shell.svg` with the following SVG markup:
+- [x] Step 1: Create `public/images/notes/terminal/terminal-emulator-shell.svg` with the following SVG markup:
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="390" viewBox="0 0 960 390" role="img" aria-label="How a terminal emulator, terminal interface, and shell work together">
@@ -105,8 +105,8 @@
 </svg>
 ```
 
-- [ ] Step 2: Run `python3 -c "import xml.etree.ElementTree as ET; r = ET.parse('public/images/notes/terminal/terminal-emulator-shell.svg').getroot(); assert r.attrib['width']=='960' and r.attrib['height']=='390' and r.attrib['viewBox']=='0 0 960 390'" && rsvg-convert public/images/notes/terminal/terminal-emulator-shell.svg -o /tmp/check-terminal-emulator-shell.png && test -s /tmp/check-terminal-emulator-shell.png`
-- [ ] Step 3: Commit `public/images/notes/terminal/terminal-emulator-shell.svg` with message `docs(terminal): add terminal-emulator-shell diagram`.
+- [x] Step 2: Run `python3 -c "import xml.etree.ElementTree as ET; r = ET.parse('public/images/notes/terminal/terminal-emulator-shell.svg').getroot(); assert r.attrib['width']=='960' and r.attrib['height']=='390' and r.attrib['viewBox']=='0 0 960 390'" && rsvg-convert public/images/notes/terminal/terminal-emulator-shell.svg -o /tmp/check-terminal-emulator-shell.png && test -s /tmp/check-terminal-emulator-shell.png`
+- [x] Step 3: Commit `public/images/notes/terminal/terminal-emulator-shell.svg` with message `docs(terminal): add terminal-emulator-shell diagram`.
 
 ### Task 2: Create tty-pty-flow.svg → verify: XML parse and rsvg-convert export exit 0 and output PNG is non-empty
 
