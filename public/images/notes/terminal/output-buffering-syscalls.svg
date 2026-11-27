@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="490" viewBox="0 0 960 490" role="img" aria-label="Comparing six unbuffered write system calls against buffering 25 bytes into buf[256] for one write call, plus stdout piped to xxd while stderr prints to the terminal">
+  <defs>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrow-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F2C47E"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="488" rx="12" fill="#0B0F19" stroke="#2A3150" stroke-width="1.5"/>
+
+  <line x1="1" y1="44" x2="959" y2="44" stroke="#2A3150" stroke-width="1"/>
+  <circle cx="24" cy="22" r="5" fill="#F27A9B"/>
+  <circle cx="42" cy="22" r="5" fill="#F2C47E"/>
+  <circle cx="60" cy="22" r="5" fill="#8BD5A8"/>
+  <text x="82" y="27" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">output buffering: 6 write() syscalls vs 1 write() syscall (25 bytes)</text>
+
+  <!-- Panel 1: Unbuffered vs Buffered -->
+  <rect x="28" y="60" width="904" height="218" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="84" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">1. Same 25 bytes sent, fewer system calls</text>
+
+  <!-- Left box: Unbuffered -->
+  <rect x="46" y="98" width="380" height="164" rx="8" fill="#1E2437" stroke="#F27A9B" stroke-width="1.5"/>
+  <text x="62" y="120" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Unbuffered: 6 write() calls</text>
+  <text x="62" y="142" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">1. write(1, "\x1b[2J", 4)</text>
+  <text x="352" y="142" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">-&gt; 4B</text>
+  <text x="62" y="160" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">2. write(1, "\x1b[1;1H", 6)</text>
+  <text x="352" y="160" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">-&gt; 6B</text>
+  <text x="62" y="178" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">3. write(1, "Hi", 2)</text>
+  <text x="352" y="178" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">-&gt; 2B</text>
+  <text x="62" y="196" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">4. write(1, "\x1b[1;1H", 6)</text>
+  <text x="352" y="196" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">-&gt; 6B</text>
+  <text x="62" y="214" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">5. write(1, "!", 1)</text>
+  <text x="352" y="214" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">-&gt; 1B</text>
+  <text x="62" y="232" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">6. write(1, "\x1b[3;1H", 6)</text>
+  <text x="352" y="232" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">-&gt; 6B</text>
+  <text x="62" y="252" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">Total: 25 bytes, 6 kernel syscalls</text>
+
+  <!-- Right box: Buffered -->
+  <rect x="444" y="98" width="470" height="164" rx="8" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.5"/>
+  <text x="460" y="120" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Buffered (buffer.c): put() into buf[256], 1 write()</text>
+
+  <!-- Memory buffer bar (x=460..898, total width 438) -->
+  <rect x="460" y="136" width="70" height="44" rx="4" fill="#0B0F19" stroke="#F2C47E" stroke-width="1.2"/>
+  <text x="495" y="155" text-anchor="middle" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="700">ESC[2J</text>
+  <text x="495" y="171" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">4B</text>
+
+  <rect x="530" y="136" width="96" height="44" rx="4" fill="#0B0F19" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="578" y="155" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="700">ESC[1;1H</text>
+  <text x="578" y="171" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">6B</text>
+
+  <rect x="626" y="136" width="48" height="44" rx="4" fill="#0B0F19" stroke="#7AA2F7" stroke-width="1.2"/>
+  <text x="650" y="155" text-anchor="middle" fill="#7AA2F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">Hi</text>
+  <text x="650" y="171" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">2B</text>
+
+  <rect x="674" y="136" width="96" height="44" rx="4" fill="#0B0F19" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="722" y="155" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="700">ESC[1;1H</text>
+  <text x="722" y="171" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">6B</text>
+
+  <rect x="770" y="136" width="36" height="44" rx="4" fill="#0B0F19" stroke="#8BD5A8" stroke-width="1.2"/>
+  <text x="788" y="155" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">!</text>
+  <text x="788" y="171" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">1B</text>
+
+  <rect x="806" y="136" width="92" height="44" rx="4" fill="#0B0F19" stroke="#B49CF5" stroke-width="1.2"/>
+  <text x="852" y="155" text-anchor="middle" fill="#B49CF5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="700">ESC[3;1H</text>
+  <text x="852" y="171" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">6B</text>
+
+  <text x="460" y="200" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">len: 4 -&gt; 10 -&gt; 12 -&gt; 18 -&gt; 19 -&gt; 25 bytes (copied in RAM)</text>
+
+  <rect x="460" y="214" width="438" height="34" rx="6" fill="#0B0F19" stroke="#8BD5A8" stroke-width="1.2"/>
+  <text x="679" y="235" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">write(STDOUT_FILENO, buf, 25)  -&gt;  1 syscall, 25B</text>
+
+  <!-- Panel 2: stdout vs stderr when piped -->
+  <rect x="28" y="292" width="904" height="180" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="316" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">2. Inspecting ./buffer | xxd  (stdout piped, stderr stays on screen)</text>
+
+  <!-- Process box -->
+  <rect x="46" y="332" width="184" height="86" rx="8" fill="#1E2437" stroke="#B49CF5" stroke-width="1.5"/>
+  <text x="138" y="362" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700">./buffer</text>
+  <text x="138" y="384" text-anchor="middle" fill="#B49CF5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">buf[256], len = 25</text>
+  <text x="138" y="404" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">write(1) + fprintf(2)</text>
+
+  <!-- stdout arrow -->
+  <line x1="234" y1="354" x2="340" y2="354" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow-cyan)"/>
+  <text x="287" y="346" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">1: stdout</text>
+
+  <!-- stderr arrow -->
+  <line x1="234" y1="398" x2="340" y2="398" stroke="#F2C47E" stroke-width="2" marker-end="url(#arrow-yellow)"/>
+  <text x="287" y="390" text-anchor="middle" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">2: stderr</text>
+
+  <!-- stdout destination -->
+  <rect x="348" y="332" width="566" height="40" rx="6" fill="#1E2437" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="364" y="357" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">Pipe -&gt; xxd</text>
+  <text x="466" y="357" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">0x00 (16 bytes) + 0x10 (9 bytes) = 25 raw bytes</text>
+
+  <!-- stderr destination -->
+  <rect x="348" y="380" width="566" height="40" rx="6" fill="#1E2437" stroke="#F2C47E" stroke-width="1.2"/>
+  <text x="364" y="405" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">Terminal</text>
+  <text x="466" y="405" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">buffered 25 bytes, write sent 25</text>
+
+  <!-- Bottom takeaway -->
+  <rect x="46" y="432" width="868" height="28" rx="6" fill="#0B0F19" stroke="#2A3150" stroke-width="1"/>
+  <text x="480" y="450" text-anchor="middle" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">
+    <tspan fill="#8BD5A8">Buffering</tspan>
+    <tspan fill="#D8D9F7"> cuts syscalls (6 -&gt; 1), keeps 25 bytes. </tspan>
+    <tspan fill="#38BDF8">Fewer instructions</tspan>
+    <tspan fill="#D8D9F7"> cut bytes.</tspan>
+  </text>
+</svg>
