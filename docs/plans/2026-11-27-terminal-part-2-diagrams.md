@@ -541,7 +541,7 @@
 - Modify: `src/content/notes/terminal/02-escape-sequences.md:325-329`
 - Modify: `src/content/notes/terminal/02-escape-sequences.md:544-548`
 
-- [ ] Step 1: Insert the four lazy `<img>` tags in `src/content/notes/terminal/02-escape-sequences.md`:
+- [x] Step 1: Insert the four lazy `<img>` tags in `src/content/notes/terminal/02-escape-sequences.md`:
 
 After line 119 (`A write is a way to deliver bytes. An escape sequence is a structure within those bytes. They are different things.`):
 
@@ -567,6 +567,6 @@ After line 545 (`Both techniques are important, and we will use them together wh
 <img width="960" height="490" alt="Comparing six unbuffered write system calls against buffering 25 bytes in buf[256] for one write call, and showing stdout piped to xxd while stderr stays on the terminal." src="/images/notes/terminal/output-buffering-syscalls.svg" loading="lazy" decoding="async" />
 ```
 
-- [ ] Step 2: Run `node -e 'import("node:fs").then(fs => { const md = fs.readFileSync("src/content/notes/terminal/02-escape-sequences.md", "utf8"); const imgs = [...md.matchAll(/<img width="(\d+)" height="(\d+)"[^>]+src="(\/images\/notes\/terminal\/[^"]+\.svg)"/g)]; if (imgs.length < 4) process.exit(1); for (const [, w, h, src] of imgs) { const svg = fs.readFileSync("public" + src, "utf8"); if (!svg.includes(`width="${w}"`) || !svg.includes(`height="${h}"`)) process.exit(1); } })'`
-- [ ] Step 3: Run `npm run build && npm test && npm run size`
-- [ ] Step 4: Commit `src/content/notes/terminal/02-escape-sequences.md`.
+- [x] Step 2: Run `node -e 'import("node:fs").then(fs => { const md = fs.readFileSync("src/content/notes/terminal/02-escape-sequences.md", "utf8"); const imgs = [...md.matchAll(/<img width="(\d+)" height="(\d+)"[^>]+src="(\/images\/notes\/terminal\/[^"]+\.svg)"/g)]; if (imgs.length < 4) process.exit(1); for (const [, w, h, src] of imgs) { const svg = fs.readFileSync("public" + src, "utf8"); if (!svg.includes(`width="${w}"`) || !svg.includes(`height="${h}"`)) process.exit(1); } })'`
+- [x] Step 3: Run `npm run build && npm test && npm run size`
+- [x] Step 4: Commit `src/content/notes/terminal/02-escape-sequences.md`.
