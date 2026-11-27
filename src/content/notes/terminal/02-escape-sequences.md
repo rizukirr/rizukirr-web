@@ -7,7 +7,9 @@ part: 2
 draft: true
 ---
 
-Intro paragraph.
+In the [previous part](/blog/terminal/01-what-exactly-is-a-terminal/), we saw that applications communicate with a terminal by writing a stream of bytes, and that `0x1B` introduces instructions the terminal emulator interprets. In this part, we look closely at how those escape sequences work. We will trace how the terminal tracks cursor position and parser state across a single byte stream, inspect the raw bytes from small C programs with `xxd`, see how `\r` and `\n` interact with the operating system's terminal driver, and build a simple output buffer so we can measure both bytes sent and system calls made.
+
+<img width="1774" height="887" alt="Cozy Escape Sequence Night Study" src="/images/notes/terminal/cozy-escape-sequence-night-study.png" />
 
 ## how a terminal reads your output
 
