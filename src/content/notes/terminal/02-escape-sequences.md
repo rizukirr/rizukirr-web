@@ -4,7 +4,7 @@ date: 2026-11-25
 tag: ["terminal", "libterm", "c"]
 summary: "Understand how the cursor moves and color codes, the most important topics on terminal programming"
 part: 2
-draft: true
+draft: false 
 ---
 
 In the [previous part](/blog/terminal/01-what-exactly-is-a-terminal/), we saw that applications communicate with a terminal by writing a stream of bytes, and that `0x1B` introduces instructions the terminal emulator interprets. In this part, we look closely at how those escape sequences work. We will trace how the terminal tracks cursor position and parser state across a single byte stream, inspect the raw bytes from small C programs with `xxd`, see how `\r` and `\n` interact with the operating system's terminal driver, and build a simple output buffer so we can measure both bytes sent and system calls made.
