@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-label="Comparing carriage return 0x0D and line feed 0x0A in ex2.c across normal OS terminal driver translation, disabled translation, and piping into xxd">
+  <defs>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8BD5A8"/>
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F27A9B"/>
+    </marker>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="498" rx="12" fill="#0B0F19" stroke="#2A3150" stroke-width="1.5"/>
+
+  <line x1="1" y1="44" x2="959" y2="44" stroke="#2A3150" stroke-width="1"/>
+  <circle cx="24" cy="22" r="5" fill="#F27A9B"/>
+  <circle cx="42" cy="22" r="5" fill="#F2C47E"/>
+  <circle cx="60" cy="22" r="5" fill="#8BD5A8"/>
+  <text x="82" y="27" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">single-byte cursor moves: \r vs \n and os terminal driver translation</text>
+
+  <!-- Panel 1: ex2.c sequence and movement reference -->
+  <rect x="28" y="60" width="904" height="156" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="84" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">1. ex2.c stream:  Hello  \r  J  \n  world</text>
+
+  <!-- 5 step cards -->
+  <rect x="46" y="100" width="98" height="58" rx="6" fill="#1E2437" stroke="#7AA2F7" stroke-width="1.2"/>
+  <text x="95" y="124" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">Hello</text>
+  <text x="95" y="144" text-anchor="middle" fill="#7AA2F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">col 1 -&gt; 6</text>
+
+  <rect x="154" y="100" width="98" height="58" rx="6" fill="#1E2437" stroke="#F2C47E" stroke-width="1.5"/>
+  <text x="203" y="124" text-anchor="middle" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">0D (\r)</text>
+  <text x="203" y="144" text-anchor="middle" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">col -&gt; 1</text>
+
+  <rect x="262" y="100" width="98" height="58" rx="6" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.5"/>
+  <text x="311" y="124" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">4A (J)</text>
+  <text x="311" y="144" text-anchor="middle" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">col 1 -&gt; 2</text>
+
+  <rect x="370" y="100" width="98" height="58" rx="6" fill="#1E2437" stroke="#F27A9B" stroke-width="1.5"/>
+  <text x="419" y="124" text-anchor="middle" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">0A (\n)</text>
+  <text x="419" y="144" text-anchor="middle" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">row + 1</text>
+
+  <rect x="478" y="100" width="98" height="58" rx="6" fill="#1E2437" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="527" y="124" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">world</text>
+  <text x="527" y="144" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">at cursor</text>
+
+  <text x="46" y="184" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">After 'J' replaces 'H' ("Jello"), the cursor rests at row 1, col 2.</text>
+  <text x="46" y="201" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Where "world" lands depends on what happens to the single 0A byte.</text>
+
+  <!-- Right reference card -->
+  <rect x="598" y="96" width="316" height="106" rx="8" fill="#1E2437" stroke="#2A3150" stroke-width="1"/>
+  <text x="614" y="118" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Byte cost and movement</text>
+  <text x="614" y="142" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">0D  \r        1B  col 1, same row</text>
+  <text x="614" y="164" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">0A  \n        1B  down 1 row, same col</text>
+  <text x="614" y="186" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">ESC[1;1H      6B  row 1, col 1 (abs)</text>
+
+  <!-- Panel 2: Three paths for 0A -->
+  <rect x="28" y="230" width="904" height="252" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="254" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">2. Three paths for the single 0A byte emitted by ex2.c</text>
+
+  <!-- Row A: Terminal driver ON -->
+  <rect x="46" y="270" width="868" height="60" rx="8" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.2"/>
+  <text x="62" y="295" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">A. Driver ON (default)</text>
+  <text x="62" y="315" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">./ex2 in terminal</text>
+
+  <rect x="256" y="284" width="46" height="32" rx="5" fill="#0B0F19" stroke="#F27A9B" stroke-width="1.2"/>
+  <text x="279" y="305" text-anchor="middle" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">0A</text>
+  <line x1="306" y1="300" x2="332" y2="300" stroke="#8BD5A8" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <rect x="340" y="280" width="184" height="40" rx="6" fill="#0B0F19" stroke="#F2C47E" stroke-width="1.2"/>
+  <text x="432" y="297" text-anchor="middle" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">OS terminal driver</text>
+  <text x="432" y="313" text-anchor="middle" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">translates 0A -&gt; 0D 0A</text>
+  <line x1="528" y1="300" x2="554" y2="300" stroke="#8BD5A8" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <rect x="562" y="284" width="66" height="32" rx="5" fill="#0B0F19" stroke="#8BD5A8" stroke-width="1.2"/>
+  <text x="595" y="305" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">0D 0A</text>
+  <line x1="632" y1="300" x2="658" y2="300" stroke="#8BD5A8" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <rect x="666" y="278" width="234" height="44" rx="6" fill="#0B0F19" stroke="#2A3150" stroke-width="1"/>
+  <text x="680" y="296" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Jello</text>
+  <text x="680" y="314" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">world</text>
+  <text x="744" y="314" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">starts at col 1</text>
+
+  <!-- Row B: Translation OFF -->
+  <rect x="46" y="342" width="868" height="60" rx="8" fill="#1E2437" stroke="#F27A9B" stroke-width="1.2"/>
+  <text x="62" y="367" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">B. Translation OFF</text>
+  <text x="62" y="387" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">raw LF hits emulator</text>
+
+  <rect x="256" y="356" width="46" height="32" rx="5" fill="#0B0F19" stroke="#F27A9B" stroke-width="1.2"/>
+  <text x="279" y="377" text-anchor="middle" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">0A</text>
+  <line x1="306" y1="372" x2="332" y2="372" stroke="#F27A9B" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+  <rect x="340" y="352" width="184" height="40" rx="6" fill="#0B0F19" stroke="#8C93BA" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <text x="432" y="369" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">no translation</text>
+  <text x="432" y="385" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">column 2 is preserved</text>
+  <line x1="528" y1="372" x2="554" y2="372" stroke="#F27A9B" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+  <rect x="562" y="356" width="66" height="32" rx="5" fill="#0B0F19" stroke="#F27A9B" stroke-width="1.2"/>
+  <text x="595" y="377" text-anchor="middle" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">0A</text>
+  <line x1="632" y1="372" x2="658" y2="372" stroke="#F27A9B" stroke-width="2" marker-end="url(#arrow-red)"/>
+
+  <rect x="666" y="350" width="234" height="44" rx="6" fill="#0B0F19" stroke="#2A3150" stroke-width="1"/>
+  <text x="680" y="368" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Jello</text>
+  <text x="680" y="386" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700"><tspan fill="#8C93BA">.</tspan>world</text>
+  <text x="744" y="386" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">col 2 (1 space)</text>
+
+  <!-- Row C: Piped to xxd -->
+  <rect x="46" y="414" width="868" height="54" rx="8" fill="#1E2437" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="62" y="437" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">C. ./ex2 | xxd</text>
+  <text x="62" y="455" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">pipe skips driver</text>
+
+  <rect x="256" y="425" width="46" height="32" rx="5" fill="#0B0F19" stroke="#F27A9B" stroke-width="1.2"/>
+  <text x="279" y="446" text-anchor="middle" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">0A</text>
+  <line x1="306" y1="441" x2="332" y2="441" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow-cyan)"/>
+
+  <rect x="340" y="423" width="184" height="36" rx="6" fill="#0B0F19" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <text x="432" y="445" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">kernel pipe (no tty)</text>
+  <line x1="528" y1="441" x2="554" y2="441" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow-cyan)"/>
+
+  <rect x="562" y="425" width="66" height="32" rx="5" fill="#0B0F19" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="595" y="446" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">0A</text>
+  <line x1="632" y1="441" x2="658" y2="441" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow-cyan)"/>
+
+  <rect x="666" y="421" width="234" height="40" rx="6" fill="#0B0F19" stroke="#2A3150" stroke-width="1"/>
+  <text x="680" y="438" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">... 4a <tspan fill="#38BDF8" font-weight="700">0a</tspan> 77 6f ...</text>
+  <text x="680" y="454" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">single 0a in dump, no 0d</text>
+</svg>
