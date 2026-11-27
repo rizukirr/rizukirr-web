@@ -275,7 +275,7 @@
 **Files:**
 - Create: `public/images/notes/terminal/cr-lf-driver-translation.svg`
 
-- [ ] Step 1: Write `public/images/notes/terminal/cr-lf-driver-translation.svg` with the following SVG markup:
+- [x] Step 1: Write `public/images/notes/terminal/cr-lf-driver-translation.svg` with the following SVG markup:
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-label="Comparing carriage return 0x0D and line feed 0x0A in ex2.c across normal OS terminal driver translation, disabled translation, and piping into xxd">
@@ -407,9 +407,9 @@
 </svg>
 ```
 
-- [ ] Step 2: Run `xmllint --noout public/images/notes/terminal/cr-lf-driver-translation.svg && rsvg-convert public/images/notes/terminal/cr-lf-driver-translation.svg -o /tmp/cr-lf-driver-translation.png`
-- [ ] Step 3: Read `/tmp/cr-lf-driver-translation.png` to verify zero overlapping or clipped text, adjust coordinates if needed, and re-run Step 2.
-- [ ] Step 4: Commit `public/images/notes/terminal/cr-lf-driver-translation.svg`.
+- [x] Step 2: Run `xmllint --noout public/images/notes/terminal/cr-lf-driver-translation.svg && rsvg-convert public/images/notes/terminal/cr-lf-driver-translation.svg -o /tmp/cr-lf-driver-translation.png`
+- [x] Step 3: Read `/tmp/cr-lf-driver-translation.png` to verify zero overlapping or clipped text, adjust coordinates if needed, and re-run Step 2.
+- [x] Step 4: Commit `public/images/notes/terminal/cr-lf-driver-translation.svg`.
 
 ### Task 4: Create output buffering and syscalls SVG → verify: `xmllint --noout public/images/notes/terminal/output-buffering-syscalls.svg` and `rsvg-convert public/images/notes/terminal/output-buffering-syscalls.svg -o /tmp/output-buffering-syscalls.png` exit 0 and `/tmp/output-buffering-syscalls.png` exists
 
