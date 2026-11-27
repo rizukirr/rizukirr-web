@@ -18,7 +18,7 @@
 **Files:**
 - Create: `public/images/notes/terminal/csi-parser-and-cursor.svg`
 
-- [ ] Step 1: Write `public/images/notes/terminal/csi-parser-and-cursor.svg` with the following SVG markup:
+- [x] Step 1: Write `public/images/notes/terminal/csi-parser-and-cursor.svg` with the following SVG markup:
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img" aria-label="Anatomy of CSI escape sequence ESC[3;4H and stream trace of H i ESC[1;1H ! showing parser state, cursor coordinates, and cell overwrite">
@@ -150,9 +150,9 @@
 </svg>
 ```
 
-- [ ] Step 2: Run `xmllint --noout public/images/notes/terminal/csi-parser-and-cursor.svg && rsvg-convert public/images/notes/terminal/csi-parser-and-cursor.svg -o /tmp/csi-parser-and-cursor.png`
-- [ ] Step 3: Read `/tmp/csi-parser-and-cursor.png` to verify zero overlapping or clipped text, adjust coordinates if needed, and re-run Step 2.
-- [ ] Step 4: Commit `public/images/notes/terminal/csi-parser-and-cursor.svg`.
+- [x] Step 2: Run `xmllint --noout public/images/notes/terminal/csi-parser-and-cursor.svg && rsvg-convert public/images/notes/terminal/csi-parser-and-cursor.svg -o /tmp/csi-parser-and-cursor.png`
+- [x] Step 3: Read `/tmp/csi-parser-and-cursor.png` to verify zero overlapping or clipped text, adjust coordinates if needed, and re-run Step 2.
+- [x] Step 4: Commit `public/images/notes/terminal/csi-parser-and-cursor.svg`.
 
 ### Task 2: Create ex1 stream and xxd SVG → verify: `xmllint --noout public/images/notes/terminal/ex1-stream-and-xxd.svg` and `rsvg-convert public/images/notes/terminal/ex1-stream-and-xxd.svg -o /tmp/ex1-stream-and-xxd.png` exit 0 and `/tmp/ex1-stream-and-xxd.png` exists
 
