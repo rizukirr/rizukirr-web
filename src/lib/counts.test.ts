@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest"
-import { loadJitpack, loadNpm, npmRange } from "./counts"
+import { loadCrates, loadJitpack, loadNpm, loadPub, loadPypi, npmRange } from "./counts"
 
 const now = new Date("2026-11-22T00:00:00Z")
 
@@ -28,5 +28,19 @@ describe("loadJitpack", () => {
   test("uses the fallback on an HTTP error", async () => {
     const bad = (async () => new Response("", { status: 503 })) as unknown as typeof fetch
     expect(await loadJitpack(["x"], { x: 9 }, bad)).toEqual({ x: 9 })
+  })
+})
+
+describe("registry counts", () => {
+  const json = (body: unknown) => (async () => new Response(JSON.stringify(body))) as unknown as typeof fetch
+  test("crates.io reads the nested all-time count", async () => {
+    expect(await loadCrates(["libmuslim-rs"], {}, json({ crate: { downloads: 84 } }))).toEqual({ "libmuslim-rs": 84 })
+  })
+  test("pub.dev reads the 30-day count", async () => {
+    expect(await loadPub(["libmuslim"], {}, json({ downloadCount30Days: 25 }))).toEqual({ libmuslim: 25 })
+  })
+  test("pypistats sums the daily rows", async () => {
+    expect(await loadPypi(["mmcli-dl"], {}, json({ data: [{ downloads: 3 }, { downloads: 4 }] }))).toEqual({ "mmcli-dl": 7 })
+    expect(await loadPypi(["mmcli-dl"], { "mmcli-dl": 1 }, json({ error: "x" }))).toEqual({ "mmcli-dl": 1 })
   })
 })
