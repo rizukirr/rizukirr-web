@@ -418,7 +418,7 @@
 **Files:**
 - Create: `public/images/notes/terminal/output-buffering-syscalls.svg`
 
-- [ ] Step 1: Write `public/images/notes/terminal/output-buffering-syscalls.svg` with the following SVG markup:
+- [x] Step 1: Write `public/images/notes/terminal/output-buffering-syscalls.svg` with the following SVG markup:
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="490" viewBox="0 0 960 490" role="img" aria-label="Comparing six unbuffered write system calls against buffering 25 bytes into buf[256] for one write call, plus stdout piped to xxd while stderr prints to the terminal">
@@ -527,9 +527,9 @@
 </svg>
 ```
 
-- [ ] Step 2: Run `xmllint --noout public/images/notes/terminal/output-buffering-syscalls.svg && rsvg-convert public/images/notes/terminal/output-buffering-syscalls.svg -o /tmp/output-buffering-syscalls.png`
-- [ ] Step 3: Read `/tmp/output-buffering-syscalls.png` to verify zero overlapping or clipped text, adjust coordinates if needed, and re-run Step 2.
-- [ ] Step 4: Commit `public/images/notes/terminal/output-buffering-syscalls.svg`.
+- [x] Step 2: Run `xmllint --noout public/images/notes/terminal/output-buffering-syscalls.svg && rsvg-convert public/images/notes/terminal/output-buffering-syscalls.svg -o /tmp/output-buffering-syscalls.png`
+- [x] Step 3: Read `/tmp/output-buffering-syscalls.png` to verify zero overlapping or clipped text, adjust coordinates if needed, and re-run Step 2.
+- [x] Step 4: Commit `public/images/notes/terminal/output-buffering-syscalls.svg`.
 
 ### Task 5: Embed all four SVGs in 02-escape-sequences.md and verify build, tests, and size budget → verify: `npm run build && npm test && npm run size` exits 0 and `node` check confirms every `/images/notes/terminal/*.svg` referenced in `src/content/notes/terminal/02-escape-sequences.md` exists under `public/` with matching dimensions
 
