@@ -1,6 +1,21 @@
+/* Hallmark · shape: one tmux session, scrolling · genre: modern-minimal · theme: brand · redesign: full
+ * paper: #0B0F19 · accent: #8BD5A8 · display: JetBrains Mono · body: JetBrains Mono · hero: Settled, left · nav: kept (tmux bar) · footer: kept (vim statusline, now sticky) · signature: the ASCII field, rr initials the cursor scrambles
+ * axes: dark/mono/green · posture: full palette (the terminal's ANSI colours, each with a job) · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R3 V4 · weakest: R, the sections share one split; writing and contact break it */
+/* Hallmark · waive 77 · the contact section is the address set at display size · it is the page's ending and its one action, mass from scale not more words */
+/* Hallmark · waive 39b · chips, tabs and the search field are 32px panel controls · they are app UI inside terminal panes, the page actions are 48px */
+/* Hallmark · waive 44a · the scroll cue sits on the hero's bottom edge · the headline block itself is centred in the screen */
+/* Hallmark · waive 26b · no control on the page can be disabled · there is no disabled state to style */
+/* Hallmark · waive 49b · a post title is a heading link and wraps at 320px · titles are the posts' own words, never cut */
+/* Hallmark · waive 59 · the 24px gap is the sticky statusline over a section edge · the sections themselves sit 120px or more apart */
+/* Hallmark · dropped the published tab panel (its per-project headings) · the user asked for one projects table; every number moved into its row */
+/* Hallmark · reworded "12,406" to the live total · the snapshot was refreshed and four packages joined the count */
+/* Hallmark · note · cursor-reactive field kept against craft 5: the user asked for it, and it stops animating when idle */
 :root {
   --bg: #0B0F19;
   --bg-raised: #0F1422;
+  --chip: #131828;
+  --scrim: rgb(5 7 13 / 0.7);
   --line: #2A3150;
   --sel: #1E2437;
   --fg: #D8D9F7;
@@ -16,12 +31,21 @@
   --red: #F27A9B;
   --mint: #A6E8C2;
   --font: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: var(--font);
+  --font-body: var(--font);
   --s-13: 0.8125rem;
   --s-15: 0.9375rem;
   --s-16: 1rem;
   --s-22: 1.375rem;
   --s-38: 2.375rem;
   --s-46: 2.875rem;
+  --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(1.75rem, 2.5vw + 1rem, 3.25rem);
+  --text-display-s: clamp(2rem, 3vw + 0.75rem, 3.5rem);
+  --text-lead: clamp(1.0625rem, 0.35vw + 1rem, 1.25rem);
+  --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
   --gutter: 48px;
   --max: 1440px;
 }

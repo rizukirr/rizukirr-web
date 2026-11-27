@@ -1,24 +1,37 @@
 ---
-import { CATEGORIES } from "../data/types"
+import { CATEGORIES, type Tab } from "../data/types"
 import type { PickerRepo } from "../lib/picker"
-interface Props { repos: PickerRepo[] }
-const { repos } = Astro.props
+interface Props { repos: PickerRepo[]; work: Tab[] }
+const { repos, work } = Astro.props
 const color: Record<string, string> = {
   all: "var(--fg)", published: "var(--yellow)", mobile: "var(--green)", systems: "var(--magenta)", ai: "var(--red)",
   "dev tools": "var(--cyan)", linux: "var(--yellow)", muslimtify: "var(--mint)", other: "var(--fg-muted)",
 }
-const isOn = (c: string, r: PickerRepo) => c === "all" || (c === "published" ? Boolean(r.shipped) : r.category === c)
-const cats = ["all", "published", ...CATEGORIES].filter((c) => repos.some((r) => isOn(c, r)))
-const count = (c: string) => repos.filter((r) => isOn(c, r)).length
-const data = repos.map((r) => ({ name: r.name, description: r.description, topics: r.topics, category: r.category, shipped: Boolean(r.shipped) }))
+// One row shape for apps built at work (no repo) and repos.
+type Row = { name: string; description: string; topics: string[]; category: string; shipped?: Tab; url: string; language: string; stars?: number }
+const rows: Row[] = [
+  ...work.map((t): Row => ({ name: t.name, description: t.text, topics: [], category: "mobile", shipped: t, url: t.store ?? "", language: "Play Store" })),
+  ...repos.map((r): Row => ({ name: r.name, description: r.description, topics: r.topics, category: r.category, shipped: r.shipped, url: r.url, language: r.language, stars: r.stars })),
+]
+const isOn = (c: string, r: Row) => c === "all" || (c === "published" ? Boolean(r.shipped) : r.category === c)
+const cats = ["published", "all", ...CATEGORIES].filter((c) => rows.some((r) => isOn(c, r)))
+const count = (c: string) => rows.filter((r) => isOn(c, r)).length
+const published = rows.filter((r) => r.shipped).length
+const data = rows.map((r) => ({ name: r.name, description: r.description, topics: r.topics, category: r.category, shipped: Boolean(r.shipped) }))
+// Downloads for sorting and the column: all-time counts as is, monthly ones marked /mo.
+const dl = (t?: Tab) => {
+  if (!t || !t.headline.label.includes("downloads")) return { n: -1, text: "" }
+  const n = Number(t.headline.value.replace(/,/g, ""))
+  return { n, text: t.headline.label === "downloads" ? t.headline.value : `${t.headline.value}/mo` }
+}
 ---
-<section class="projects" aria-label="Projects" data-projects>
+<div class="projects" data-projects>
   <div class="head">
     <div class="prompt">
       <label for="picker-q" class="sr-only">Search projects by name, description or topic</label>
       <span class="gt" aria-hidden="true">&gt;</span>
       <input id="picker-q" type="search" placeholder="search projects" autocomplete="off" spellcheck="false" />
-      <span class="dim count" aria-live="polite" data-count>{repos.length}/{repos.length}</span>
+      <span class="dim count" aria-live="polite" data-count>{published}/{published}</span>
     </div>
     <div class="cats" role="group" aria-label="Category">
       {cats.map((c, i) => (
@@ -26,49 +39,137 @@ const data = repos.map((r) => ({ name: r.name, description: r.description, topic
       ))}
     </div>
   </div>
+  <div class="cols">
+    <span></span><span>name</span><span class="c-desc">what it is</span><span class="c-lang">lang</span>
+    <button type="button" class="sort num" data-sort="stars" aria-pressed="false" aria-label="Sort by stars">stars</button>
+    <button type="button" class="sort num" data-sort="dl" aria-pressed="false" aria-label="Sort by downloads">downloads</button>
+  </div>
   <ul class="list" data-list>
-    {repos.map((r, i) => (
-      <li data-i={i} style={`--c:${color[r.category]}`}>
-        <a href={r.url}>
-          <span class="top"><span class="name">{r.name}{r.shipped && <span class="mark" title="published"> *</span>}</span><span class="lang">{r.language}</span><span class="stars">★ {r.stars}</span></span>
+    {rows.map((r, i) => {
+      const d = dl(r.shipped)
+      const t = r.shipped
+      const cells = (
+        <>
+          <span class="mark" aria-hidden="true">{t ? "*" : ""}</span>
+          <span class="name">{r.name}</span>
           <span class="desc">{r.description}</span>
-        </a>
-      </li>
-    ))}
+          <span class="lang">{r.language}</span>
+          <span class="stars num">{r.stars !== undefined ? `★ ${r.stars}` : ""}</span>
+          <span class="dl num">{d.text}</span>
+        </>
+      )
+      return (
+        <li data-i={i} data-stars={r.stars ?? -1} data-dl={d.n} style={`--c:${color[r.category]}`} class:list={{ pub: t }}>
+          {t ? (
+            <details>
+              <summary class="row">{cells}<span class="toggle" aria-hidden="true"></span></summary>
+              <div class="more">
+                <p class="text">{t.text}</p>
+                <dl class="stats">{t.stats.map((s) => (<div><dt>{s.label}</dt><dd class={s.tone}>{s.value}</dd></div>))}</dl>
+                {t.get && (
+                  <div class="get">
+                    <span class="dim">{t.get.label}</span>
+                    <code>{t.get.text}</code>
+                    <button type="button" class="copy" data-copy={t.get.text}>copy</button>
+                  </div>
+                )}
+                <p class="links">
+                  {t.links.map((l) => (<a href={l.href}>{l.label === "repo" ? "source on GitHub" : "website"}</a>))}
+                  {t.store && <a href={t.store}>Get it on Google Play</a>}
+                </p>
+              </div>
+            </details>
+          ) : (
+            <a class="row" href={r.url}>{cells}<span class="toggle" aria-hidden="true"></span></a>
+          )}
+        </li>
+      )
+    })}
   </ul>
   <p class="dim empty" hidden data-empty>No project matches. Press esc to clear.</p>
+  <p class="dim legend">* published and used by real people. Open a row for its numbers and how to install it, or press 1 to 9.</p>
   <script type="application/json" id="repo-data" set:html={JSON.stringify(data)} />
-</section>
+</div>
 <script>
   import { initProjects } from "../scripts/projects"
   initProjects()
 </script>
 <style>
-  /* Sized for the side panel: compact header, one sideways row of chips, a scrolling row list. */
-  .head { display: flex; flex-direction: column; gap: 12px; padding: 22px 20px 14px; }
-  .prompt { display: flex; align-items: center; gap: 10px; }
+  .projects { background: var(--bg); border: 1px solid var(--line); }
+  .head { display: flex; flex-direction: column; gap: var(--space-sm); padding: var(--space-lg) var(--space-lg) var(--space-md); }
+  .prompt { display: flex; align-items: center; gap: var(--space-sm); }
   .gt { color: var(--magenta); font-weight: 700; font-size: 18px; }
-  input { flex: 1; min-width: 0; background: transparent; border: 0; color: var(--bright); font: inherit; font-size: 15px; caret-color: var(--bright); }
+  input { flex: 1; min-width: 0; min-height: 40px; background: transparent; border: 0; border-bottom: 1px solid var(--dim); color: var(--bright); font: inherit; font-size: var(--s-16); caret-color: var(--bright); }
   input::placeholder { color: var(--dim); }
-  /* Focused: a line under the whole box, but no underline on the typed text. */
-  input:focus-visible { box-shadow: none; text-decoration: none; border-bottom: 2px solid var(--bright); }
-  .cats { display: flex; gap: 4px; padding-bottom: 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
-  .chip { flex: none; font: inherit; font-size: var(--s-13); border: 0; padding: 4px 10px; background: #131828; color: var(--c); cursor: pointer; }
+  .cats { display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
+  .chip { font: inherit; font-size: var(--s-13); border: 0; min-height: 32px; padding: var(--space-2xs) var(--space-sm); background: var(--chip); color: var(--c); cursor: pointer; transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out); }
+  .chip:hover { color: var(--bright); }
   .chip[aria-pressed="true"] { background: var(--c); color: var(--bg); font-weight: 700; }
 
-  .projects { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
-  /* Beside the intro the list takes all the space left in the panel and scrolls. Stacked, it has a fixed height. */
-  .list { flex: 1 1 0; min-height: 160px; list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+  /* One grid for the head and every row: mark, name, description, language, stars, downloads, toggle. */
+  .cols, .row {
+    display: grid;
+    grid-template-columns: 2ch minmax(0, 18ch) minmax(0, 1fr) 11ch 8ch 11ch 2ch;
+    gap: var(--space-md);
+    align-items: baseline;
+    padding: var(--space-sm) var(--space-lg);
+  }
+  .cols { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); color: var(--dim); font-size: var(--s-13); padding-block: var(--space-xs); }
+  .sort { font: inherit; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; text-align: right; }
+  .sort:hover { color: var(--bright); }
+  /* The sorted column: yellow and underlined, biggest first. */
+  .sort[aria-pressed="true"] { color: var(--yellow); text-decoration: underline; text-underline-offset: 4px; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+
+  .list { list-style: none; margin: 0; padding: 0; }
   .list li[hidden], .empty[hidden] { display: none; }
   .list li + li { border-top: 1px solid var(--sel); }
-  .list a { display: flex; flex-direction: column; gap: 2px; padding: 9px 20px 9px 17px; border-left: 3px solid transparent; text-decoration: none; color: var(--fg); }
-  .list a:hover, .list a:focus-visible { background: var(--sel); border-left-color: var(--c); }
-  .top { display: flex; align-items: baseline; gap: 12px; }
-  .name { flex: 1; min-width: 0; color: var(--blue); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .mark { color: var(--yellow); }
-  .lang { color: var(--c); font-size: var(--s-13); }
-  .stars { color: var(--yellow); font-size: var(--s-13); min-width: 4ch; text-align: right; }
+  .row { color: var(--fg); text-decoration: none; cursor: pointer; list-style: none; transition: background-color var(--dur-micro) var(--ease-out); }
+  .row::-webkit-details-marker { display: none; }
+  .row:hover, details[open] > .row { background: var(--sel); box-shadow: inset 3px 0 0 var(--c); }
+  .row:focus-visible { outline-offset: -2px; }
+  .mark { color: var(--yellow); font-weight: 700; }
+  .name { color: var(--blue); font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .pub .name { color: var(--bright); }
   .desc { color: var(--fg-muted); font-size: var(--s-13); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .empty { padding: 16px 20px; border-top: 1px solid var(--line); }
-  @media (max-width: 1100px) { .projects, .list { flex: none; } .list { max-height: 440px; } }
+  .lang { color: var(--c); font-size: var(--s-13); }
+  .stars { color: var(--fg-muted); font-size: var(--s-13); }
+  .dl { color: var(--yellow); font-weight: 700; }
+  .toggle { color: var(--dim); text-align: right; }
+  .pub .toggle::before { content: "+"; }
+  details[open] .toggle::before { content: "-"; color: var(--bright); }
+
+  /* The opened row: what it is, its numbers, how to get it. */
+  .more {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-md) var(--space-2xl);
+    padding: var(--space-md) var(--space-lg) var(--space-lg) calc(var(--space-lg) + 2ch + var(--space-md));
+    background: var(--bg-raised);
+  }
+  details[open] .more { animation: settle var(--dur-long) var(--ease-out) both; }
+  .text { line-height: 1.6; max-width: 60ch; }
+  .stats { display: flex; flex-wrap: wrap; gap: var(--space-sm) var(--space-xl); margin: 0; align-content: start; }
+  .stats div { display: flex; flex-direction: column; }
+  dt { color: var(--dim); font-size: var(--s-13); }
+  dd { margin: 0; color: var(--bright); font-variant-numeric: tabular-nums; }
+  dd.ok { color: var(--green); }
+  dd.bad { color: var(--red); }
+  .get { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--space-sm); background: var(--bg); border: 1px solid var(--line); padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-sm); font-size: var(--s-13); min-width: 0; }
+  .get code { flex: 1; min-width: 0; font-family: inherit; color: var(--fg); white-space: pre; overflow-x: auto; }
+  .copy { flex: none; font: inherit; font-size: var(--s-13); min-height: 32px; padding: 0 var(--space-sm); background: var(--chip); color: var(--fg); border: 0; cursor: pointer; }
+  .copy:hover { color: var(--bright); }
+  .copy[data-done] { color: var(--green); }
+  .links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); font-size: var(--s-13); }
+  .links a { overflow-wrap: anywhere; }
+  .empty, .legend { padding: var(--space-md) var(--space-lg); border-top: 1px solid var(--line); font-size: var(--s-13); }
+
+  @media (max-width: 1100px) {
+    .cols, .row { grid-template-columns: 2ch minmax(0, 1fr) 8ch 10ch 2ch; }
+    .c-desc, .c-lang, .row .desc, .row .lang { display: none; }
+  }
+  @media (max-width: 760px) {
+    .head, .cols, .row { padding-inline: var(--space-md); }
+    .cols, .row { grid-template-columns: 1.5ch minmax(0, 1fr) 7ch 2ch; gap: var(--space-sm); }
+    .row .stars, .cols .sort[data-sort="stars"] { display: none; }
+    .more { grid-template-columns: minmax(0, 1fr); padding-left: var(--space-md); }
+  }
 </style>

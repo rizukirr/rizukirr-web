@@ -1,103 +1,70 @@
 ---
 import type { Shipped as ShippedData } from "../data/types"
-import Shipped from "./Shipped.astro"
 import Projects from "./Projects.astro"
+import RecentPosts from "./RecentPosts.astro"
 import type { PickerRepo } from "../lib/picker"
-import { getSeries, isoDate, partOf, type Note } from "../lib/notes"
-import { readingMinutes } from "../lib/reading"
-import TagLink from "./TagLink.astro"
+import type { Note } from "../lib/notes"
+import { profile } from "../data/profile"
 interface Props { shipped: ShippedData; projects: PickerRepo[]; notes: Note[] }
 const { shipped, projects, notes } = Astro.props
-const series = await getSeries()
+const gh = (repo: string) => `https://github.com/${repo}`
 ---
-<div class="pane side" data-side>
-  <div class="pane-title tabs" role="tablist" aria-label="Published, projects or writing">
-    <button type="button" role="tab" id="side-tab-published" aria-controls="side-published" aria-selected="true">published</button>
-    <button type="button" role="tab" id="side-tab-projects" aria-controls="side-projects" aria-selected="false" tabindex="-1">projects</button>
-    <button type="button" role="tab" id="side-tab-writing" aria-controls="side-writing" aria-selected="false" tabindex="-1">writing</button>
+<section id="work" class="wrap" aria-labelledby="work-h" data-section="work" data-reveal>
+  <div class="rule"><h2 id="work-h">about me</h2></div>
+  <div class="cols2" style="--i:0">
+    <div class="prose">
+      <p>I'm a software engineer living in {profile.location}. I've been building Android apps for about seven years, and I'm currently a senior mobile engineer at SALT.</p>
+      <p>At SALT I built <a href="https://play.google.com/store/apps/details?id=com.bcalife.now">NOW by BCA Life</a>, the BCA Life insurance app, from its first commit to its release on Google Play. I also worked on the UI revamp of <a href="https://play.google.com/store/apps/details?id=id.co.duniagames">Dunia Games</a> by Telkom, moving its screens from XML to Jetpack Compose. Before that I built Android apps and their backend APIs at WTDI, and freelanced for two years.</p>
+    </div>
+    <div class="prose">
+      <p>Outside work I mostly write C. I started <a href={gh("rizukirr/libterm")}>libterm</a>, a terminal UI library, and <a href={gh("rizukirr/ccompose")}>ccompose</a>, a Jetpack Compose-like UI library. I also made <a href={gh("rizukirr/audx-android")}>audx</a>, which removes background noise from voice in real time on Android, and <a href={gh("rizukirr/numc")}>numc</a>, a tensor library with hand-written SIMD kernels.</p>
+      <p>I also build tools I use every day: <a href={gh("rizukirr/apic")}>apic</a> for designing API contracts in a Git repo, <a href={gh("muslimtify-org/muslimtify")}>muslimtify</a>, a prayer-time notifier for Windows and Linux, and <a href={gh("rizukirr/vibekit")}>vibekit</a> and <a href={gh("rizukirr/no-vibe")}>no-vibe</a> for working with AI coding agents.</p>
+    </div>
   </div>
-  <div id="side-published" class="tp" role="tabpanel" aria-labelledby="side-tab-published">
-    <Shipped data={shipped} />
+</section>
+
+<section id="writing" class="wrap" aria-labelledby="writing-h" data-section="writing" data-reveal>
+  <div class="rule"><h2 id="writing-h">recent posts</h2></div>
+  <div style="--i:0"><RecentPosts notes={notes} /></div>
+</section>
+
+<section id="projects" class="wrap" aria-labelledby="projects-h" data-section="projects" data-reveal>
+  <div class="rule"><h2 id="projects-h">{shipped.tabs.length} published, {projects.length} on GitHub</h2></div>
+  <div style="--i:0"><Projects repos={projects} work={shipped.tabs.filter((t) => t.store)} /></div>
+</section>
+
+<section id="contact" class="wrap contact" aria-labelledby="contact-h" data-section="contact" data-reveal>
+  <div class="rule"><h2 id="contact-h"><a href={`mailto:${profile.email}`}>{profile.email}</a></h2></div>
+  <div class="prose" style="--i:0">
+    <p>I write about Android internals and low-level code on my <a href="/blog/">blog</a>. You can reach me by <a href={`mailto:${profile.email}`}>email</a>, or find me on <a href={profile.github}>GitHub</a> and <a href={profile.linkedin}>LinkedIn</a>.</p>
   </div>
-  <div id="side-projects" class="tp fill" role="tabpanel" aria-labelledby="side-tab-projects" hidden>
-    <Projects repos={projects} />
-  </div>
-  <div id="side-writing" class="tp" role="tabpanel" aria-labelledby="side-tab-writing" hidden>
-    {notes.length === 0 ? <p class="dim empty">No posts yet.</p> : (
-      <ol class="notes">
-        {notes.map((note) => {
-          const part = partOf(note, series)
-          return (
-            <li>
-              <a class="title" href={`/blog/${note.id}/`}>{note.data.title}</a>
-              {part && <span class="part"><a class="series" href={`/blog/${part.series.id}/`}>{part.series.title}</a> · part {part.n}/{part.total}</span>}
-              <span class="meta"><span class="dim">{isoDate(note.data.date)}</span>{note.data.tag.map((t) => <TagLink tag={t} />)}<span class="dim">{readingMinutes(note.body ?? "")} min</span></span>
-            </li>
-          )
-        })}
-      </ol>
-    )}
-    <p class="foot"><a href="/blog/">all posts ›</a><span class="links"><a class="dim" href="/series/">series</a><a class="dim" href="/rss.xml">rss</a></span></p>
-  </div>
-</div>
-<script>
-  import { isTyping } from "../lib/keys"
-  const root = document.querySelector<HTMLElement>("[data-side]")
-  // Only this panel's own two tabs. The published projects have their own tabs further in.
-  const tabs = [...(root?.querySelectorAll<HTMLButtonElement>(':scope > [role="tablist"] > [role="tab"]') ?? [])]
-  const show = (i: number, focus = false) => {
-    tabs.forEach((t, j) => {
-      t.setAttribute("aria-selected", String(j === i))
-      t.tabIndex = j === i ? 0 : -1
-      document.getElementById(t.getAttribute("aria-controls")!)!.hidden = j !== i
-    })
-    if (focus) tabs[i]?.focus()
-  }
-  tabs.forEach((t, i) => {
-    t.addEventListener("click", () => show(i))
-    t.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowRight") { e.preventDefault(); show((i + 1) % tabs.length, true) }
-      if (e.key === "ArrowLeft") { e.preventDefault(); show((i + tabs.length - 1) % tabs.length, true) }
-    })
-  })
-  const byName = (name: string) => tabs.findIndex((t) => t.id === `side-tab-${name}`)
-  // Runs before the page-wide shortcuts (capture phase): 1-9 pick a published project and / searches
-  // projects, so bring that tab forward first.
-  document.addEventListener("keydown", (e) => {
-    if (e.ctrlKey || e.metaKey || e.altKey || isTyping(document.activeElement)) return
-    if (/^[1-9]$/.test(e.key)) show(byName("published"))
-    else if (e.key === "/") show(byName("projects"))
-  }, true)
-  // /#projects (the top bar's projects window) and /#writing open that tab.
-  const fromHash = () => { const i = byName(location.hash.slice(1)); if (i !== -1) show(i) }
-  fromHash()
-  window.addEventListener("hashchange", fromHash)
-</script>
+</section>
 <style>
-  .tabs { display: flex; gap: 4px; padding: 0 4px; }
-  .tabs button { font: inherit; font-weight: 700; background: transparent; border: 0; color: var(--dim); padding: 0 6px; cursor: pointer; }
-  .tabs button:hover { color: var(--fg); }
-  .tabs button[aria-selected="true"] { color: var(--bright); }
-  .tabs button[aria-selected="true"]::before { content: "["; color: var(--blue); }
-  .tabs button[aria-selected="true"]::after { content: "]"; color: var(--blue); }
-  /* The panel fills the side column. Each tab grows to the bottom edge; the projects list
-     takes only the leftover space (basis 0), so it never makes the row taller than the intro. */
-  .side { flex: 1; display: flex; flex-direction: column; }
-  .tp { flex: 1 0 auto; display: flex; flex-direction: column; }
-  .tp.fill { flex: 1 1 0; min-height: 0; }
-  .tp[hidden] { display: none; }
-  #side-writing .foot { margin-top: auto; }
-  @media (max-width: 1100px) { .tp.fill { flex: none; } }
-  .notes { list-style: none; margin: 0; padding: 14px 0 0; }
-  .notes li { display: flex; flex-direction: column; gap: 4px; padding: 14px 20px; border-top: 1px solid var(--sel); }
-  .notes li:first-child { border-top: 0; }
-  .title { color: var(--bright); font-weight: 700; text-decoration: none; line-height: 1.4; }
-  .title:hover, .title:focus-visible { text-decoration: underline; }
-  .part { color: var(--blue); font-size: var(--s-13); }
-  .series { color: inherit; text-decoration: none; }
-  .series:hover, .series:focus-visible { text-decoration: underline; }
-  .meta { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: var(--s-13); }
-  .empty { padding: 24px 20px; }
-  .foot .links { display: flex; gap: 16px; }
-  .foot { display: flex; justify-content: space-between; padding: 12px 20px; border-top: 1px solid var(--line); font-size: var(--s-13); }
+  section { padding-block: var(--space-3xl) var(--space-2xl); }
+  /* The heading sits on a box-drawn rule, like a tmux pane title on its border. */
+  .rule { display: flex; align-items: center; gap: var(--space-md); margin-bottom: var(--space-xl); }
+  .rule::before { content: "──"; color: var(--line); flex: none; }
+  .rule::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+  h2 { font-size: var(--text-section); line-height: 1.1; letter-spacing: -0.02em; max-width: 30ch; overflow-wrap: break-word; min-width: 0; }
+  .cols2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2xl); align-items: start; }
+  /* Opaque, so the field never runs under the text. */
+  .prose {
+    display: flex; flex-direction: column; gap: var(--space-md);
+    font-size: 17px; line-height: 1.75; max-width: 62ch;
+    background: var(--bg); box-shadow: 0 0 0 var(--space-md) var(--bg);
+  }
+  .prose a { color: var(--green); }
+  .prose a:hover { color: var(--bright); }
+  .contact { padding-bottom: var(--space-4xl); }
+  .contact h2 { font-size: var(--text-display-s); max-width: none; }
+  .contact h2 a { color: var(--bright); text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+  .contact h2 a:hover { color: var(--green); }
+  @media (max-width: 1100px) {
+    .cols2 { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  }
+  @media (max-width: 760px) {
+    section { padding-block: var(--space-2xl) var(--space-xl); }
+    .prose { font-size: var(--s-15); }
+    .contact h2 { font-size: 4.4vw; }
+  }
 </style>

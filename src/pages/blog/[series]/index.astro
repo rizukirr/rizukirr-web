@@ -1,8 +1,11 @@
 ---
 import Terminal from "../../../layouts/Terminal.astro"
-import NoteRow from "../../../components/NoteRow.astro"
-import { getSeries, type Note } from "../../../lib/notes"
-import type { Series } from "../../../lib/series"
+import CoverRow from "../../../components/CoverRow.astro"
+import TagLink from "../../../components/TagLink.astro"
+import { getSeries, isoDate, type Note } from "../../../lib/notes"
+import { readingMinutes } from "../../../lib/reading"
+import { coverOf } from "../../../lib/cover"
+import { seriesInfo, type Series } from "../../../lib/series"
 
 export async function getStaticPaths() {
   return [...(await getSeries()).values()].map((series) => ({ params: { series: series.id }, props: { series } }))
@@ -10,23 +13,71 @@ export async function getStaticPaths() {
 interface Props { series: Series<Note> }
 const { series } = Astro.props
 const first = series.parts[0]
+const info = seriesInfo(series)
+const minutes = series.parts.reduce((n, p) => n + readingMinutes(p.body ?? ""), 0)
+const month = (d: Date) => d.toISOString().slice(0, 7)
+const span = month(info.from) === month(info.to) ? month(info.from) : `${month(info.from)} to ${month(info.to)}`
 ---
 <Terminal title={`${series.title}, Rizki Rakasiwi`} description={series.description || first.data.summary || series.title} active={1} pager={`${series.id}/ (END)`} pagerRight={`${series.parts.length} parts`}>
-  <div class="wrap head">
-    <p class="dim">~/blog/{series.id}/</p>
+  <header class="wrap head">
+    <p class="dim path">~/blog/{series.id}/</p>
     <h1>{series.title}</h1>
-    {series.description && <p class="desc">{series.description}</p>}
-    <p class="dim">{series.parts.length} {series.parts.length === 1 ? "part" : "parts"}, read in order. <a href="/series/">All series</a> · <a href="/blog/">All posts</a></p>
-  </div>
-  <div class="wrap list">
-    <ol>{series.parts.map((note) => <NoteRow note={note} />)}</ol>
-  </div>
+    {series.description && <p class="lead">{series.description}</p>}
+    <dl class="figures">
+      <div><dt>{series.parts.length === 1 ? "part" : "parts"}, read in order</dt><dd>{series.parts.length}</dd></div>
+      <div><dt>minutes to read it all</dt><dd>{minutes}</dd></div>
+      <div><dt>written</dt><dd class="span">{span}</dd></div>
+    </dl>
+    <div class="actions">
+      <a class="btn primary" href={`/blog/${first.id}/`}>start reading</a>
+      <a class="quiet" href="/series/">all series</a>
+      <a class="quiet" href="/blog/">all posts</a>
+    </div>
+  </header>
+  <section class="wrap parts" aria-labelledby="parts-h">
+    <div class="rule"><h2 id="parts-h">the parts</h2></div>
+    <ol class="track">
+      {series.parts.map((note, i) => (
+        <li>
+          <CoverRow href={`/blog/${note.id}/`} title={note.data.title} cover={coverOf(note.body ?? "")} n={i + 1} text={note.data.summary} level={3}>
+            <Fragment slot="meta"><span class="dim">{isoDate(note.data.date)}</span>{note.data.tag.map((t) => <TagLink tag={t} />)}<span class="dim">{readingMinutes(note.body ?? "")} min</span></Fragment>
+          </CoverRow>
+        </li>
+      ))}
+    </ol>
+  </section>
 </Terminal>
 <style>
-  .head { padding-top: 48px; padding-bottom: 28px; display: flex; flex-direction: column; gap: 14px; }
-  .head h1 { font-size: 40px; letter-spacing: -0.02em; }
-  .list { padding-bottom: 64px; }
-  ol { list-style: none; margin: 0; padding: 0; }
-  @media (max-width: 760px) { .head h1 { font-size: 28px; } }
-  .desc { max-width: 760px; font-size: 17px; line-height: 1.7; }
+  .head { padding-top: var(--space-3xl); padding-bottom: var(--space-2xl); display: flex; flex-direction: column; gap: var(--space-lg); }
+  .path { font-size: var(--s-13); }
+  h1 { font-size: var(--text-display); line-height: 1; letter-spacing: -0.03em; max-width: 20ch; }
+  .lead { font-size: var(--text-lead); color: var(--fg-soft); max-width: 60ch; line-height: 1.6; }
+  .figures { display: flex; flex-wrap: wrap; margin: 0; }
+  .figures div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--space-2xs); padding: 0 var(--space-lg); border-left: 1px solid var(--line); }
+  .figures div:first-child { padding-left: 0; border-left: 0; }
+  .figures dd { margin: 0; font-size: var(--s-38); font-weight: 700; line-height: 1; color: var(--yellow); font-variant-numeric: tabular-nums; }
+  .figures dd.span { font-size: var(--s-22); line-height: 1.7; }
+  .figures dt { font-size: var(--s-13); color: var(--fg-muted); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); }
+  .btn {
+    display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-lg);
+    background: var(--green); color: var(--bg); font-weight: 700; text-decoration: none;
+    transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  }
+  .btn::before { content: "$"; margin-right: 1ch; }
+  .btn:hover { background: var(--mint); color: var(--bg); transform: translateY(-1px); }
+  .quiet { color: var(--fg-muted); }
+  .quiet:hover { color: var(--bright); }
+  .parts { padding-bottom: var(--space-3xl); }
+  .rule { display: flex; align-items: center; gap: var(--space-md); margin-bottom: var(--space-lg); }
+  .rule::before { content: "──"; color: var(--line); flex: none; }
+  .rule::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+  .rule h2 { font-size: var(--text-section); line-height: 1.1; letter-spacing: -0.02em; }
+  .track { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); }
+  .track li + li { border-top: 1px solid var(--line); }
+  @media (max-width: 760px) {
+    .figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } .figures div { padding: 0 var(--space-sm); }
+    .figures dd { font-size: var(--s-22); }
+    .figures dd.span { font-size: var(--s-15); line-height: 1.5; }
+  }
 </style>

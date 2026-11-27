@@ -1,18 +1,27 @@
 ---
 import Terminal from "../../layouts/Terminal.astro"
 import NoteRow from "../../components/NoteRow.astro"
-import { getNotes } from "../../lib/notes"
+import { getNotes, getSeries } from "../../lib/notes"
+import { readingMinutes } from "../../lib/reading"
 import { tagColor, tagCounts } from "../../lib/tags"
 const notes = await getNotes()
+const series = await getSeries()
+const minutes = notes.reduce((n, p) => n + readingMinutes(p.body ?? ""), 0)
 const byYear = Map.groupBy(notes, (n) => n.data.date.getUTCFullYear())
 const chips: [string, number, string][] = [["all", notes.length, "var(--fg)"], ...tagCounts(notes.map((n) => n.data.tag)).map(([t, c]): [string, number, string] => [t, c, tagColor(t)])]
 ---
 <Terminal title="Blog, Rizki Rakasiwi" description="Posts on Android internals and low-level code." active={1} pager="blog (END)" pagerRight="press / to search, q to go back">
-  <div class="wrap head">
-    <p class="dim">~/blog</p>
-    <h1>Posts on Android internals and low-level code</h1>
-    <p>{notes.length} posts, newest first. Browse by <a href="/series/">series</a>, or follow by <a href="/rss.xml">RSS</a>.</p>
-  </div>
+  <header class="wrap head">
+    <p class="dim path">~/blog</p>
+    <h1>blog</h1>
+    <p class="lead">Posts on Android internals and low-level code, newest first.</p>
+    <dl class="figures">
+      <div><dt>posts</dt><dd>{notes.length}</dd></div>
+      <div><dt>series</dt><dd>{series.size}</dd></div>
+      <div><dt>minutes of reading</dt><dd>{minutes}</dd></div>
+    </dl>
+    <p class="links"><a href="/series/">browse by series</a><a href="/rss.xml">follow by rss</a></p>
+  </header>
   <div class="wrap search">
     <div class="prompt">
       <label for="notes-q" class="sr-only">Search posts</label>
@@ -27,8 +36,8 @@ const chips: [string, number, string][] = [["all", notes.length, "var(--fg)"], .
   <div class="wrap list">
     {notes.length === 0 && <p class="dim">No posts yet.</p>}
     {[...byYear].map(([year, items]) => (
-      <section aria-label={String(year)}>
-        <h2 class="year">{year}</h2>
+      <section aria-labelledby={`y-${year}`} data-year={year}>
+        <div class="rule"><h2 id={`y-${year}`}>{year}</h2><span class="dim count">{items.length} {items.length === 1 ? "post" : "posts"}</span></div>
         <ul>{items.map((note) => <NoteRow note={note} />)}</ul>
       </section>
     ))}
@@ -39,21 +48,38 @@ const chips: [string, number, string][] = [["all", notes.length, "var(--fg)"], .
   initNotes()
 </script>
 <style>
-  .head { padding-top: 48px; padding-bottom: 28px; display: flex; flex-direction: column; gap: 14px; }
-  .head h1 { font-size: 40px; letter-spacing: -0.02em; }
-  /* Search on top, tags below. Tags stay on one row that scrolls sideways, most used first, so many tags never pile up. */
-  .search { display: flex; flex-direction: column; gap: 14px; padding-bottom: 24px; }
-  .prompt { display: flex; align-items: center; gap: 10px; }
+  .head { padding-top: var(--space-3xl); padding-bottom: var(--space-xl); display: flex; flex-direction: column; gap: var(--space-lg); }
+  .path { font-size: var(--s-13); }
+  h1 { font-size: var(--text-display); line-height: 1; letter-spacing: -0.03em; }
+  .lead { font-size: var(--text-lead); color: var(--fg-soft); max-width: 60ch; }
+  .figures { display: flex; flex-wrap: wrap; margin: 0; }
+  .figures div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--space-2xs); padding: 0 var(--space-lg); border-left: 1px solid var(--line); }
+  .figures div:first-child { padding-left: 0; border-left: 0; }
+  .figures dd { margin: 0; font-size: var(--s-38); font-weight: 700; line-height: 1; color: var(--yellow); font-variant-numeric: tabular-nums; }
+  .figures dt { font-size: var(--s-13); color: var(--fg-muted); }
+  .links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }
+  /* Search on top, every tag below it, most used first. */
+  .search { display: flex; flex-direction: column; gap: var(--space-sm); padding-bottom: var(--space-xl); }
+  .prompt { display: flex; align-items: center; gap: var(--space-sm); max-width: 720px; }
   .gt { color: var(--magenta); font-weight: 700; font-size: 18px; }
-  input { flex: 1; background: transparent; border: 0; color: var(--bright); font: inherit; font-size: 16px; caret-color: var(--bright); }
-  /* Focused: a line under the whole box, but no underline on the typed text. */
-  input:focus-visible { box-shadow: none; text-decoration: none; border-bottom: 2px solid var(--bright); }
+  input { flex: 1; min-width: 0; min-height: 40px; background: transparent; border: 0; border-bottom: 1px solid var(--dim); color: var(--bright); font: inherit; font-size: var(--s-16); caret-color: var(--bright); }
   input::placeholder { color: var(--dim); }
-  .cats { display: flex; gap: 8px; padding-bottom: 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
-  .chip { flex: none; font: inherit; font-size: 14px; border: 0; padding: 5px 12px; background: #131828; color: var(--c); cursor: pointer; }
+  .cats { display: flex; flex-wrap: wrap; gap: var(--space-2xs); }
+  .chip { font: inherit; font-size: var(--s-13); border: 0; min-height: 32px; padding: var(--space-2xs) var(--space-sm); background: var(--chip); color: var(--c); cursor: pointer; transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out); }
+  .chip:hover { color: var(--bright); }
   .chip[aria-pressed="true"] { background: var(--c); color: var(--bg); font-weight: 700; }
-  .list { padding-bottom: 64px; }
-  .year { font-size: var(--s-15); margin: 0 0 8px; }
-  ul { list-style: none; margin: 0; padding: 0; }
-  @media (max-width: 760px) { .head h1 { font-size: 28px; } }
+  .list { padding-bottom: var(--space-3xl); display: flex; flex-direction: column; gap: var(--space-2xl); }
+  .list section[hidden] { display: none; }
+  /* The year sits on a box-drawn rule, like the section heads on the home page. */
+  .rule { display: flex; align-items: center; gap: var(--space-md); margin-bottom: var(--space-lg); }
+  .rule::before { content: "──"; color: var(--line); flex: none; }
+  .rule::after { content: ""; flex: 1; border-top: 1px solid var(--line); order: 1; }
+  .rule h2 { font-size: var(--text-section); line-height: 1.1; letter-spacing: -0.02em; }
+  .rule .count { font-size: var(--s-13); order: 2; }
+  ul { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); }
+  @media (max-width: 760px) {
+    .figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .figures div { padding: 0 var(--space-sm); }
+    .figures dd { font-size: var(--s-22); }
+  }
 </style>
