@@ -15,6 +15,8 @@ export function initNotes(): void {
     }
     const total = tag === "all" ? rows.length : rows.filter((r) => hasTag(r, tag)).length
     count.textContent = `${shown}/${total}`
+    // A year with nothing left to show hides its heading too.
+    for (const y of document.querySelectorAll<HTMLElement>("[data-year]")) y.hidden = !y.querySelector(".row:not([hidden])")
   }
   // Select a tag and mirror it in the address (?tag=), so a filtered list can be shared or reloaded.
   const select = (next: string) => {

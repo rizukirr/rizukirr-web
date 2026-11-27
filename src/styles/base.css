@@ -1,5 +1,6 @@
 *, *::before, *::after { box-sizing: border-box; }
 html, body { overflow-x: clip; }
+html { scroll-behavior: smooth; scroll-padding-top: var(--space-3xl); scrollbar-color: var(--line) var(--bg); }
 body {
   margin: 0;
   background: var(--bg);
@@ -8,27 +9,46 @@ body {
   font-size: var(--s-15);
   line-height: 1.6;
   font-synthesis: none;
+  caret-color: var(--green);
   /* At least one screen tall, so the pager stays on the bottom edge of short pages. */
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
 }
+::selection { background: var(--sel); color: var(--bright); }
 main { position: relative; z-index: 1; flex: 1 0 auto; }
-a { color: var(--cyan); text-underline-offset: 3px; }
+a { color: var(--cyan); text-underline-offset: 3px; transition: color var(--dur-micro) var(--ease-out); }
 a:hover { color: var(--bright); }
-:focus-visible { outline: none; text-decoration: underline; text-decoration-thickness: 2px; box-shadow: 0 2px 0 var(--bright); }
-h1, h2, h3 { color: var(--bright); margin: 0; line-height: 1.15; overflow-wrap: break-word; min-width: 0; }
-p { margin: 0; }
+/* Instant, never animated. */
+:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; transition: none; }
+h1, h2, h3 { color: var(--bright); margin: 0; line-height: 1.15; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
 .dim { color: var(--dim); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.pane { position: relative; border: 1px solid var(--line); margin-top: 12px; }
+.pane { position: relative; border: 1px solid var(--line); margin-top: var(--space-sm); }
 .pane > .pane-title {
-  position: absolute; top: -0.75em; left: 12px; padding: 0 8px;
+  position: absolute; top: -0.75em; left: 12px; padding: 0 var(--space-xs);
   background: var(--bg); font-size: var(--s-15); font-weight: 700;
 }
 .kbd { color: var(--dim); font-size: var(--s-13); }
 @media (hover: none) { .kbd, .key-hints { display: none; } }
+
+/* The one reveal: a section's heading types in and its body settles, once, as it scrolls into view.
+   Hidden only when the script has run (html.js), so the page is whole without it. */
+.js [data-reveal] > .rule h2 { clip-path: inset(0 100% 0 0); }
+.js [data-reveal] > :not(.rule) { opacity: 0; transform: translateY(8px); }
+.js [data-reveal].is-seen > .rule h2 { animation: type-in 0.5s steps(16, end) both; }
+.js [data-reveal].is-seen > :not(.rule) {
+  opacity: 1; transform: none;
+  transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 80ms + 200ms);
+}
+@keyframes type-in { to { clip-path: inset(0 0 0 0); } }
+
 @media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
+  .js [data-reveal] > .rule h2 { clip-path: none; }
+  .js [data-reveal] > :not(.rule) { opacity: 1; transform: none; }
 }

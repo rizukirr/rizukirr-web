@@ -12,7 +12,10 @@ const year = new Date().getFullYear()
   </span>
 </footer>
 <style>
-  .pager { position: relative; z-index: 1; display: flex; justify-content: space-between; gap: 16px; background: var(--fg); color: var(--bg); padding: 6px 24px; font-size: 14px; }
+  /* A vim statusline: pinned to the bottom edge while the page scrolls. */
+  .pager { position: sticky; bottom: 0; z-index: 10; display: flex; justify-content: space-between; gap: 16px; background: var(--fg); color: var(--bg); padding: 6px 24px; font-size: 14px; }
+  /* Long file names shorten instead of wrapping the statusline. */
+  .pager > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .end { display: flex; gap: 24px; white-space: nowrap; }
   .right { color: var(--sel); }
   @media (max-width: 760px) { .pager { padding: 6px 12px; font-size: 12px; } .right { display: none; } }

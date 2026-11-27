@@ -1,32 +1,78 @@
 ---
 import { profile } from "../data/profile"
-const gh = (repo: string) => `https://github.com/${repo}`
+interface Props { downloads: number; published: number; projects: number }
+const { downloads, published, projects } = Astro.props
+const fmt = new Intl.NumberFormat("en-US")
 ---
-<section id="about" class="wrap intro" aria-labelledby="name-h">
+<section id="about" class="wrap hero" aria-labelledby="name-h" data-field-hero data-section="about">
   <div class="text">
-    <h1 id="name-h">RIZKI RAKASIWI</h1>
-    <div class="prose">
-      <p>I'm a software engineer living in {profile.location}. I've been building Android apps for about seven years, and I'm currently a senior mobile engineer at SALT.</p>
-      <p>At SALT I built <a href="https://play.google.com/store/apps/details?id=com.bcalife.now">NOW by BCA Life</a>, the BCA Life insurance app, from its first commit to its release on Google Play. I also worked on the UI revamp of <a href="https://play.google.com/store/apps/details?id=id.co.duniagames">Dunia Games</a> by Telkom, moving its screens from XML to Jetpack Compose. Before that I built Android apps and their backend APIs at WTDI, and freelanced for two years.</p>
-      <p>Outside work I mostly write C. I started <a href={gh("rizukirr/libterm")}>libterm</a>, a terminal UI library, and <a href={gh("rizukirr/ccompose")}>ccompose</a>, a Jetpack Compose-like UI library. I also made <a href={gh("rizukirr/audx-android")}>audx</a>, which removes background noise from voice in real time on Android, and <a href={gh("rizukirr/numc")}>numc</a>, a tensor library with hand-written SIMD kernels.</p>
-      <p>I also build tools I use every day: <a href={gh("rizukirr/apic")}>apic</a> for designing API contracts in a Git repo, <a href={gh("muslimtify-org/muslimtify")}>muslimtify</a>, a prayer-time notifier for Windows and Linux, and <a href={gh("rizukirr/vibekit")}>vibekit</a> and <a href={gh("rizukirr/no-vibe")}>no-vibe</a> for working with AI coding agents.</p>
-      <p>I write about Android internals and low-level code on my <a href="/blog/">blog</a>. You can reach me by <a href={`mailto:${profile.email}`}>email</a>, or find me on <a href={profile.github}>GitHub</a> and <a href={profile.linkedin}>LinkedIn</a>.</p>
+    <h1 id="name-h">{profile.name}</h1>
+    <p class="lead">Senior Android developer and low-level systems programmer in {profile.location}.</p>
+    <dl class="figures">
+      <div><dt>published, used by real people</dt><dd>{published}</dd></div>
+      <div><dt>open-source downloads</dt><dd>{fmt.format(downloads)}</dd></div>
+      <div><dt>projects on GitHub</dt><dd>{projects}</dd></div>
+    </dl>
+    <div class="actions">
+      <a class="btn primary" href="/blog/">read the blog</a>
+      <a class="btn" href={profile.github}>github</a>
+      <span class="kbd key-hints">or press g</span>
     </div>
   </div>
-  <aside class="side"><slot name="aside" /></aside>
+  <div class="mark" aria-hidden="true" data-field-mark="rr"></div>
+  <a class="next" href="#work">scroll, or press j</a>
 </section>
 <style>
-  /* Intro text on the left, the shipped showcase beside it. Stacked below 1100px. */
-  .intro { padding-top: 56px; padding-bottom: 24px; display: grid; grid-template-columns: minmax(0, 760px) minmax(0, 1fr); gap: 64px; }
-  .text { display: flex; flex-direction: column; gap: 40px; min-width: 0; }
-  /* The side column is as tall as the intro text, and the panel inside fills it. */
-  .side { min-width: 0; display: flex; flex-direction: column; }
-  h1 { font-size: var(--s-22); letter-spacing: 0.04em; }
-  .prose { max-width: 760px; display: flex; flex-direction: column; gap: 20px; font-size: 17px; line-height: 1.75; }
-  .prose a { color: var(--green); text-underline-offset: 3px; }
-  .prose a:hover { color: var(--bright); }
-  /* Short screens (laptops): tighter spacing so the whole page fits without scrolling. */
-  @media (min-width: 1101px) and (max-height: 900px) { .intro { padding-top: 28px; padding-bottom: 12px; } .text { gap: 24px; } .prose { gap: 14px; font-size: 16px; line-height: 1.65; } }
-  @media (max-width: 1100px) { .intro { grid-template-columns: minmax(0, 1fr); gap: 48px; } }
-  @media (max-width: 760px) { .intro { padding-top: 36px; } .text { gap: 28px; } .prose { font-size: var(--s-15); } }
+  /* One screen: the tmux bar above, the statusline below. */
+  .hero {
+    position: relative;
+    min-height: calc(100svh - 76px);
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: var(--space-2xl);
+    padding-block: var(--space-2xl);
+  }
+  .text { display: flex; flex-direction: column; gap: var(--space-lg); }
+  h1 {
+    font-size: var(--text-display);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    max-width: 14ch;
+    animation: type-in 0.6s steps(14, end) both;
+  }
+  /* A block caret after the name, five beats then still. */
+  h1::after { content: "_"; color: var(--green); animation: blink 1s steps(1, end) 0.6s 5; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .lead { font-size: var(--text-lead); color: var(--fg-soft); max-width: 46ch; animation: settle var(--dur-long) var(--ease-out) 0.45s both; }
+  /* The proof, set as big terminal figures. Sibling stats part with a vertical hairline. */
+  .figures { display: flex; flex-wrap: wrap; margin: 0; animation: settle var(--dur-long) var(--ease-out) 0.5s both; }
+  .figures div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: var(--space-2xs); padding: 0 var(--space-lg); border-left: 1px solid var(--line); }
+  .figures div:first-child { padding-left: 0; border-left: 0; }
+  .figures dd { margin: 0; font-size: var(--s-38); font-weight: 700; line-height: 1; color: var(--yellow); font-variant-numeric: tabular-nums; }
+  .figures dt { font-size: var(--s-13); color: var(--fg-muted); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); animation: settle var(--dur-long) var(--ease-out) 0.6s both; }
+  @keyframes settle { from { opacity: 0; transform: translateY(8px); } }
+  .btn {
+    display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--space-lg);
+    border: 1px solid var(--fg-muted); background: transparent; color: var(--fg); text-decoration: none; font-weight: 700;
+    transition: color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+  }
+  .btn::before { content: "$"; margin-right: 1ch; color: var(--dim); font-weight: 400; }
+  .btn:hover { color: var(--bright); border-color: var(--bright); transform: translateY(-1px); }
+  .btn:active { transform: none; }
+  .btn.primary { background: var(--green); border-color: var(--green); color: var(--bg); }
+  .btn.primary::before { color: var(--bg); }
+  .btn.primary:hover { background: var(--mint); border-color: var(--mint); color: var(--bg); }
+  .mark { align-self: stretch; min-height: 320px; }
+  .next {
+    position: absolute; left: var(--gutter); bottom: var(--space-lg);
+    color: var(--dim); font-size: var(--s-13); text-decoration: none;
+  }
+  .next:hover { color: var(--bright); }
+  @media (max-width: 1100px) {
+    .hero { grid-template-columns: minmax(0, 1fr); min-height: calc(100svh - 76px); }
+    .mark { display: none; }
+  }
+  @media (max-width: 760px) { .next { display: none; } .figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); } .figures div { padding: 0 var(--space-sm); } .figures dd { font-size: var(--s-22); } }
 </style>

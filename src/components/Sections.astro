@@ -1,0 +1,70 @@
+---
+import type { Shipped as ShippedData } from "../data/types"
+import Projects from "./Projects.astro"
+import RecentPosts from "./RecentPosts.astro"
+import type { PickerRepo } from "../lib/picker"
+import type { Note } from "../lib/notes"
+import { profile } from "../data/profile"
+interface Props { shipped: ShippedData; projects: PickerRepo[]; notes: Note[] }
+const { shipped, projects, notes } = Astro.props
+const gh = (repo: string) => `https://github.com/${repo}`
+---
+<section id="work" class="wrap" aria-labelledby="work-h" data-section="work" data-reveal>
+  <div class="rule"><h2 id="work-h">about me</h2></div>
+  <div class="cols2" style="--i:0">
+    <div class="prose">
+      <p>I'm a software engineer living in {profile.location}. I've been building Android apps for about seven years, and I'm currently a senior mobile engineer at SALT.</p>
+      <p>At SALT I built <a href="https://play.google.com/store/apps/details?id=com.bcalife.now">NOW by BCA Life</a>, the BCA Life insurance app, from its first commit to its release on Google Play. I also worked on the UI revamp of <a href="https://play.google.com/store/apps/details?id=id.co.duniagames">Dunia Games</a> by Telkom, moving its screens from XML to Jetpack Compose. Before that I built Android apps and their backend APIs at WTDI, and freelanced for two years.</p>
+    </div>
+    <div class="prose">
+      <p>Outside work I mostly write C. I started <a href={gh("rizukirr/libterm")}>libterm</a>, a terminal UI library, and <a href={gh("rizukirr/ccompose")}>ccompose</a>, a Jetpack Compose-like UI library. I also made <a href={gh("rizukirr/audx-android")}>audx</a>, which removes background noise from voice in real time on Android, and <a href={gh("rizukirr/numc")}>numc</a>, a tensor library with hand-written SIMD kernels.</p>
+      <p>I also build tools I use every day: <a href={gh("rizukirr/apic")}>apic</a> for designing API contracts in a Git repo, <a href={gh("muslimtify-org/muslimtify")}>muslimtify</a>, a prayer-time notifier for Windows and Linux, and <a href={gh("rizukirr/vibekit")}>vibekit</a> and <a href={gh("rizukirr/no-vibe")}>no-vibe</a> for working with AI coding agents.</p>
+    </div>
+  </div>
+</section>
+
+<section id="writing" class="wrap" aria-labelledby="writing-h" data-section="writing" data-reveal>
+  <div class="rule"><h2 id="writing-h">recent posts</h2></div>
+  <div style="--i:0"><RecentPosts notes={notes} /></div>
+</section>
+
+<section id="projects" class="wrap" aria-labelledby="projects-h" data-section="projects" data-reveal>
+  <div class="rule"><h2 id="projects-h">{shipped.tabs.length} published, {projects.length} on GitHub</h2></div>
+  <div style="--i:0"><Projects repos={projects} work={shipped.tabs.filter((t) => t.store)} /></div>
+</section>
+
+<section id="contact" class="wrap contact" aria-labelledby="contact-h" data-section="contact" data-reveal>
+  <div class="rule"><h2 id="contact-h"><a href={`mailto:${profile.email}`}>{profile.email}</a></h2></div>
+  <div class="prose" style="--i:0">
+    <p>I write about Android internals and low-level code on my <a href="/blog/">blog</a>. You can reach me by <a href={`mailto:${profile.email}`}>email</a>, or find me on <a href={profile.github}>GitHub</a> and <a href={profile.linkedin}>LinkedIn</a>.</p>
+  </div>
+</section>
+<style>
+  section { padding-block: var(--space-3xl) var(--space-2xl); }
+  /* The heading sits on a box-drawn rule, like a tmux pane title on its border. */
+  .rule { display: flex; align-items: center; gap: var(--space-md); margin-bottom: var(--space-xl); }
+  .rule::before { content: "──"; color: var(--line); flex: none; }
+  .rule::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+  h2 { font-size: var(--text-section); line-height: 1.1; letter-spacing: -0.02em; max-width: 30ch; overflow-wrap: break-word; min-width: 0; }
+  .cols2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-2xl); align-items: start; }
+  /* Opaque, so the field never runs under the text. */
+  .prose {
+    display: flex; flex-direction: column; gap: var(--space-md);
+    font-size: 17px; line-height: 1.75; max-width: 62ch;
+    background: var(--bg); box-shadow: 0 0 0 var(--space-md) var(--bg);
+  }
+  .prose a { color: var(--green); }
+  .prose a:hover { color: var(--bright); }
+  .contact { padding-bottom: var(--space-4xl); }
+  .contact h2 { font-size: var(--text-display-s); max-width: none; }
+  .contact h2 a { color: var(--bright); text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+  .contact h2 a:hover { color: var(--green); }
+  @media (max-width: 1100px) {
+    .cols2 { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
+  }
+  @media (max-width: 760px) {
+    section { padding-block: var(--space-2xl) var(--space-xl); }
+    .prose { font-size: var(--s-15); }
+    .contact h2 { font-size: 4.4vw; }
+  }
+</style>

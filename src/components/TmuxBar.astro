@@ -2,10 +2,14 @@
 import { profile } from "../data/profile"
 interface Props { active: 0 | 1 }
 const { active } = Astro.props
+// tmux windows. Home and blog are pages; projects and contact are places on the home page,
+// and on home the bar follows the section in view.
 const windows = [
-  { n: 0, name: "about", href: "/" },
-  { n: 1, name: "writing", href: "/blog/" },
-] as const
+  { n: 0, name: "home", href: "/", page: 0, spy: ["about", "work", "writing"] },
+  { n: 1, name: "blog", href: "/blog/", page: 1, spy: [] },
+  { n: 2, name: "projects", href: "/#projects", page: -1, spy: ["projects"] },
+  { n: 3, name: "contact", href: "/#contact", page: -1, spy: ["contact"] },
+]
 // 16x16 icons drawn in the current text color.
 const contacts = [
   { label: "Email", href: `mailto:${profile.email}`, d: "M1.5 3h13a.5.5 0 0 1 .5.5v9a.5.5 0 0 1-.5.5h-13a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5Zm.5 1.7V12h12V4.7L8 9.2 2 4.7ZM13.3 4H2.7L8 8l5.3-4Z" },
@@ -14,32 +18,77 @@ const contacts = [
 ]
 ---
 <nav class="bar" aria-label="Main">
-  <div class="left">
-    <a class="session" href="/">rizukirr</a>
+  <a class="session" href="/" aria-label="Rizki Rakasiwi, home"><span class="br" aria-hidden="true">[</span><span class="full">rizukirr</span><span class="short" aria-hidden="true">rr</span><span class="br" aria-hidden="true">]</span></a>
+  <ul class="wins">
     {windows.map((w) => (
-      <a class:list={["win", { on: w.n === active }]} href={w.href} aria-current={w.n === active ? "page" : undefined}>
-        <span>{w.n}</span><span class="name">:{w.name}</span>
-      </a>
+      <li>
+        <a class:list={["win", { on: w.page === active }]} href={w.href} data-spy={w.spy.join(" ")} aria-current={w.page === active ? "page" : undefined}>
+          <span class="n">{w.n}:</span><span class="name">{w.name}</span><span class="flag" aria-hidden="true"></span>
+        </a>
+      </li>
     ))}
-  </div>
+  </ul>
   <div class="right">
     {contacts.map((c) => (
       <a class="icon" href={c.href} aria-label={c.label} title={c.label}><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d={c.d} /></svg></a>
     ))}
   </div>
 </nav>
+<script>
+  // On home, the window for the section in view is the current one (tmux marks it *).
+  const wins = [...document.querySelectorAll<HTMLAnchorElement>(".bar .win")]
+  const sections = [...document.querySelectorAll<HTMLElement>("[data-section]")]
+  if (sections.length) {
+    const spy = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue
+        const id = (e.target as HTMLElement).dataset.section ?? ""
+        for (const w of wins) w.classList.toggle("on", (w.dataset.spy ?? "").split(" ").includes(id))
+      }
+    }, { rootMargin: "-45% 0px -50% 0px" })
+    sections.forEach((s) => spy.observe(s))
+  }
+</script>
 <style>
-  .bar { display: flex; justify-content: space-between; align-items: center; background: var(--sel); font-size: 14px; position: sticky; top: 0; z-index: 10; }
-  .left, .right { display: flex; align-items: center; }
-  .right { gap: 4px; padding-right: 12px; }
-  .icon { display: inline-flex; padding: 7px 8px; color: var(--fg-muted); }
-  .icon:hover, .icon:focus-visible { color: var(--bright); }
-  .session, .win { padding: 7px 14px; text-decoration: none; color: var(--fg); }
-  .session { background: var(--green); color: var(--bg); font-weight: 700; }
-  .win.on { background: var(--blue); color: var(--bg); font-weight: 700; }
+  /* A tmux status line: session, window list with the current one marked *, status on the right. */
+  .bar {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; gap: var(--space-md);
+    min-height: 40px; padding: 0 var(--space-sm) 0 0;
+    background: var(--bg-raised); border-bottom: 1px solid var(--line);
+    font-size: 14px;
+  }
+  .session {
+    align-self: stretch; display: inline-flex; align-items: center;
+    padding: 0 var(--space-md); background: var(--green); color: var(--bg);
+    font-weight: 700; text-decoration: none;
+  }
+  .session .br { opacity: 0.55; }
+  .session .short { display: none; }
+  .session:hover { background: var(--mint); color: var(--bg); }
+  .wins { display: flex; align-items: center; gap: var(--space-2xs); list-style: none; margin: 0; padding: 0; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+  .win {
+    display: inline-flex; align-items: center; min-height: 32px; padding: 0 var(--space-sm);
+    color: var(--fg-muted); text-decoration: none; white-space: nowrap;
+    transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+  }
+  .n { color: var(--dim); }
+  .flag { display: inline-block; width: 1ch; }
+  .win:hover { color: var(--bright); background: var(--sel); }
+  .win.on { color: var(--bright); background: var(--sel); font-weight: 700; }
+  .win.on .n { color: var(--blue); }
+  .win.on .flag::before { content: "*"; color: var(--green); }
+  .right { margin-left: auto; display: flex; align-items: center; gap: var(--space-2xs); }
+  .icon { display: inline-flex; padding: var(--space-xs); color: var(--fg-muted); }
+  .icon:hover { color: var(--bright); }
+  /* Phones: the windows by name only, the contact icons give way to the contact window. */
   @media (max-width: 760px) {
-    .win { padding: 7px 9px; }
-    .win:not(.on) .name { display: none; }
-    .right { padding-right: 4px; }
+    .bar { gap: var(--space-2xs); padding-right: 0; }
+    .session { padding: 0 var(--space-sm); }
+    .session .full, .session .br { display: none; }
+    .session .short { display: inline; }
+    .win { padding: 0 var(--space-xs); }
+    .n { display: none; }
+    .right { display: none; }
   }
 </style>

@@ -1,8 +1,8 @@
 <canvas class="cursor-field" aria-hidden="true" data-cursor-field></canvas>
 <script>
-  import { initCursorField } from "../scripts/particles"
+  import { initField } from "../scripts/field"
   const canvas = document.querySelector<HTMLCanvasElement>("[data-cursor-field]")
-  if (canvas) initCursorField(canvas)
+  if (canvas) initField(canvas)
 </script>
 <style>
   .cursor-field {
@@ -12,8 +12,5 @@
     height: 100%;
     pointer-events: none;
     z-index: 0;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .cursor-field { display: none; }
   }
 </style>

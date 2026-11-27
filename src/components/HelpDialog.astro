@@ -5,16 +5,17 @@
     <dt>g</dt><dd>open GitHub</dd>
     <dt>/</dt><dd>search projects or posts</dd>
     <dt>h</dt><dd>show or hide this help</dd>
+    <dt>j, k</dt><dd>next or previous section (home)</dd>
     <dt>q</dt><dd>back to the blog (on a post)</dd>
     <dt>tab</dt><dd>next category (in an empty search box)</dd>
-    <dt>1 to 9</dt><dd>switch the published project</dd>
+    <dt>1 to 9</dt><dd>open a published project</dd>
     <dt>esc</dt><dd>clear search, close this help</dd>
   </dl>
   <form method="dialog"><button>close</button></form>
 </dialog>
 <style>
   dialog { background: var(--bg-raised); color: var(--fg); border: 1px solid var(--line); padding: 24px 28px; max-width: min(560px, calc(100vw - 40px)); font: inherit; }
-  dialog::backdrop { background: rgb(5 7 13 / 0.7); }
+  dialog::backdrop { background: var(--scrim); }
   h2 { font-size: var(--s-15); margin-bottom: 16px; }
   dl { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 6px 16px; margin: 0 0 20px; }
   dt { color: var(--blue); font-weight: 700; }

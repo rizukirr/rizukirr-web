@@ -2,7 +2,7 @@
 import Terminal from "../layouts/Terminal.astro"
 import CursorField from "../components/CursorField.astro"
 import Intro from "../components/Intro.astro"
-import SidePanel from "../components/SidePanel.astro"
+import Sections from "../components/Sections.astro"
 import { getRepos } from "../lib/repos"
 import { getNotes } from "../lib/notes"
 import { getShipped } from "../lib/shipped"
@@ -20,7 +20,36 @@ const notes = (await getNotes()).slice(0, 5)
   active={0}
   pager="~/about.md (press h for help)"
   pagerRight="built with Astro"
+  pagerId="pager-section"
 >
   <CursorField slot="backdrop" />
-  <Intro><SidePanel slot="aside" shipped={shipped} projects={projects} notes={notes} /></Intro>
+  <Intro downloads={shipped.totals.downloads} published={shipped.tabs.length} projects={repos.length} />
+  <Sections shipped={shipped} projects={projects} notes={notes} />
 </Terminal>
+<script>
+  // The statusline names the section in view and how far down the page you are, like vim.
+  const pager = document.getElementById("pager-section")
+  const sections = [...document.querySelectorAll<HTMLElement>("[data-section]")]
+  let current = "about"
+  // Only where there is a keyboard to press h on.
+  const help = window.matchMedia("(hover: hover)").matches ? "  (press h for help)" : ""
+  const label = () => {
+    if (!pager) return
+    const max = document.documentElement.scrollHeight - window.innerHeight
+    const pct = max > 0 ? Math.round((window.scrollY / max) * 100) : 100
+    const pos = pct <= 0 ? "Top" : pct >= 100 ? "Bot" : `${pct}%`
+    pager.textContent = `~/${current}.md  ${pos}${help}`
+  }
+  const spy = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) current = (e.target as HTMLElement).dataset.section ?? current
+    label()
+  }, { rootMargin: "-45% 0px -50% 0px" })
+  sections.forEach((s) => spy.observe(s))
+  window.addEventListener("scroll", label, { passive: true })
+
+  // The one reveal, once per section.
+  const reveal = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { e.target.classList.add("is-seen"); reveal.unobserve(e.target) }
+  }, { rootMargin: "0px 0px -15% 0px" })
+  document.querySelectorAll("[data-reveal]").forEach((el) => reveal.observe(el))
+</script>

@@ -1,0 +1,78 @@
+---
+import TagLink from "./TagLink.astro"
+import { getSeries, isoDate, partOf, type Note } from "../lib/notes"
+import { readingMinutes } from "../lib/reading"
+import { coverOf } from "../lib/cover"
+interface Props { notes: Note[] }
+const { notes } = Astro.props
+const series = await getSeries()
+const [latest, ...rest] = notes
+const cover = latest ? coverOf(latest.body ?? "") : null
+const part = (n: Note) => partOf(n, series)
+---
+{!latest ? <p class="dim empty">No posts yet.</p> : (
+  <div class="recent">
+    <article class="latest">
+      {cover && (
+        <div class="frame">
+          <img src={cover.src} alt="" width={cover.width} height={cover.height} loading="lazy" decoding="async" />
+        </div>
+      )}
+      <div class="body">
+        <p class="meta"><span class="dim">{isoDate(latest.data.date)}</span>{latest.data.tag.map((t) => <TagLink tag={t} />)}<span class="dim">{readingMinutes(latest.body ?? "")} min</span></p>
+        <h3><a class="open" href={`/blog/${latest.id}/`}>{latest.data.title}</a></h3>
+        {part(latest) && <p class="part"><a class="series" href={`/blog/${part(latest)!.series.id}/`}>{part(latest)!.series.title}</a>, part {part(latest)!.n} of {part(latest)!.total}</p>}
+        <p class="summary">{latest.data.summary}</p>
+      </div>
+    </article>
+    <div class="others">
+      <ol>
+        {rest.map((n) => (
+          <li>
+            <a class="title open" href={`/blog/${n.id}/`}>{n.data.title}</a>
+            {part(n) && <span class="part"><a class="series" href={`/blog/${part(n)!.series.id}/`}>{part(n)!.series.title}</a>, part {part(n)!.n} of {part(n)!.total}</span>}
+            <span class="meta"><span class="dim">{isoDate(n.data.date)}</span>{n.data.tag.map((t) => <TagLink tag={t} />)}<span class="dim">{readingMinutes(n.body ?? "")} min</span></span>
+          </li>
+        ))}
+      </ol>
+      <p class="foot"><a href="/blog/">all posts</a><span class="links"><a class="dim" href="/series/">series</a><a class="dim" href="/rss.xml">rss</a></span></p>
+    </div>
+  </div>
+)}
+<style>
+  /* The latest post as the lead, its cover on top; the rest stacked beside it. */
+  .recent { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); border: 1px solid var(--line); background: var(--bg); }
+  .latest { position: relative; display: flex; flex-direction: column; border-right: 1px solid var(--line); }
+  .frame { overflow: hidden; aspect-ratio: 2 / 1; border-bottom: 1px solid var(--line); background: var(--bg-raised); }
+  .frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--dur-long) var(--ease-out); }
+  .latest:hover .frame img { transform: scale(1.03); }
+  .body { display: flex; flex-direction: column; gap: var(--space-sm); padding: var(--space-lg); }
+  h3 { font-size: var(--s-22); line-height: 1.25; max-width: 40ch; }
+  /* The title link covers the whole card. Tag links sit above it. */
+  .open { color: var(--bright); text-decoration: none; }
+  .latest .open::after, li .open::after { content: ""; position: absolute; inset: 0; }
+  .open:hover { text-decoration: underline; }
+  .summary { color: var(--fg-muted); max-width: 65ch; }
+  .part { color: var(--blue); font-size: var(--s-13); }
+  .meta { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-sm); font-size: var(--s-13); }
+  .meta :global(.tag), .series { position: relative; z-index: 1; }
+  .series { color: inherit; text-decoration: none; }
+  .series:hover { text-decoration: underline; }
+  .others { display: flex; flex-direction: column; }
+  ol { list-style: none; margin: 0; padding: 0; flex: 1; }
+  li { position: relative; display: flex; flex-direction: column; gap: var(--space-2xs); padding: var(--space-md) var(--space-lg); border-bottom: 1px solid var(--sel); transition: background-color var(--dur-micro) var(--ease-out); }
+  li:hover, li:focus-within { background: var(--sel); }
+  .title { font-weight: 700; line-height: 1.4; }
+  .foot { display: flex; justify-content: space-between; padding: var(--space-sm) var(--space-lg); font-size: var(--s-13); margin-top: auto; }
+  .foot .links { display: flex; gap: var(--space-md); }
+  .empty { padding: var(--space-lg); border: 1px solid var(--line); }
+  @media (max-width: 1100px) {
+    .recent { grid-template-columns: minmax(0, 1fr); }
+    .latest { border-right: 0; border-bottom: 1px solid var(--line); }
+  }
+  @media (max-width: 760px) {
+    .body, li, .foot { padding-inline: var(--space-md); }
+    h3 { font-size: var(--s-16); }
+  }
+  @media (prefers-reduced-motion: reduce) { .latest:hover .frame img { transform: none; } }
+</style>

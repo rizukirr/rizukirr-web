@@ -18,7 +18,7 @@ writeFileSync("src/data/repos.json", JSON.stringify(all, null, 2) + "\n")
 console.log(`wrote ${all.length} repos to src/data/repos.json`)
 
 // vibekit: repo paths repeat the oss entries of `shipped` in src/data/profile.ts, keep both in sync
-const SHIPPED = ["rizukirr/audx-android", "rizukirr/droid-nvim", "muslimtify-org/muslimtify", "rizukirr/apic", "rizukirr/ccompose", "rizukirr/libterm", "rizukirr/no-vibe", "rizukirr/vibekit", "rizukirr/hyprsimple"]
+const SHIPPED = ["rizukirr/audx-android", "rizukirr/droid-nvim", "muslimtify-org/muslimtify", "rizukirr/apic", "rizukirr/ccompose", "rizukirr/libterm", "rizukirr/no-vibe", "rizukirr/vibekit", "rizukirr/hyprsimple", "muslimtify-org/libmuslim", "muslimtify-org/libmuslim-rs", "muslimtify-org/libmuslim-dart", "rizukirr/mmcli"]
 const proof = {}
 for (const repo of SHIPPED) {
   const get = async (path) => {
@@ -63,3 +63,22 @@ for (const r of JITPACK) {
 }
 writeFileSync("src/data/jitpack.json", JSON.stringify(jitpack, null, 2) + "\n")
 console.log(`wrote JitPack counts for ${Object.keys(jitpack).length} repos to src/data/jitpack.json`)
+
+// vibekit: package names repeat the crate, pub and pypi fields of `shipped` in src/data/profile.ts, keep both in sync
+const REGISTRIES = [
+  ["crates", ["libmuslim-rs"], (c) => `https://crates.io/api/v1/crates/${c}`, (b) => b.crate?.downloads],
+  ["pub", ["libmuslim"], (p) => `https://pub.dev/api/packages/${p}/score`, (b) => b.downloadCount30Days],
+  ["pypi", ["mmcli-dl"], (p) => `https://pypistats.org/api/packages/${p}/overall?mirrors=false`, (b) => Array.isArray(b.data) ? b.data.reduce((n, r) => n + r.downloads, 0) : undefined],
+]
+for (const [name, keys, url, read] of REGISTRIES) {
+  const out = {}
+  for (const k of keys) {
+    const res = await fetch(url(k), { headers: { "User-Agent": "portfolio-site-build" } })
+    if (!res.ok) throw new Error(`${name} ${res.status} for ${k}`)
+    const n = read(await res.json())
+    if (typeof n !== "number") throw new Error(`${name} returned no count for ${k}`)
+    out[k] = n
+  }
+  writeFileSync(`src/data/${name}.json`, JSON.stringify(out, null, 2) + "\n")
+  console.log(`wrote ${name} counts for ${keys.length} packages to src/data/${name}.json`)
+}

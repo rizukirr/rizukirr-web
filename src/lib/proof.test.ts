@@ -83,9 +83,9 @@ describe("buildShipped with npm counts", () => {
   const items: ShippedItem[] = [{ kind: "oss", tab: "nv", name: "nv", repo: "rizukirr/nv", side: "ai", text: "t", getLabel: "$", get: "x", npm: "nv" }]
   const proofs = { "rizukirr/nv": { dates: ["2026-11-13"], downloads: 0, latestTag: "v4.1.0", ci: "success" as const } }
   const repos = [{ name: "nv", url: "https://github.com/rizukirr/nv", homepage: "", stars: 49, forks: 1 }]
-  test("npm downloads lead when GitHub counts none, and join the total", () => {
+  test("registry downloads lead when GitHub counts none, and join the total", () => {
     const out = buildShipped(items, proofs, repos, now, { nv: 1054 })
-    expect(out.tabs[0]?.headline).toEqual({ value: "1,054", label: "npm downloads" })
+    expect(out.tabs[0]?.headline).toEqual({ value: "1,054", label: "downloads" })
     expect(out.totals.downloads).toBe(1054)
   })
   test("without an npm count the tab falls back to stars", () => {

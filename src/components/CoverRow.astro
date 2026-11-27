@@ -1,0 +1,49 @@
+---
+import type { Cover } from "../lib/cover"
+// One row for a series or a part of one: an optional big number, the text, and the cover on the right.
+// The title link covers the whole row; links in the meta slot sit above it.
+interface Props { href: string; title: string; cover: Cover | null; n?: number; text?: string; level?: 2 | 3 }
+const { href, title, cover, n, text, level = 2 } = Astro.props
+const H = level === 3 ? "h3" : "h2"
+---
+<article class:list={["crow", { numbered: n !== undefined }]}>
+  {n !== undefined && <span class="n" aria-hidden="true">{String(n).padStart(2, "0")}</span>}
+  <div class="txt">
+    <H class="t"><a class="open" href={href}>{title}</a></H>
+    <p class="meta"><slot name="meta" /></p>
+    {text && <p class="d">{text}</p>}
+  </div>
+  {cover && (
+    <div class="thumb"><img src={cover.src} alt="" width={cover.width} height={cover.height} loading="lazy" decoding="async" /></div>
+  )}
+</article>
+<style>
+  .crow {
+    position: relative;
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: var(--space-xl);
+    padding: var(--space-lg); background: var(--bg);
+    transition: background-color var(--dur-micro) var(--ease-out);
+  }
+  .crow.numbered { grid-template-columns: 5ch minmax(0, 1fr) minmax(0, 320px); gap: var(--space-lg); }
+  .crow:hover, .crow:focus-within { background: var(--sel); }
+  .n { font-size: var(--s-38); font-weight: 700; line-height: 1; color: var(--yellow); font-variant-numeric: tabular-nums; }
+  .txt { display: flex; flex-direction: column; gap: var(--space-xs); min-width: 0; }
+  .t { font-size: var(--s-22); line-height: 1.25; max-width: 40ch; }
+  .open { color: var(--bright); text-decoration: none; }
+  .open::after { content: ""; position: absolute; inset: 0; }
+  .open:hover { text-decoration: underline; }
+  .meta { display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-md); font-size: var(--s-13); }
+  .meta :global(a) { position: relative; z-index: 1; }
+  .d { color: var(--fg-muted); max-width: 65ch; }
+  .thumb { overflow: hidden; aspect-ratio: 2 / 1; border: 1px solid var(--line); align-self: start; background: var(--bg-raised); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform var(--dur-long) var(--ease-out); }
+  .crow:hover .thumb img { transform: scale(1.04); }
+  @media (max-width: 760px) {
+    .crow, .crow.numbered { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); padding: var(--space-md); }
+    .crow.numbered { grid-template-columns: 3ch minmax(0, 1fr); }
+    .crow.numbered .thumb { grid-column: 1 / -1; grid-row: 1; }
+    .n { font-size: var(--s-22); }
+    .t { font-size: var(--s-16); }
+  }
+  @media (prefers-reduced-motion: reduce) { .crow:hover .thumb img { transform: none; } }
+</style>

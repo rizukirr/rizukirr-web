@@ -19,4 +19,9 @@ describe("actionFor", () => {
     expect(actionFor("q", base)).toBeNull()
     expect(actionFor("q", { ...base, page: "post" })).toBe("back")
   })
+  test("j and k move between sections only on the home page", () => {
+    expect(actionFor("j", base)).toBe("next")
+    expect(actionFor("k", base)).toBe("prev")
+    expect(actionFor("j", { ...base, page: "post" })).toBeNull()
+  })
 })

@@ -2,7 +2,7 @@
   {
     "name": "apic",
     "description": "A lightweight, Git-native tool for designing and collaborating on API contracts",
-    "stargazers_count": 10,
+    "stargazers_count": 11,
     "forks_count": 1,
     "language": "Rust",
     "topics": [
@@ -292,7 +292,7 @@
       "vim",
       "vimrc"
     ],
-    "pushed_at": "2026-11-14T10:39:26Z",
+    "pushed_at": "2026-11-23T06:48:54Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/droid-nvim",
@@ -344,7 +344,7 @@
     "forks_count": 0,
     "language": "Rust",
     "topics": [],
-    "pushed_at": "2026-09-30T11:54:04Z",
+    "pushed_at": "2026-11-27T13:55:36Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/Freyja",
@@ -383,16 +383,35 @@
     "forks_count": 0,
     "language": "Ruby",
     "topics": [],
-    "pushed_at": "2026-11-15T11:29:37Z",
+    "pushed_at": "2026-11-23T07:29:29Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/homebrew-tap",
     "homepage": null
   },
   {
+    "name": "ht",
+    "description": "Stb-style (header only) blazingly fast hash table library implemented in modern C23",
+    "stargazers_count": 0,
+    "forks_count": 0,
+    "language": "C++",
+    "topics": [
+      "c23",
+      "clang",
+      "clanguage",
+      "hash-table",
+      "hashtable"
+    ],
+    "pushed_at": "2026-11-27T05:48:05Z",
+    "fork": false,
+    "archived": false,
+    "html_url": "https://github.com/rizukirr/ht",
+    "homepage": ""
+  },
+  {
     "name": "hyprsimple",
     "description": "Minimal aesthetic arch linux + hyprland dotfiles",
-    "stargazers_count": 43,
+    "stargazers_count": 42,
     "forks_count": 4,
     "language": "Shell",
     "topics": [
@@ -434,6 +453,19 @@
     "archived": false,
     "html_url": "https://github.com/rizukirr/hyprsimple-web",
     "homepage": "https://rizukirr.github.io/hyprsimple-web/"
+  },
+  {
+    "name": "io.github.rizukirr.apic",
+    "description": null,
+    "stargazers_count": 0,
+    "forks_count": 0,
+    "language": null,
+    "topics": [],
+    "pushed_at": "2026-11-23T07:25:36Z",
+    "fork": true,
+    "archived": false,
+    "html_url": "https://github.com/rizukirr/io.github.rizukirr.apic",
+    "homepage": "https://flathub.org/apps/details/io.github.rizukirr.apic"
   },
   {
     "name": "jdart",
@@ -510,7 +542,7 @@
   {
     "name": "libterm",
     "description": "Cross-platform, Native, Modern terminal UI library, termbox2-compatible API on POSIX and native Windows (Win32 Console API).",
-    "stargazers_count": 5,
+    "stargazers_count": 6,
     "forks_count": 2,
     "language": "C",
     "topics": [
@@ -528,7 +560,7 @@
       "terminal-ui",
       "tui"
     ],
-    "pushed_at": "2026-11-22T18:23:28Z",
+    "pushed_at": "2026-11-23T15:30:53Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/libterm",
@@ -847,7 +879,7 @@
     "forks_count": 0,
     "language": "JavaScript",
     "topics": [],
-    "pushed_at": "2026-11-22T06:21:53Z",
+    "pushed_at": "2026-11-27T07:58:28Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/rizukirr",
@@ -913,7 +945,7 @@
       "vibe-coding",
       "vibecoding"
     ],
-    "pushed_at": "2026-11-23T05:40:28Z",
+    "pushed_at": "2026-11-23T12:41:28Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/vibekit",
@@ -926,7 +958,7 @@
     "forks_count": 0,
     "language": null,
     "topics": [],
-    "pushed_at": "2026-11-16T15:40:55Z",
+    "pushed_at": "2026-11-23T07:39:08Z",
     "fork": true,
     "archived": false,
     "html_url": "https://github.com/rizukirr/winget-pkgs",
@@ -1112,7 +1144,7 @@
       "prayers-times",
       "prayertimes"
     ],
-    "pushed_at": "2026-09-29T17:36:49Z",
+    "pushed_at": "2026-11-27T15:03:08Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/muslimtify-org/muslimtify-omarchy",
