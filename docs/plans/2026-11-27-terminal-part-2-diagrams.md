@@ -161,7 +161,7 @@
 **Files:**
 - Create: `public/images/notes/terminal/ex1-stream-and-xxd.svg`
 
-- [ ] Step 1: Write `public/images/notes/terminal/ex1-stream-and-xxd.svg` with the following SVG markup:
+- [x] Step 1: Write `public/images/notes/terminal/ex1-stream-and-xxd.svg` with the following SVG markup:
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img" aria-label="ex1.c 25-byte stream highlighting two adjacent 0x48 bytes with different roles and comparing direct terminal rendering with piping into xxd">
@@ -264,9 +264,9 @@
 </svg>
 ```
 
-- [ ] Step 2: Run `xmllint --noout public/images/notes/terminal/ex1-stream-and-xxd.svg && rsvg-convert public/images/notes/terminal/ex1-stream-and-xxd.svg -o /tmp/ex1-stream-and-xxd.png`
-- [ ] Step 3: Read `/tmp/ex1-stream-and-xxd.png` to verify zero overlapping or clipped text, adjust coordinates if needed, and re-run Step 2.
-- [ ] Step 4: Commit `public/images/notes/terminal/ex1-stream-and-xxd.svg`.
+- [x] Step 2: Run `xmllint --noout public/images/notes/terminal/ex1-stream-and-xxd.svg && rsvg-convert public/images/notes/terminal/ex1-stream-and-xxd.svg -o /tmp/ex1-stream-and-xxd.png`
+- [x] Step 3: Read `/tmp/ex1-stream-and-xxd.png` to verify zero overlapping or clipped text, adjust coordinates if needed, and re-run Step 2.
+- [x] Step 4: Commit `public/images/notes/terminal/ex1-stream-and-xxd.svg`.
 
 ### Task 3: Create CR/LF and terminal driver translation SVG → verify: `xmllint --noout public/images/notes/terminal/cr-lf-driver-translation.svg` and `rsvg-convert public/images/notes/terminal/cr-lf-driver-translation.svg -o /tmp/cr-lf-driver-translation.png` exit 0 and `/tmp/cr-lf-driver-translation.png` exists
 
