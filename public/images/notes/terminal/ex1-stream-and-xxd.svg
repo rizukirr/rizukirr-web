@@ -57,7 +57,7 @@
   <!-- Adjacent 48 callout -->
   <rect x="116" y="170" width="584" height="52" rx="8" fill="#1E2437" stroke="#F27A9B" stroke-width="1.2"/>
   <text x="132" y="191" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Adjacent 48 48 bytes (... 31 48 | 48 69 ...)</text>
-  <text x="132" y="211" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">First 48 finishes ESC[1;1H (CSI state)   Second 48 draws 'H' (text state)</text>
+  <text x="132" y="211" xml:space="preserve" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">First 48 finishes ESC[1;1H (CSI state)<tspan fill="#8C93BA"> | </tspan>Second 48 draws 'H' (text state)</text>
 
   <!-- Right summary badge -->
   <rect x="718" y="170" width="196" height="52" rx="8" fill="#1E2437" stroke="#2A3150" stroke-width="1"/>
@@ -93,6 +93,8 @@
   <!-- Bottom branch: piped to xxd -->
   <rect x="294" y="376" width="620" height="76" rx="8" fill="#1E2437" stroke="#38BDF8" stroke-width="1.5"/>
   <text x="310" y="398" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">./ex1 | xxd  -&gt;  Pipe exposes raw bytes before interpretation</text>
-  <text x="310" y="420" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">00000000: 1b5b 324a 1b5b 313b 3148 4869 1b5b 313b  .[2J.[1;1HHi.[1;</text>
-  <text x="310" y="439" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">00000010: 3148 211b 5b33 3b31 48                   1H!.[3;1H</text>
+  <text x="310" y="420" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">00000000: 1b5b 324a 1b5b 313b 3148 4869 1b5b 313b</text>
+  <text x="666" y="420" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">.[2J.[1;1HHi.[1;</text>
+  <text x="310" y="439" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">00000010: 3148 211b 5b33 3b31 48</text>
+  <text x="666" y="439" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">1H!.[3;1H</text>
 </svg>

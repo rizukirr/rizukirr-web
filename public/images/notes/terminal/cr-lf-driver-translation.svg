@@ -50,9 +50,15 @@
   <!-- Right reference card -->
   <rect x="598" y="96" width="316" height="106" rx="8" fill="#1E2437" stroke="#2A3150" stroke-width="1"/>
   <text x="614" y="118" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Byte cost and movement</text>
-  <text x="614" y="142" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">0D  \r        1B  col 1, same row</text>
-  <text x="614" y="164" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">0A  \n        1B  down 1 row, same col</text>
-  <text x="614" y="186" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">ESC[1;1H      6B  row 1, col 1 (abs)</text>
+  <text x="614" y="142" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">0D (\r)</text>
+  <text x="692" y="142" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">1B</text>
+  <text x="722" y="142" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">col 1, same row</text>
+  <text x="614" y="164" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">0A (\n)</text>
+  <text x="692" y="164" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">1B</text>
+  <text x="722" y="164" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">down 1 row, same col</text>
+  <text x="614" y="186" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">ESC[1;1H</text>
+  <text x="692" y="186" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">6B</text>
+  <text x="722" y="186" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">row 1, col 1 (abs)</text>
 
   <!-- Panel 2: Three paths for 0A -->
   <rect x="28" y="230" width="904" height="252" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
