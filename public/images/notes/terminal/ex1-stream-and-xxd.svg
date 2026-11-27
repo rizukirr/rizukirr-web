@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img" aria-label="ex1.c 25-byte stream highlighting two adjacent 0x48 bytes with different roles and comparing direct terminal rendering with piping into xxd">
+  <defs>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8BD5A8"/>
+    </marker>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="478" rx="12" fill="#0B0F19" stroke="#2A3150" stroke-width="1.5"/>
+
+  <line x1="1" y1="44" x2="959" y2="44" stroke="#2A3150" stroke-width="1"/>
+  <circle cx="24" cy="22" r="5" fill="#F27A9B"/>
+  <circle cx="42" cy="22" r="5" fill="#F2C47E"/>
+  <circle cx="60" cy="22" r="5" fill="#8BD5A8"/>
+  <text x="82" y="27" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">watching a byte stream draw: ex1.c (25 bytes), direct terminal vs xxd</text>
+
+  <!-- Panel 1: Continuous 25-byte stream -->
+  <rect x="28" y="60" width="904" height="176" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="84" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">1. Six printf() calls merge into one continuous 25-byte stream</text>
+
+  <!-- Chunk 1 -->
+  <rect x="46" y="100" width="128" height="52" rx="6" fill="#1E2437" stroke="#F2C47E" stroke-width="1.5"/>
+  <text x="110" y="122" text-anchor="middle" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">1B 5B 32 4A</text>
+  <text x="110" y="140" text-anchor="middle" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">\x1b[2J (4B)</text>
+
+  <!-- Chunk 2 -->
+  <rect x="182" y="100" width="164" height="52" rx="6" fill="#1E2437" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="264" y="122" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">1B 5B 31 3B 31 <tspan fill="#F27A9B">48</tspan></text>
+  <text x="264" y="140" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">\x1b[1;1H (6B)</text>
+
+  <!-- Chunk 3 -->
+  <rect x="354" y="100" width="96" height="52" rx="6" fill="#1E2437" stroke="#7AA2F7" stroke-width="1.5"/>
+  <text x="402" y="122" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700"><tspan fill="#F27A9B">48</tspan> 69</text>
+  <text x="402" y="140" text-anchor="middle" fill="#7AA2F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Hi (2B)</text>
+
+  <!-- Chunk 4 -->
+  <rect x="458" y="100" width="164" height="52" rx="6" fill="#1E2437" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="540" y="122" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">1B 5B 31 3B 31 48</text>
+  <text x="540" y="140" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">\x1b[1;1H (6B)</text>
+
+  <!-- Chunk 5 -->
+  <rect x="630" y="100" width="80" height="52" rx="6" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.5"/>
+  <text x="670" y="122" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">21</text>
+  <text x="670" y="140" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">! (1B)</text>
+
+  <!-- Chunk 6 -->
+  <rect x="718" y="100" width="196" height="52" rx="6" fill="#1E2437" stroke="#B49CF5" stroke-width="1.5"/>
+  <text x="816" y="122" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">1B 5B 33 3B 31 48</text>
+  <text x="816" y="140" text-anchor="middle" fill="#B49CF5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">\x1b[3;1H (6B)</text>
+
+  <!-- Leader lines from adjacent 48 bytes -->
+  <line x1="316" y1="152" x2="316" y2="170" stroke="#F27A9B" stroke-width="1.5"/>
+  <line x1="388" y1="152" x2="388" y2="170" stroke="#F27A9B" stroke-width="1.5"/>
+
+  <!-- Adjacent 48 callout -->
+  <rect x="116" y="170" width="584" height="52" rx="8" fill="#1E2437" stroke="#F27A9B" stroke-width="1.2"/>
+  <text x="132" y="191" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Adjacent 48 48 bytes (... 31 48 | 48 69 ...)</text>
+  <text x="132" y="211" xml:space="preserve" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">First 48 finishes ESC[1;1H (CSI state)<tspan fill="#8C93BA"> | </tspan>Second 48 draws 'H' (text state)</text>
+
+  <!-- Right summary badge -->
+  <rect x="718" y="170" width="196" height="52" rx="8" fill="#1E2437" stroke="#2A3150" stroke-width="1"/>
+  <text x="816" y="191" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">No printf markers</text>
+  <text x="816" y="211" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">1 stream, 25 bytes</text>
+
+  <!-- Panel 2: Two views -->
+  <rect x="28" y="250" width="904" height="212" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="274" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">2. Same 25 bytes, two views: interpreted screen vs raw hex dump</text>
+
+  <!-- Source process box -->
+  <rect x="46" y="318" width="164" height="96" rx="8" fill="#1E2437" stroke="#B49CF5" stroke-width="1.5"/>
+  <text x="128" y="346" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700">./ex1</text>
+  <text x="128" y="368" text-anchor="middle" fill="#B49CF5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">fflush(stdout)</text>
+  <text x="128" y="392" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">25 raw bytes</text>
+
+  <!-- Fork paths -->
+  <path d="M 210 350 L 248 350 L 248 326 L 286 326" fill="none" stroke="#8BD5A8" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <path d="M 210 382 L 248 382 L 248 414 L 286 414" fill="none" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow-cyan)"/>
+
+  <!-- Top branch: direct terminal -->
+  <rect x="294" y="288" width="620" height="76" rx="8" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.5"/>
+  <text x="310" y="312" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">./ex1  -&gt;  Terminal emulator interprets stream</text>
+  <text x="310" y="334" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Clear screen -&gt; home -&gt; draw "Hi" -&gt; home -&gt; '!'</text>
+  <text x="310" y="352" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">Final ESC[3;1H parks cursor on row 3 for shell prompt</text>
+
+  <rect x="752" y="298" width="148" height="56" rx="6" fill="#0B0F19" stroke="#2A3150" stroke-width="1"/>
+  <text x="764" y="318" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">row 1:</text>
+  <text x="808" y="319" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700">!i</text>
+  <text x="764" y="342" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">row 3:</text>
+  <text x="808" y="342" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">_ prompt</text>
+
+  <!-- Bottom branch: piped to xxd -->
+  <rect x="294" y="376" width="620" height="76" rx="8" fill="#1E2437" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="310" y="398" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">./ex1 | xxd  -&gt;  Pipe exposes raw bytes before interpretation</text>
+  <text x="310" y="420" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">00000000: 1b5b 324a 1b5b 313b 3148 4869 1b5b 313b</text>
+  <text x="666" y="420" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">.[2J.[1;1HHi.[1;</text>
+  <text x="310" y="439" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">00000010: 3148 211b 5b33 3b31 48</text>
+  <text x="666" y="439" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">1H!.[3;1H</text>
+</svg>

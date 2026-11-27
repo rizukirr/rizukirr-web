@@ -118,6 +118,8 @@ A program might send `ESC[2D` in one write. It might send `ESC` first and `[2D` 
 
 A write is a way to deliver bytes. An escape sequence is a structure within those bytes. They are different things.
 
+<img width="960" height="480" alt="Anatomy of the CSI escape sequence ESC[3;4H and a step-by-step trace of H i ESC[1;1H ! showing parser state, cursor coordinates, and cell overwrite producing !i." src="/images/notes/terminal/csi-parser-and-cursor.svg" loading="lazy" decoding="async" />
+
 Finally, the ASCII examples have a deliberate limit. With `UTF-8`, one character can require several bytes. A displayed character may occupy one column, two columns, or combine with another character without advancing the cursor. Line wrapping introduces further rules at the right edge.
 
 Those details build on the same foundation: the terminal interprets an ordered byte stream while maintaining state. Printable text affects the screen and usually advances the cursor. Control characters affect terminal behavior. ESC introduces sequences whose following bytes describe an instruction, what appears on the screen is the result of that interpretation, together with everything the terminal already remembers.
@@ -222,6 +224,8 @@ The hex dump also wraps onto a second line, but that line break belongs to the d
 
 Running the program directly shows the result of interpreting that stream. Piping it into `xxd` exposes the stream before the terminal interprets it. Together, the two views connect the visible screen to the bytes that produced it.
 
+<img width="960" height="480" alt="Six printf calls in ex1.c merging into one 25-byte stream with two adjacent 0x48 bytes serving different roles, compared across direct terminal rendering and piping to xxd." src="/images/notes/terminal/ex1-stream-and-xxd.svg" loading="lazy" decoding="async" />
+
 ## Moving the cursor with a single byte
 
 An escape sequence can move the cursor to a specific row and column, but some movements need only one control byte.
@@ -324,6 +328,8 @@ The dump should look like this:
 The pipe connects the program's standard output to `xxd`. Because those bytes go through a pipe rather than the terminal driver, the dump contains the single `0a` that the program wrote. It does not contain the extra carriage return that terminal output processing may introduce during a direct run.
 
 This distinction separates two useful questions: what bytes did the program produce, and what bytes ultimately reached the terminal emulator?
+
+<img width="960" height="500" alt="How carriage return 0x0D and line feed 0x0A behave in ex2.c across default OS terminal driver translation to 0D 0A, disabled translation leaving world shifted to column 2, and piping to xxd." src="/images/notes/terminal/cr-lf-driver-translation.svg" loading="lazy" decoding="async" />
 
 The dump has three columns. On the left is the offset of the first byte on each line, written in hexadecimal. The second line starts at `00000010`, which means byte offset 16. The middle column contains the bytes themselves. Each pair of hexadecimal digits represents one byte. By default, `xxd` groups two bytes together, so:
 
@@ -543,6 +549,8 @@ There is an important distinction between buffering output and reducing the amou
 | Buffering all instructions | 25 | 1 |
 
 Buffering does not reduce the number of bytes we send. It reduces the number of system calls required to send those bytes. Reducing unnecessary instructions, on the other hand, reduces the actual size of the output stream. Both techniques are important, and we will use them together when building our terminal rendering engine.
+
+<img width="960" height="490" alt="Comparing six unbuffered write system calls against buffering 25 bytes in buf[256] for one write call, and showing stdout piped to xxd while stderr stays on the terminal." src="/images/notes/terminal/output-buffering-syscalls.svg" loading="lazy" decoding="async" />
 
 ### Why Counting Bytes Matters
 

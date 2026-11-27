@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img" aria-label="Anatomy of CSI escape sequence ESC[3;4H and stream trace of H i ESC[1;1H ! showing parser state, cursor coordinates, and cell overwrite">
+  <rect x="1" y="1" width="958" height="478" rx="12" fill="#0B0F19" stroke="#2A3150" stroke-width="1.5"/>
+
+  <line x1="1" y1="44" x2="959" y2="44" stroke="#2A3150" stroke-width="1"/>
+  <circle cx="24" cy="22" r="5" fill="#F27A9B"/>
+  <circle cx="42" cy="22" r="5" fill="#F2C47E"/>
+  <circle cx="60" cy="22" r="5" fill="#8BD5A8"/>
+  <text x="82" y="27" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">how a terminal reads bytes: csi anatomy, parser state, and cursor overwrite</text>
+
+  <!-- Panel 1: CSI Anatomy -->
+  <rect x="28" y="60" width="904" height="166" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="84" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">1. CSI anatomy:  ESC [ 3 ; 4 H   (move cursor to row 3, col 4)</text>
+
+  <!-- Byte cards -->
+  <rect x="46" y="102" width="88" height="54" rx="6" fill="#1E2437" stroke="#F2C47E" stroke-width="1.5"/>
+  <text x="90" y="124" text-anchor="middle" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700">1B</text>
+  <text x="90" y="144" text-anchor="middle" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">ESC</text>
+
+  <rect x="142" y="102" width="88" height="54" rx="6" fill="#1E2437" stroke="#F2C47E" stroke-width="1.5"/>
+  <text x="186" y="124" text-anchor="middle" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700">5B</text>
+  <text x="186" y="144" text-anchor="middle" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">[</text>
+  <text x="138" y="176" text-anchor="middle" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">CSI introducer</text>
+  <text x="138" y="192" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">enters CSI state</text>
+
+  <rect x="250" y="102" width="88" height="54" rx="6" fill="#1E2437" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="294" y="124" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700">33</text>
+  <text x="294" y="144" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">'3'</text>
+  <text x="294" y="176" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">ASCII digit</text>
+  <text x="294" y="192" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">row = 3</text>
+
+  <rect x="346" y="102" width="88" height="54" rx="6" fill="#1E2437" stroke="#2A3150" stroke-width="1.5"/>
+  <text x="390" y="124" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700">3B</text>
+  <text x="390" y="144" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">';'</text>
+  <text x="390" y="176" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">separator</text>
+  <text x="390" y="192" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">between params</text>
+
+  <rect x="442" y="102" width="88" height="54" rx="6" fill="#1E2437" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="486" y="124" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700">34</text>
+  <text x="486" y="144" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">'4'</text>
+  <text x="486" y="176" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">ASCII digit</text>
+  <text x="486" y="192" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">col = 4</text>
+
+  <rect x="550" y="102" width="104" height="54" rx="6" fill="#1E2437" stroke="#B49CF5" stroke-width="1.5"/>
+  <text x="602" y="124" text-anchor="middle" fill="#B49CF5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700">48</text>
+  <text x="602" y="144" text-anchor="middle" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">'H'</text>
+  <text x="602" y="176" text-anchor="middle" fill="#B49CF5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">final byte</text>
+  <text x="602" y="192" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">runs cursor move</text>
+
+  <!-- Dual-role callout -->
+  <rect x="674" y="98" width="240" height="108" rx="8" fill="#1E2437" stroke="#B49CF5" stroke-width="1.2"/>
+  <text x="690" y="122" fill="#B49CF5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Same byte 0x48, two roles</text>
+  <text x="690" y="146" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">TEXT state -&gt; draw 'H'</text>
+  <text x="690" y="166" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">CSI state  -&gt; move cursor</text>
+  <text x="690" y="192" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">Parser state decides the role</text>
+
+  <!-- Panel 2: Stream trace -->
+  <rect x="28" y="240" width="904" height="222" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="264" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">2. Stream trace:  H i ESC[1;1H !   (cursor jump never erases, next byte overwrites)</text>
+
+  <!-- Table column headers -->
+  <text x="46" y="286" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">Bytes read</text>
+  <text x="276" y="286" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">Parser state</text>
+  <text x="444" y="286" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">Cursor</text>
+  <text x="614" y="286" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">Screen row 1 (col 1..4)</text>
+
+  <!-- Row 1: H -->
+  <rect x="46" y="294" width="868" height="30" rx="5" fill="#1E2437"/>
+  <text x="58" y="313" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">48  (H)</text>
+  <text x="276" y="313" fill="#7AA2F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">TEXT</text>
+  <text x="444" y="313" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">row 1, col 2</text>
+  <rect x="614" y="298" width="32" height="22" rx="3" fill="#0B0F19" stroke="#7AA2F7" stroke-width="1"/>
+  <text x="630" y="313" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">H</text>
+  <rect x="652" y="298" width="32" height="22" rx="3" fill="#0B0F19" stroke="#F2C47E" stroke-width="1.5"/>
+  <text x="668" y="313" text-anchor="middle" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">_</text>
+  <rect x="690" y="298" width="32" height="22" rx="3" fill="#0B0F19" stroke="#2A3150" stroke-width="1"/>
+  <text x="706" y="313" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">.</text>
+  <rect x="728" y="298" width="32" height="22" rx="3" fill="#0B0F19" stroke="#2A3150" stroke-width="1"/>
+  <text x="744" y="313" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">.</text>
+  <text x="776" y="313" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">draw H, advance</text>
+
+  <!-- Row 2: i -->
+  <rect x="46" y="330" width="868" height="30" rx="5" fill="#1E2437"/>
+  <text x="58" y="349" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">69  (i)</text>
+  <text x="276" y="349" fill="#7AA2F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">TEXT</text>
+  <text x="444" y="349" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">row 1, col 3</text>
+  <rect x="614" y="334" width="32" height="22" rx="3" fill="#0B0F19" stroke="#7AA2F7" stroke-width="1"/>
+  <text x="630" y="349" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">H</text>
+  <rect x="652" y="334" width="32" height="22" rx="3" fill="#0B0F19" stroke="#7AA2F7" stroke-width="1"/>
+  <text x="668" y="349" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">i</text>
+  <rect x="690" y="334" width="32" height="22" rx="3" fill="#0B0F19" stroke="#F2C47E" stroke-width="1.5"/>
+  <text x="706" y="349" text-anchor="middle" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">_</text>
+  <rect x="728" y="334" width="32" height="22" rx="3" fill="#0B0F19" stroke="#2A3150" stroke-width="1"/>
+  <text x="744" y="349" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">.</text>
+  <text x="776" y="349" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">draw i, advance</text>
+
+  <!-- Row 3: ESC[1;1H -->
+  <rect x="46" y="366" width="868" height="30" rx="5" fill="#1E2437"/>
+  <text x="58" y="385" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">1B 5B 31 3B 31 48</text>
+  <text x="276" y="385" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">ESC -&gt; CSI</text>
+  <text x="444" y="385" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">row 1, col 1</text>
+  <rect x="614" y="370" width="32" height="22" rx="3" fill="#0B0F19" stroke="#F2C47E" stroke-width="1.5"/>
+  <text x="630" y="385" text-anchor="middle" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">H</text>
+  <rect x="652" y="370" width="32" height="22" rx="3" fill="#0B0F19" stroke="#7AA2F7" stroke-width="1"/>
+  <text x="668" y="385" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">i</text>
+  <rect x="690" y="370" width="32" height="22" rx="3" fill="#0B0F19" stroke="#2A3150" stroke-width="1"/>
+  <text x="706" y="385" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">.</text>
+  <rect x="728" y="370" width="32" height="22" rx="3" fill="#0B0F19" stroke="#2A3150" stroke-width="1"/>
+  <text x="744" y="385" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">.</text>
+  <text x="776" y="385" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">move only, keep H</text>
+
+  <!-- Row 4: ! -->
+  <rect x="46" y="402" width="868" height="30" rx="5" fill="#1E2437"/>
+  <text x="58" y="421" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">21  (!)</text>
+  <text x="276" y="421" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">TEXT</text>
+  <text x="444" y="421" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">row 1, col 2</text>
+  <rect x="614" y="406" width="32" height="22" rx="3" fill="#0B0F19" stroke="#8BD5A8" stroke-width="1.5"/>
+  <text x="630" y="421" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">!</text>
+  <rect x="652" y="406" width="32" height="22" rx="3" fill="#0B0F19" stroke="#F2C47E" stroke-width="1.5"/>
+  <text x="668" y="421" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">i</text>
+  <rect x="690" y="406" width="32" height="22" rx="3" fill="#0B0F19" stroke="#2A3150" stroke-width="1"/>
+  <text x="706" y="421" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">.</text>
+  <rect x="728" y="406" width="32" height="22" rx="3" fill="#0B0F19" stroke="#2A3150" stroke-width="1"/>
+  <text x="744" y="421" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">.</text>
+  <text x="776" y="421" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">overwrites H -&gt; !i</text>
+
+  <text x="46" y="451" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Yellow cell border marks cursor position. Splitting ESC and [1;1H across two writes gives the same result.</text>
+</svg>
