@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-label="Comparing full versus shortened CUP escape sequences across all four default parameter cases, reducing 26 bytes to 20 bytes">
+  <defs>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8BD5A8"/>
+    </marker>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8C93BA"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="458" rx="12" fill="#0B0F19" stroke="#2A3150" stroke-width="1.5"/>
+
+  <line x1="1" y1="44" x2="959" y2="44" stroke="#2A3150" stroke-width="1"/>
+  <circle cx="24" cy="22" r="5" fill="#F27A9B"/>
+  <circle cx="42" cy="22" r="5" fill="#F2C47E"/>
+  <circle cx="60" cy="22" r="5" fill="#8BD5A8"/>
+  <text x="82" y="27" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">optimizing cup: omitting default row=1 and col=1 parameters (red = removed)</text>
+
+  <!-- Column headers -->
+  <text x="46" y="72" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">Case (0-based -> terminal)</text>
+  <text x="278" y="72" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">Full cup() bytes</text>
+  <text x="546" y="72" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">Short cup_short()</text>
+  <text x="774" y="72" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">Saved</text>
+
+  <!-- Case 1: (0, 0) -> Row 1, Col 1 -->
+  <rect x="28" y="84" width="904" height="66" rx="8" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="110" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">1. Both default</text>
+  <text x="46" y="132" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">(0, 0) -> Row 1, Col 1</text>
+
+  <rect x="278" y="96" width="212" height="42" rx="6" fill="#1E2437" stroke="#2A3150" stroke-width="1"/>
+  <text x="294" y="122" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">ESC [ <tspan fill="#F27A9B" font-weight="700">1 ; 1</tspan> H</text>
+  <text x="444" y="122" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">6B</text>
+
+  <line x1="496" y1="117" x2="536" y2="117" stroke="#8BD5A8" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <rect x="546" y="96" width="204" height="42" rx="6" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.5"/>
+  <text x="562" y="122" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">ESC [ H</text>
+  <text x="708" y="122" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">3B</text>
+
+  <text x="774" y="113" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">-3 bytes</text>
+  <text x="774" y="133" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">50.0% shorter</text>
+
+  <!-- Case 2: (0, 9) -> Row 10, Col 1 -->
+  <rect x="28" y="160" width="904" height="66" rx="8" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="186" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">2. Column default</text>
+  <text x="46" y="208" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">(0, 9) -> Row 10, Col 1</text>
+
+  <rect x="278" y="172" width="212" height="42" rx="6" fill="#1E2437" stroke="#2A3150" stroke-width="1"/>
+  <text x="294" y="198" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">ESC [ 1 0 <tspan fill="#F27A9B" font-weight="700">; 1</tspan> H</text>
+  <text x="444" y="198" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">7B</text>
+
+  <line x1="496" y1="193" x2="536" y2="193" stroke="#8BD5A8" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <rect x="546" y="172" width="204" height="42" rx="6" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.5"/>
+  <text x="562" y="198" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">ESC [ 1 0 H</text>
+  <text x="708" y="198" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">5B</text>
+
+  <text x="774" y="189" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">-2 bytes</text>
+  <text x="774" y="209" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">28.6% shorter</text>
+
+  <!-- Case 3: (5, 0) -> Row 1, Col 6 -->
+  <rect x="28" y="236" width="904" height="66" rx="8" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="262" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">3. Row default</text>
+  <text x="46" y="284" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">(5, 0) -> Row 1, Col 6</text>
+
+  <rect x="278" y="248" width="212" height="42" rx="6" fill="#1E2437" stroke="#2A3150" stroke-width="1"/>
+  <text x="294" y="274" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">ESC [ <tspan fill="#F27A9B" font-weight="700">1</tspan> <tspan fill="#38BDF8">;</tspan> 6 H</text>
+  <text x="444" y="274" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">6B</text>
+
+  <line x1="496" y1="269" x2="536" y2="269" stroke="#8BD5A8" stroke-width="2" marker-end="url(#arrow-green)"/>
+
+  <rect x="546" y="248" width="204" height="42" rx="6" fill="#1E2437" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="562" y="274" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">ESC [ ; 6 H</text>
+  <text x="708" y="274" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">5B</text>
+
+  <text x="774" y="265" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">-1 byte</text>
+  <text x="774" y="285" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">keep ';' for col 6</text>
+
+  <!-- Case 4: (5, 9) -> Row 10, Col 6 -->
+  <rect x="28" y="312" width="904" height="66" rx="8" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="338" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">4. Neither default</text>
+  <text x="46" y="360" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">(5, 9) -> Row 10, Col 6</text>
+
+  <rect x="278" y="324" width="212" height="42" rx="6" fill="#1E2437" stroke="#2A3150" stroke-width="1"/>
+  <text x="294" y="350" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">ESC [ 1 0 ; 6 H</text>
+  <text x="444" y="350" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">7B</text>
+
+  <line x1="496" y1="345" x2="536" y2="345" stroke="#8C93BA" stroke-width="2" marker-end="url(#arrow-muted)"/>
+
+  <rect x="546" y="324" width="204" height="42" rx="6" fill="#1E2437" stroke="#2A3150" stroke-width="1.2"/>
+  <text x="562" y="350" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">ESC [ 1 0 ; 6 H</text>
+  <text x="708" y="350" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">7B</text>
+
+  <text x="774" y="341" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">0 bytes</text>
+  <text x="774" y="361" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">already minimal</text>
+
+  <!-- Summary footer -->
+  <rect x="28" y="394" width="904" height="48" rx="8" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.2"/>
+  <text x="48" y="423" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Total across all 4 cases:</text>
+  <text x="278" y="423" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">26 bytes (full)</text>
+  <text x="434" y="423" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">-&gt;</text>
+  <text x="468" y="423" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">20 bytes (short)</text>
+  <text x="646" y="423" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">6 bytes saved (23.1%)</text>
+</svg>
