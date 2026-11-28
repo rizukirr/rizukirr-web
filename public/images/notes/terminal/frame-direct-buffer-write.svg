@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img" aria-label="10 by 5 terminal frame with five X marks comparing 47-byte full builder against 39-byte short builder, and put_move writing ESC[H directly into o->buf at offset 4">
+  <defs>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8BD5A8"/>
+    </marker>
+    <marker id="arrow-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F2C47E"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="478" rx="12" fill="#0B0F19" stroke="#2A3150" stroke-width="1.5"/>
+
+  <line x1="1" y1="44" x2="959" y2="44" stroke="#2A3150" stroke-width="1"/>
+  <circle cx="24" cy="22" r="5" fill="#F27A9B"/>
+  <circle cx="42" cy="22" r="5" fill="#F2C47E"/>
+  <circle cx="60" cy="22" r="5" fill="#8BD5A8"/>
+  <text x="82" y="27" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">frame.c: 10x5 picture, direct buffer writes via put_move(), and 47b vs 39b</text>
+
+  <!-- Panel 1: 10x5 Frame & Byte comparison -->
+  <rect x="28" y="60" width="904" height="176" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="84" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">1. Same 10x5 frame drawn by cup() vs cup_short()</text>
+
+  <!-- 10x5 screen preview -->
+  <rect x="46" y="98" width="380" height="122" rx="8" fill="#0B0F19" stroke="#2A3150" stroke-width="1.2"/>
+  <text x="64" y="118" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">Row 1</text>
+  <text x="64" y="138" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">Row 2</text>
+  <text x="64" y="158" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">Row 3</text>
+  <text x="64" y="178" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">Row 4</text>
+  <text x="64" y="198" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">Row 5</text>
+
+  <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" text-anchor="middle">
+    <!-- Row 1 -->
+    <text x="122" y="118" fill="#8BD5A8" font-weight="700">X</text>
+    <text x="152" y="118" fill="#2A3150">.</text><text x="182" y="118" fill="#2A3150">.</text><text x="212" y="118" fill="#2A3150">.</text><text x="242" y="118" fill="#2A3150">.</text><text x="272" y="118" fill="#2A3150">.</text><text x="302" y="118" fill="#2A3150">.</text><text x="332" y="118" fill="#2A3150">.</text><text x="362" y="118" fill="#2A3150">.</text>
+    <text x="392" y="118" fill="#8BD5A8" font-weight="700">X</text>
+    <!-- Row 2 -->
+    <text x="122" y="138" fill="#2A3150">.</text><text x="152" y="138" fill="#2A3150">.</text><text x="182" y="138" fill="#2A3150">.</text><text x="212" y="138" fill="#2A3150">.</text><text x="242" y="138" fill="#2A3150">.</text><text x="272" y="138" fill="#2A3150">.</text><text x="302" y="138" fill="#2A3150">.</text><text x="332" y="138" fill="#2A3150">.</text><text x="362" y="138" fill="#2A3150">.</text><text x="392" y="138" fill="#2A3150">.</text>
+    <!-- Row 3 -->
+    <text x="122" y="158" fill="#2A3150">.</text><text x="152" y="158" fill="#2A3150">.</text><text x="182" y="158" fill="#2A3150">.</text><text x="212" y="158" fill="#2A3150">.</text>
+    <text x="242" y="158" fill="#38BDF8" font-weight="700">X</text>
+    <text x="272" y="158" fill="#2A3150">.</text><text x="302" y="158" fill="#2A3150">.</text><text x="332" y="158" fill="#2A3150">.</text><text x="362" y="158" fill="#2A3150">.</text><text x="392" y="158" fill="#2A3150">.</text>
+    <!-- Row 4 -->
+    <text x="122" y="178" fill="#2A3150">.</text><text x="152" y="178" fill="#2A3150">.</text><text x="182" y="178" fill="#2A3150">.</text><text x="212" y="178" fill="#2A3150">.</text><text x="242" y="178" fill="#2A3150">.</text><text x="272" y="178" fill="#2A3150">.</text><text x="302" y="178" fill="#2A3150">.</text><text x="332" y="178" fill="#2A3150">.</text><text x="362" y="178" fill="#2A3150">.</text><text x="392" y="178" fill="#2A3150">.</text>
+    <!-- Row 5 -->
+    <text x="122" y="198" fill="#8BD5A8" font-weight="700">X</text>
+    <text x="152" y="198" fill="#2A3150">.</text><text x="182" y="198" fill="#2A3150">.</text><text x="212" y="198" fill="#2A3150">.</text><text x="242" y="198" fill="#2A3150">.</text><text x="272" y="198" fill="#2A3150">.</text><text x="302" y="198" fill="#2A3150">.</text><text x="332" y="198" fill="#2A3150">.</text><text x="362" y="198" fill="#2A3150">.</text>
+    <text x="392" y="198" fill="#8BD5A8" font-weight="700">X</text>
+  </g>
+  <text x="64" y="213" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">5 points: (0,0), (9,0), (0,4), (9,4), (4,2)</text>
+
+  <!-- Right comparison bars -->
+  <rect x="446" y="98" width="468" height="122" rx="8" fill="#1E2437" stroke="#2A3150" stroke-width="1"/>
+  <text x="464" y="122" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">full (cup)</text>
+  <rect x="596" y="108" width="246" height="22" rx="4" fill="#F2C47E" fill-opacity="0.22" stroke="#F2C47E" stroke-width="1.2"/>
+  <text x="854" y="123" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">47 B</text>
+
+  <text x="464" y="158" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">shrt (cup_short)</text>
+  <rect x="596" y="144" width="204" height="22" rx="4" fill="#8BD5A8" fill-opacity="0.25" stroke="#8BD5A8" stroke-width="1.5"/>
+  <text x="854" y="159" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">39 B</text>
+
+  <text x="464" y="190" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Both: 4B clear + 5B 'X' + 1 write() syscall</text>
+  <text x="464" y="209" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">Cursor moves: 38B -&gt; 30B (8 bytes saved, 17.02%)</text>
+
+  <!-- Panel 2: Direct write into struct out -->
+  <rect x="28" y="250" width="904" height="212" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="274" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">2. put_move(&amp;shrt, cup_short, 0, 0) writes directly at o-&gt;buf + o-&gt;len</text>
+
+  <!-- Before row -->
+  <text x="46" y="316" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Before</text>
+  <text x="46" y="334" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">len = 4</text>
+
+  <rect x="136" y="294" width="66" height="44" rx="5" fill="#1E2437" stroke="#F2C47E" stroke-width="1.2"/>
+  <text x="169" y="314" text-anchor="middle" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">ESC</text>
+  <text x="169" y="330" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">[0]</text>
+
+  <rect x="208" y="294" width="66" height="44" rx="5" fill="#1E2437" stroke="#F2C47E" stroke-width="1.2"/>
+  <text x="241" y="314" text-anchor="middle" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">[</text>
+  <text x="241" y="330" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">[1]</text>
+
+  <rect x="280" y="294" width="66" height="44" rx="5" fill="#1E2437" stroke="#F2C47E" stroke-width="1.2"/>
+  <text x="313" y="314" text-anchor="middle" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">2</text>
+  <text x="313" y="330" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">[2]</text>
+
+  <rect x="352" y="294" width="66" height="44" rx="5" fill="#1E2437" stroke="#F2C47E" stroke-width="1.2"/>
+  <text x="385" y="314" text-anchor="middle" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">J</text>
+  <text x="385" y="330" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">[3]</text>
+
+  <rect x="424" y="294" width="66" height="44" rx="5" fill="#0B0F19" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="457" y="320" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">[4] next</text>
+
+  <rect x="496" y="294" width="66" height="44" rx="5" fill="#0B0F19" stroke="#2A3150" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="529" y="320" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">[5]</text>
+
+  <rect x="568" y="294" width="66" height="44" rx="5" fill="#0B0F19" stroke="#2A3150" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="601" y="320" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">[6]</text>
+
+  <text x="654" y="313" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">o-&gt;buf + 4 passed to mv()</text>
+  <text x="654" y="331" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">writes 3 bytes in place</text>
+
+  <!-- Down arrow -->
+  <line x1="457" y1="342" x2="457" y2="372" stroke="#8BD5A8" stroke-width="2" marker-end="url(#arrow-green)"/>
+  <text x="472" y="362" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">o-&gt;len += cup_short(o-&gt;buf + 4, 0, 0)  // returns 3</text>
+
+  <!-- After row -->
+  <text x="46" y="400" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">After</text>
+  <text x="46" y="418" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">len = 7</text>
+
+  <rect x="136" y="378" width="66" height="44" rx="5" fill="#1E2437" stroke="#2A3150" stroke-width="1"/>
+  <text x="169" y="398" text-anchor="middle" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">ESC</text>
+  <text x="169" y="414" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">[0]</text>
+
+  <rect x="208" y="378" width="66" height="44" rx="5" fill="#1E2437" stroke="#2A3150" stroke-width="1"/>
+  <text x="241" y="398" text-anchor="middle" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">[</text>
+  <text x="241" y="414" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">[1]</text>
+
+  <rect x="280" y="378" width="66" height="44" rx="5" fill="#1E2437" stroke="#2A3150" stroke-width="1"/>
+  <text x="313" y="398" text-anchor="middle" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">2</text>
+  <text x="313" y="414" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">[2]</text>
+
+  <rect x="352" y="378" width="66" height="44" rx="5" fill="#1E2437" stroke="#2A3150" stroke-width="1"/>
+  <text x="385" y="398" text-anchor="middle" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">J</text>
+  <text x="385" y="414" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">[3]</text>
+
+  <rect x="424" y="378" width="66" height="44" rx="5" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.5"/>
+  <text x="457" y="398" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">ESC</text>
+  <text x="457" y="414" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">[4]</text>
+
+  <rect x="496" y="378" width="66" height="44" rx="5" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.5"/>
+  <text x="529" y="398" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">[</text>
+  <text x="529" y="414" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">[5]</text>
+
+  <rect x="568" y="378" width="66" height="44" rx="5" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.5"/>
+  <text x="601" y="398" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">H</text>
+  <text x="601" y="414" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">[6]</text>
+
+  <text x="654" y="398" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">Committed in place (zero copy)</text>
+  <text x="654" y="416" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Next write starts at index 7</text>
+
+  <text x="46" y="448" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">draw() only builds bytes in memory. main() sends shrt.buf in a single write() call.</text>
+</svg>

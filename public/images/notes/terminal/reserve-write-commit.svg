@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-label="Reserve 24 bytes for maximum CUP length, write 7 bytes of ESC[10;6H directly into the buffer, and commit 7 bytes leaving 17 bytes reusable">
+  <rect x="1" y="1" width="958" height="438" rx="12" fill="#0B0F19" stroke="#2A3150" stroke-width="1.5"/>
+
+  <line x1="1" y1="44" x2="959" y2="44" stroke="#2A3150" stroke-width="1"/>
+  <circle cx="24" cy="22" r="5" fill="#F27A9B"/>
+  <circle cx="42" cy="22" r="5" fill="#F2C47E"/>
+  <circle cx="60" cy="22" r="5" fill="#8BD5A8"/>
+  <text x="82" y="27" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">reserve, write, and commit: variable-length csi commands with zero extra copy</text>
+
+  <!-- Panel 1: 24-byte worst-case budget -->
+  <rect x="28" y="60" width="904" height="114" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="84" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">1. Worst-case CUP capacity for 32-bit unsigned coordinates: 24 bytes</text>
+
+  <rect x="46" y="100" width="96" height="48" rx="6" fill="#1E2437" stroke="#F2C47E" stroke-width="1.2"/>
+  <text x="94" y="121" text-anchor="middle" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">CSI</text>
+  <text x="94" y="139" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">2B</text>
+
+  <rect x="150" y="100" width="240" height="48" rx="6" fill="#1E2437" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="270" y="121" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Row digits (0..4294967295)</text>
+  <text x="270" y="139" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">up to 10B</text>
+
+  <rect x="398" y="100" width="66" height="48" rx="6" fill="#1E2437" stroke="#2A3150" stroke-width="1.2"/>
+  <text x="431" y="121" text-anchor="middle" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">';'</text>
+  <text x="431" y="139" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">1B</text>
+
+  <rect x="472" y="100" width="240" height="48" rx="6" fill="#1E2437" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="592" y="121" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Col digits (0..4294967295)</text>
+  <text x="592" y="139" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">up to 10B</text>
+
+  <rect x="720" y="100" width="76" height="48" rx="6" fill="#1E2437" stroke="#B49CF5" stroke-width="1.2"/>
+  <text x="758" y="121" text-anchor="middle" fill="#B49CF5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">'H'</text>
+  <text x="758" y="139" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">1B</text>
+
+  <rect x="804" y="100" width="110" height="48" rx="6" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.5"/>
+  <text x="859" y="121" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Max</text>
+  <text x="859" y="139" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">24 bytes</text>
+
+  <!-- Panel 2: Three steps -->
+  <rect x="28" y="188" width="904" height="234" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="212" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">2. Three steps inside the output buffer</text>
+
+  <!-- Step 1: Reserve -->
+  <text x="46" y="242" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Step 1: Reserve 24 bytes</text>
+  <text x="270" y="242" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">ensure room for worst-case instruction before writing</text>
+  <rect x="46" y="252" width="868" height="28" rx="5" fill="#0B0F19" stroke="#F2C47E" stroke-width="1.2" stroke-dasharray="5 3"/>
+  <text x="480" y="270" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">24 reserved empty slots  [ 0 .. 23 ]</text>
+
+  <!-- Step 2: Write -->
+  <text x="46" y="304" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Step 2: Write ESC[10;6H</text>
+  <text x="270" y="304" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">build_cup() writes directly at buf + len and returns 7</text>
+
+  <rect x="46" y="314" width="54" height="36" rx="4" fill="#1E2437" stroke="#F2C47E" stroke-width="1.2"/>
+  <text x="73" y="330" text-anchor="middle" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">1B</text>
+  <text x="73" y="344" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">ESC</text>
+
+  <rect x="104" y="314" width="54" height="36" rx="4" fill="#1E2437" stroke="#F2C47E" stroke-width="1.2"/>
+  <text x="131" y="330" text-anchor="middle" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">5B</text>
+  <text x="131" y="344" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">[</text>
+
+  <rect x="162" y="314" width="54" height="36" rx="4" fill="#1E2437" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="189" y="330" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">31</text>
+  <text x="189" y="344" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">1</text>
+
+  <rect x="220" y="314" width="54" height="36" rx="4" fill="#1E2437" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="247" y="330" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">30</text>
+  <text x="247" y="344" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">0</text>
+
+  <rect x="278" y="314" width="54" height="36" rx="4" fill="#1E2437" stroke="#2A3150" stroke-width="1.2"/>
+  <text x="305" y="330" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">3B</text>
+  <text x="305" y="344" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">;</text>
+
+  <rect x="336" y="314" width="54" height="36" rx="4" fill="#1E2437" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="363" y="330" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">36</text>
+  <text x="363" y="344" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">6</text>
+
+  <rect x="394" y="314" width="54" height="36" rx="4" fill="#1E2437" stroke="#B49CF5" stroke-width="1.2"/>
+  <text x="421" y="330" text-anchor="middle" fill="#B49CF5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">48</text>
+  <text x="421" y="344" text-anchor="middle" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">H</text>
+
+  <rect x="456" y="314" width="458" height="36" rx="4" fill="#0B0F19" stroke="#2A3150" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="685" y="336" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">17 unused bytes remain available for the next command</text>
+
+  <!-- Step 3: Commit -->
+  <rect x="46" y="366" width="868" height="40" rx="6" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.2"/>
+  <text x="64" y="391" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Step 3: Commit 7 bytes</text>
+  <text x="270" y="391" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">len += 7 advances write cursor to index 7, no temporary string copy needed</text>
+</svg>
