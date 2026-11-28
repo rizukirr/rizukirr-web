@@ -822,7 +822,7 @@
 - Modify: `src/content/notes/terminal/03-escape-sequence-part-2.md:1749-1775`
 - Modify: `src/content/notes/terminal/03-escape-sequence-part-2.md:2077-2086`
 
-- [ ] Step 1: Update `src/content/notes/terminal/03-escape-sequence-part-2.md`:
+- [x] Step 1: Update `src/content/notes/terminal/03-escape-sequence-part-2.md`:
   1. Replace `Intro paragraph.` on line 10 with:
      `In the [previous part](/blog/terminal/02-escape-sequences/), we saw how a terminal reads text and escape sequences from one byte stream, how single control bytes move the cursor, and how output buffering cuts down system calls. In this part, we open up CSI sequences and build them ourselves in C. We will break down the introducer, parameter bytes, and final byte, write an integer-to-ASCII encoder and cursor-position builder directly into a memory buffer without printf, optimize sequences by omitting default parameters, and draw a buffered frame to measure exact byte savings before seeing where relative cursor movement takes over.`
   2. Fix line 13 cover image `src` from `/images/notes/terminal/cozy-escape-sequence-night-study-02.png` to `/images/notes/terminal/cozy-terminal-night-study-02.png`.
@@ -842,6 +842,6 @@
   9. Replace the ASCII row-5 cursor jump diagram at lines 2078-2085 with:
      `<img width="960" height="340" alt="Row 5 with X at column 1 and cursor at column 2 moving 8 columns right to column 10, comparing 7-byte absolute ESC[5;10H against 4-byte relative ESC[8C." src="/images/notes/terminal/absolute-vs-relative-cursor.svg" loading="lazy" decoding="async" />`
 
-- [ ] Step 2: Run `node -e 'import("node:fs").then(fs => { const md = fs.readFileSync("src/content/notes/terminal/03-escape-sequence-part-2.md", "utf8"); const imgs = [...md.matchAll(/<img width="(\d+)" height="(\d+)"[^>]+src="(\/images\/notes\/terminal\/[^"]+)"/g)]; if (imgs.length < 8) process.exit(1); for (const [, w, h, src] of imgs) { if (!fs.existsSync("public" + src)) process.exit(1); if (src.endsWith(".svg")) { const svg = fs.readFileSync("public" + src, "utf8"); if (!svg.includes(`width="${w}"`) || !svg.includes(`height="${h}"`)) process.exit(1); } } })'`
-- [ ] Step 3: Run `ASTRO_TELEMETRY_DISABLED=1 npm run build && npm test && npm run size`
-- [ ] Step 4: Commit `src/content/notes/terminal/03-escape-sequence-part-2.md`.
+- [x] Step 2: Run `node -e 'import("node:fs").then(fs => { const md = fs.readFileSync("src/content/notes/terminal/03-escape-sequence-part-2.md", "utf8"); const imgs = [...md.matchAll(/<img width="(\d+)" height="(\d+)"[^>]+src="(\/images\/notes\/terminal\/[^"]+)"/g)]; if (imgs.length < 8) process.exit(1); for (const [, w, h, src] of imgs) { if (!fs.existsSync("public" + src)) process.exit(1); if (src.endsWith(".svg")) { const svg = fs.readFileSync("public" + src, "utf8"); if (!svg.includes(`width="${w}"`) || !svg.includes(`height="${h}"`)) process.exit(1); } } })'`
+- [x] Step 3: Run `ASTRO_TELEMETRY_DISABLED=1 npm run build && npm test && npm run size`
+- [x] Step 4: Commit `src/content/notes/terminal/03-escape-sequence-part-2.md`.
