@@ -327,7 +327,7 @@
 **Files:**
 - Create: `public/images/notes/terminal/write-uint-digit-extraction.svg`
 
-- [ ] Step 1: Write `public/images/notes/terminal/write-uint-digit-extraction.svg`:
+- [x] Step 1: Write `public/images/notes/terminal/write-uint-digit-extraction.svg`:
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-label="Extracting decimal digits from 120 using modulo 10 and divide 10, then reversing tmp ['0','2','1'] into destination buf ['1','2','0']">
@@ -433,9 +433,9 @@
 </svg>
 ```
 
-- [ ] Step 2: Run `xmllint --noout public/images/notes/terminal/write-uint-digit-extraction.svg && rsvg-convert public/images/notes/terminal/write-uint-digit-extraction.svg -o /tmp/write-uint-digit-extraction.png`
-- [ ] Step 3: Read `/tmp/write-uint-digit-extraction.png` to confirm alignment and zero overlaps, adjust if needed, and re-run Step 2.
-- [ ] Step 4: Commit `public/images/notes/terminal/write-uint-digit-extraction.svg`.
+- [x] Step 2: Run `xmllint --noout public/images/notes/terminal/write-uint-digit-extraction.svg && rsvg-convert public/images/notes/terminal/write-uint-digit-extraction.svg -o /tmp/write-uint-digit-extraction.png`
+- [x] Step 3: Read `/tmp/write-uint-digit-extraction.png` to confirm alignment and zero overlaps, adjust if needed, and re-run Step 2.
+- [x] Step 4: Commit `public/images/notes/terminal/write-uint-digit-extraction.svg`.
 
 ### Task 5: Create CUP default parameter omission SVG → verify: `xmllint --noout public/images/notes/terminal/cup-default-omission.svg` and `rsvg-convert public/images/notes/terminal/cup-default-omission.svg -o /tmp/cup-default-omission.png` exit 0 and `/tmp/cup-default-omission.png` exists
 
