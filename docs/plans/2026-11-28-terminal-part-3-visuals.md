@@ -444,7 +444,7 @@
 **Files:**
 - Create: `public/images/notes/terminal/cup-default-omission.svg`
 
-- [ ] Step 1: Write `public/images/notes/terminal/cup-default-omission.svg`:
+- [x] Step 1: Write `public/images/notes/terminal/cup-default-omission.svg`:
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-label="Comparing full versus shortened CUP escape sequences across all four default parameter cases, reducing 26 bytes to 20 bytes">
@@ -553,9 +553,9 @@
 </svg>
 ```
 
-- [ ] Step 2: Run `xmllint --noout public/images/notes/terminal/cup-default-omission.svg && rsvg-convert public/images/notes/terminal/cup-default-omission.svg -o /tmp/cup-default-omission.png`
-- [ ] Step 3: Read `/tmp/cup-default-omission.png` to confirm alignment and zero overlaps, adjust if needed, and re-run Step 2.
-- [ ] Step 4: Commit `public/images/notes/terminal/cup-default-omission.svg`.
+- [x] Step 2: Run `xmllint --noout public/images/notes/terminal/cup-default-omission.svg && rsvg-convert public/images/notes/terminal/cup-default-omission.svg -o /tmp/cup-default-omission.png`
+- [x] Step 3: Read `/tmp/cup-default-omission.png` to confirm alignment and zero overlaps, adjust if needed, and re-run Step 2.
+- [x] Step 4: Commit `public/images/notes/terminal/cup-default-omission.svg`.
 
 ### Task 6: Create frame direct buffer write SVG → verify: `xmllint --noout public/images/notes/terminal/frame-direct-buffer-write.svg` and `rsvg-convert public/images/notes/terminal/frame-direct-buffer-write.svg -o /tmp/frame-direct-buffer-write.png` exit 0 and `/tmp/frame-direct-buffer-write.png` exists
 
