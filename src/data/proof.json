@@ -3231,5 +3231,23 @@
         }
       ]
     }
+  },
+  "rizukirr/ht": {
+    "releases": [
+      {
+        "tag_name": "v1.0.0",
+        "published_at": "2026-11-28T16:10:59Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 0
+          }
+        ]
+      }
+    ],
+    "runs": {
+      "total_count": 0,
+      "workflow_runs": []
+    }
   }
 }
