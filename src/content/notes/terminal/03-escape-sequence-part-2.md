@@ -7,10 +7,10 @@ part: 3
 draft: true
 ---
 
-Intro paragraph.
+In the [previous part](/blog/terminal/02-escape-sequences/), we saw how a terminal reads text and escape sequences from one byte stream, how single control bytes move the cursor, and how output buffering cuts down system calls. In this part, we open up CSI sequences and build them ourselves in C. We will break down the introducer, parameter bytes, and final byte, write an integer-to-ASCII encoder and cursor-position builder directly into a memory buffer without printf, optimize sequences by omitting default parameters, and draw a buffered frame to measure exact byte savings before seeing where relative cursor movement takes over.
 
 
-<img width="1774" height="887" alt="Cozy Escape Sequence Night Study" src="/images/notes/terminal/cozy-escape-sequence-night-study-02.png" />
+<img width="1774" height="887" alt="Cozy Escape Sequence Night Study" src="/images/notes/terminal/cozy-terminal-night-study-02.png" />
 
 ## Understanding the Structure of CSI Sequences
 
@@ -48,15 +48,7 @@ ESC [ 1 0 ; 6 H
 
 We can break it down into three parts:
 
-```text
- ESC  [     1  0  ;  6      H
-└───┬───┘  └─────┬─────┘  └─┬─┘
-    │            │          │
- Introducer   Parameters   Final byte
-    CSI         10;6          H
-
-  2 bytes      4 bytes      1 byte
-```
+<img width="960" height="420" alt="Three-part breakdown of CSI sequence ESC[10;6H into 2-byte introducer, 4-byte ASCII parameters, and 1-byte final byte alongside CSI parameter, intermediate, and final byte ranges." src="/images/notes/terminal/csi-three-part-structure.svg" loading="lazy" decoding="async" />
 
 This sequence instructs the terminal to move the cursor to row 10, column 6.
 
@@ -156,22 +148,7 @@ This moves the cursor to row 10, column 6.
 
 Unlike arrays in C, terminal coordinates for CUP start at 1 rather than 0.
 
-```text
-             Columns
-          1  2  3  4  5  6
-       ┌───────────────────┐
-Row 1  │ .  .  .  .  .  . │
-Row 2  │ .  .  .  .  .  . │
-Row 3  │ .  .  .  .  .  . │
-Row 4  │ .  .  .  .  .  . │
-Row 5  │ .  .  .  .  .  . │
-Row 6  │ .  .  .  .  .  . │
-Row 7  │ .  .  .  .  .  . │
-Row 8  │ .  .  .  .  .  . │
-Row 9  │ .  .  .  .  .  . │
-Row 10 │ .  .  .  .  .  ▮ │
-       └───────────────────┘
-```
+<img width="960" height="450" alt="A 10-row by 6-column 1-based terminal coordinate grid with the cursor at row 10 column 6, mapped from zero-based C coordinates x=5 y=9 into ESC[10;6H." src="/images/notes/terminal/cup-coordinate-grid.svg" loading="lazy" decoding="async" />
 
 If we want to represent screen coordinates using zero-based indexing in our C program, we need to add 1 to both coordinates when constructing the sequence.
 
@@ -523,19 +500,7 @@ This gives us a useful buffer management pattern:
 2. Write the instruction directly into the reserved memory.
 3. Commit only the number of bytes actually written.
 
-```text
-Reserve 24 bytes
-
-[ ][ ][ ][ ][ ][ ][ ][ ][ ] ... [ ]
-
-Write ESC[10;6H
-
-[E][[][1][0][;][6][H][ ][ ] ... [ ]
- └────────┬─────────┘
-       7 bytes
-
-Commit 7 bytes
-```
+<img width="960" height="440" alt="Worst-case 24-byte CUP capacity breakdown and the three-step reserve 24 bytes, write 7 bytes of ESC[10;6H, and commit 7 bytes buffer pattern." src="/images/notes/terminal/reserve-write-commit.svg" loading="lazy" decoding="async" />
 
 Although we reserved 24 bytes, we only used 7. The remaining space can be reused when constructing the next instruction.
 
@@ -676,21 +641,7 @@ By combining modulo and integer division, we can extract every digit from a numb
 
 Let's follow the process using `120`:
 
-```text
-120 ── % 10 ──► 0 ── + '0' ──► '0'
- │
- / 10
- ▼
- 12 ── % 10 ──► 2 ── + '0' ──► '2'
- │
- / 10
- ▼
-  1 ── % 10 ──► 1 ── + '0' ──► '1'
- │
- / 10
- ▼
-  0 ── Stop
-```
+<img width="960" height="460" alt="Tracing write_uint(buf, 120) through modulo 10 and integer division by 10 to produce tmp ['0','2','1'] and reversing it into destination buf ['1','2','0'] (0x31 0x32 0x30)." src="/images/notes/terminal/write-uint-digit-extraction.svg" loading="lazy" decoding="async" />
 
 Notice that the digits are extracted in reverse order.
 
@@ -746,10 +697,7 @@ Once `v` becomes zero, the loop stops.
 The temporary buffer now contains:
 
 ```text
-Index:    0     1     2
-       ┌─────┬─────┬─────┐
-       │ '0' │ '2' │ '1' │
-       └─────┴─────┴─────┘
+tmp: ['0', '2', '1']
 ```
 
 We then reverse the digits while copying them into the destination buffer:
@@ -763,10 +711,7 @@ for (int i = 0; i < n; i++) {
 The result is:
 
 ```text
-Temporary buffer:  [ '0' ][ '2' ][ '1' ]
-                      │      │      │
-                      │      │      │
-Destination:       [ '1' ][ '2' ][ '0' ]
+buf: ['1', '2', '0']
 ```
 
 Our function returns `3`, which represents both the number of decimal digits and the number of bytes written.
@@ -1093,37 +1038,7 @@ The empty parameter before the semicolon tells the terminal to use the default r
 
 Let's compare the full and shortened representations of a CUP sequence targeting row 1, column 6.
 
-```text
-Full sequence:
-
- ESC  [  1  ;  6  H
-         ↑
-    Default value
-
-Short sequence:
-
- ESC  [     ;  6  H
-         ↑
-    Omitted parameter
-```
-
-The terminal interprets the missing row parameter as 1.
-
-Although we removed a byte from the instruction, its meaning remains unchanged.
-
-The same principle applies when the column is equal to 1:
-
-```text
-Full sequence:
-
- ESC  [  1  0  ;  1  H
-               └──┘
-              Unnecessary
-
-Short sequence:
-
- ESC  [  1  0        H
-```
+<img width="960" height="460" alt="Byte-by-byte comparison of full cup() versus shortened cup_short() across all four default parameter cases, reducing 26 bytes to 20 bytes (23.1% saved)." src="/images/notes/terminal/cup-default-omission.svg" loading="lazy" decoding="async" />
 
 In this case, we can remove both the semicolon and the column parameter because there are no additional parameters after it.
 
@@ -1747,15 +1662,6 @@ There are three important operations happening here:
 
 Suppose our buffer already contains a screen-clearing instruction.
 
-```text
-Index    0    1    2    3    4    5    6
-       ┌────┬────┬────┬────┬────┬────┬────┐
-Buffer │ ESC│  [ │  2 │  J │    │    │    │
-       └────┴────┴────┴────┴────┴────┴────┘
-                            ↑
-                         len = 4
-```
-
 Now we call:
 
 ```c
@@ -1764,14 +1670,7 @@ put_move(&shrt, cup_short, 0, 0);
 
 The builder receives a pointer to index 4 and writes the three-byte sequence `ESC[H`.
 
-```text
-Index    0    1    2    3    4    5    6
-       ┌────┬────┬────┬────┬────┬────┬────┐
-Buffer │ ESC│  [ │  2 │  J │ ESC│  [ │  H │
-       └────┴────┴────┴────┴────┴────┴────┘
-                                           ↑
-                                        len = 7
-```
+<img width="960" height="480" alt="The 10 by 5 five-X terminal frame comparing 47-byte full output against 39-byte short output, and put_move() writing ESC[H directly at o->buf + 4 to advance len from 4 to 7." src="/images/notes/terminal/frame-direct-buffer-write.svg" loading="lazy" decoding="async" />
 
 Because the builder returns the number of bytes it wrote, we can advance the buffer length without scanning its contents or calculating the sequence length again.
 
@@ -2075,14 +1974,7 @@ But consider what happens immediately before this movement.
 
 We have just drawn an `X` at row 5, column 1. Because printing an ordinary ASCII character advances the cursor, its current position is now row 5, column 2.
 
-```text
-Column:  1 2 3 4 5 6 7 8 9 10
-
-         X ▮ . . . . . . .  .
-           │                │
-           └────────────────┘
-              Move right 8
-```
+<img width="960" height="340" alt="Row 5 with X at column 1 and cursor at column 2 moving 8 columns right to column 10, comparing 7-byte absolute ESC[5;10H against 4-byte relative ESC[8C." src="/images/notes/terminal/absolute-vs-relative-cursor.svg" loading="lazy" decoding="async" />
 
 Instead of explicitly specifying the destination row and column, what if we simply instruct the terminal to move eight columns to the right?
 
