@@ -720,7 +720,7 @@
 **Files:**
 - Create: `public/images/notes/terminal/absolute-vs-relative-cursor.svg`
 
-- [ ] Step 1: Write `public/images/notes/terminal/absolute-vs-relative-cursor.svg`:
+- [x] Step 1: Write `public/images/notes/terminal/absolute-vs-relative-cursor.svg`:
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="340" viewBox="0 0 960 340" role="img" aria-label="Row 5 cursor at column 2 after printing X moving 8 columns right to column 10, comparing 7-byte absolute ESC[5;10H with 4-byte relative ESC[8C">
@@ -803,9 +803,9 @@
 </svg>
 ```
 
-- [ ] Step 2: Run `xmllint --noout public/images/notes/terminal/absolute-vs-relative-cursor.svg && rsvg-convert public/images/notes/terminal/absolute-vs-relative-cursor.svg -o /tmp/absolute-vs-relative-cursor.png`
-- [ ] Step 3: Read `/tmp/absolute-vs-relative-cursor.png` to confirm alignment and zero overlaps, adjust if needed, and re-run Step 2.
-- [ ] Step 4: Commit `public/images/notes/terminal/absolute-vs-relative-cursor.svg`.
+- [x] Step 2: Run `xmllint --noout public/images/notes/terminal/absolute-vs-relative-cursor.svg && rsvg-convert public/images/notes/terminal/absolute-vs-relative-cursor.svg -o /tmp/absolute-vs-relative-cursor.png`
+- [x] Step 3: Read `/tmp/absolute-vs-relative-cursor.png` to confirm alignment and zero overlaps, adjust if needed, and re-run Step 2.
+- [x] Step 4: Commit `public/images/notes/terminal/absolute-vs-relative-cursor.svg`.
 
 ### Task 8: Add intro paragraph, fix cover image src, replace ASCII diagrams with the 7 SVGs in 03-escape-sequence-part-2.md, and verify build, tests, and size budget → verify: `ASTRO_TELEMETRY_DISABLED=1 npm run build && npm test && npm run size` exits 0 and `node` check confirms all 8 referenced images exist under `public/` with matching SVG dimensions
 
