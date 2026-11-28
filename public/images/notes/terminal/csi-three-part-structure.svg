@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-label="Three-part structure of CSI sequence ESC[10;6H showing introducer, parameters, final byte, and CSI byte value ranges">
+  <rect x="1" y="1" width="958" height="418" rx="12" fill="#0B0F19" stroke="#2A3150" stroke-width="1.5"/>
+
+  <line x1="1" y1="44" x2="959" y2="44" stroke="#2A3150" stroke-width="1"/>
+  <circle cx="24" cy="22" r="5" fill="#F27A9B"/>
+  <circle cx="42" cy="22" r="5" fill="#F2C47E"/>
+  <circle cx="60" cy="22" r="5" fill="#8BD5A8"/>
+  <text x="82" y="27" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">structure of a csi sequence: introducer, parameters, final byte, and byte ranges</text>
+
+  <!-- Panel 1: ESC[10;6H 3-part breakdown -->
+  <rect x="28" y="60" width="904" height="184" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="84" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">1. Breaking down ESC [ 1 0 ; 6 H (move cursor to row 10, column 6)</text>
+
+  <!-- Introducer group (2 bytes) -->
+  <rect x="46" y="102" width="160" height="122" rx="8" fill="#141A2B" stroke="#F2C47E" stroke-width="1.2"/>
+  <rect x="60" y="116" width="60" height="50" rx="6" fill="#1E2437" stroke="#F2C47E" stroke-width="1.2"/>
+  <text x="90" y="137" text-anchor="middle" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">1B</text>
+  <text x="90" y="156" text-anchor="middle" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">ESC</text>
+  <rect x="132" y="116" width="60" height="50" rx="6" fill="#1E2437" stroke="#F2C47E" stroke-width="1.2"/>
+  <text x="162" y="137" text-anchor="middle" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">5B</text>
+  <text x="162" y="156" text-anchor="middle" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">[</text>
+  <text x="126" y="190" text-anchor="middle" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Introducer (CSI)</text>
+  <text x="126" y="209" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">2 bytes</text>
+
+  <!-- Parameters group (4 bytes) -->
+  <rect x="222" y="102" width="320" height="122" rx="8" fill="#141A2B" stroke="#38BDF8" stroke-width="1.2"/>
+  <rect x="236" y="116" width="64" height="50" rx="6" fill="#1E2437" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="268" y="137" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">31</text>
+  <text x="268" y="156" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">'1'</text>
+  <rect x="312" y="116" width="64" height="50" rx="6" fill="#1E2437" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="344" y="137" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">30</text>
+  <text x="344" y="156" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">'0'</text>
+  <rect x="388" y="116" width="64" height="50" rx="6" fill="#1E2437" stroke="#2A3150" stroke-width="1.2"/>
+  <text x="420" y="137" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">3B</text>
+  <text x="420" y="156" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">';'</text>
+  <rect x="464" y="116" width="64" height="50" rx="6" fill="#1E2437" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="496" y="137" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">36</text>
+  <text x="496" y="156" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">'6'</text>
+  <text x="382" y="190" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Parameters ("10;6")</text>
+  <text x="382" y="209" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">4 bytes (variable ASCII text)</text>
+
+  <!-- Final byte group (1 byte) -->
+  <rect x="558" y="102" width="144" height="122" rx="8" fill="#141A2B" stroke="#B49CF5" stroke-width="1.2"/>
+  <rect x="596" y="116" width="68" height="50" rx="6" fill="#1E2437" stroke="#B49CF5" stroke-width="1.2"/>
+  <text x="630" y="137" text-anchor="middle" fill="#B49CF5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">48</text>
+  <text x="630" y="156" text-anchor="middle" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">'H'</text>
+  <text x="630" y="190" text-anchor="middle" fill="#B49CF5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Final byte</text>
+  <text x="630" y="209" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">1 byte (CUP)</text>
+
+  <!-- Total summary box -->
+  <rect x="718" y="102" width="196" height="122" rx="8" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.2"/>
+  <text x="816" y="132" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">Total length</text>
+  <text x="816" y="164" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="22" font-weight="700">7 bytes</text>
+  <text x="816" y="190" text-anchor="middle" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">2 + 4 + 1 = 7</text>
+  <text x="816" y="209" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">indexes 0 through 6</text>
+
+  <!-- Panel 2: CSI Byte Ranges -->
+  <rect x="28" y="258" width="904" height="144" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="282" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">2. How the terminal detects where each part belongs: CSI byte ranges</text>
+
+  <rect x="46" y="298" width="276" height="86" rx="8" fill="#1E2437" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="62" y="322" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Parameter bytes (optional)</text>
+  <text x="62" y="346" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">0x30 .. 0x3F</text>
+  <text x="176" y="346" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">ASCII '0' to '?'</text>
+  <text x="62" y="368" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">digits, ';', private '?'</text>
+
+  <rect x="342" y="298" width="276" height="86" rx="8" fill="#1E2437" stroke="#F2C47E" stroke-width="1.2"/>
+  <text x="358" y="322" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Intermediate bytes (optional)</text>
+  <text x="358" y="346" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">0x20 .. 0x2F</text>
+  <text x="472" y="346" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Space to '/'</text>
+  <text x="358" y="368" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">rarely needed for basic CUP</text>
+
+  <rect x="638" y="298" width="276" height="86" rx="8" fill="#1E2437" stroke="#B49CF5" stroke-width="1.2"/>
+  <text x="654" y="322" fill="#B49CF5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Final byte (required)</text>
+  <text x="654" y="346" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">0x40 .. 0x7E</text>
+  <text x="768" y="346" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">ASCII '@' to '~'</text>
+  <text x="654" y="368" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">ends sequence and executes</text>
+</svg>
