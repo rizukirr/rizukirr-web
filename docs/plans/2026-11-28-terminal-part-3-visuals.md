@@ -113,7 +113,7 @@
 **Files:**
 - Create: `public/images/notes/terminal/cup-coordinate-grid.svg`
 
-- [ ] Step 1: Write `public/images/notes/terminal/cup-coordinate-grid.svg`:
+- [x] Step 1: Write `public/images/notes/terminal/cup-coordinate-grid.svg`:
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="450" viewBox="0 0 960 450" role="img" aria-label="10 by 6 terminal grid showing 1-based cursor coordinates at row 10 column 6 mapped from C zero-based coordinates x=5 y=9 into ESC[10;6H">
@@ -213,9 +213,9 @@
 </svg>
 ```
 
-- [ ] Step 2: Run `xmllint --noout public/images/notes/terminal/cup-coordinate-grid.svg && rsvg-convert public/images/notes/terminal/cup-coordinate-grid.svg -o /tmp/cup-coordinate-grid.png`
-- [ ] Step 3: Read `/tmp/cup-coordinate-grid.png` to confirm alignment and zero overlaps, adjust if needed, and re-run Step 2.
-- [ ] Step 4: Commit `public/images/notes/terminal/cup-coordinate-grid.svg`.
+- [x] Step 2: Run `xmllint --noout public/images/notes/terminal/cup-coordinate-grid.svg && rsvg-convert public/images/notes/terminal/cup-coordinate-grid.svg -o /tmp/cup-coordinate-grid.png`
+- [x] Step 3: Read `/tmp/cup-coordinate-grid.png` to confirm alignment and zero overlaps, adjust if needed, and re-run Step 2.
+- [x] Step 4: Commit `public/images/notes/terminal/cup-coordinate-grid.svg`.
 
 ### Task 3: Create reserve-write-commit buffer SVG → verify: `xmllint --noout public/images/notes/terminal/reserve-write-commit.svg` and `rsvg-convert public/images/notes/terminal/reserve-write-commit.svg -o /tmp/reserve-write-commit.png` exit 0 and `/tmp/reserve-write-commit.png` exists
 
