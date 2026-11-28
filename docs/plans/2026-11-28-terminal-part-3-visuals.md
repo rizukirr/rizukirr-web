@@ -19,7 +19,7 @@
 **Files:**
 - Create: `public/images/notes/terminal/csi-three-part-structure.svg`
 
-- [ ] Step 1: Write `public/images/notes/terminal/csi-three-part-structure.svg`:
+- [x] Step 1: Write `public/images/notes/terminal/csi-three-part-structure.svg`:
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-label="Three-part structure of CSI sequence ESC[10;6H showing introducer, parameters, final byte, and CSI byte value ranges">
@@ -102,9 +102,9 @@
 </svg>
 ```
 
-- [ ] Step 2: Run `xmllint --noout public/images/notes/terminal/csi-three-part-structure.svg && rsvg-convert public/images/notes/terminal/csi-three-part-structure.svg -o /tmp/csi-three-part-structure.png`
-- [ ] Step 3: Read `/tmp/csi-three-part-structure.png` to confirm alignment and zero overlaps, adjust if needed, and re-run Step 2.
-- [ ] Step 4: Commit `public/images/notes/terminal/csi-three-part-structure.svg`.
+- [x] Step 2: Run `xmllint --noout public/images/notes/terminal/csi-three-part-structure.svg && rsvg-convert public/images/notes/terminal/csi-three-part-structure.svg -o /tmp/csi-three-part-structure.png`
+- [x] Step 3: Read `/tmp/csi-three-part-structure.png` to confirm alignment and zero overlaps, adjust if needed, and re-run Step 2.
+- [x] Step 4: Commit `public/images/notes/terminal/csi-three-part-structure.svg`.
 
 ### Task 2: Create CUP coordinate grid SVG → verify: `xmllint --noout public/images/notes/terminal/cup-coordinate-grid.svg` and `rsvg-convert public/images/notes/terminal/cup-coordinate-grid.svg -o /tmp/cup-coordinate-grid.png` exit 0 and `/tmp/cup-coordinate-grid.png` exists
 
