@@ -4,7 +4,7 @@ date: 2026-11-28
 tag: ["terminal", "libterm", "c"]
 summary: "How a CSI sequence is built, The goal is to split any CSI sequence into its parts, then build the cursor-position command (CUP, ESC[row;colH) in C the way [libterm](https://github.com/rizukirr/libterm) does"
 part: 3
-draft: true
+draft: false
 ---
 
 In the [previous part](/blog/terminal/02-escape-sequences/), we saw how a terminal reads text and escape sequences from one byte stream, how single control bytes move the cursor, and how output buffering cuts down system calls. In this part, we open up CSI sequences and build them ourselves in C. We will break down the introducer, parameter bytes, and final byte, write an integer-to-ASCII encoder and cursor-position builder directly into a memory buffer without printf, optimize sequences by omitting default parameters, and draw a buffered frame to measure exact byte savings before seeing where relative cursor movement takes over.
