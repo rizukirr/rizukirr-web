@@ -224,7 +224,7 @@
 **Files:**
 - Create: `public/images/notes/terminal/reserve-write-commit.svg`
 
-- [ ] Step 1: Write `public/images/notes/terminal/reserve-write-commit.svg`:
+- [x] Step 1: Write `public/images/notes/terminal/reserve-write-commit.svg`:
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-label="Reserve 24 bytes for maximum CUP length, write 7 bytes of ESC[10;6H directly into the buffer, and commit 7 bytes leaving 17 bytes reusable">
@@ -316,9 +316,9 @@
 </svg>
 ```
 
-- [ ] Step 2: Run `xmllint --noout public/images/notes/terminal/reserve-write-commit.svg && rsvg-convert public/images/notes/terminal/reserve-write-commit.svg -o /tmp/reserve-write-commit.png`
-- [ ] Step 3: Read `/tmp/reserve-write-commit.png` to confirm alignment and zero overlaps, adjust if needed, and re-run Step 2.
-- [ ] Step 4: Commit `public/images/notes/terminal/reserve-write-commit.svg`.
+- [x] Step 2: Run `xmllint --noout public/images/notes/terminal/reserve-write-commit.svg && rsvg-convert public/images/notes/terminal/reserve-write-commit.svg -o /tmp/reserve-write-commit.png`
+- [x] Step 3: Read `/tmp/reserve-write-commit.png` to confirm alignment and zero overlaps, adjust if needed, and re-run Step 2.
+- [x] Step 4: Commit `public/images/notes/terminal/reserve-write-commit.svg`.
 
 ### Task 4: Create write_uint digit extraction and reversal SVG → verify: `xmllint --noout public/images/notes/terminal/write-uint-digit-extraction.svg` and `rsvg-convert public/images/notes/terminal/write-uint-digit-extraction.svg -o /tmp/write-uint-digit-extraction.png` exit 0 and `/tmp/write-uint-digit-extraction.png` exists
 
