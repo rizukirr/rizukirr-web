@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="450" viewBox="0 0 960 450" role="img" aria-label="10 by 6 terminal grid showing 1-based cursor coordinates at row 10 column 6 mapped from C zero-based coordinates x=5 y=9 into ESC[10;6H">
+  <defs>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="448" rx="12" fill="#0B0F19" stroke="#2A3150" stroke-width="1.5"/>
+
+  <line x1="1" y1="44" x2="959" y2="44" stroke="#2A3150" stroke-width="1"/>
+  <circle cx="24" cy="22" r="5" fill="#F27A9B"/>
+  <circle cx="42" cy="22" r="5" fill="#F2C47E"/>
+  <circle cx="60" cy="22" r="5" fill="#8BD5A8"/>
+  <text x="82" y="27" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">cursor position (cup): 1-based terminal grid vs 0-based c coordinates</text>
+
+  <!-- Left panel: 10x6 terminal grid -->
+  <rect x="28" y="60" width="500" height="372" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="84" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">Terminal screen (1-based: row 1..10, col 1..6)</text>
+
+  <!-- Column headers -->
+  <text x="150" y="108" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">1</text>
+  <text x="212" y="108" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">2</text>
+  <text x="274" y="108" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">3</text>
+  <text x="336" y="108" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">4</text>
+  <text x="398" y="108" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">5</text>
+  <text x="460" y="108" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">6</text>
+
+  <!-- Grid frame -->
+  <rect x="116" y="116" width="380" height="296" rx="6" fill="#0B0F19" stroke="#2A3150" stroke-width="1.2"/>
+
+  <!-- Row labels -->
+  <text x="104" y="136" text-anchor="end" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Row 1</text>
+  <text x="104" y="165" text-anchor="end" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Row 2</text>
+  <text x="104" y="194" text-anchor="end" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Row 3</text>
+  <text x="104" y="223" text-anchor="end" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Row 4</text>
+  <text x="104" y="252" text-anchor="end" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Row 5</text>
+  <text x="104" y="281" text-anchor="end" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Row 6</text>
+  <text x="104" y="310" text-anchor="end" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Row 7</text>
+  <text x="104" y="339" text-anchor="end" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Row 8</text>
+  <text x="104" y="368" text-anchor="end" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Row 9</text>
+  <text x="104" y="397" text-anchor="end" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">Row 10</text>
+
+  <!-- Subtle column highlight on Col 6 and Row 10 -->
+  <rect x="432" y="118" width="56" height="292" fill="#38BDF8" fill-opacity="0.06"/>
+  <rect x="118" y="378" width="376" height="32" fill="#F2C47E" fill-opacity="0.06"/>
+
+  <!-- Dots rows 1..9 -->
+  <g fill="#2A3150" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" text-anchor="middle">
+    <text x="150" y="136">.</text><text x="212" y="136">.</text><text x="274" y="136">.</text><text x="336" y="136">.</text><text x="398" y="136">.</text><text x="460" y="136">.</text>
+    <text x="150" y="165">.</text><text x="212" y="165">.</text><text x="274" y="165">.</text><text x="336" y="165">.</text><text x="398" y="165">.</text><text x="460" y="165">.</text>
+    <text x="150" y="194">.</text><text x="212" y="194">.</text><text x="274" y="194">.</text><text x="336" y="194">.</text><text x="398" y="194">.</text><text x="460" y="194">.</text>
+    <text x="150" y="223">.</text><text x="212" y="223">.</text><text x="274" y="223">.</text><text x="336" y="223">.</text><text x="398" y="223">.</text><text x="460" y="223">.</text>
+    <text x="150" y="252">.</text><text x="212" y="252">.</text><text x="274" y="252">.</text><text x="336" y="252">.</text><text x="398" y="252">.</text><text x="460" y="252">.</text>
+    <text x="150" y="281">.</text><text x="212" y="281">.</text><text x="274" y="281">.</text><text x="336" y="281">.</text><text x="398" y="281">.</text><text x="460" y="281">.</text>
+    <text x="150" y="310">.</text><text x="212" y="310">.</text><text x="274" y="310">.</text><text x="336" y="310">.</text><text x="398" y="310">.</text><text x="460" y="310">.</text>
+    <text x="150" y="339">.</text><text x="212" y="339">.</text><text x="274" y="339">.</text><text x="336" y="339">.</text><text x="398" y="339">.</text><text x="460" y="339">.</text>
+    <text x="150" y="368">.</text><text x="212" y="368">.</text><text x="274" y="368">.</text><text x="336" y="368">.</text><text x="398" y="368">.</text><text x="460" y="368">.</text>
+    <text x="150" y="397">.</text><text x="212" y="397">.</text><text x="274" y="397">.</text><text x="336" y="397">.</text><text x="398" y="397">.</text>
+  </g>
+
+  <!-- Active cursor cell (Row 10, Col 6) -->
+  <rect x="438" y="381" width="44" height="24" rx="4" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.8"/>
+  <rect x="454" y="386" width="12" height="14" rx="1" fill="#8BD5A8"/>
+
+  <!-- Right panel: 0-based C to 1-based CUP conversion -->
+  <rect x="546" y="60" width="386" height="372" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="564" y="84" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">Mapping C coordinates to CUP</text>
+
+  <!-- Card 1: C zero-based -->
+  <rect x="564" y="102" width="350" height="82" rx="8" fill="#1E2437" stroke="#B49CF5" stroke-width="1.2"/>
+  <text x="580" y="124" fill="#B49CF5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">1. Application (0-based)</text>
+  <text x="580" y="148" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">int x = 5;</text>
+  <text x="700" y="148" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">column index (0..5)</text>
+  <text x="580" y="168" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">int y = 9;</text>
+  <text x="700" y="168" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">row index (0..9)</text>
+
+  <line x1="739" y1="184" x2="739" y2="210" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow-cyan)"/>
+
+  <!-- Card 2: +1 and swap order -->
+  <rect x="564" y="216" width="350" height="82" rx="8" fill="#1E2437" stroke="#F2C47E" stroke-width="1.2"/>
+  <text x="580" y="238" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">2. Add 1 and put row first (y before x)</text>
+  <text x="580" y="262" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">row = y + 1 = 10</text>
+  <text x="738" y="262" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">first param</text>
+  <text x="580" y="282" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">col = x + 1 = 6</text>
+  <text x="738" y="282" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">second param</text>
+
+  <line x1="739" y1="298" x2="739" y2="324" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow-cyan)"/>
+
+  <!-- Card 3: Output sequence -->
+  <rect x="564" y="330" width="350" height="84" rx="8" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.5"/>
+  <text x="580" y="352" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">3. Emitted CUP sequence</text>
+  <text x="580" y="378" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700">ESC [ 10 ; 6 H</text>
+  <text x="738" y="378" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">7 bytes</text>
+  <text x="580" y="400" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Hex: 1B 5B 31 30 3B 36 48</text>
+</svg>
