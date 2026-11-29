@@ -19,7 +19,7 @@
 **Files:**
 - Create: `public/images/notes/terminal/cup-cha-cuf-comparison.svg`
 
-- [ ] Step 1: Write `public/images/notes/terminal/cup-cha-cuf-comparison.svg`:
+- [x] Step 1: Write `public/images/notes/terminal/cup-cha-cuf-comparison.svg`:
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-label="Comparing CUP ESC[5;13H (7 bytes), CHA ESC[13G (5 bytes), and CUF ESC[3C (4 bytes) to move from row 5 column 10 to column 13">
@@ -112,9 +112,9 @@
 </svg>
 ```
 
-- [ ] Step 2: Run `xmllint --noout public/images/notes/terminal/cup-cha-cuf-comparison.svg && rsvg-convert public/images/notes/terminal/cup-cha-cuf-comparison.svg -o /tmp/cup-cha-cuf-comparison.png`
-- [ ] Step 3: Read `/tmp/cup-cha-cuf-comparison.png` to verify alignment and zero overlaps, adjust if needed, and re-run Step 2.
-- [ ] Step 4: Commit `public/images/notes/terminal/cup-cha-cuf-comparison.svg`.
+- [x] Step 2: Run `xmllint --noout public/images/notes/terminal/cup-cha-cuf-comparison.svg && rsvg-convert public/images/notes/terminal/cup-cha-cuf-comparison.svg -o /tmp/cup-cha-cuf-comparison.png`
+- [x] Step 3: Read `/tmp/cup-cha-cuf-comparison.png` to verify alignment and zero overlaps, adjust if needed, and re-run Step 2.
+- [x] Step 4: Commit `public/images/notes/terminal/cup-cha-cuf-comparison.svg`.
 
 ### Task 2: Create cursor cache and decision tree SVG → verify: `xmllint --noout public/images/notes/terminal/cursor-cache-and-decision-tree.svg` and `rsvg-convert public/images/notes/terminal/cursor-cache-and-decision-tree.svg -o /tmp/cursor-cache-and-decision-tree.png` exit 0 and `/tmp/cursor-cache-and-decision-tree.png` exists
 
