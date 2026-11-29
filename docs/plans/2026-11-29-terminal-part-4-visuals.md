@@ -123,7 +123,7 @@
 **Files:**
 - Create: `public/images/notes/terminal/cursor-cache-and-decision-tree.svg`
 
-- [ ] Step 1: Write `public/images/notes/terminal/cursor-cache-and-decision-tree.svg`:
+- [x] Step 1: Write `public/images/notes/terminal/cursor-cache-and-decision-tree.svg`:
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" role="img" aria-label="Renderer cursor cache updating x=9 y=4 to x=12 y=4 after emitting ESC[3C, and decision tree selecting valid cursor movement commands">
@@ -241,9 +241,9 @@
 </svg>
 ```
 
-- [ ] Step 2: Run `xmllint --noout public/images/notes/terminal/cursor-cache-and-decision-tree.svg && rsvg-convert public/images/notes/terminal/cursor-cache-and-decision-tree.svg -o /tmp/cursor-cache-and-decision-tree.png`
-- [ ] Step 3: Read `/tmp/cursor-cache-and-decision-tree.png` to verify alignment and zero overlaps, adjust if needed, and re-run Step 2.
-- [ ] Step 4: Commit `public/images/notes/terminal/cursor-cache-and-decision-tree.svg`.
+- [x] Step 2: Run `xmllint --noout public/images/notes/terminal/cursor-cache-and-decision-tree.svg && rsvg-convert public/images/notes/terminal/cursor-cache-and-decision-tree.svg -o /tmp/cursor-cache-and-decision-tree.png`
+- [x] Step 3: Read `/tmp/cursor-cache-and-decision-tree.png` to verify alignment and zero overlaps, adjust if needed, and re-run Step 2.
+- [x] Step 4: Commit `public/images/notes/terminal/cursor-cache-and-decision-tree.svg`.
 
 ### Task 3: Create three builders comparison SVG → verify: `xmllint --noout public/images/notes/terminal/three-builders-comparison.svg` and `rsvg-convert public/images/notes/terminal/three-builders-comparison.svg -o /tmp/three-builders-comparison.png` exit 0 and `/tmp/three-builders-comparison.png` exists
 
