@@ -27,6 +27,8 @@ Instead of specifying the entire destination, we could simply instruct the termi
 
 This is where understanding different cursor movement commands becomes useful. By knowing the terminal's current state, we can choose a more efficient instruction to achieve the same result.
 
+<img width="1774" height="887" alt="Cozy Escape Sequence Night Study" src="/images/notes/terminal/cozy-terminal-night-study-03.png" />
+
 ## Relative and Horizontal Cursor Movement
 
 ### Absolute vs. Relative Cursor Movement
