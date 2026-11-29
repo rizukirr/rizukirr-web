@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img" aria-label="best_move optimizer six-step decision flow from 0-byte no-op through CUP fallback, CR, CHA, and CUF with strict less-than tie-breaking, plus pointer-to-pointer output and cost comparison">
+  <defs>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8BD5A8"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="478" rx="12" fill="#0B0F19" stroke="#2A3150" stroke-width="1.5"/>
+
+  <line x1="1" y1="44" x2="959" y2="44" stroke="#2A3150" stroke-width="1"/>
+  <circle cx="24" cy="22" r="5" fill="#F27A9B"/>
+  <circle cx="42" cy="22" r="5" fill="#F2C47E"/>
+  <circle cx="60" cy="22" r="5" fill="#8BD5A8"/>
+  <text x="82" y="27" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">best_move(): six-step optimizer, strict tie-breaking, and char **name</text>
+
+  <!-- Panel 1: 6-step optimizer flow -->
+  <rect x="28" y="60" width="904" height="236" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="84" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">1. How best_move(dst, cx, cy, tx, ty, &amp;name) selects the shortest valid move</text>
+
+  <!-- Row 1 of steps: 1, 2, 3 -->
+  <rect x="46" y="100" width="268" height="72" rx="8" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.2"/>
+  <text x="62" y="122" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Step 1: Already there?</text>
+  <text x="62" y="142" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">cx == tx &amp;&amp; cy == ty</text>
+  <text x="62" y="160" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">return 0 bytes ("NONE")</text>
+
+  <line x1="314" y1="136" x2="340" y2="136" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrow-cyan)"/>
+
+  <rect x="346" y="100" width="268" height="72" rx="8" fill="#1E2437" stroke="#F2C47E" stroke-width="1.2"/>
+  <text x="362" y="122" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Step 2: Safe CUP fallback</text>
+  <text x="362" y="142" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">best = cup(dst, tx, ty)</text>
+  <text x="362" y="160" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">always valid baseline</text>
+
+  <line x1="614" y1="136" x2="640" y2="136" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrow-cyan)"/>
+
+  <rect x="646" y="100" width="268" height="72" rx="8" fill="#1E2437" stroke="#B49CF5" stroke-width="1.2"/>
+  <text x="662" y="122" fill="#B49CF5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Step 3: Same-row guard</text>
+  <text x="662" y="142" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">if (cx &lt; 0 || cy != ty)</text>
+  <text x="662" y="160" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">return CUP immediately</text>
+
+  <!-- Row 2 of steps: 4, 5, 6 -->
+  <rect x="46" y="192" width="268" height="84" rx="8" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.2"/>
+  <text x="62" y="214" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Step 4: Column 1 -&gt; CR</text>
+  <text x="62" y="234" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">if (tx == 0) emit '\r'</text>
+  <text x="62" y="252" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">1 byte (cannot be beaten)</text>
+  <text x="62" y="268" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">return 1 ("CR")</text>
+
+  <line x1="314" y1="234" x2="340" y2="234" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrow-cyan)"/>
+
+  <rect x="346" y="192" width="268" height="84" rx="8" fill="#1E2437" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="362" y="214" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Step 5: Try CHA</text>
+  <text x="362" y="234" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">n = cha(tmp, tx)</text>
+  <text x="362" y="252" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">if (n &lt; best) replace dst</text>
+  <text x="362" y="268" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">works left or right on row</text>
+
+  <line x1="614" y1="234" x2="640" y2="234" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrow-cyan)"/>
+
+  <rect x="646" y="192" width="268" height="84" rx="8" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.5"/>
+  <text x="662" y="214" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Step 6: Try CUF (if tx &gt; cx)</text>
+  <text x="662" y="234" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">n = cuf(tmp, tx - cx)</text>
+  <text x="662" y="252" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">if (n &lt; best) replace dst</text>
+  <text x="662" y="268" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">strict '&lt;' keeps CHA on tie</text>
+
+  <!-- Panel 2: char **name & Cost comparison -->
+  <rect x="28" y="310" width="442" height="152" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="334" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">2a. Why const char **name (pointer to pointer)</text>
+
+  <rect x="46" y="352" width="110" height="44" rx="6" fill="#1E2437" stroke="#B49CF5" stroke-width="1.2"/>
+  <text x="101" y="371" text-anchor="middle" fill="#B49CF5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">name</text>
+  <text x="101" y="387" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">in best_move</text>
+
+  <line x1="156" y1="374" x2="188" y2="374" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrow-cyan)"/>
+
+  <rect x="194" y="352" width="124" height="44" rx="6" fill="#1E2437" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="256" y="371" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">*name</text>
+  <text x="256" y="387" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">caller's ptr</text>
+
+  <line x1="318" y1="374" x2="350" y2="374" stroke="#8BD5A8" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+
+  <rect x="356" y="352" width="96" height="44" rx="6" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.5"/>
+  <text x="404" y="378" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">"CUF"</text>
+
+  <text x="46" y="422" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Returns byte length directly and reports</text>
+  <text x="46" y="440" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">which command won via *name = "CUF"</text>
+
+  <rect x="490" y="310" width="442" height="152" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="508" y="334" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">2b. Results &amp; future cost optimization</text>
+
+  <rect x="508" y="350" width="406" height="40" rx="6" fill="#1E2437" stroke="#F2C47E" stroke-width="1"/>
+  <text x="522" y="368" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">Now:</text>
+  <text x="562" y="368" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">build all candidates -&gt; measure -&gt; keep shortest</text>
+  <text x="522" y="384" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">simple and clear for learning, builds unused buffers</text>
+
+  <rect x="508" y="398" width="406" height="48" rx="6" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.2"/>
+  <text x="522" y="416" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">Faster:</text>
+  <text x="580" y="416" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">compute digit lengths -&gt; build winner once</text>
+  <text x="522" y="435" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">Across 8 test cases: 45% fewer bytes than full CUP</text>
+</svg>
