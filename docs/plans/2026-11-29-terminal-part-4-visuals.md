@@ -874,7 +874,7 @@
 - Modify: `src/content/notes/terminal/04-escape-sequence-part-3.md:3999-4033`
 - Modify: `src/content/notes/terminal/04-escape-sequence-part-3.md:4106-4119`
 
-- [ ] Step 1: Update `src/content/notes/terminal/04-escape-sequence-part-3.md` by replacing the major ASCII diagram blocks cleanly with the 8 lazy `<img>` tags:
+- [x] Step 1: Update `src/content/notes/terminal/04-escape-sequence-part-3.md` by replacing the major ASCII diagram blocks cleanly with the 8 lazy `<img>` tags:
   1. Replace lines 56-71 (`Absolute movement ... Relative movement ...` ASCII block) with:
      `<img width="960" height="440" alt="Row 5 cursor at column 10 moving to column 13, comparing 7-byte CUP ESC[5;13H, 5-byte CHA ESC[13G, and 4-byte CUF ESC[3C." src="/images/notes/terminal/cup-cha-cuf-comparison.svg" loading="lazy" decoding="async" />`
   2. Replace lines 362-382 (`Renderer / Cursor cache / Terminal` ASCII box) with:
@@ -897,6 +897,6 @@
   8. Replace lines 4108-4117 (`Separate runs ... Merged run ...` ASCII block) with:
      `<img width="960" height="360" alt="Comparing separate runs on row 3 using ESC[5G and ESC[9G (17 bytes) against gap merging with spaces (15 bytes), lowering the full frame from 58 bytes to 56 bytes." src="/images/notes/terminal/merged-runs-space-padding.svg" loading="lazy" decoding="async" />`
 
-- [ ] Step 2: Run `node -e 'import("node:fs").then(fs => { const md = fs.readFileSync("src/content/notes/terminal/04-escape-sequence-part-3.md", "utf8"); const imgs = [...md.matchAll(/<img width="(\d+)" height="(\d+)" alt="([^"]+)" src="(\/images\/notes\/terminal\/[^"]+\.svg)"/g)]; if (imgs.length !== 8) process.exit(1); for (const [, w, h, alt, src] of imgs) { const svg = fs.readFileSync("public" + src, "utf8"); if (!svg.includes(`width="${w}"`) || !svg.includes(`height="${h}"`)) process.exit(1); } })'`
-- [ ] Step 3: Run `ASTRO_TELEMETRY_DISABLED=1 npm run build && npm test && npm run size`
-- [ ] Step 4: Commit `src/content/notes/terminal/04-escape-sequence-part-3.md`.
+- [x] Step 2: Run `node -e 'import("node:fs").then(fs => { const md = fs.readFileSync("src/content/notes/terminal/04-escape-sequence-part-3.md", "utf8"); const imgs = [...md.matchAll(/<img width="(\d+)" height="(\d+)" alt="([^"]+)" src="(\/images\/notes\/terminal\/[^"]+\.svg)"/g)]; if (imgs.length !== 8) process.exit(1); for (const [, w, h, alt, src] of imgs) { const svg = fs.readFileSync("public" + src, "utf8"); if (!svg.includes(`width="${w}"`) || !svg.includes(`height="${h}"`)) process.exit(1); } })'`
+- [x] Step 3: Run `ASTRO_TELEMETRY_DISABLED=1 npm run build && npm test && npm run size`
+- [x] Step 4: Commit `src/content/notes/terminal/04-escape-sequence-part-3.md`.
