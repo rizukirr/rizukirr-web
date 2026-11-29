@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-label="Comparing CUP ESC[40;13H, CHA ESC[13G, and CUF ESC[3C byte structures and running all three builders into separate buffers to compare lengths">
+  <defs>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8BD5A8"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="438" rx="12" fill="#0B0F19" stroke="#2A3150" stroke-width="1.5"/>
+
+  <line x1="1" y1="44" x2="959" y2="44" stroke="#2A3150" stroke-width="1"/>
+  <circle cx="24" cy="22" r="5" fill="#F27A9B"/>
+  <circle cx="42" cy="22" r="5" fill="#F2C47E"/>
+  <circle cx="60" cy="22" r="5" fill="#8BD5A8"/>
+  <text x="82" y="27" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">building cup, cha, and cuf: position vs distance and side-by-side comparison</text>
+
+  <!-- Panel 1: Position vs Distance anatomy -->
+  <rect x="28" y="60" width="904" height="162" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="84" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">1. Position (x + 1) vs Distance (tx - cx) at row 40, col 10 -&gt; col 13</text>
+
+  <!-- CUP -->
+  <rect x="46" y="100" width="276" height="104" rx="8" fill="#1E2437" stroke="#F2C47E" stroke-width="1.2"/>
+  <text x="64" y="122" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">cup(buf, 12, 39)</text>
+  <text x="266" y="122" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">8B</text>
+  <text x="64" y="150" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700">ESC [ <tspan fill="#F2C47E">40;13</tspan> H</text>
+  <text x="64" y="176" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">row = 39 + 1, col = 12 + 1</text>
+  <text x="64" y="194" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">encodes full 1-based position</text>
+
+  <!-- CHA -->
+  <rect x="342" y="100" width="276" height="104" rx="8" fill="#1E2437" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="360" y="122" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">cha(buf, 12)</text>
+  <text x="562" y="122" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">5B</text>
+  <text x="360" y="150" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700">ESC [ <tspan fill="#38BDF8">13</tspan> G</text>
+  <text x="360" y="176" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">col = 12 + 1 (drops row)</text>
+  <text x="360" y="194" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">encodes 1-based column only</text>
+
+  <!-- CUF -->
+  <rect x="638" y="100" width="276" height="104" rx="8" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.5"/>
+  <text x="656" y="122" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">cuf(buf, 3)</text>
+  <text x="858" y="122" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">4B</text>
+  <text x="656" y="150" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700">ESC [ <tspan fill="#8BD5A8">3</tspan> C</text>
+  <text x="656" y="176" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">n = 12 - 9 = 3 (no +1!)</text>
+  <text x="656" y="194" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">encodes relative column count</text>
+
+  <!-- Panel 2: Comparing the three builders -->
+  <rect x="28" y="236" width="904" height="186" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="260" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">2. Comparing candidate builders without executing them on the terminal</text>
+
+  <!-- Source -->
+  <rect x="46" y="302" width="160" height="72" rx="8" fill="#1E2437" stroke="#B49CF5" stroke-width="1.2"/>
+  <text x="126" y="330" text-anchor="middle" fill="#B49CF5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Target move</text>
+  <text x="126" y="352" text-anchor="middle" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">(cx,cy) -&gt; (tx,ty)</text>
+
+  <!-- 3 parallel paths -->
+  <path d="M 206 318 L 244 318 L 244 294 L 284 294" fill="none" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrow-cyan)"/>
+  <line x1="206" y1="338" x2="284" y2="338" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrow-cyan)"/>
+  <path d="M 206 358 L 244 358 L 244 382 L 284 382" fill="none" stroke="#38BDF8" stroke-width="1.8" marker-end="url(#arrow-cyan)"/>
+
+  <!-- Buffers A, B, C -->
+  <rect x="292" y="276" width="388" height="34" rx="6" fill="#1E2437" stroke="#F2C47E" stroke-width="1"/>
+  <text x="308" y="297" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Buffer A (CUP)</text>
+  <text x="454" y="297" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">ESC[40;13H</text>
+  <text x="614" y="297" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">len = 8</text>
+
+  <rect x="292" y="321" width="388" height="34" rx="6" fill="#1E2437" stroke="#38BDF8" stroke-width="1"/>
+  <text x="308" y="342" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Buffer B (CHA)</text>
+  <text x="454" y="342" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">ESC[13G</text>
+  <text x="614" y="342" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">len = 5</text>
+
+  <rect x="292" y="366" width="388" height="34" rx="6" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.5"/>
+  <text x="308" y="387" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Buffer C (CUF)</text>
+  <text x="454" y="387" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">ESC[3C</text>
+  <text x="614" y="387" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">len = 4</text>
+
+  <!-- Merge to result -->
+  <path d="M 680 294 L 710 294 L 710 338 L 740 338" fill="none" stroke="#8BD5A8" stroke-width="1.8"/>
+  <line x1="680" y1="338" x2="740" y2="338" stroke="#8BD5A8" stroke-width="1.8" marker-end="url(#arrow-green)"/>
+  <path d="M 680 382 L 710 382 L 710 338 L 740 338" fill="none" stroke="#8BD5A8" stroke-width="1.8"/>
+
+  <rect x="748" y="294" width="166" height="88" rx="8" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.5"/>
+  <text x="831" y="320" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Compare lengths</text>
+  <text x="831" y="344" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">CUF wins (4B)</text>
+  <text x="831" y="366" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">50% smaller than CUP</text>
+</svg>
