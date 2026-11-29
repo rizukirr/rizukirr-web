@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-label="Comparing separate runs on row 3 using ESC[5G and ESC[9G (17 bytes) against gap merging with spaces (15 bytes), lowering the complete frame from 58 bytes to 56 bytes">
+  <rect x="1" y="1" width="958" height="358" rx="12" fill="#0B0F19" stroke="#2A3150" stroke-width="1.5"/>
+
+  <line x1="1" y1="44" x2="959" y2="44" stroke="#2A3150" stroke-width="1"/>
+  <circle cx="24" cy="22" r="5" fill="#F27A9B"/>
+  <circle cx="42" cy="22" r="5" fill="#F2C47E"/>
+  <circle cx="60" cy="22" r="5" fill="#8BD5A8"/>
+  <text x="82" y="27" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">gap merging: writing 3 spaces (3b) beats sending esc[5g (4b)</text>
+
+  <!-- Panel 1: Separate runs (17B) -->
+  <rect x="28" y="60" width="904" height="114" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="84" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">1. Separate runs on Row 3: 3 runs + 2 CHA moves = 17 bytes</text>
+
+  <rect x="46" y="100" width="132" height="54" rx="6" fill="#1E2437" stroke="#2A3150" stroke-width="1"/>
+  <text x="112" y="122" text-anchor="middle" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">ESC[3;1H</text>
+  <text x="112" y="142" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">6B</text>
+
+  <rect x="186" y="100" width="60" height="54" rx="6" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.2"/>
+  <text x="216" y="122" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">a</text>
+  <text x="216" y="142" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">1B</text>
+
+  <rect x="254" y="100" width="128" height="54" rx="6" fill="#1E2437" stroke="#F27A9B" stroke-width="1.2"/>
+  <text x="318" y="122" text-anchor="middle" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">ESC[5G</text>
+  <text x="318" y="142" text-anchor="middle" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">4B move</text>
+
+  <rect x="390" y="100" width="60" height="54" rx="6" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.2"/>
+  <text x="420" y="122" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">b</text>
+  <text x="420" y="142" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">1B</text>
+
+  <rect x="458" y="100" width="128" height="54" rx="6" fill="#1E2437" stroke="#F27A9B" stroke-width="1.2"/>
+  <text x="522" y="122" text-anchor="middle" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">ESC[9G</text>
+  <text x="522" y="142" text-anchor="middle" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">4B move</text>
+
+  <rect x="594" y="100" width="60" height="54" rx="6" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.2"/>
+  <text x="624" y="122" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">c</text>
+  <text x="624" y="142" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">1B</text>
+
+  <rect x="678" y="100" width="236" height="54" rx="6" fill="#1E2437" stroke="#F2C47E" stroke-width="1.2"/>
+  <text x="796" y="122" text-anchor="middle" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">Row 3 total: 17 bytes</text>
+  <text x="796" y="142" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Frame total: 58 bytes</text>
+
+  <!-- Panel 2: Merged run (15B) -->
+  <rect x="28" y="188" width="904" height="154" rx="10" fill="#0F1422" stroke="#8BD5A8" stroke-width="1.2"/>
+  <text x="46" y="212" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">2. Merged run (gap merging): rewrite 3-cell gaps with spaces = 15 bytes</text>
+
+  <rect x="46" y="228" width="132" height="54" rx="6" fill="#1E2437" stroke="#2A3150" stroke-width="1"/>
+  <text x="112" y="250" text-anchor="middle" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">ESC[3;1H</text>
+  <text x="112" y="270" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">6B</text>
+
+  <rect x="186" y="228" width="468" height="54" rx="6" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.5"/>
+  <text x="420" y="251" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700">"a" + 3 spaces + "b" + 3 spaces + "c"</text>
+  <text x="420" y="271" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">9 bytes total (1 + 3 + 1 + 3 + 1), zero horizontal moves</text>
+
+  <rect x="678" y="228" width="236" height="54" rx="6" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.5"/>
+  <text x="796" y="250" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">Row 3 total: 15 bytes</text>
+  <text x="796" y="270" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Frame: 58B -&gt; 56B (-2B)</text>
+
+  <text x="46" y="314" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Safe only when gap contents and styling are known (such as empty spaces after ESC[2J).</text>
+</svg>
