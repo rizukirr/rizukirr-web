@@ -4,28 +4,16 @@ date: 2026-11-29
 tag: ["terminal", "libterm", "c"]
 summary: "How to use two or more moves, CUF and CHA and to work out the byte length of CUP, CUF and CHA for any move"
 part: 4
-draft: true
+draft: false
 ---
 
-In the previous section, we learned how to construct cursor positioning sequences and optimize them by omitting default parameters.
-
-We also discovered a limitation of this optimization: when neither the row nor the column is equal to its default value, we cannot make the CUP sequence any shorter by omitting parameters.
-
-Consider the following instruction:
+In the previous section, we learned how to construct cursor positioning sequences and optimize them by omitting default parameters, we also discovered a limitation of this optimization: when neither the row nor the column is equal to its default value, we cannot make the CUP sequence any shorter by omitting parameters, consider the following instruction:
 
 ```text
 ESC[5;13H
 ```
 
-This instruction requires seven bytes to move the cursor to row 5, column 13.
-
-But what if the cursor is already on row 5? Do we really need to tell the terminal which row to move to?
-
-And what if the cursor is only three columns away from our destination?
-
-Instead of specifying the entire destination, we could simply instruct the terminal to move three columns to the right.
-
-This is where understanding different cursor movement commands becomes useful. By knowing the terminal's current state, we can choose a more efficient instruction to achieve the same result.
+This instruction requires seven bytes to move the cursor to row 5, column 13, but what if the cursor is already on row 5? Do we really need to tell the terminal which row to move to? and what if the cursor is only three columns away from our destination? Instead of specifying the entire destination, we could simply instruct the terminal to move three columns to the right, this is where understanding different cursor movement commands becomes useful. By knowing the terminal's current state, we can choose a more efficient instruction to achieve the same result.
 
 <img width="1774" height="887" alt="Cozy Escape Sequence Night Study" src="/images/notes/terminal/cozy-terminal-night-study-03.png" />
 
@@ -33,39 +21,27 @@ This is where understanding different cursor movement commands becomes useful. B
 
 ### Absolute vs. Relative Cursor Movement
 
-Before exploring additional escape sequences, we need to understand the difference between absolute and relative movement.
-
-**Absolute movement** specifies a fixed destination.
-
-For example:
+Before exploring additional escape sequences, we need to understand the difference between absolute and relative movement, **Absolute movement** specifies a fixed destination, for example:
 
 ```text
 Move to column 13.
 ```
 
-The destination does not depend on the cursor's current column.
-
-**Relative movement**, on the other hand, specifies a distance from the current position.
+The destination does not depend on the cursor's current column, **Relative movement**, on the other hand, specifies a distance from the current position.
 
 ```text
 Move three columns to the right.
 ```
 
-The destination depends on where the cursor is currently positioned.
-
-We can visualize the difference like this:
+The destination depends on where the cursor is currently positioned, we can visualize the difference like this:
 
 <img width="960" height="440" alt="Row 5 cursor at column 10 moving to column 13, comparing 7-byte CUP ESC[5;13H, 5-byte CHA ESC[13G, and 4-byte CUF ESC[3C." src="/images/notes/terminal/cup-cha-cuf-comparison.svg" loading="lazy" decoding="async" />
 
-Both instructions reach the same destination in this example, but they describe the movement differently.
-
-The terminal provides commands for both approaches.
+Both instructions reach the same destination in this example, but they describe the movement differently, the terminal provides commands for both approaches.
 
 ### Cursor Forward (CUF)
 
-CUF stands for Cursor Forward. It moves the cursor a specified number of columns to the right without changing its row.
-
-The structure of the sequence is:
+CUF stands for Cursor Forward. It moves the cursor a specified number of columns to the right without changing its row, the structure of the sequence is:
 
 ```text
 ESC [ n C
@@ -82,9 +58,7 @@ For example:
 printf("\x1b[3C");
 ```
 
-This moves the cursor three columns to the right.
-
-Suppose the cursor is currently at row 5, column 10.
+This moves the cursor three columns to the right, suppose the cursor is currently at row 5, column 10.
 
 ```text
 Before:
@@ -98,13 +72,7 @@ Column:  8  9  10  11  12  13  14
          .  .   .   .   .   ▮   .
 ```
 
-The cursor is now at row 5, column 13.
-
-Notice that we did not need to specify either the destination row or the destination column. We only needed to specify the distance.
-
-Like CUP, CUF also supports a default parameter.
-
-When the parameter is omitted, the terminal moves the cursor one column to the right.
+The cursor is now at row 5, column 13, notice that we did not need to specify either the destination row or the destination column. We only needed to specify the distance, like CUP, CUF also supports a default parameter, when the parameter is omitted, the terminal moves the cursor one column to the right.
 
 ```text
 ESC[1C  →  ESC[C
@@ -124,11 +92,7 @@ CUF does not wrap the cursor onto the next row when it reaches the right boundar
 
 ### Cursor Horizontal Absolute (CHA)
 
-CHA stands for Cursor Horizontal Absolute.
-
-Unlike CUF, CHA does not specify a distance. Instead, it moves the cursor directly to a particular column while remaining on the current row.
-
-Its structure is:
+CHA stands for Cursor Horizontal Absolute. Unlike CUF, CHA does not specify a distance. Instead, it moves the cursor directly to a particular column while remaining on the current row, its structure is:
 
 ```text
 ESC [ n G
@@ -159,9 +123,7 @@ Column:  8  9  10  11  12  13  14
          .  .   .   .   .   ▮   .
 ```
 
-Unlike CUF, CHA can move the cursor in either horizontal direction.
-
-For example, if the cursor is currently at column 13, we can move it back to column 5 using:
+Unlike CUF, CHA can move the cursor in either horizontal direction, for example, if the cursor is currently at column 13, we can move it back to column 5 using:
 
 ```text
 ESC[5G
@@ -182,17 +144,11 @@ Both instructions move the cursor to the first column of the current row.
 | `ESC[13G` | Column 13 | 5 |
 | `ESC[120G` | Column 120 | 6 |
 
-CHA sits somewhere between CUP and CUF in terms of the information required to describe a destination.
-
-It does not need the destination row, but it still needs the destination column.
+CHA sits somewhere between CUP and CUF in terms of the information required to describe a destination, it does not need the destination row, but it still needs the destination column.
 
 ### Comparing CUP, CHA, and CUF
 
-We now have three different commands for positioning the cursor.
-
-Imagine that we are rendering a terminal interface and have just finished drawing a group of characters.
-
-The cursor is currently at row 5, column 10, and the next group of characters begins at row 5, column 13.
+We now have three different commands for positioning the cursor, imagine that we are rendering a terminal interface and have just finished drawing a group of characters, the cursor is currently at row 5, column 10, and the next group of characters begins at row 5, column 13.
 
 ```text
 Column:  1  2  3  4  5  6  7  8  9  10  11  12  13
@@ -209,9 +165,7 @@ There are three ways to reach the destination.
 | CHA | `ESC[13G` | 5 | Move to column 13 on the current row |
 | CUF | `ESC[3C` | 4 | Move three columns to the right |
 
-All three commands produce the same cursor position in this particular situation.
-
-However, each command requires a different amount of information.
+All three commands produce the same cursor position in this particular situation, however, each command requires a different amount of information.
 
 ```text
 CUP:  Destination row + destination column
@@ -221,19 +175,11 @@ CHA:  Destination column
 CUF:  Distance from the current column
 ```
 
-The more we know about the current state of the terminal, the less information we may need to send.
-
-In this example, choosing CUF instead of CUP reduces the instruction from seven bytes to four bytes, a reduction of approximately 42.9%.
-
-We have achieved this without changing the resulting cursor position.
+The more we know about the current state of the terminal, the less information we may need to send, in this example, choosing CUF instead of CUP reduces the instruction from seven bytes to four bytes, a reduction of approximately 42.9%, we have achieved this without changing the resulting cursor position.
 
 ### Calculating the Length of Each Command
 
-As we learned in the previous section, numerical parameters are represented as ASCII digits.
-
-Therefore, we can calculate the length of each instruction without actually constructing it.
-
-For CUP, when both parameters are explicitly specified:
+As we learned in the previous section, numerical parameters are represented as ASCII digits, therefore, we can calculate the length of each instruction without actually constructing it, for CUP, when both parameters are explicitly specified:
 
 ```text
 ESC [ row ; col H
@@ -257,11 +203,7 @@ ESC [ n C
 length = 3 + digits(n)
 ```
 
-These formulas describe sequences with explicit parameters.
-
-If we apply the default parameter optimization from the previous exercise, some sequences become even shorter.
-
-For example:
+These formulas describe sequences with explicit parameters, if we apply the default parameter optimization from the previous exercise, some sequences become even shorter, for example:
 
 ```text
 CHA to column 1:
@@ -275,23 +217,19 @@ ESC[1C  = 4 bytes
 ESC[C   = 3 bytes
 ```
 
-When comparing commands, we need to account for these shorter representations as well.
-
-This allows us to calculate the actual cost of each candidate instruction before deciding which one to generate.
+When comparing commands, we need to account for these shorter representations as well, this allows us to calculate the actual cost of each candidate instruction before deciding which one to generate.
 
 ### Understanding the Terminal's Current State
 
-There is an important difference between CUP and the other two movement commands.
+There is an important difference between CUP and the other two movement commands:
 
-CUP explicitly specifies both the row and column, so it does not require us to know the cursor's previous position.
+- CUP explicitly specifies both the row and column, so it does not require us to know the cursor's previous position.
 
-CHA does not specify the row, which means we need to know that the cursor is already on the correct row.
+- CHA does not specify the row, which means we need to know that the cursor is already on the correct row.
 
-CUF specifies neither the row nor the destination column. We need to know both the current row and the current column to calculate the correct distance.
+- CUF specifies neither the row nor the destination column. We need to know both the current row and the current column to calculate the correct distance.
 
-Imagine that we want to move to row 5, column 13.
-
-If we send:
+Imagine that we want to move to row 5, column 13, if we send:
 
 ```text
 ESC[3C
@@ -304,17 +242,11 @@ Expected position: row 5, column 13
 Actual position:   row 5, column 10
 ```
 
-The instruction itself is valid. The problem is that our assumption about the terminal's current state is incorrect.
-
-Every character drawn afterward could appear in the wrong position.
-
-This is why an efficient terminal renderer needs to maintain its own record of the terminal's state.
+The instruction itself is valid. The problem is that our assumption about the terminal's current state is incorrect, every character drawn afterward could appear in the wrong position, this is why an efficient terminal renderer needs to maintain its own record of the terminal's state.
 
 ### Introducing the Cursor Cache
 
-A cursor cache is an internal representation of where we believe the terminal's cursor is currently positioned.
-
-A simple implementation might look like this:
+A cursor cache is an internal representation of where we believe the terminal's cursor is currently positioned, a simple implementation might look like this:
 
 ```c
 struct cursor {
@@ -332,37 +264,21 @@ struct cursor cur = {
 };
 ```
 
-This represents row 5, column 10 in terminal coordinates.
-
-Whenever we generate an instruction that moves the cursor, we update our internal representation accordingly.
-
-For example, after generating a CUF instruction that moves three columns to the right:
+This represents row 5, column 10 in terminal coordinates, whenever we generate an instruction that moves the cursor, we update our internal representation accordingly, for example, after generating a CUF instruction that moves three columns to the right:
 
 ```c
 cur.x += 3;
 ```
 
-Our internal cursor position now represents row 5, column 13.
-
-We can visualize the relationship between the renderer and the terminal like this:
+Our internal cursor position now represents row 5, column 13, we can visualize the relationship between the renderer and the terminal like this:
 
 <img width="960" height="470" alt="Renderer cursor cache updating from x=9 y=4 to x=12 y=4 after emitting ESC[3C, plus the decision tree selecting allowed cursor movement commands." src="/images/notes/terminal/cursor-cache-and-decision-tree.svg" loading="lazy" decoding="async" />
 
-The renderer does not need to ask the terminal for its cursor position after every instruction.
-
-Instead, it calculates the expected position based on the instructions it generates.
-
-However, cursor movement commands are not the only operations that affect the cursor. Printing characters, handling control characters, line wrapping, and scrolling can also change its position.
-
-A reliable renderer must account for these operations as well.
-
-For now, we will focus on explicit cursor movement and assume that we are working within the terminal's normal screen boundaries.
+The renderer does not need to ask the terminal for its cursor position after every instruction, instead, it calculates the expected position based on the instructions it generates, however, cursor movement commands are not the only operations that affect the cursor. Printing characters, handling control characters, line wrapping, and scrolling can also change its position, a reliable renderer must account for these operations as well, for now, we will focus on explicit cursor movement and assume that we are working within the terminal's normal screen boundaries.
 
 ### Handling an Unknown Cursor Position
 
-Sometimes, we cannot reliably determine where the cursor is.
-
-For example:
+Sometimes, we cannot reliably determine where the cursor is, for example:
 
 - Our application has just started.
 - Another component has written directly to the terminal.
@@ -378,11 +294,7 @@ struct cursor cur = {
 };
 ```
 
-When the cursor position is unknown, we should not use relative movement instructions.
-
-We cannot calculate a reliable distance without knowing the starting position.
-
-Instead, we can use CUP to establish a known position:
+When the cursor position is unknown, we should not use relative movement instructions, we cannot calculate a reliable distance without knowing the starting position, instead, we can use CUP to establish a known position:
 
 ```text
 ESC[5;13H
@@ -395,50 +307,34 @@ cur.x = 12;
 cur.y = 4;
 ```
 
-Now we can safely consider shorter instructions for subsequent movements.
-
-Correctness must always come before optimization. Saving a few bytes is not useful if the resulting interface is rendered incorrectly.
+Now we can safely consider shorter instructions for subsequent movements, correctness must always come before optimization. Saving a few bytes is not useful if the resulting interface is rendered incorrectly.
 
 ### Determining Which Movement Commands Are Allowed
 
-Before comparing the byte lengths of different commands, we first need to determine which commands can correctly reach our destination.
-
-We can represent this decision using a simple decision tree.
+Before comparing the byte lengths of different commands, we first need to determine which commands can correctly reach our destination, we can represent this decision using a simple decision tree.
 
 - In the decision tree above, an unknown cursor position or a different row uses CUP.
 - If the cursor is already at the target cell, skip movement.
 - If the target column is to the left on the same row, use CR (for column 1), CHA, or CUP.
 - If the target column is to the right on the same row, compare CUF, CHA, and CUP.
 
-Notice that we do not immediately choose CUF simply because the target is to the right.
-
-Instead, we identify all valid candidates and compare their lengths.
-
-We also introduce another important optimization: if the cursor is already at the destination, we do not need to generate a movement instruction at all.
-
-The cheapest instruction is sometimes no instruction.
+Notice that we do not immediately choose CUF simply because the target is to the right, instead, we identify all valid candidates and compare their lengths, we also introduce another important optimization: if the cursor is already at the destination, we do not need to generate a movement instruction at all, the cheapest instruction is sometimes no instruction.
 
 ### Why Not Use Cursor Backward?
 
-The terminal also provides a command called CUB, which stands for Cursor Backward.
-
-Its structure is:
+The terminal also provides a command called CUB, which stands for Cursor Backward, its structure is:
 
 ```text
 ESC[nD
 ```
 
-It moves the cursor `n` columns to the left.
-
-For example:
+It moves the cursor `n` columns to the left, for example:
 
 ```text
 ESC[3D
 ```
 
-This moves the cursor three columns backward.
-
-However, imagine a renderer that processes each row from left to right.
+This moves the cursor three columns backward, however, imagine a renderer that processes each row from left to right.
 
 ```text
 Column:  1  2  3  4  5  6  7  8  9  10
@@ -450,19 +346,11 @@ Column:  1  2  3  4  5  6  7  8  9  10
 Rendering direction ──────────────────►
 ```
 
-After rendering the first group of characters, the next group will generally be somewhere to the right.
-
-If our renderer processes non-overlapping runs in this order, there is little reason to move backward within the same row.
-
-We can therefore limit our initial movement candidates to CUP, CHA, and CUF.
-
-This does not mean CUB is useless. It simply means that our rendering strategy determines which commands are worth considering.
+After rendering the first group of characters, the next group will generally be somewhere to the right, if our renderer processes non-overlapping runs in this order, there is little reason to move backward within the same row, we can therefore limit our initial movement candidates to CUP, CHA, and CUF, this does not mean CUB is useless. It simply means that our rendering strategy determines which commands are worth considering.
 
 ### When Does CUF Become Cheaper?
 
-Let's compare several movements on the same row.
-
-Assume that the cursor is currently on row 40 and that all the target positions are within the terminal's boundaries.
+Let's compare several movements on the same row, assume that the cursor is currently on row 40 and that all the target positions are within the terminal's boundaries.
 
 | Current column | Target column | CUP | CHA | CUF |
 |---:|---:|---|---|---|
@@ -472,37 +360,23 @@ Assume that the cursor is currently on row 40 and that all the target positions 
 | 95 | 105 | `ESC[40;105H` (9) | `ESC[105G` (6) | `ESC[10C` (5) |
 | 99 | 100 | `ESC[40;100H` (9) | `ESC[100G` (6) | `ESC[C` (3) |
 
-The numbers in parentheses represent the byte lengths.
-
-There is an interesting mathematical relationship between CHA and CUF.
-
-When moving to the right:
+The numbers in parentheses represent the byte lengths, there is an interesting mathematical relationship between CHA and CUF, when moving to the right:
 
 ```text
 distance = target_column - current_column
 ```
 
-Because the current column is at least 1, the distance is always smaller than the target column.
-
-Therefore:
+Because the current column is at least 1, the distance is always smaller than the target column, therefore:
 
 ```text
 digits(distance) <= digits(target_column)
 ```
 
-Since CHA and CUF have the same fixed overhead of three bytes when their parameters are explicit, CUF will never require more bytes than CHA for a valid forward movement.
-
-It will either be shorter or have the same length.
-
-Omitting the default distance of 1 makes CUF even more efficient in certain situations.
+Since CHA and CUF have the same fixed overhead of three bytes when their parameters are explicit, CUF will never require more bytes than CHA for a valid forward movement, it will either be shorter or have the same length, omitting the default distance of 1 makes CUF even more efficient in certain situations.
 
 ### When Does CHA Become Useful?
 
-If CUF is always shorter than or equal to CHA when moving forward, why do we need CHA at all?
-
-The answer is that CUF can only move to the right.
-
-Consider a cursor currently positioned at column 20, with a target at column 5 on the same row.
+If CUF is always shorter than or equal to CHA when moving forward, why do we need CHA at all? the answer is that CUF can only move to the right, consider a cursor currently positioned at column 20, with a target at column 5 on the same row.
 
 ```text
 Column:  1 ... 5 ................ 20
@@ -510,59 +384,41 @@ Column:  1 ... 5 ................ 20
                ◄───────────────────┘
 ```
 
-CUF cannot perform this movement.
-
-However, CHA can move directly to the target column:
+CUF cannot perform this movement, however, CHA can move directly to the target column:
 
 ```text
 ESC[5G
 ```
 
-This requires only four bytes.
-
-Alternatively, assuming we are on row 40, CUP would require:
+This requires only four bytes, alternatively, assuming we are on row 40, CUP would require:
 
 ```text
 ESC[40;5H
 ```
 
-This requires seven bytes.
-
-CHA is useful when we know the current row but need to move horizontally to a fixed destination, particularly when moving to the left.
-
-It can also be useful when the current column is unknown but the current row is known.
+This requires seven bytes, CHA is useful when we know the current row but need to move horizontally to a fixed destination, particularly when moving to the left, it can also be useful when the current column is unknown but the current row is known.
 
 ### Moving to the First Column with Carriage Return
 
-There is one particularly interesting horizontal movement that deserves special attention.
-
-Suppose we want to move the cursor to the first column of the current row.
-
-Using CHA, we can generate:
+There is one particularly interesting horizontal movement that deserves special attention, suppose we want to move the cursor to the first column of the current row, using CHA, we can generate:
 
 ```text
 ESC[G
 ```
 
-This requires three bytes.
-
-But remember the carriage return control character we learned about earlier?
+This requires three bytes, but remember the carriage return control character we learned about earlier?
 
 ```c
 '\r'
 ```
 
-Carriage return moves the cursor to the beginning of the current line under normal terminal settings.
-
-Its hexadecimal representation is:
+Carriage return moves the cursor to the beginning of the current line under normal terminal settings, its hexadecimal representation is:
 
 ```text
 0D
 ```
 
-It requires only a single byte.
-
-Assuming normal cursor positioning and terminal margins, we can compare the following instructions:
+It requires only a single byte, assuming normal cursor positioning and terminal margins, we can compare the following instructions:
 
 | Instruction | Meaning | Bytes |
 |---|---|---:|
@@ -572,25 +428,17 @@ Assuming normal cursor positioning and terminal margins, we can compare the foll
 | `ESC[G` | Move to column 1 | 3 |
 | `\r` | Return to the beginning of the current line | 1 |
 
-When the cursor is already on row 40, all these instructions can produce the same destination under the assumed terminal settings.
-
-However, carriage return requires significantly fewer bytes.
-
-This is another example of why understanding the terminal protocol is important. Sometimes, the most efficient instruction is not even an escape sequence.
+When the cursor is already on row 40, all these instructions can produce the same destination under the assumed terminal settings, however, carriage return requires significantly fewer bytes, this is another example of why understanding the terminal protocol is important. Sometimes, the most efficient instruction is not even an escape sequence.
 
 ### Trying the Commands Yourself
 
-Let's experiment with these commands directly in the terminal.
-
-First, clear the screen, position the cursor at row 5, column 10, and move it three columns forward.
+Let's experiment with these commands directly in the terminal, first, clear the screen, position the cursor at row 5, column 10, and move it three columns forward.
 
 ```sh
 printf '\x1b[2J\x1b[5;10H\x1b[3CX\x1b[7H\n'
 ```
 
-You should see an `X` at row 5, column 13.
-
-Now, replace CUF with CHA:
+You should see an `X` at row 5, column 13, now, replace CUF with CHA:
 
 ```sh
 printf '\x1b[2J\x1b[5;10H\x1b[13GX\x1b[7H\n'
@@ -602,11 +450,7 @@ Finally, use CUP:
 printf '\x1b[2J\x1b[5;10H\x1b[5;13HX\x1b[7H\n'
 ```
 
-All three commands should place the character in the same position on a compatible terminal with sufficient rows and columns.
-
-The difference is not what they draw, but how they describe the movement.
-
-You can also test carriage return:
+All three commands should place the character in the same position on a compatible terminal with sufficient rows and columns, the difference is not what they draw, but how they describe the movement, you can also test carriage return:
 
 ```sh
 printf '\x1b[2J\x1b[5;10H\rX\x1b[7H\n'
@@ -625,17 +469,7 @@ We now understand three different cursor movement commands and one useful contro
 | CUF | Relative movement to the right | Current row and column |
 | CR | Beginning of the current line | Current row |
 
-CUP is the most general of these commands because it explicitly specifies the destination. However, it often requires more bytes.
-
-CHA allows us to avoid specifying the row when we already know that it is correct.
-
-CUF allows us to avoid specifying both destination coordinates when we know the cursor's current position.
-
-Carriage return provides an even shorter representation for returning to the beginning of the current line.
-
-The important principle is that we should not choose a movement instruction solely based on its length.
-
-We should first determine whether the instruction is valid given our current knowledge of the terminal, and only then compare its byte cost.
+CUP is the most general of these commands because it explicitly specifies the destination. However, it often requires more bytes, CHA allows us to avoid specifying the row when we already know that it is correct, CUF allows us to avoid specifying both destination coordinates when we know the cursor's current position, carriage return provides an even shorter representation for returning to the beginning of the current line, the important principle is that we should not choose a movement instruction solely based on its length, We should first determine whether the instruction is valid given our current knowledge of the terminal, and only then compare its byte cost.
 
 ```text
 Know the current state
@@ -656,21 +490,11 @@ Generate the instruction
 Update the cursor cache
 ```
 
-This process will eventually become the foundation of our cursor movement optimizer.
-
-So far, we have been constructing terminal instructions based on where we want to draw something. We are now beginning to construct instructions based on both the desired result and the terminal's existing state.
-
-That distinction is fundamental to building an efficient terminal rendering engine.
+This process will eventually become the foundation of our cursor movement optimizer, so far, we have been constructing terminal instructions based on where we want to draw something. We are now beginning to construct instructions based on both the desired result and the terminal's existing state, that distinction is fundamental to building an efficient terminal rendering engine.
 
 ## Building CUF and CHA and Comparing Cursor Movement Commands
 
-In the previous section, we learned that CUP is not the only command available for moving the cursor. We can also use Cursor Forward (CUF) and Cursor Horizontal Absolute (CHA) to reach a destination using fewer bytes.
-
-However, understanding these commands theoretically is only the first step.
-
-In this exercise, we will implement our own CUF and CHA builders, just as we previously implemented CUP. We will then compare the generated sequences and measure how many bytes each command requires to reach the same destination.
-
-These three builders will eventually become the foundation of our cursor movement optimizer.
+In the previous section, we learned that CUP is not the only command available for moving the cursor. We can also use Cursor Forward (CUF) and Cursor Horizontal Absolute (CHA) to reach a destination using fewer bytes, however, understanding these commands theoretically is only the first step, in this exercise, we will implement our own CUF and CHA builders, just as we previously implemented CUP. We will then compare the generated sequences and measure how many bytes each command requires to reach the same destination, these three builders will eventually become the foundation of our cursor movement optimizer.
 
 ### Revisiting the Three Cursor Movement Commands
 
@@ -725,9 +549,7 @@ Recall that this function performs four operations:
 3. Removes the last digit using integer division.
 4. Reverses the extracted digits into their correct order.
 
-The function returns the number of bytes written without appending a null terminator.
-
-This makes it particularly useful for constructing terminal instructions directly inside a memory buffer.
+The function returns the number of bytes written without appending a null terminator, this makes it particularly useful for constructing terminal instructions directly inside a memory buffer.
 
 ### Building CUP
 
@@ -754,9 +576,7 @@ static size_t cup(
 }
 ```
 
-The function accepts zero-based coordinates and converts them into one-based terminal coordinates.
-
-For example:
+The function accepts zero-based coordinates and converts them into one-based terminal coordinates, for example:
 
 ```c
 cup(buf, 12, 39);
@@ -789,9 +609,7 @@ static size_t cha(char *p, unsigned int x) {
 }
 ```
 
-There is no row parameter and no semicolon.
-
-Let's follow what happens when we call:
+There is no row parameter and no semicolon, let's follow what happens when we call:
 
 ```c
 cha(buf, 12);
@@ -809,17 +627,11 @@ The resulting sequence is:
 ESC[13G
 ```
 
-It requires five bytes.
-
-As with CUP, we add 1 to `x` because our application uses zero-based coordinates, while CHA expects a one-based column number.
-
-The current row remains unchanged.
+It requires five bytes, as with CUP, we add 1 to `x` because our application uses zero-based coordinates, while CHA expects a one-based column number, the current row remains unchanged.
 
 ### Building CUF
 
-CUF follows almost exactly the same structure as CHA.
-
-However, instead of accepting a destination column, it accepts the number of columns to move forward.
+CUF follows almost exactly the same structure as CHA, however, instead of accepting a destination column, it accepts the number of columns to move forward.
 
 ```c
 static size_t cuf(char *p, unsigned int n) {
@@ -856,19 +668,11 @@ Let's inspect the generated bytes.
 | Write distance | `33` | `ESC [ 3` | 3 |
 | Write final byte | `43` | `ESC [ 3 C` | 4 |
 
-The resulting instruction requires four bytes.
-
-There is one particularly important difference between this implementation and CHA.
-
-We do not add 1 to the parameter.
+The resulting instruction requires four bytes, there is one particularly important difference between this implementation and CHA, we do not add 1 to the parameter.
 
 ### Understanding Position vs. Distance
 
-One of the easiest mistakes to make when implementing cursor movement commands is confusing a position with a distance.
-
-CUP and CHA describe positions, while CUF describes a distance.
-
-Imagine that the cursor is currently at column 10 and we want to move it to column 13.
+One of the easiest mistakes to make when implementing cursor movement commands is confusing a position with a distance, CUP and CHA describe positions, while CUF describes a distance, imagine that the cursor is currently at column 10 and we want to move it to column 13.
 
 ```text
 Column:     10    11    12    13
@@ -908,9 +712,7 @@ Zero-based:  12 - 9  = 3
 One-based:   13 - 10 = 3
 ```
 
-Adding 1 to the distance would be incorrect because it would move the cursor one column too far.
-
-The rule to remember is simple:
+Adding 1 to the distance would be incorrect because it would move the cursor one column too far, the rule to remember is simple:
 
 | Command | Parameter type | Add 1? |
 |---|---|---|
@@ -922,9 +724,7 @@ This distinction will become increasingly important when we start tracking the c
 
 ### Printing Escape Sequences Without Executing Them
 
-In the previous exercises, we inspected our generated sequences by printing their hexadecimal representations.
-
-This time, let's make the output easier to read by replacing the actual Escape character with the literal text `ESC`.
+In the previous exercises, we inspected our generated sequences by printing their hexadecimal representations, this time, let's make the output easier to read by replacing the actual Escape character with the literal text `ESC`.
 
 ```c
 static void print_seq(
@@ -946,9 +746,7 @@ static void print_seq(
 }
 ```
 
-Normally, sending the Escape character followed by a valid CSI sequence causes the terminal to interpret it as an instruction.
-
-Instead, this function displays a readable representation of the sequence.
+Normally, sending the Escape character followed by a valid CSI sequence causes the terminal to interpret it as an instruction, instead, this function displays a readable representation of the sequence.
 
 ```text
 Actual bytes:
@@ -960,9 +758,7 @@ Readable representation:
 ESC[3C
 ```
 
-Remember that `ESC` in our displayed representation consists of three printable characters, but the actual Escape character occupies only one byte.
-
-The reported length comes from the original buffer, not from its readable representation.
+Remember that `ESC` in our displayed representation consists of three printable characters, but the actual Escape character occupies only one byte, the reported length comes from the original buffer, not from its readable representation.
 
 ### Comparing the Three Builders
 
@@ -1001,11 +797,7 @@ The function receives three values:
 - `from_x`: The current column.
 - `to_x`: The destination column.
 
-All three values use zero-based coordinates.
-
-For this exercise, we assume that the destination is on the same row and strictly to the right of the current cursor position. This ensures that all three movement commands are valid candidates.
-
-Each builder writes its instruction into a separate buffer and returns its exact length.
+All three values use zero-based coordinates, for this exercise, we assume that the destination is on the same row and strictly to the right of the current cursor position. This ensures that all three movement commands are valid candidates, each builder writes its instruction into a separate buffer and returns its exact length.
 
 <img width="960" height="440" alt="Byte structures of CUP ESC[40;13H (8 bytes), CHA ESC[13G (5 bytes), and CUF ESC[3C (4 bytes) and running all three builders into Buffers A, B, and C to compare lengths." src="/images/notes/terminal/three-builders-comparison.svg" loading="lazy" decoding="async" />
 
@@ -1134,9 +926,7 @@ int main(void) {
 
 ### Predicting the Results
 
-Before compiling and running the program, try calculating the expected byte lengths yourself.
-
-Recall the formulas from the previous section:
+Before compiling and running the program, try calculating the expected byte lengths yourself, recall the formulas from the previous section:
 
 ```text
 CUP = 4 + digits(row) + digits(column)
@@ -1146,9 +936,7 @@ CHA = 3 + digits(column)
 CUF = 3 + digits(distance)
 ```
 
-These formulas apply to the explicit-parameter representations used in this exercise.
-
-All four examples take place on row 40.
+These formulas apply to the explicit-parameter representations used in this exercise, all four examples take place on row 40.
 
 | Current column | Target column | Distance |
 |---:|---:|---:|
@@ -1157,9 +945,7 @@ All four examples take place on row 40.
 | 5 | 105 | 100 |
 | 95 | 105 | 10 |
 
-For each movement, calculate the length of all three commands and predict which one will require the fewest bytes.
-
-Try doing this before looking at the expected output.
+For each movement, calculate the length of all three commands and predict which one will require the fewest bytes, try doing this before looking at the expected output.
 
 ### Running the Program
 
@@ -1213,9 +999,7 @@ CHA: ESC[13G       5 bytes
 CUF: ESC[3C        4 bytes
 ```
 
-CUF wins because the distance is represented using only one decimal digit, while the destination column requires two.
-
-We save four bytes compared to CUP, reducing the instruction size by 50%.
+CUF wins because the distance is represented using only one decimal digit, while the destination column requires two, we save four bytes compared to CUP, reducing the instruction size by 50%.
 
 #### Case 2: Column 10 to Column 25
 
@@ -1225,13 +1009,7 @@ CHA: ESC[25G       5 bytes
 CUF: ESC[15C       5 bytes
 ```
 
-CHA and CUF have the same length.
-
-Although the distance is smaller than the destination column, both numbers require two decimal digits.
-
-This demonstrates that a smaller numerical value does not necessarily produce a shorter escape sequence.
-
-What matters is the number of digits required to represent it.
+CHA and CUF have the same length, although the distance is smaller than the destination column, both numbers require two decimal digits, this demonstrates that a smaller numerical value does not necessarily produce a shorter escape sequence, what matters is the number of digits required to represent it.
 
 #### Case 3: Column 5 to Column 105
 
@@ -1241,9 +1019,7 @@ CHA: ESC[105G       6 bytes
 CUF: ESC[100C       6 bytes
 ```
 
-Once again, CHA and CUF have the same length because both parameters require three decimal digits.
-
-Even though CUF describes a relative movement, it does not automatically produce a shorter instruction than CHA.
+Once again, CHA and CUF have the same length because both parameters require three decimal digits, even though CUF describes a relative movement, it does not automatically produce a shorter instruction than CHA.
 
 #### Case 4: Column 95 to Column 105
 
@@ -1253,13 +1029,7 @@ CHA: ESC[105G       6 bytes
 CUF: ESC[10C        5 bytes
 ```
 
-CUF wins because the destination column requires three digits, while the distance requires only two.
-
-Notice that cases 3 and 4 have exactly the same destination.
-
-However, their relative movement instructions have different lengths because the cursor starts at a different position.
-
-This is precisely why tracking the current cursor position is valuable.
+CUF wins because the destination column requires three digits, while the distance requires only two, notice that cases 3 and 4 have exactly the same destination, however, their relative movement instructions have different lengths because the cursor starts at a different position, this is precisely why tracking the current cursor position is valuable.
 
 ### Measuring the Byte Savings
 
@@ -1273,9 +1043,7 @@ Let's summarize the results.
 | 95 → 105 | 9 | 6 | 5 | CUF |
 | **Total** | **34** | **22** | **20** | **20** |
 
-If we always use CUP, these four movement instructions require a total of 34 bytes.
-
-If we choose the shortest valid instruction for each movement, we only need 20 bytes.
+If we always use CUP, these four movement instructions require a total of 34 bytes, if we choose the shortest valid instruction for each movement, we only need 20 bytes.
 
 ```text
 Bytes saved = 34 - 20
@@ -1285,21 +1053,11 @@ Reduction   = (14 / 34) × 100
             ≈ 41.18%
 ```
 
-We have reduced the combined size of these movement instructions by approximately 41.2%.
-
-Unlike our previous optimization, which removed unnecessary default parameters, this optimization works by selecting an entirely different command.
-
-The result is the same cursor position, but the information required to describe the movement is different.
+We have reduced the combined size of these movement instructions by approximately 41.2%, unlike our previous optimization, which removed unnecessary default parameters, this optimization works by selecting an entirely different command, the result is the same cursor position, but the information required to describe the movement is different.
 
 ### Why Not Always Use CUF?
 
-Looking at our results, you might wonder why we should not simply use CUF for every cursor movement.
-
-After all, CUF was either the shortest command or tied with CHA in every example.
-
-However, remember the assumptions we made at the beginning of this exercise.
-
-CUF is only a valid candidate when:
+Looking at our results, you might wonder why we should not simply use CUF for every cursor movement, after all, CUF was either the shortest command or tied with CHA in every example, however, remember the assumptions we made at the beginning of this exercise, CUF is only a valid candidate when:
 
 - The current cursor position is known.
 - The cursor is already on the target row.
@@ -1314,15 +1072,7 @@ Column:  5  6  7  8  9  10
          ◄──────────────┘
 ```
 
-We cannot use CUF to move from column 10 to column 5.
-
-Attempting to calculate the distance using unsigned integers would also cause the subtraction to wrap around to a large value.
-
-Similarly, if the current cursor position is already equal to the destination, we should not generate `ESC[0C`. Terminals commonly interpret a zero CUF parameter as the default movement of one column.
-
-Instead, we should generate no movement instruction at all.
-
-These limitations demonstrate why our future movement optimizer must first determine which commands are valid before comparing their byte lengths.
+We cannot use CUF to move from column 10 to column 5, attempting to calculate the distance using unsigned integers would also cause the subtraction to wrap around to a large value, similarly, if the current cursor position is already equal to the destination, we should not generate `ESC[0C`. Terminals commonly interpret a zero CUF parameter as the default movement of one column, instead, we should generate no movement instruction at all, these limitations demonstrate why our future movement optimizer must first determine which commands are valid before comparing their byte lengths.
 
 ### Challenge Yourself
 
@@ -1359,31 +1109,11 @@ These changes combine what we learned in the previous section with our new curso
 
 ### Putting It All Together
 
-In this exercise, we implemented three different cursor movement builders using the same underlying CSI structure.
-
-We learned that CUP and CHA describe positions, while CUF describes a distance. This distinction determines how we convert our internal coordinates into terminal parameters.
-
-We also discovered that the cost of a relative movement depends on the cursor's current position, not just its destination.
-
-By comparing the three commands, we reduced the combined size of four movement instructions from 34 bytes to 20 bytes.
-
-More importantly, we now have three independent builders that can generate different instructions for reaching the same destination.
-
-The next step is to stop making these comparisons manually and teach our program how to identify valid movement commands, calculate their costs, and select the most efficient one automatically.
-
-This is where our individual escape sequence builders begin to evolve into a cursor movement optimizer.
+In this exercise, we implemented three different cursor movement builders using the same underlying CSI structure, we learned that CUP and CHA describe positions, while CUF describes a distance. This distinction determines how we convert our internal coordinates into terminal parameters, we also discovered that the cost of a relative movement depends on the cursor's current position, not just its destination, by comparing the three commands, we reduced the combined size of four movement instructions from 34 bytes to 20 bytes, more importantly, we now have three independent builders that can generate different instructions for reaching the same destination, the next step is to stop making these comparisons manually and teach our program how to identify valid movement commands, calculate their costs, and select the most efficient one automatically, this is where our individual escape sequence builders begin to evolve into a cursor movement optimizer.
 
 ## Automatically Choosing the Most Efficient Cursor Movement
 
-In the previous exercise, we implemented three different cursor movement commands: CUP, CHA, and CUF. We generated their escape sequences, compared their byte lengths, and manually determined which instruction was the most efficient.
-
-However, a terminal rendering engine cannot rely on a human to make these decisions.
-
-During rendering, an application may need to move the cursor many times within a single frame. Each movement may have different characteristics depending on the current cursor position and the destination.
-
-What if we could teach our program to make these decisions automatically?
-
-In this exercise, we will build a simple cursor movement optimizer that identifies valid movement commands, compares their byte lengths, and selects the most efficient one.
+In the previous exercise, we implemented three different cursor movement commands: CUP, CHA, and CUF. We generated their escape sequences, compared their byte lengths, and manually determined which instruction was the most efficient, however, a terminal rendering engine cannot rely on a human to make these decisions, during rendering, an application may need to move the cursor many times within a single frame. Each movement may have different characteristics depending on the current cursor position and the destination, what if we could teach our program to make these decisions automatically? In this exercise, we will build a simple cursor movement optimizer that identifies valid movement commands, compares their byte lengths, and selects the most efficient one.
 
 ### From Escape Sequence Builders to an Optimizer
 
@@ -1395,9 +1125,7 @@ cha()  → Absolute column
 cuf()  → Relative forward movement
 ```
 
-Each builder knows how to construct its own instruction, but none of them knows whether it is the most efficient instruction for a particular situation.
-
-Instead of adding this responsibility to each builder, we will introduce a separate function called `best_move()`.
+Each builder knows how to construct its own instruction, but none of them knows whether it is the most efficient instruction for a particular situation, instead of adding this responsibility to each builder, we will introduce a separate function called `best_move()`.
 
 <img width="960" height="480" alt="Six-step best_move() optimizer flow from 0-byte no-op through CUP fallback, CR, CHA, and CUF with strict less-than tie-breaking, pointer-to-pointer output, and 45% savings." src="/images/notes/terminal/best-move-optimizer-flow.svg" loading="lazy" decoding="async" />
 
@@ -1410,11 +1138,7 @@ This separation allows us to improve our decision-making logic without changing 
 
 ### Defining the Decision Rules
 
-Before implementing the optimizer, we need to establish the rules that determine which instructions are valid.
-
-Remember that choosing the shortest instruction is only useful if that instruction reaches the correct destination.
-
-Our optimizer will follow this decision tree:
+Before implementing the optimizer, we need to establish the rules that determine which instructions are valid, remember that choosing the shortest instruction is only useful if that instruction reaches the correct destination, our optimizer will follow this decision tree:
 
 1. If the cursor position is unknown or on a different row, use CUP.
 2. If the cursor is already at the target cell, emit no instruction (0 bytes).
@@ -1422,11 +1146,7 @@ Our optimizer will follow this decision tree:
 4. If on the same row and the target is to the left, compare CUP and CHA.
 5. If on the same row and the target is to the right, compare CUP, CHA, and CUF.
 
-This decision tree is the foundation of our optimizer.
-
-Notice that we determine which instructions are allowed before comparing their lengths.
-
-A shorter instruction that moves the cursor to the wrong position is not an optimization.
+This decision tree is the foundation of our optimizer, notice that we determine which instructions are allowed before comparing their lengths, a shorter instruction that moves the cursor to the wrong position is not an optimization.
 
 ### Designing the Optimizer Interface
 
@@ -1454,20 +1174,14 @@ The function accepts the following parameters:
 | `y` | Target row |
 | `name` | Name of the selected instruction |
 
-All coordinates use zero-based indexing.
-
-Unlike our previous exercises, we use signed integers for coordinates because we want to represent an unknown cursor position using a negative value.
-
-For example:
+All coordinates use zero-based indexing, unlike our previous exercises, we use signed integers for coordinates because we want to represent an unknown cursor position using a negative value, for example:
 
 ```c
 int cx = -1;
 int cy = -1;
 ```
 
-The function returns the number of bytes written into the destination buffer.
-
-It also returns the name of the selected instruction through the `name` parameter, allowing us to inspect the optimizer's decision.
+The function returns the number of bytes written into the destination buffer, it also returns the name of the selected instruction through the `name` parameter, allowing us to inspect the optimizer's decision.
 
 ### Understanding the Pointer to a Pointer
 
@@ -1477,13 +1191,7 @@ You might have noticed something unusual in the function signature:
 const char **name
 ```
 
-Why do we need two pointer operators?
-
-Our function already returns a `size_t` representing the number of generated bytes. However, we also want to return the name of the selected command.
-
-In C, we can accomplish this by passing the address of a variable that the function can modify.
-
-Consider this example:
+Why do we need two pointer operators? Our function already returns a `size_t` representing the number of generated bytes. However, we also want to return the name of the selected command, in C, we can accomplish this by passing the address of a variable that the function can modify, consider this example:
 
 ```c
 const char *name;
@@ -1496,9 +1204,7 @@ size_t n = best_move(
 );
 ```
 
-The variable `name` is a pointer to a string. By passing `&name`, we provide the address of that pointer.
-
-Inside `best_move()`, we can modify the caller's pointer:
+The variable `name` is a pointer to a string. By passing `&name`, we provide the address of that pointer, inside `best_move()`, we can modify the caller's pointer:
 
 ```c
 *name = "CUF";
@@ -1536,9 +1242,7 @@ This is a common technique in C for returning additional information through fun
 
 ### Step 1: Avoid Unnecessary Movement
 
-The first optimization does not require any escape sequence at all.
-
-Suppose the cursor is already at the destination.
+The first optimization does not require any escape sequence at all, suppose the cursor is already at the destination.
 
 ```text
 Current: (5, 9)
@@ -1554,11 +1258,7 @@ if (cx == x && cy == y) {
 }
 ```
 
-Returning zero indicates that no bytes were written into the destination buffer.
-
-This might seem obvious, but avoiding unnecessary operations is one of the most important principles of performance optimization.
-
-For example, imagine drawing two adjacent groups of characters.
+Returning zero indicates that no bytes were written into the destination buffer, this might seem obvious, but avoiding unnecessary operations is one of the most important principles of performance optimization, for example, imagine drawing two adjacent groups of characters.
 
 ```text
 Column:  1  2  3  4  5  6
@@ -1568,13 +1268,7 @@ Column:  1  2  3  4  5  6
                   Next character starts here
 ```
 
-After printing `ABC`, the cursor is already at column 4.
-
-If our next character also needs to be drawn at column 4, we can simply continue writing.
-
-We do not need CUP, CHA, or CUF.
-
-The cost of this movement is zero bytes.
+After printing `ABC`, the cursor is already at column 4, if our next character also needs to be drawn at column 4, we can simply continue writing, we do not need CUP, CHA, or CUF, the cost of this movement is zero bytes.
 
 ### Step 2: Establish a Safe Fallback
 
@@ -1585,13 +1279,7 @@ size_t best = cup(p, x, y);
 *name = "CUP";
 ```
 
-Why start with CUP?
-
-Because CUP specifies both the destination row and column. Under our assumed terminal positioning modes, it can reach the destination without knowing the cursor's previous position.
-
-At this point, we have a valid instruction stored in our destination buffer.
-
-We also know its byte length.
+Why start with CUP? Because CUP specifies both the destination row and column. Under our assumed terminal positioning modes, it can reach the destination without knowing the cursor's previous position, at this point, we have a valid instruction stored in our destination buffer, we also know its byte length.
 
 ```text
 Destination buffer:
@@ -1604,11 +1292,7 @@ best = 8
 name = "CUP"
 ```
 
-CUP becomes our initial candidate, or our best solution so far.
-
-As we discover other valid instructions, we can replace it if we find something cheaper.
-
-This is a simple minimum-selection algorithm.
+CUP becomes our initial candidate, or our best solution so far, as we discover other valid instructions, we can replace it if we find something cheaper, this is a simple minimum-selection algorithm.
 
 ### Step 3: Check Whether Other Commands Are Allowed
 
@@ -1620,37 +1304,25 @@ if (cx < 0 || cy != y) {
 }
 ```
 
-There are two situations where we immediately return the CUP sequence.
-
-The first is when the current cursor position is unknown.
+There are two situations where we immediately return the CUP sequence, the first is when the current cursor position is unknown.
 
 ```text
 Current: (?, ?)
 Target:  (12, 39)
 ```
 
-We cannot safely calculate a relative distance or assume that the cursor is on the correct row.
-
-The second situation is when the destination is on a different row.
+We cannot safely calculate a relative distance or assume that the cursor is on the correct row, the second situation is when the destination is on a different row.
 
 ```text
 Current: (3, 9)
 Target:  (5, 4)
 ```
 
-Neither CHA nor CUF changes the row.
-
-Therefore, neither command can reach the destination.
-
-Among the commands considered in this exercise, CUP is the only valid option in both situations.
-
-By returning immediately, we also avoid constructing unnecessary candidate instructions.
+Neither CHA nor CUF changes the row, therefore, neither command can reach the destination, among the commands considered in this exercise, CUP is the only valid option in both situations, by returning immediately, we also avoid constructing unnecessary candidate instructions.
 
 ### Step 4: Use Carriage Return When Possible
 
-If we reach this part of the function, we know that the cursor is already on the target row.
-
-Now we can check whether the target is the first column.
+If we reach this part of the function, we know that the cursor is already on the target row, now we can check whether the target is the first column.
 
 ```c
 if (x == 0) {
@@ -1660,9 +1332,7 @@ if (x == 0) {
 }
 ```
 
-Remember that our coordinates are zero-based, so `x == 0` represents terminal column 1.
-
-Under normal terminal settings, carriage return moves the cursor to the beginning of the current line.
+Remember that our coordinates are zero-based, so `x == 0` represents terminal column 1, under normal terminal settings, carriage return moves the cursor to the beginning of the current line.
 
 ```text
 Before:
@@ -1692,11 +1362,7 @@ Compare this with the other available instructions for moving to column 1 on row
 | Short CHA | `ESC[G` | 3 |
 | CR | `\r` | 1 |
 
-Since we have already handled the zero-byte case, a one-byte instruction is the cheapest possible non-empty instruction in our byte stream.
-
-There is no need to compare any other candidates.
-
-We can return immediately.
+Since we have already handled the zero-byte case, a one-byte instruction is the cheapest possible non-empty instruction in our byte stream, there is no need to compare any other candidates, we can return immediately.
 
 ### Step 5: Consider CHA
 
@@ -1708,13 +1374,7 @@ char tmp[24];
 size_t n = cha(tmp, x);
 ```
 
-Because we already know that the cursor is on the correct row, CHA is a valid candidate.
-
-Notice that we write the candidate into a temporary buffer instead of overwriting the destination buffer immediately.
-
-Why?
-
-Our destination buffer already contains a valid CUP sequence. We should only replace it if the new candidate is cheaper.
+Because we already know that the cursor is on the correct row, CHA is a valid candidate, notice that we write the candidate into a temporary buffer instead of overwriting the destination buffer immediately, why? Our destination buffer already contains a valid CUP sequence. We should only replace it if the new candidate is cheaper.
 
 ```c
 if (n < best) {
@@ -1724,9 +1384,7 @@ if (n < best) {
 }
 ```
 
-Suppose we are moving from column 10 to column 13 on row 40.
-
-Our initial CUP sequence is:
+Suppose we are moving from column 10 to column 13 on row 40, our initial CUP sequence is:
 
 ```text
 ESC[40;13H
@@ -1763,11 +1421,7 @@ best: 5
 name: CHA
 ```
 
-Although the original CUP sequence occupied more space, we do not need to erase the remaining bytes in the destination buffer.
-
-The returned length determines how many bytes are valid.
-
-Anything beyond that length will not be transmitted to the terminal.
+Although the original CUP sequence occupied more space, we do not need to erase the remaining bytes in the destination buffer, the returned length determines how many bytes are valid, anything beyond that length will not be transmitted to the terminal.
 
 ### Step 6: Consider CUF
 
@@ -1785,19 +1439,13 @@ if (x > cx) {
 }
 ```
 
-The condition is important because CUF can only move forward.
-
-If the destination is to the left, CUF is not a valid candidate.
-
-If the destination is to the right, we calculate the distance.
+The condition is important because CUF can only move forward, if the destination is to the left, CUF is not a valid candidate, if the destination is to the right, we calculate the distance.
 
 ```c
 x - cx
 ```
 
-Remember that this is a distance, not a position. We do not add 1.
-
-Continuing with our previous example:
+Remember that this is a distance, not a position. We do not add 1, continuing with our previous example:
 
 ```text
 Current column: 10
@@ -1814,9 +1462,7 @@ ESC[3C
 4 bytes
 ```
 
-Our current best candidate is CHA, which requires five bytes.
-
-Since four is smaller than five, we replace CHA with CUF.
+Our current best candidate is CHA, which requires five bytes, since four is smaller than five, we replace CHA with CUF.
 
 ```text
 CUP (8 bytes)
@@ -1835,9 +1481,7 @@ The optimizer has successfully selected the cheapest valid instruction.
 
 ### Understanding Tie-Breaking
 
-What happens when two commands require exactly the same number of bytes?
-
-Consider moving from column 10 to column 25.
+What happens when two commands require exactly the same number of bytes? Consider moving from column 10 to column 25.
 
 ```text
 CUP: ESC[40;25H    8 bytes
@@ -1845,9 +1489,7 @@ CHA: ESC[25G       5 bytes
 CUF: ESC[15C       5 bytes
 ```
 
-Both CHA and CUF require five bytes.
-
-Our comparison uses the less-than operator:
+Both CHA and CUF require five bytes, our comparison uses the less-than operator:
 
 ```c
 if (n < best)
@@ -1859,9 +1501,7 @@ It does not use:
 if (n <= best)
 ```
 
-This means that a candidate only replaces the current best instruction when it is strictly cheaper.
-
-Since we evaluate CHA before CUF, CHA remains selected when their lengths are equal.
+This means that a candidate only replaces the current best instruction when it is strictly cheaper, since we evaluate CHA before CUF, CHA remains selected when their lengths are equal.
 
 ```text
 Initial candidate: CUP (8 bytes)
@@ -1875,13 +1515,7 @@ CUF (5 bytes):
 Keep CHA.
 ```
 
-This gives our optimizer a deterministic tie-breaking policy.
-
-When the byte costs are equal, we prefer CHA over CUF.
-
-One reasonable motivation for this policy is that CHA specifies an absolute column rather than depending on the current column to calculate a relative movement.
-
-However, this does not mean CHA is necessarily faster for the terminal to process. We are only defining a consistent preference between equally sized instructions.
+This gives our optimizer a deterministic tie-breaking policy, when the byte costs are equal, we prefer CHA over CUF, one reasonable motivation for this policy is that CHA specifies an absolute column rather than depending on the current column to calculate a relative movement, however, this does not mean CHA is necessarily faster for the terminal to process. We are only defining a consistent preference between equally sized instructions.
 
 ### Implementing the Complete Optimizer
 
@@ -1944,11 +1578,7 @@ static size_t best_move(
 }
 ```
 
-The function does not need to know anything about the content being rendered.
-
-It only needs to know the current cursor position and the desired destination.
-
-This makes it reusable across different rendering operations.
+The function does not need to know anything about the content being rendered, it only needs to know the current cursor position and the desired destination, this makes it reusable across different rendering operations.
 
 ### Putting Everything Together
 
@@ -2129,9 +1759,7 @@ int main(void) {
 }
 ```
 
-As in the previous exercise, we print a readable representation of the generated escape sequences instead of executing them.
-
-This allows us to inspect the optimizer's decisions without changing the actual cursor position.
+As in the previous exercise, we print a readable representation of the generated escape sequences instead of executing them, this allows us to inspect the optimizer's decisions without changing the actual cursor position.
 
 ### Predicting the Results
 
@@ -2189,9 +1817,7 @@ Let's examine why each instruction was selected.
 (-1, -1) → (5, 9)
 ```
 
-Since the current position is unknown, the optimizer cannot safely use horizontal or relative movement.
-
-It selects CUP.
+Since the current position is unknown, the optimizer cannot safely use horizontal or relative movement, it selects CUP.
 
 ```text
 ESC[10;6H
@@ -2207,9 +1833,7 @@ This establishes an absolute cursor position without relying on its previous loc
 (3, 9) → (5, 4)
 ```
 
-The cursor needs to move from row 10 to row 5.
-
-Neither CHA nor CUF can change the row, so the optimizer selects CUP.
+The cursor needs to move from row 10 to row 5, neither CHA nor CUF can change the row, so the optimizer selects CUP.
 
 ```text
 ESC[5;6H
@@ -2223,9 +1847,7 @@ ESC[5;6H
 (9, 39) → (0, 39)
 ```
 
-The cursor is already on the correct row, and the destination is column 1.
-
-The optimizer selects carriage return.
+The cursor is already on the correct row, and the destination is column 1, the optimizer selects carriage return.
 
 ```text
 \r
@@ -2265,9 +1887,7 @@ CHA: ESC[25G       5 bytes
 CUF: ESC[15C       5 bytes
 ```
 
-CHA and CUF have the same cost.
-
-Because our optimizer only replaces a candidate when the new instruction is strictly cheaper, CHA remains selected.
+CHA and CUF have the same cost, because our optimizer only replaces a candidate when the new instruction is strictly cheaper, CHA remains selected.
 
 #### Case 6: A Short Movement to a Large Column
 
@@ -2283,9 +1903,7 @@ CHA: ESC[105G       6 bytes
 CUF: ESC[10C        5 bytes
 ```
 
-Although the destination column requires three decimal digits, the relative distance only requires two.
-
-CUF wins.
+Although the destination column requires three decimal digits, the relative distance only requires two, CUF wins.
 
 #### Case 7: Moving Backward
 
@@ -2293,9 +1911,7 @@ CUF wins.
 (50, 39) → (20, 39)
 ```
 
-The cursor moves from column 51 to column 21.
-
-Since the destination is to the left, CUF is not a valid candidate.
+The cursor moves from column 51 to column 21, since the destination is to the left, CUF is not a valid candidate.
 
 ```text
 CUP: ESC[40;21H    8 bytes
@@ -2311,9 +1927,7 @@ The optimizer selects CHA.
 (5, 9) → (5, 9)
 ```
 
-The cursor is already at the desired position.
-
-The optimizer generates no instruction.
+The cursor is already at the desired position, the optimizer generates no instruction.
 
 ```text
 0 bytes
@@ -2347,9 +1961,7 @@ Reduction   = (27 / 60) × 100
             = 45%
 ```
 
-Across these eight independent movement scenarios, our optimizer produces 45% fewer bytes than an implementation that always uses full CUP sequences.
-
-We have achieved this by combining several techniques:
+Across these eight independent movement scenarios, our optimizer produces 45% fewer bytes than an implementation that always uses full CUP sequences, we have achieved this by combining several techniques:
 
 - Avoiding unnecessary cursor movement.
 - Using carriage return when appropriate.
@@ -2361,9 +1973,7 @@ The actual savings in a rendering engine will depend on the distribution of curs
 
 ### Understanding the Cost of Our Optimizer
 
-Although our optimizer produces shorter output sequences, there is still room for improvement in how it makes decisions.
-
-Consider what happens during a forward movement.
+Although our optimizer produces shorter output sequences, there is still room for improvement in how it makes decisions, consider what happens during a forward movement.
 
 ```text
 1. Construct CUP.
@@ -2375,15 +1985,7 @@ Consider what happens during a forward movement.
 7. Copy CUF if it is cheaper.
 ```
 
-In some cases, we construct three different escape sequences even though only one will eventually be transmitted to the terminal.
-
-We may also perform unnecessary memory copies.
-
-This introduces another interesting optimization problem.
-
-Do we actually need to construct an escape sequence to determine its length?
-
-Recall the formulas from the previous section:
+In some cases, we construct three different escape sequences even though only one will eventually be transmitted to the terminal, we may also perform unnecessary memory copies, this introduces another interesting optimization problem, do we actually need to construct an escape sequence to determine its length? Recall the formulas from the previous section:
 
 ```text
 CUP = 4 + digits(row) + digits(column)
@@ -2393,9 +1995,7 @@ CHA = 3 + digits(column)
 CUF = 3 + digits(distance)
 ```
 
-We already know how to calculate the cost of each instruction without constructing it.
-
-For example:
+We already know how to calculate the cost of each instruction without constructing it, for example:
 
 ```text
 Current column: 10
@@ -2435,13 +2035,7 @@ Select winner
 Build winning sequence
 ```
 
-The second approach avoids constructing instructions that will never be used.
-
-However, we would also need to account for omitted default parameters when calculating the costs.
-
-For now, our current implementation is useful because it is simple, easy to inspect, and allows us to verify the correctness of our decision-making logic.
-
-We can optimize the implementation further once we are confident that it behaves correctly.
+The second approach avoids constructing instructions that will never be used, however, we would also need to account for omitted default parameters when calculating the costs, for now, our current implementation is useful because it is simple, easy to inspect, and allows us to verify the correctness of our decision-making logic, we can optimize the implementation further once we are confident that it behaves correctly.
 
 ### Challenge Yourself
 
@@ -2455,11 +2049,7 @@ show(20, 10, 0, 10);
 show(-1, -1, 0, 0);
 ```
 
-Predict which instruction will be selected before running the program.
-
-Then try combining the optimizer with the default parameter optimization from the previous section.
-
-For example:
+Predict which instruction will be selected before running the program, then try combining the optimizer with the default parameter optimization from the previous section, for example:
 
 ```text
 ESC[1;1H → ESC[H
@@ -2469,27 +2059,17 @@ ESC[1C   → ESC[C
 ESC[1G   → ESC[G
 ```
 
-Our current builders always include explicit parameters. By introducing shortened representations, we can reduce the output size even further.
-
-As an additional challenge, try implementing a function that counts the number of decimal digits in an integer.
+Our current builders always include explicit parameters. By introducing shortened representations, we can reduce the output size even further, as an additional challenge, try implementing a function that counts the number of decimal digits in an integer.
 
 ```c
 static size_t count_digits(unsigned int v);
 ```
 
-Use this function to calculate the cost of each candidate without constructing its escape sequence.
-
-Can you modify `best_move()` so that it generates only the selected instruction?
+Use this function to calculate the cost of each candidate without constructing its escape sequence, can you modify `best_move()` so that it generates only the selected instruction?
 
 ### Putting It All Together
 
-In this exercise, we transformed our individual escape sequence builders into a simple cursor movement optimizer.
-
-Instead of always generating an absolute cursor positioning instruction, our program now considers the terminal's current state, identifies valid movement commands, and selects the cheapest available option.
-
-Across our eight test scenarios, we reduced the total output size from 60 bytes to 33 bytes, a reduction of 45%.
-
-More importantly, we have established a general optimization strategy:
+In this exercise, we transformed our individual escape sequence builders into a simple cursor movement optimizer, instead of always generating an absolute cursor positioning instruction, our program now considers the terminal's current state, identifies valid movement commands, and selects the cheapest available option, across our eight test scenarios, we reduced the total output size from 60 bytes to 33 bytes, a reduction of 45%, more importantly, we have established a general optimization strategy:
 
 ```text
 Understand the current state
@@ -2507,27 +2087,11 @@ Select the cheapest operation
 Generate the instruction
 ```
 
-This principle extends beyond cursor movement.
-
-Later, we can apply similar reasoning to changing text colors, modifying text attributes, updating screen regions, and deciding which characters actually need to be transmitted to the terminal.
-
-An efficient terminal rendering engine is not simply a collection of escape sequence builders. It is a system that understands the terminal's current state and uses that knowledge to avoid unnecessary work.
-
-We have now built the first piece of that system.
+This principle extends beyond cursor movement, later, we can apply similar reasoning to changing text colors, modifying text attributes, updating screen regions, and deciding which characters actually need to be transmitted to the terminal, an efficient terminal rendering engine is not simply a collection of escape sequence builders. It is a system that understands the terminal's current state and uses that knowledge to avoid unnecessary work, we have now built the first piece of that system.
 
 ## Rendering a Frame with a Paint Cache
 
-Throughout the previous sections, we have explored several fundamental techniques for optimizing terminal rendering.
-
-We learned how to construct an output buffer, generate escape sequences manually, calculate their byte lengths, and select the most efficient cursor movement instruction.
-
-So far, however, our cursor movement optimizer has relied on the caller to provide the current cursor position.
-
-In a real rendering engine, we cannot manually provide this information every time we want to draw something. The renderer needs to maintain its own understanding of the terminal's current state.
-
-In this exercise, we will combine everything we have learned so far and introduce a new concept: the **paint cache**.
-
-Our goal is to render the same frame using two different strategies:
+Throughout the previous sections, we have explored several fundamental techniques for optimizing terminal rendering, we learned how to construct an output buffer, generate escape sequences manually, calculate their byte lengths, and select the most efficient cursor movement instruction, so far, however, our cursor movement optimizer has relied on the caller to provide the current cursor position, in a real rendering engine, we cannot manually provide this information every time we want to draw something. The renderer needs to maintain its own understanding of the terminal's current state, in this exercise, we will combine everything we have learned so far and introduce a new concept: the **paint cache**, our goal is to render the same frame using two different strategies:
 
 - Always use absolute cursor positioning (CUP).
 - Track the cursor position and dynamically select the cheapest valid movement instruction.
@@ -2536,9 +2100,7 @@ We will then compare the number of bytes generated by both strategies.
 
 ### Understanding Runs of Characters
 
-Before implementing our renderer, let's define the content we want to draw.
-
-Imagine a simple terminal interface that looks like this:
+Before implementing our renderer, let's define the content we want to draw, imagine a simple terminal interface that looks like this:
 
 ```text
 Title               12:00
@@ -2548,11 +2110,7 @@ a   b   c
 done
 ```
 
-Although this interface occupies several rows and columns, we do not necessarily need to write every cell individually.
-
-Instead, we can represent the content as groups of consecutive characters.
-
-We will call each group a **run**.
+Although this interface occupies several rows and columns, we do not necessarily need to write every cell individually, instead, we can represent the content as groups of consecutive characters, we will call each group a **run**.
 
 - Row 1 has Run 1 `"Title"` at column 0 and Run 2 `"12:00"` at column 20.
 - Row 3 has Run 3 `"a"` at column 0, Run 4 `"b"` at column 4, and Run 5 `"c"` at column 8.
@@ -2573,9 +2131,7 @@ struct run {
 };
 ```
 
-Both `x` and `y` use zero-based coordinates.
-
-Our frame can now be represented as an array of runs:
+Both `x` and `y` use zero-based coordinates, our frame can now be represented as an array of runs:
 
 ```c
 static const struct run runs[] = {
@@ -2588,11 +2144,7 @@ static const struct run runs[] = {
 };
 ```
 
-For each run, our renderer needs to move the cursor to its starting position and write its text.
-
-In a more advanced rendering engine, these runs could be generated by comparing the previous frame with the current frame and identifying groups of changed cells.
-
-For now, we define them manually so that we can focus on the rendering process itself.
+For each run, our renderer needs to move the cursor to its starting position and write its text, in a more advanced rendering engine, these runs could be generated by comparing the previous frame with the current frame and identifying groups of changed cells, for now, we define them manually so that we can focus on the rendering process itself.
 
 ### Introducing the Paint Cache
 
@@ -2602,36 +2154,20 @@ In the previous exercise, our movement optimizer accepted the current cursor pos
 best_move(buf, cx, cy, x, y, &name);
 ```
 
-But where should `cx` and `cy` come from?
-
-One possible approach would be to ask the terminal for its cursor position before every movement.
-
-Some terminals support a cursor position report through the following request:
+But where should `cx` and `cy` come from? One possible approach would be to ask the terminal for its cursor position before every movement, some terminals support a cursor position report through the following request:
 
 ```text
 ESC[6n
 ```
 
-However, repeatedly querying the terminal would introduce additional communication, require us to read and parse its responses, and potentially introduce unnecessary waiting.
-
-Instead, we can calculate the cursor position ourselves.
-
-Because our renderer controls the instructions being sent to the terminal, it can predict how those instructions affect the cursor.
-
-This internal representation of the terminal's state is what we call a paint cache.
-
-For this exercise, our paint cache only tracks two values:
+However, repeatedly querying the terminal would introduce additional communication, require us to read and parse its responses, and potentially introduce unnecessary waiting, instead, we can calculate the cursor position ourselves, because our renderer controls the instructions being sent to the terminal, it can predict how those instructions affect the cursor, this internal representation of the terminal's state is what we call a paint cache, for this exercise, our paint cache only tracks two values:
 
 ```c
 int cx;
 int cy;
 ```
 
-These represent the cursor's expected column and row.
-
-A more complete paint cache could eventually track other terminal state, such as foreground color, background color, text attributes, and whether the cursor is visible.
-
-But for now, tracking the cursor position is enough.
+These represent the cursor's expected column and row, a more complete paint cache could eventually track other terminal state, such as foreground color, background color, text attributes, and whether the cursor is visible, but for now, tracking the cursor position is enough.
 
 ### Extending Our Output Buffer
 
@@ -2644,9 +2180,7 @@ struct out {
 };
 ```
 
-It stored the generated bytes and tracked how many bytes had been written.
-
-Now, let's extend it to include our cursor cache.
+It stored the generated bytes and tracked how many bytes had been written, now, let's extend it to include our cursor cache.
 
 ```c
 struct out {
@@ -2662,19 +2196,11 @@ This structure now represents two different kinds of information.
 
 <img width="960" height="450" alt="Six character runs laid out across rows 1 to 5 and the struct out paint cache combining buf[512], len, and predicted cursor coordinates cx and cy." src="/images/notes/terminal/paint-cache-struct-and-runs.svg" loading="lazy" decoding="async" />
 
-The buffer describes what we intend to send to the terminal.
-
-The paint cache describes what we expect the terminal's state to become after processing those bytes.
-
-This distinction is important.
-
-While we are constructing the buffer, the actual terminal has not necessarily received any of our instructions yet. Our cache represents the predicted state at the end of the buffered instruction stream.
+The buffer describes what we intend to send to the terminal, the paint cache describes what we expect the terminal's state to become after processing those bytes, this distinction is important, while we are constructing the buffer, the actual terminal has not necessarily received any of our instructions yet. Our cache represents the predicted state at the end of the buffered instruction stream.
 
 ### Tracking the Cursor After Writing Text
 
-One of the most important details in terminal rendering is that printing characters also moves the cursor.
-
-Consider the following operation:
+One of the most important details in terminal rendering is that printing characters also moves the cursor, consider the following operation:
 
 ```c
 printf("Title");
@@ -2694,18 +2220,14 @@ Column:  1  2  3  4  5  6  7
          T  i  t  l  e  ▮  .
 ```
 
-The cursor has moved five columns to the right.
-
-Using zero-based coordinates:
+The cursor has moved five columns to the right, using zero-based coordinates:
 
 ```text
 Before: (0, 0)
 After:  (5, 0)
 ```
 
-Our renderer must account for this movement.
-
-Let's update the `put_text()` function from our previous exercises.
+Our renderer must account for this movement, let's update the `put_text()` function from our previous exercises.
 
 ```c
 static void put_text(struct out *o, const char *s) {
@@ -2725,17 +2247,13 @@ memcpy(o->buf + o->len, s, n);
 o->len += n;
 ```
 
-They append the text to our output buffer and update its length.
-
-The new operation is:
+They append the text to our output buffer and update its length, the new operation is:
 
 ```c
 o->cx += (int)n;
 ```
 
-This updates our predicted cursor position.
-
-Suppose we append the string `"Title"`.
+This updates our predicted cursor position, suppose we append the string `"Title"`.
 
 ```text
 Before:
@@ -2755,15 +2273,7 @@ We have updated both the output stream and our understanding of the terminal's s
 
 ### Bytes Are Not Always Columns
 
-There is an important limitation in our current implementation.
-
-We are assuming that every byte written advances the cursor by exactly one column.
-
-This assumption works for the printable ASCII characters used in this exercise, provided that the text does not reach the terminal's right boundary.
-
-However, it does not work for arbitrary text.
-
-Consider the following examples:
+There is an important limitation in our current implementation, we are assuming that every byte written advances the cursor by exactly one column, this assumption works for the printable ASCII characters used in this exercise, provided that the text does not reach the terminal's right boundary, however, it does not work for arbitrary text, consider the following examples:
 
 | Character | UTF-8 bytes | Typical terminal columns |
 |---|---:|---:|
@@ -2772,21 +2282,13 @@ Consider the following examples:
 | `界` | 3 | 2 |
 | Combining acute accent | 2 | 0 |
 
-The number of bytes required to encode a character is not necessarily equal to its display width.
-
-For example:
+The number of bytes required to encode a character is not necessarily equal to its display width, for example:
 
 ```c
 strlen("界");
 ```
 
-Returns 3 when the string is encoded using UTF-8, even though the character typically occupies two terminal columns.
-
-Control characters introduce additional complexity. A newline, carriage return, or tab can change the cursor position in ways that cannot be calculated by simply adding the number of bytes.
-
-Line wrapping introduces another problem.
-
-Therefore, a complete terminal renderer needs to distinguish between:
+Returns 3 when the string is encoded using UTF-8, even though the character typically occupies two terminal columns, control characters introduce additional complexity. A newline, carriage return, or tab can change the cursor position in ways that cannot be calculated by simply adding the number of bytes, line wrapping introduces another problem, therefore, a complete terminal renderer needs to distinguish between:
 
 ```text
 Number of bytes written
@@ -2796,17 +2298,11 @@ Number of characters
 Number of terminal columns occupied
 ```
 
-For this exercise, we deliberately restrict our text to printable ASCII characters that fit within the current row.
-
-This allows us to focus on the fundamental mechanism of tracking terminal state without introducing Unicode display-width calculations and wrapping behavior.
+For this exercise, we deliberately restrict our text to printable ASCII characters that fit within the current row, this allows us to focus on the fundamental mechanism of tracking terminal state without introducing Unicode display-width calculations and wrapping behavior.
 
 ### Tracking the Cursor After Movement
 
-Writing text is not the only operation that changes the cursor position.
-
-Whenever we generate a cursor movement instruction, we must also update our cache.
-
-Let's create a function that supports both rendering strategies.
+Writing text is not the only operation that changes the cursor position, whenever we generate a cursor movement instruction, we must also update our cache, let's create a function that supports both rendering strategies.
 
 ```c
 static void put_move(
@@ -2859,18 +2355,14 @@ o->cx,
 o->cy,
 ```
 
-The optimizer can now determine whether CUP, CHA, CUF, carriage return, or no movement is the cheapest valid option.
-
-Once the instruction has been appended, we update our cursor cache.
+The optimizer can now determine whether CUP, CHA, CUF, carriage return, or no movement is the cheapest valid option, once the instruction has been appended, we update our cursor cache.
 
 ```c
 o->cx = x;
 o->cy = y;
 ```
 
-Regardless of which valid movement instruction was selected, the expected destination is the same.
-
-For example:
+Regardless of which valid movement instruction was selected, the expected destination is the same, for example:
 
 ```text
 Current cache: (5, 0)
@@ -2889,9 +2381,7 @@ Our renderer now performs two operations for every run.
 
 <img width="960" height="460" alt="Five-stage per-run rendering pipeline and dual-renderer benchmark comparing 64-byte CUP-only output against 58-byte best_move output." src="/images/notes/terminal/render-pipeline-and-dual-buffers.svg" loading="lazy" decoding="async" />
 
-Every operation updates the expected state that the next operation will depend on.
-
-This is the fundamental difference between generating isolated terminal instructions and building a stateful rendering engine.
+Every operation updates the expected state that the next operation will depend on, this is the fundamental difference between generating isolated terminal instructions and building a stateful rendering engine.
 
 ### Implementing the Render Function
 
@@ -2935,9 +2425,7 @@ Let's examine each part of this function.
 o->len = 0;
 ```
 
-We begin with an empty logical output buffer.
-
-There is no need to clear all 512 bytes of the array because the length determines which bytes are valid.
+We begin with an empty logical output buffer, there is no need to clear all 512 bytes of the array because the length determines which bytes are valid.
 
 #### Invalidating the Cursor Cache
 
@@ -2946,11 +2434,7 @@ o->cx = -1;
 o->cy = -1;
 ```
 
-At the beginning of this exercise, we do not know where the terminal's cursor is positioned.
-
-We represent this unknown state using negative coordinates.
-
-This ensures that our optimizer will use CUP for the first movement rather than making assumptions about the cursor's location.
+At the beginning of this exercise, we do not know where the terminal's cursor is positioned, we represent this unknown state using negative coordinates, this ensures that our optimizer will use CUP for the first movement rather than making assumptions about the cursor's location.
 
 #### Clearing the Screen
 
@@ -2959,13 +2443,7 @@ memcpy(o->buf, "\x1b[2J", 4);
 o->len = 4;
 ```
 
-The sequence `ESC[2J` clears the visible screen.
-
-However, clearing the screen does not necessarily move the cursor to the top-left corner.
-
-This is why we leave our cursor cache in its unknown state.
-
-The first cursor movement will establish a known position.
+The sequence `ESC[2J` clears the visible screen, however, clearing the screen does not necessarily move the cursor to the top-left corner, this is why we leave our cursor cache in its unknown state, the first cursor movement will establish a known position.
 
 #### Rendering Each Run
 
@@ -2976,11 +2454,7 @@ for (size_t i = 0; i < n; i++) {
 }
 ```
 
-For every run, we first position the cursor and then append its text.
-
-Both operations update our paint cache.
-
-By the time we process the next run, we already know where we expect the cursor to be.
+For every run, we first position the cursor and then append its text, both operations update our paint cache, by the time we process the next run, we already know where we expect the cursor to be.
 
 #### Parking the Cursor
 
@@ -2988,15 +2462,11 @@ By the time we process the next run, we already know where we expect the cursor 
 put_move(o, smart, 0, 6);
 ```
 
-After rendering all the content, we move the cursor to row 7, column 1.
-
-This keeps subsequent output below our rendered frame.
+After rendering all the content, we move the cursor to row 7, column 1, this keeps subsequent output below our rendered frame.
 
 ### Putting Everything Together
 
-Create a file called `paint_cache.c`.
-
-We will reuse the escape sequence builders and movement optimizer from the previous exercise.
+Create a file called `paint_cache.c`, we will reuse the escape sequence builders and movement optimizer from the previous exercise.
 
 ```c
 #define _POSIX_C_SOURCE 200809L
@@ -3248,17 +2718,11 @@ The program constructs two independent output streams.
 - In the dual-renderer pipeline diagram above, the CUP renderer produces a baseline 64-byte buffer from the array of runs.
 - The smart renderer produces the optimized 58-byte buffer and sends it to the terminal in a single `write()` call.
 
-Only the optimized buffer is transmitted to the terminal.
-
-The other buffer exists purely as a baseline for measuring our optimization.
+Only the optimized buffer is transmitted to the terminal, the other buffer exists purely as a baseline for measuring our optimization.
 
 ### Predicting the Cursor Movements
 
-Before running the program, let's try predicting which movement instruction will be selected for every run.
-
-This time, calculating the destination alone is not enough.
-
-We also need to track where the cursor ends up after printing each piece of text.
+Before running the program, let's try predicting which movement instruction will be selected for every run, this time, calculating the destination alone is not enough, we also need to track where the cursor ends up after printing each piece of text.
 
 #### Run 1: Drawing the Title
 
@@ -3290,9 +2754,7 @@ cx = 0
 cy = 0
 ```
 
-We then append `"Title"`, which contains five printable ASCII characters.
-
-Our cursor cache becomes:
+We then append `"Title"`, which contains five printable ASCII characters, our cursor cache becomes:
 
 ```text
 cx = 5
@@ -3322,9 +2784,7 @@ We can consider three movement commands.
 | CHA | `ESC[21G` | 5 |
 | CUF | `ESC[15C` | 5 |
 
-CHA and CUF have the same byte cost.
-
-According to our tie-breaking policy, CHA wins.
+CHA and CUF have the same byte cost, according to our tie-breaking policy, CHA wins.
 
 ```text
 ESC[21G
@@ -3359,11 +2819,7 @@ Current: (25, 0)
 Target:  (0, 2)
 ```
 
-The destination is on a different row.
-
-Neither CHA nor CUF can reach it.
-
-Therefore, we use CUP.
+The destination is on a different row, neither CHA nor CUF can reach it, therefore, we use CUP.
 
 ```text
 ESC[3;1H
@@ -3407,11 +2863,7 @@ We can compare the following commands:
 | CHA | `ESC[5G` | 4 |
 | CUF | `ESC[3C` | 4 |
 
-Once again, CHA and CUF have the same byte cost.
-
-CHA wins because of our tie-breaking policy.
-
-After moving and printing `b`, our cursor cache becomes:
+Once again, CHA and CUF have the same byte cost, CHA wins because of our tie-breaking policy, after moving and printing `b`, our cursor cache becomes:
 
 ```text
 cx = 5
@@ -3441,9 +2893,7 @@ The candidates are:
 | CHA | `ESC[9G` | 4 |
 | CUF | `ESC[3C` | 4 |
 
-CHA wins again.
-
-After printing `c`, our cursor cache becomes:
+CHA wins again, after printing `c`, our cursor cache becomes:
 
 ```text
 cx = 9
@@ -3518,15 +2968,11 @@ Let's summarize how the cursor cache changes throughout the rendering process.
 | done | (9, 2) | (0, 4) | `ESC[5;1H` | (4, 4) |
 | Park | (4, 4) | (0, 6) | `ESC[7;1H` | (0, 6) |
 
-Notice how the final cursor position of each run becomes the starting position of the next run.
-
-This is what allows our optimizer to make decisions without communicating with the terminal.
+Notice how the final cursor position of each run becomes the starting position of the next run, this is what allows our optimizer to make decisions without communicating with the terminal.
 
 ### Calculating the Expected Byte Count
 
-Before executing the program, let's calculate how many bytes each rendering strategy will generate.
-
-Both strategies begin by clearing the screen.
+Before executing the program, let's calculate how many bytes each rendering strategy will generate, both strategies begin by clearing the screen.
 
 ```text
 ESC[2J = 4 bytes
@@ -3544,9 +2990,7 @@ Both also write the same printable characters.
 | done | 4 |
 | **Total** | **17** |
 
-These 21 bytes are identical in both output streams.
-
-The difference comes entirely from cursor movement instructions.
+These 21 bytes are identical in both output streams, the difference comes entirely from cursor movement instructions.
 
 | Run | Full CUP | Optimized sequence | Full bytes | Optimized bytes |
 |---|---|---|---:|---:|
@@ -3623,9 +3067,7 @@ Reduction   = (6 / 64) × 100
             = 9.375%
 ```
 
-Our optimized renderer generates approximately 9.4% fewer bytes.
-
-If we look only at cursor movement instructions, the reduction is larger.
+Our optimized renderer generates approximately 9.4% fewer bytes, if we look only at cursor movement instructions, the reduction is larger.
 
 ```text
 Cursor movement reduction:
@@ -3633,23 +3075,11 @@ Cursor movement reduction:
 (6 / 43) × 100 ≈ 13.95%
 ```
 
-We reduced the size of cursor movement instructions by approximately 14%.
-
-These are two different measurements. One describes the improvement to cursor movement itself, while the other describes its effect on the entire frame.
-
-This distinction is important when evaluating rendering optimizations.
+We reduced the size of cursor movement instructions by approximately 14%, these are two different measurements. One describes the improvement to cursor movement itself, while the other describes its effect on the entire frame, this distinction is important when evaluating rendering optimizations.
 
 ### Why Are the Savings Relatively Small?
 
-In the previous exercise, our movement optimizer reduced the combined size of eight movement instructions by 45%.
-
-Here, the reduction in total frame size is only about 9.4%.
-
-Why?
-
-The effectiveness of our optimization depends on the characteristics of the content being rendered.
-
-Look at the structure of our frame:
+In the previous exercise, our movement optimizer reduced the combined size of eight movement instructions by 45%, here, the reduction in total frame size is only about 9.4%, why? The effectiveness of our optimization depends on the characteristics of the content being rendered, look at the structure of our frame:
 
 ```text
 Title               12:00
@@ -3671,23 +3101,11 @@ a   b   c
 done
 ```
 
-Our optimizer is most effective when consecutive runs are on the same row.
-
-Whenever we need to move to a different row, our current implementation falls back to CUP.
-
-Additionally, the printable characters and screen-clearing instruction remain unchanged.
-
-Only three of the seven movement operations benefit from our optimization in this particular frame.
-
-This illustrates an important principle: the effectiveness of an optimization depends on how frequently the conditions for that optimization occur.
-
-A renderer that processes many small runs on the same row could benefit considerably more from this technique.
+Our optimizer is most effective when consecutive runs are on the same row, whenever we need to move to a different row, our current implementation falls back to CUP, additionally, the printable characters and screen-clearing instruction remain unchanged, only three of the seven movement operations benefit from our optimization in this particular frame, this illustrates an important principle: the effectiveness of an optimization depends on how frequently the conditions for that optimization occur, a renderer that processes many small runs on the same row could benefit considerably more from this technique.
 
 ### What Happens When the Paint Cache Is Wrong?
 
-Our optimizer depends entirely on the accuracy of our cached cursor position.
-
-Let's imagine that we forget to update the cursor after printing text.
+Our optimizer depends entirely on the accuracy of our cached cursor position, let's imagine that we forget to update the cursor after printing text.
 
 ```c
 static void put_text(struct out *o, const char *s) {
@@ -3700,18 +3118,14 @@ static void put_text(struct out *o, const char *s) {
 }
 ```
 
-After printing `"Title"`, the actual cursor has advanced five columns.
-
-However, our cache still believes that it is at the first column.
+After printing `"Title"`, the actual cursor has advanced five columns, however, our cache still believes that it is at the first column.
 
 ```text
 Actual cursor: (5, 0)
 Cached cursor: (0, 0)
 ```
 
-Now imagine that we want to move to zero-based column 8 using a relative movement.
-
-Based on the incorrect cache, we calculate:
+Now imagine that we want to move to zero-based column 8 using a relative movement, based on the incorrect cache, we calculate:
 
 ```text
 distance = 8 - 0
@@ -3724,9 +3138,7 @@ We generate:
 ESC[8C
 ```
 
-But the actual cursor is already at zero-based column 5.
-
-The resulting position becomes:
+But the actual cursor is already at zero-based column 5, the resulting position becomes:
 
 ```text
 Actual destination = 5 + 8
@@ -3737,21 +3149,11 @@ We intended to reach column 8, but we reached column 13 instead.
 
 <img width="960" height="460" alt="Stale cursor cache at column 0 sending ESC[8C from actual column 5 to overshoot column 8 and land on column 13, plus renderer predicted state versus terminal replay on write()." src="/images/notes/terminal/stale-cache-desync-and-buffering.svg" loading="lazy" decoding="async" />
 
-The escape sequence itself is perfectly valid.
-
-The problem is that we generated it using incorrect information.
-
-This demonstrates why stateful optimization introduces additional responsibility. Every operation that affects the terminal's state must also be reflected in our internal representation.
-
-If the cache becomes unreliable, we must invalidate it and reestablish a known cursor position before using relative movement again.
+The escape sequence itself is perfectly valid, the problem is that we generated it using incorrect information, this demonstrates why stateful optimization introduces additional responsibility. Every operation that affects the terminal's state must also be reflected in our internal representation, if the cache becomes unreliable, we must invalidate it and reestablish a known cursor position before using relative movement again.
 
 ### The Paint Cache and Buffered Output
 
-There is another important detail to consider.
-
-Our renderer updates the paint cache while generating instructions, before those instructions are actually transmitted to the terminal.
-
-For example:
+There is another important detail to consider, our renderer updates the paint cache while generating instructions, before those instructions are actually transmitted to the terminal, for example:
 
 ```c
 put_move(&smart, 1, 0, 0);
@@ -3765,26 +3167,12 @@ cx = 5
 cy = 0
 ```
 
-But we have not called `write()` yet.
-
-The actual terminal may still have its cursor somewhere else.
-
-We can visualize this as two separate timelines.
+But we have not called `write()` yet, the actual terminal may still have its cursor somewhere else, we can visualize this as two separate timelines.
 
 - Renderer (RAM): queue CUP, predict `(0, 0)`, queue `"Title"`, and predict `(5, 0)`.
 - Terminal: remain unchanged while buffering, receive output via `write()`, process CUP, process `"Title"`, and reach `(5, 0)`.
 
-The predicted state is valid for subsequent instructions in the same buffer because the terminal processes those instructions in order.
-
-However, if transmitting the buffer fails or only part of it is transmitted, we can no longer assume that the terminal has reached the predicted final state.
-
-A production renderer needs to handle this carefully.
-
-It may need to distinguish between the state predicted while constructing a frame and the state associated with successfully transmitted output.
-
-It must also handle incomplete writes and invalidate cached state when necessary.
-
-Our example detects an incomplete write and exits, which is sufficient for this exercise.
+The predicted state is valid for subsequent instructions in the same buffer because the terminal processes those instructions in order, however, if transmitting the buffer fails or only part of it is transmitted, we can no longer assume that the terminal has reached the predicted final state, a production renderer needs to handle this carefully, it may need to distinguish between the state predicted while constructing a frame and the state associated with successfully transmitted output, it must also handle incomplete writes and invalidate cached state when necessary, our example detects an incomplete write and exits, which is sufficient for this exercise.
 
 ### Can We Reduce the Output Even Further?
 
@@ -3802,11 +3190,7 @@ Our current renderer treats these as three independent runs.
 {8, 2, "c"},
 ```
 
-After printing `a`, the cursor is already at zero-based column 1.
-
-To reach `b` at column 4, we need to move three columns forward.
-
-Our optimizer chooses:
+After printing `a`, the cursor is already at zero-based column 1, to reach `b` at column 4, we need to move three columns forward, our optimizer chooses:
 
 ```text
 ESC[5G
@@ -3814,17 +3198,13 @@ ESC[5G
 4 bytes
 ```
 
-However, the three cells between `a` and `b` are empty.
-
-What if we simply print three spaces?
+However, the three cells between `a` and `b` are empty, what if we simply print three spaces?
 
 ```c
 "   "
 ```
 
-This requires only three bytes.
-
-Compare the two approaches:
+This requires only three bytes, compare the two approaches:
 
 ```text
 Approach 1: Cursor movement
@@ -3841,13 +3221,7 @@ a + "   " + b
 1 + 3 + 1 = 5 bytes
 ```
 
-Writing additional characters can sometimes be cheaper than generating a cursor movement instruction.
-
-This may seem counterintuitive.
-
-We are deliberately drawing cells that do not need to change, yet we are reducing the total number of bytes sent to the terminal.
-
-The reason is that cursor movement itself has a cost.
+Writing additional characters can sometimes be cheaper than generating a cursor movement instruction, this may seem counterintuitive, we are deliberately drawing cells that do not need to change, yet we are reducing the total number of bytes sent to the terminal, the reason is that cursor movement itself has a cost.
 
 <img width="960" height="360" alt="Comparing separate runs on row 3 using ESC[5G and ESC[9G (17 bytes) against gap merging with spaces (15 bytes), lowering the full frame from 58 bytes to 56 bytes." src="/images/notes/terminal/merged-runs-space-padding.svg" loading="lazy" decoding="async" />
 
@@ -3861,21 +3235,7 @@ Let's compare the complete row.
 | Spaces between characters | 0 | 6 |
 | **Total** | **17** | **15** |
 
-By merging these three runs, we can save another two bytes.
-
-Our complete optimized frame could therefore decrease from 58 bytes to 56 bytes.
-
-However, rewriting the gap is only correct when we know what those cells should contain, including their colors and text attributes.
-
-In this exercise, we know the gaps contain spaces because we cleared the screen first and have not drawn anything there.
-
-In a more complex interface, those gaps might contain other characters or styled cells that must be preserved.
-
-This introduces another rendering optimization technique called **gap merging**.
-
-Instead of always minimizing the number of cells we draw, we can compare the cost of rewriting unchanged cells with the cost of skipping over them.
-
-We will explore this technique in more detail later.
+By merging these three runs, we can save another two bytes, our complete optimized frame could therefore decrease from 58 bytes to 56 bytes, however, rewriting the gap is only correct when we know what those cells should contain, including their colors and text attributes, in this exercise, we know the gaps contain spaces because we cleared the screen first and have not drawn anything there, in a more complex interface, those gaps might contain other characters or styled cells that must be preserved, this introduces another rendering optimization technique called **gap merging**, instead of always minimizing the number of cells we draw, we can compare the cost of rewriting unchanged cells with the cost of skipping over them, we will explore this technique in more detail later.
 
 ### Challenge Yourself
 
@@ -3891,15 +3251,7 @@ static const struct run runs[] = {
 };
 ```
 
-Before running the program, predict which movement instruction the optimizer will select for each run.
-
-Remember that printing a character advances the cursor by one column.
-
-Does the renderer need to generate a movement instruction between `A` and `B`?
-
-What about between `B` and `C`?
-
-Now try a different arrangement:
+Before running the program, predict which movement instruction the optimizer will select for each run, remember that printing a character advances the cursor by one column, does the renderer need to generate a movement instruction between `A` and `B`? What about between `B` and `C`? Now try a different arrangement:
 
 ```c
 static const struct run runs[] = {
@@ -3911,17 +3263,13 @@ static const struct run runs[] = {
 };
 ```
 
-Compare the byte savings between the horizontal and vertical arrangements.
-
-As an additional challenge, try modifying the original frame by merging the three runs containing `a`, `b`, and `c`.
+Compare the byte savings between the horizontal and vertical arrangements, as an additional challenge, try modifying the original frame by merging the three runs containing `a`, `b`, and `c`.
 
 ```c
 {0, 2, "a   b   c"}
 ```
 
-Run the program again and observe how the output size changes.
-
-These experiments demonstrate how the arrangement of content influences the effectiveness of our rendering strategy.
+Run the program again and observe how the output size changes, these experiments demonstrate how the arrangement of content influences the effectiveness of our rendering strategy.
 
 ### Putting It All Together
 
@@ -3931,9 +3279,7 @@ In this exercise, we combined three fundamental concepts:
 - Escape sequence optimization, which allows us to reduce the number of bytes required to describe terminal operations.
 - State tracking, which allows us to select instructions based on our predicted understanding of the terminal's current state.
 
-By introducing a paint cache, our renderer can now make decisions automatically as it constructs a frame.
-
-Instead of treating every cursor movement as an independent operation, it understands the relationship between consecutive operations.
+By introducing a paint cache, our renderer can now make decisions automatically as it constructs a frame, instead of treating every cursor movement as an independent operation, it understands the relationship between consecutive operations.
 
 ```text
 Previous state
@@ -3951,15 +3297,7 @@ Update predicted state
 Process next operation
 ```
 
-We reduced our output stream from 64 bytes to 58 bytes without changing the resulting picture.
-
-But the most important achievement is not the six bytes we saved.
-
-It is that we have transformed our renderer from a collection of independent escape sequence builders into a stateful rendering system.
-
-This foundation will allow us to explore more advanced optimizations, including tracking text attributes, minimizing style changes, merging runs, comparing frames, and rendering only the regions that actually need to change.
-
-An efficient terminal rendering engine does not simply know what to draw. It also understands what it has already drawn, what state the terminal is expected to be in, and how to reach the desired state with the least amount of work.
+We reduced our output stream from 64 bytes to 58 bytes without changing the resulting picture, but the most important achievement is not the six bytes we saved, it is that we have transformed our renderer from a collection of independent escape sequence builders into a stateful rendering system, this foundation will allow us to explore more advanced optimizations, including tracking text attributes, minimizing style changes, merging runs, comparing frames, and rendering only the regions that actually need to change, an efficient terminal rendering engine does not simply know what to draw. It also understands what it has already drawn, what state the terminal is expected to be in, and how to reach the desired state with the least amount of work.
 
 ### Further Reading
 
