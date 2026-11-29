@@ -252,7 +252,7 @@
 **Files:**
 - Create: `public/images/notes/terminal/three-builders-comparison.svg`
 
-- [ ] Step 1: Write `public/images/notes/terminal/three-builders-comparison.svg`:
+- [x] Step 1: Write `public/images/notes/terminal/three-builders-comparison.svg`:
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-label="Comparing CUP ESC[40;13H, CHA ESC[13G, and CUF ESC[3C byte structures and running all three builders into separate buffers to compare lengths">
@@ -343,9 +343,9 @@
 </svg>
 ```
 
-- [ ] Step 2: Run `xmllint --noout public/images/notes/terminal/three-builders-comparison.svg && rsvg-convert public/images/notes/terminal/three-builders-comparison.svg -o /tmp/three-builders-comparison.png`
-- [ ] Step 3: Read `/tmp/three-builders-comparison.png` to verify alignment and zero overlaps, adjust if needed, and re-run Step 2.
-- [ ] Step 4: Commit `public/images/notes/terminal/three-builders-comparison.svg`.
+- [x] Step 2: Run `xmllint --noout public/images/notes/terminal/three-builders-comparison.svg && rsvg-convert public/images/notes/terminal/three-builders-comparison.svg -o /tmp/three-builders-comparison.png`
+- [x] Step 3: Read `/tmp/three-builders-comparison.png` to verify alignment and zero overlaps, adjust if needed, and re-run Step 2.
+- [x] Step 4: Commit `public/images/notes/terminal/three-builders-comparison.svg`.
 
 ### Task 4: Create best_move optimizer flow SVG → verify: `xmllint --noout public/images/notes/terminal/best-move-optimizer-flow.svg` and `rsvg-convert public/images/notes/terminal/best-move-optimizer-flow.svg -o /tmp/best-move-optimizer-flow.png` exit 0 and `/tmp/best-move-optimizer-flow.png` exists
 
