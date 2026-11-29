@@ -470,7 +470,7 @@
 **Files:**
 - Create: `public/images/notes/terminal/paint-cache-struct-and-runs.svg`
 
-- [ ] Step 1: Write `public/images/notes/terminal/paint-cache-struct-and-runs.svg`:
+- [x] Step 1: Write `public/images/notes/terminal/paint-cache-struct-and-runs.svg`:
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="450" viewBox="0 0 960 450" role="img" aria-label="Six character runs across rows 1 to 5 and the struct out paint cache combining buf[512], len, and cached cursor coordinates cx and cy">
@@ -546,9 +546,9 @@
 </svg>
 ```
 
-- [ ] Step 2: Run `xmllint --noout public/images/notes/terminal/paint-cache-struct-and-runs.svg && rsvg-convert public/images/notes/terminal/paint-cache-struct-and-runs.svg -o /tmp/paint-cache-struct-and-runs.png`
-- [ ] Step 3: Read `/tmp/paint-cache-struct-and-runs.png` to verify alignment and zero overlaps, adjust if needed, and re-run Step 2.
-- [ ] Step 4: Commit `public/images/notes/terminal/paint-cache-struct-and-runs.svg`.
+- [x] Step 2: Run `xmllint --noout public/images/notes/terminal/paint-cache-struct-and-runs.svg && rsvg-convert public/images/notes/terminal/paint-cache-struct-and-runs.svg -o /tmp/paint-cache-struct-and-runs.png`
+- [x] Step 3: Read `/tmp/paint-cache-struct-and-runs.png` to verify alignment and zero overlaps, adjust if needed, and re-run Step 2.
+- [x] Step 4: Commit `public/images/notes/terminal/paint-cache-struct-and-runs.svg`.
 
 ### Task 6: Create render pipeline and dual buffers SVG → verify: `xmllint --noout public/images/notes/terminal/render-pipeline-and-dual-buffers.svg` and `rsvg-convert public/images/notes/terminal/render-pipeline-and-dual-buffers.svg -o /tmp/render-pipeline-and-dual-buffers.png` exit 0 and `/tmp/render-pipeline-and-dual-buffers.png` exists
 
