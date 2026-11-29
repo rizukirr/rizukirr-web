@@ -787,7 +787,7 @@
 **Files:**
 - Create: `public/images/notes/terminal/merged-runs-space-padding.svg`
 
-- [ ] Step 1: Write `public/images/notes/terminal/merged-runs-space-padding.svg`:
+- [x] Step 1: Write `public/images/notes/terminal/merged-runs-space-padding.svg`:
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-label="Comparing separate runs on row 3 using ESC[5G and ESC[9G (17 bytes) against gap merging with spaces (15 bytes), lowering the complete frame from 58 bytes to 56 bytes">
@@ -851,9 +851,9 @@
 </svg>
 ```
 
-- [ ] Step 2: Run `xmllint --noout public/images/notes/terminal/merged-runs-space-padding.svg && rsvg-convert public/images/notes/terminal/merged-runs-space-padding.svg -o /tmp/merged-runs-space-padding.png`
-- [ ] Step 3: Read `/tmp/merged-runs-space-padding.png` to verify alignment and zero overlaps, adjust if needed, and re-run Step 2.
-- [ ] Step 4: Commit `public/images/notes/terminal/merged-runs-space-padding.svg`.
+- [x] Step 2: Run `xmllint --noout public/images/notes/terminal/merged-runs-space-padding.svg && rsvg-convert public/images/notes/terminal/merged-runs-space-padding.svg -o /tmp/merged-runs-space-padding.png`
+- [x] Step 3: Read `/tmp/merged-runs-space-padding.png` to verify alignment and zero overlaps, adjust if needed, and re-run Step 2.
+- [x] Step 4: Commit `public/images/notes/terminal/merged-runs-space-padding.svg`.
 
 ### Task 9: Replace ASCII diagrams with the 8 SVGs in 04-escape-sequence-part-3.md and verify build, tests, and size budget → verify: `ASTRO_TELEMETRY_DISABLED=1 npm run build && npm test && npm run size` exits 0 and `node` check confirms all 8 SVGs referenced in `src/content/notes/terminal/04-escape-sequence-part-3.md` exist under `public/` with matching dimensions
 
