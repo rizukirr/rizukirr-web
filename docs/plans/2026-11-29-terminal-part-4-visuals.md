@@ -354,7 +354,7 @@
 **Files:**
 - Create: `public/images/notes/terminal/best-move-optimizer-flow.svg`
 
-- [ ] Step 1: Write `public/images/notes/terminal/best-move-optimizer-flow.svg`:
+- [x] Step 1: Write `public/images/notes/terminal/best-move-optimizer-flow.svg`:
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img" aria-label="best_move optimizer six-step decision flow from 0-byte no-op through CUP fallback, CR, CHA, and CUF with strict less-than tie-breaking, plus pointer-to-pointer output and cost comparison">
@@ -459,9 +459,9 @@
 </svg>
 ```
 
-- [ ] Step 2: Run `xmllint --noout public/images/notes/terminal/best-move-optimizer-flow.svg && rsvg-convert public/images/notes/terminal/best-move-optimizer-flow.svg -o /tmp/best-move-optimizer-flow.png`
-- [ ] Step 3: Read `/tmp/best-move-optimizer-flow.png` to verify alignment and zero overlaps, adjust if needed, and re-run Step 2.
-- [ ] Step 4: Commit `public/images/notes/terminal/best-move-optimizer-flow.svg`.
+- [x] Step 2: Run `xmllint --noout public/images/notes/terminal/best-move-optimizer-flow.svg && rsvg-convert public/images/notes/terminal/best-move-optimizer-flow.svg -o /tmp/best-move-optimizer-flow.png`
+- [x] Step 3: Read `/tmp/best-move-optimizer-flow.png` to verify alignment and zero overlaps, adjust if needed, and re-run Step 2.
+- [x] Step 4: Commit `public/images/notes/terminal/best-move-optimizer-flow.svg`.
 
 ### Task 5: Create paint cache struct and character runs SVG → verify: `xmllint --noout public/images/notes/terminal/paint-cache-struct-and-runs.svg` and `rsvg-convert public/images/notes/terminal/paint-cache-struct-and-runs.svg -o /tmp/paint-cache-struct-and-runs.png` exit 0 and `/tmp/paint-cache-struct-and-runs.png` exists
 
