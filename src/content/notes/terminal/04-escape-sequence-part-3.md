@@ -53,22 +53,7 @@ The destination depends on where the cursor is currently positioned.
 
 We can visualize the difference like this:
 
-```text
-Absolute movement:
-
-Column:  1  2  3  4  5  6  7  8
-         .  ▮  .  .  .  .  ★  .
-            └──────────────►
-              Go to column 7
-
-
-Relative movement:
-
-Column:  1  2  3  4  5  6  7  8
-         .  ▮  .  .  .  .  ★  .
-            └──────────────►
-               Move right 5
-```
+<img width="960" height="440" alt="Row 5 cursor at column 10 moving to column 13, comparing 7-byte CUP ESC[5;13H, 5-byte CHA ESC[13G, and 4-byte CUF ESC[3C." src="/images/notes/terminal/cup-cha-cuf-comparison.svg" loading="lazy" decoding="async" />
 
 Both instructions reach the same destination in this example, but they describe the movement differently.
 
@@ -359,27 +344,7 @@ Our internal cursor position now represents row 5, column 13.
 
 We can visualize the relationship between the renderer and the terminal like this:
 
-```text
-┌───────────────────────┐
-│       Renderer        │
-│                       │
-│  Cursor cache         │
-│  x = 9, y = 4         │
-└───────────┬───────────┘
-            │
-            │ ESC[3C
-            ▼
-┌───────────────────────┐
-│       Terminal        │
-│                       │
-│  Cursor moves right   │
-│  by three columns     │
-└───────────────────────┘
-
-Renderer updates its cache:
-
-x = 12, y = 4
-```
+<img width="960" height="470" alt="Renderer cursor cache updating from x=9 y=4 to x=12 y=4 after emitting ESC[3C, plus the decision tree selecting allowed cursor movement commands." src="/images/notes/terminal/cursor-cache-and-decision-tree.svg" loading="lazy" decoding="async" />
 
 The renderer does not need to ask the terminal for its cursor position after every instruction.
 
@@ -438,36 +403,10 @@ Before comparing the byte lengths of different commands, we first need to determ
 
 We can represent this decision using a simple decision tree.
 
-```text
-Is the cursor position known?
-│
-├── No
-│   └── Use CUP
-│
-└── Yes
-    │
-    Is the cursor already on the target row?
-    │
-    ├── No
-    │   └── Use CUP
-    │
-    └── Yes
-        │
-        Is the cursor already at the target column?
-        │
-        ├── Yes
-        │   └── No movement needed
-        │
-        └── No
-            │
-            Is the target to the right?
-            │
-            ├── No
-            │   └── Consider CUP and CHA
-            │
-            └── Yes
-                └── Consider CUP, CHA, and CUF
-```
+- In the decision tree above, an unknown cursor position or a different row uses CUP.
+- If the cursor is already at the target cell, skip movement.
+- If the target column is to the left on the same row, use CR (for column 1), CHA, or CUP.
+- If the target column is to the right on the same row, compare CUF, CHA, and CUP.
 
 Notice that we do not immediately choose CUF simply because the target is to the right.
 
@@ -749,19 +688,9 @@ Introducer + Parameters + Final byte
 
 The difference lies in the parameters and the final byte.
 
-```text
-CUP:  ESC [ 4 0 ; 1 3 H
-      └─┬─┘ └───┬───┘ │
-       CSI   Position  H
-
-CHA:  ESC [ 1 3 G
-      └─┬─┘ └┬┘ │
-       CSI  Col  G
-
-CUF:  ESC [ 3 C
-      └─┬─┘ │ │
-       CSI  n C
-```
+- CUP: `ESC[40;13H` (8 bytes)
+- CHA: `ESC[13G` (5 bytes)
+- CUF: `ESC[3C` (4 bytes)
 
 Since we already know how to convert integers into ASCII digits, implementing these additional commands should be relatively straightforward.
 
@@ -1076,23 +1005,7 @@ For this exercise, we assume that the destination is on the same row and strictl
 
 Each builder writes its instruction into a separate buffer and returns its exact length.
 
-```text
-                     Target position
-                            │
-          ┌─────────────────┼─────────────────┐
-          ▼                 ▼                 ▼
-         CUP               CHA               CUF
-          │                 │                 │
-          ▼                 ▼                 ▼
-      Buffer A          Buffer B          Buffer C
-          │                 │                 │
-          ▼                 ▼                 ▼
-       Length A          Length B          Length C
-          │                 │                 │
-          └─────────────────┼─────────────────┘
-                            ▼
-                     Compare lengths
-```
+<img width="960" height="440" alt="Byte structures of CUP ESC[40;13H (8 bytes), CHA ESC[13G (5 bytes), and CUF ESC[3C (4 bytes) and running all three builders into Buffers A, B, and C to compare lengths." src="/images/notes/terminal/three-builders-comparison.svg" loading="lazy" decoding="async" />
 
 We are not yet automatically selecting the shortest instruction. For now, we simply generate all three candidates and inspect their costs.
 
@@ -1484,28 +1397,7 @@ Each builder knows how to construct its own instruction, but none of them knows 
 
 Instead of adding this responsibility to each builder, we will introduce a separate function called `best_move()`.
 
-```text
-                  Current position
-                  Target position
-                         │
-                         ▼
-                  ┌─────────────┐
-                  │ best_move() │
-                  └──────┬──────┘
-                         │
-              Identify valid commands
-                         │
-          ┌──────────┬───┴────┬──────────┐
-          ▼          ▼        ▼          ▼
-         CUP        CHA      CUF         CR
-          │          │        │          │
-          └──────────┴───┬────┴──────────┘
-                         │
-                  Compare byte costs
-                         │
-                         ▼
-                 Shortest valid move
-```
+<img width="960" height="480" alt="Six-step best_move() optimizer flow from 0-byte no-op through CUP fallback, CR, CHA, and CUF with strict less-than tie-breaking, pointer-to-pointer output, and 45% savings." src="/images/notes/terminal/best-move-optimizer-flow.svg" loading="lazy" decoding="async" />
 
 This separates two responsibilities:
 
@@ -1522,43 +1414,11 @@ Remember that choosing the shortest instruction is only useful if that instructi
 
 Our optimizer will follow this decision tree:
 
-```text
-Is the cursor position known?
-│
-├── No
-│   └── Use CUP
-│
-└── Yes
-    │
-    Is the cursor already at the destination?
-    │
-    ├── Yes
-    │   └── No instruction (0 bytes)
-    │
-    └── No
-        │
-        Is the cursor on the target row?
-        │
-        ├── No
-        │   └── Use CUP
-        │
-        └── Yes
-            │
-            Is the target column 1?
-            │
-            ├── Yes
-            │   └── Use CR (1 byte)
-            │
-            └── No
-                │
-                Is the target to the right?
-                │
-                ├── No
-                │   └── Compare CUP and CHA
-                │
-                └── Yes
-                    └── Compare CUP, CHA, and CUF
-```
+1. If the cursor position is unknown or on a different row, use CUP.
+2. If the cursor is already at the target cell, emit no instruction (0 bytes).
+3. If on the same row and the target column is 1, use CR (1 byte).
+4. If on the same row and the target is to the left, compare CUP and CHA.
+5. If on the same row and the target is to the right, compare CUP, CHA, and CUF.
 
 This decision tree is the foundation of our optimizer.
 
@@ -2692,25 +2552,9 @@ Instead, we can represent the content as groups of consecutive characters.
 
 We will call each group a **run**.
 
-```text
-Column:  1234567890123456789012345
-
-Row 1:   Title               12:00
-         └───┘               └───┘
-         Run 1               Run 2
-
-Row 2:
-
-Row 3:   a   b   c
-         │   │   │
-         R3  R4  R5
-
-Row 4:
-
-Row 5:   done
-         └──┘
-         Run 6
-```
+- Row 1 has Run 1 `"Title"` at column 0 and Run 2 `"12:00"` at column 20.
+- Row 3 has Run 3 `"a"` at column 0, Run 4 `"b"` at column 4, and Run 5 `"c"` at column 8.
+- Row 5 has Run 6 `"done"` at column 0.
 
 Each run contains three pieces of information:
 
@@ -2814,22 +2658,7 @@ struct out {
 
 This structure now represents two different kinds of information.
 
-```text
-┌──────────────────────────────────────┐
-│             Output State             │
-│                                      │
-│  buf[512]                            │
-│  ┌────────────────────────────────┐  │
-│  │ Generated terminal instructions│  │
-│  └────────────────────────────────┘  │
-│                                      │
-│  len = Number of generated bytes     │
-│                                      │
-│  Cursor cache:                       │
-│      cx = Expected cursor column    │
-│      cy = Expected cursor row       │
-└──────────────────────────────────────┘
-```
+<img width="960" height="450" alt="Six character runs laid out across rows 1 to 5 and the struct out paint cache combining buf[512], len, and predicted cursor coordinates cx and cy." src="/images/notes/terminal/paint-cache-struct-and-runs.svg" loading="lazy" decoding="async" />
 
 The buffer describes what we intend to send to the terminal.
 
@@ -3056,39 +2885,7 @@ We do not need separate cache-update logic for every movement command because th
 
 Our renderer now performs two operations for every run.
 
-```text
-┌──────────────────────────┐
-│        Next run          │
-│      {x, y, text}        │
-└────────────┬─────────────┘
-             │
-             ▼
-┌──────────────────────────┐
-│ Read cached cursor state │
-│         cx, cy           │
-└────────────┬─────────────┘
-             │
-             ▼
-┌──────────────────────────┐
-│ Select movement command  │
-│   CUP / CHA / CUF / CR   │
-└────────────┬─────────────┘
-             │
-             ▼
-┌──────────────────────────┐
-│ Append movement bytes    │
-│ Update cursor cache      │
-└────────────┬─────────────┘
-             │
-             ▼
-┌──────────────────────────┐
-│ Append printable text    │
-│ Advance cached cursor    │
-└────────────┬─────────────┘
-             │
-             ▼
-          Next run
-```
+<img width="960" height="460" alt="Five-stage per-run rendering pipeline and dual-renderer benchmark comparing 64-byte CUP-only output against 58-byte best_move output." src="/images/notes/terminal/render-pipeline-and-dual-buffers.svg" loading="lazy" decoding="async" />
 
 Every operation updates the expected state that the next operation will depend on.
 
@@ -3446,26 +3243,8 @@ int main(void) {
 
 The program constructs two independent output streams.
 
-```text
-                  Array of runs
-                        │
-             ┌──────────┴──────────┐
-             ▼                     ▼
-        CUP renderer         Smart renderer
-             │                     │
-             ▼                     ▼
-        Full buffer          Optimized buffer
-             │                     │
-             └──────────┬──────────┘
-                        ▼
-                  Compare lengths
-                                   │
-                                   ▼
-                           Write smart buffer
-                                   │
-                                   ▼
-                               Terminal
-```
+- In the dual-renderer pipeline diagram above, the CUP renderer produces a baseline 64-byte buffer from the array of runs.
+- The smart renderer produces the optimized 58-byte buffer and sends it to the terminal in a single `write()` call.
 
 Only the optimized buffer is transmitted to the terminal.
 
@@ -3954,15 +3733,7 @@ Actual destination = 5 + 8
 
 We intended to reach column 8, but we reached column 13 instead.
 
-```text
-Zero-based column:
-
-0  1  2  3  4  5  6  7  8  9  10  11  12  13
-T  i  t  l  e  ▮  .  .  ★  .   .   .   .   !
-               │        │                  │
-            Actual    Expected           Wrong
-            cursor    destination        destination
-```
+<img width="960" height="460" alt="Stale cursor cache at column 0 sending ESC[8C from actual column 5 to overshoot column 8 and land on column 13, plus renderer predicted state versus terminal replay on write()." src="/images/notes/terminal/stale-cache-desync-and-buffering.svg" loading="lazy" decoding="async" />
 
 The escape sequence itself is perfectly valid.
 
@@ -3998,37 +3769,8 @@ The actual terminal may still have its cursor somewhere else.
 
 We can visualize this as two separate timelines.
 
-```text
-Renderer's predicted state:
-
-Generate CUP
-     │
-     ▼
-Predict cursor at (0, 0)
-     │
-     ▼
-Append "Title"
-     │
-     ▼
-Predict cursor at (5, 0)
-
-
-Actual terminal state:
-
-Unchanged while buffering
-     │
-     ▼
-Receive output through write()
-     │
-     ▼
-Process CUP
-     │
-     ▼
-Process "Title"
-     │
-     ▼
-Cursor reaches (5, 0)
-```
+- Renderer (RAM): queue CUP, predict `(0, 0)`, queue `"Title"`, and predict `(5, 0)`.
+- Terminal: remain unchanged while buffering, receive output via `write()`, process CUP, process `"Title"`, and reach `(5, 0)`.
 
 The predicted state is valid for subsequent instructions in the same buffer because the terminal processes those instructions in order.
 
@@ -4105,16 +3847,7 @@ We are deliberately drawing cells that do not need to change, yet we are reducin
 
 The reason is that cursor movement itself has a cost.
 
-```text
-Separate runs:
-
-a ── movement ── b ── movement ── c
-
-
-Merged run:
-
-a   b   c
-```
+<img width="960" height="360" alt="Comparing separate runs on row 3 using ESC[5G and ESC[9G (17 bytes) against gap merging with spaces (15 bytes), lowering the full frame from 58 bytes to 56 bytes." src="/images/notes/terminal/merged-runs-space-padding.svg" loading="lazy" decoding="async" />
 
 Let's compare the complete row.
 
