@@ -131,7 +131,7 @@
 **Files:**
 - Create: `public/images/notes/terminal/sgr-state-across-cursor-move.svg`
 
-- [ ] Step 1: Write `public/images/notes/terminal/sgr-state-across-cursor-move.svg`:
+- [x] Step 1: Write `public/images/notes/terminal/sgr-state-across-cursor-move.svg`:
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-label="Stream timeline showing ESC[31m A B ESC[3C C ESC[0m D where red SGR state persists across the 3-column cursor move until ESC[0m resets it">
@@ -231,9 +231,9 @@
 </svg>
 ```
 
-- [ ] Step 2: Run `xmllint --noout public/images/notes/terminal/sgr-state-across-cursor-move.svg`
-- [ ] Step 3: Run `rsvg-convert public/images/notes/terminal/sgr-state-across-cursor-move.svg -o /tmp/verify-sgr-state-across-cursor-move.png` and inspect `/tmp/verify-sgr-state-across-cursor-move.png` with `read_file` to verify alignment and zero clipped or overlapping text
-- [ ] Step 4: Commit `public/images/notes/terminal/sgr-state-across-cursor-move.svg`
+- [x] Step 2: Run `xmllint --noout public/images/notes/terminal/sgr-state-across-cursor-move.svg`
+- [x] Step 3: Run `rsvg-convert public/images/notes/terminal/sgr-state-across-cursor-move.svg -o /tmp/verify-sgr-state-across-cursor-move.png` and inspect `/tmp/verify-sgr-state-across-cursor-move.png` with `read_file` to verify alignment and zero clipped or overlapping text
+- [x] Step 4: Commit `public/images/notes/terminal/sgr-state-across-cursor-move.svg`
 
 ### Task 3: Create SGR gap merging cost comparison SVG → verify: `xmllint --noout public/images/notes/terminal/sgr-gap-merging-cost.svg` and `rsvg-convert public/images/notes/terminal/sgr-gap-merging-cost.svg -o /tmp/verify-sgr-gap-merging-cost.png` exit 0 and `/tmp/verify-sgr-gap-merging-cost.png` exists
 
