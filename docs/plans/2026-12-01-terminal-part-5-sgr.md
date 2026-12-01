@@ -20,7 +20,7 @@
 **Files:**
 - Create: `public/images/notes/terminal/sgr-sequence-and-color-costs.svg`
 
-- [ ] Step 1: Write `public/images/notes/terminal/sgr-sequence-and-color-costs.svg`:
+- [x] Step 1: Write `public/images/notes/terminal/sgr-sequence-and-color-costs.svg`:
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-label="Breakdown of SGR sequence ESC[1;31;44m applied left to right and byte cost comparison of 8-color, 256-color, and truecolor red foreground codes">
@@ -120,9 +120,9 @@
 </svg>
 ```
 
-- [ ] Step 2: Run `xmllint --noout public/images/notes/terminal/sgr-sequence-and-color-costs.svg`
-- [ ] Step 3: Run `rsvg-convert public/images/notes/terminal/sgr-sequence-and-color-costs.svg -o /tmp/verify-sgr-sequence-and-color-costs.png` and inspect `/tmp/verify-sgr-sequence-and-color-costs.png` with `read_file` to verify alignment and zero clipped or overlapping text
-- [ ] Step 4: Commit `public/images/notes/terminal/sgr-sequence-and-color-costs.svg`
+- [x] Step 2: Run `xmllint --noout public/images/notes/terminal/sgr-sequence-and-color-costs.svg`
+- [x] Step 3: Run `rsvg-convert public/images/notes/terminal/sgr-sequence-and-color-costs.svg -o /tmp/verify-sgr-sequence-and-color-costs.png` and inspect `/tmp/verify-sgr-sequence-and-color-costs.png` with `read_file` to verify alignment and zero clipped or overlapping text
+- [x] Step 4: Commit `public/images/notes/terminal/sgr-sequence-and-color-costs.svg`
 
 ### Task 2: Create SGR state persistence across cursor move SVG → verify: `xmllint --noout public/images/notes/terminal/sgr-state-across-cursor-move.svg` and `rsvg-convert public/images/notes/terminal/sgr-state-across-cursor-move.svg -o /tmp/verify-sgr-state-across-cursor-move.png` exit 0 and `/tmp/verify-sgr-state-across-cursor-move.png` exists
 
