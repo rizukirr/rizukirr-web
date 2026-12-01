@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="450" viewBox="0 0 960 450" role="img" aria-label="Six character runs across rows 1 to 5 and the struct out paint cache combining buf[512], len, and cached cursor coordinates cx and cy">
+  <rect x="1" y="1" width="958" height="448" rx="12" fill="#0B0F19" stroke="#2A3150" stroke-width="1.5"/>
+
+  <line x1="1" y1="44" x2="959" y2="44" stroke="#2A3150" stroke-width="1"/>
+  <circle cx="24" cy="22" r="5" fill="#F27A9B"/>
+  <circle cx="42" cy="22" r="5" fill="#F2C47E"/>
+  <circle cx="60" cy="22" r="5" fill="#8BD5A8"/>
+  <text x="82" y="27" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">paint cache: character runs on screen and struct out memory layout</text>
+
+  <!-- Panel 1: 6 runs across Rows 1..5 -->
+  <rect x="28" y="60" width="904" height="184" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="84" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">1. Representing a frame as 6 character runs {x, y, text}</text>
+
+  <!-- Screen box -->
+  <rect x="46" y="98" width="520" height="130" rx="8" fill="#0B0F19" stroke="#2A3150" stroke-width="1.2"/>
+  <text x="64" y="122" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Row 1</text>
+  <rect x="114" y="106" width="92" height="24" rx="4" fill="#1E2437" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="160" y="122" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Title</text>
+  <rect x="424" y="106" width="92" height="24" rx="4" fill="#1E2437" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="470" y="122" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">12:00</text>
+
+  <text x="64" y="150" fill="#2A3150" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Row 2</text>
+
+  <text x="64" y="176" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Row 3</text>
+  <rect x="114" y="160" width="32" height="24" rx="4" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.2"/>
+  <text x="130" y="176" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">a</text>
+  <rect x="190" y="160" width="32" height="24" rx="4" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.2"/>
+  <text x="206" y="176" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">b</text>
+  <rect x="266" y="160" width="32" height="24" rx="4" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.2"/>
+  <text x="282" y="176" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">c</text>
+
+  <text x="64" y="198" fill="#2A3150" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Row 4</text>
+
+  <text x="64" y="218" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Row 5</text>
+  <rect x="114" y="201" width="76" height="22" rx="4" fill="#1E2437" stroke="#F2C47E" stroke-width="1.2"/>
+  <text x="152" y="216" text-anchor="middle" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">done</text>
+
+  <!-- Right coordinate legend -->
+  <rect x="584" y="98" width="330" height="130" rx="8" fill="#1E2437" stroke="#2A3150" stroke-width="1"/>
+  <text x="602" y="120" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Run coordinates (0-based)</text>
+  <text x="602" y="142" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Run 1: { 0, 0, "Title" }</text>
+  <text x="794" y="142" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">cx: 0 -&gt; 5</text>
+  <text x="602" y="160" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Run 2: {20, 0, "12:00" }</text>
+  <text x="794" y="160" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">cx: 20 -&gt; 25</text>
+  <text x="602" y="178" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Runs 3..5: a(0,2) b(4,2) c(8,2)</text>
+  <text x="602" y="196" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Run 6: { 0, 4, "done" }</text>
+  <text x="794" y="196" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">cx: 0 -&gt; 4</text>
+  <text x="602" y="216" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">Printable text total: 17 bytes</text>
+
+  <!-- Panel 2: struct out layout -->
+  <rect x="28" y="258" width="904" height="174" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="282" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">2. Extending struct out: output buffer + predicted cursor cache</text>
+
+  <rect x="46" y="298" width="340" height="116" rx="8" fill="#1E2437" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="64" y="322" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">buf[512] + len</text>
+  <rect x="64" y="336" width="304" height="34" rx="5" fill="#0B0F19" stroke="#2A3150" stroke-width="1"/>
+  <text x="216" y="357" text-anchor="middle" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">ESC[2J | ESC[1;1H | Title | ESC[21G ...</text>
+  <text x="64" y="394" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Holds queued bytes until one write()</text>
+
+  <rect x="404" y="298" width="246" height="116" rx="8" fill="#1E2437" stroke="#F2C47E" stroke-width="1.2"/>
+  <text x="422" y="322" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Cursor cache (cx, cy)</text>
+  <text x="422" y="348" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Start: cx = -1, cy = -1</text>
+  <text x="422" y="368" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">(-1 marks unknown position)</text>
+  <text x="422" y="394" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Updated on move &amp; text</text>
+
+  <rect x="668" y="298" width="246" height="116" rx="8" fill="#1E2437" stroke="#B49CF5" stroke-width="1.2"/>
+  <text x="686" y="322" fill="#B49CF5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">ASCII width rule</text>
+  <text x="686" y="348" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">put_text() adds strlen(s)</text>
+  <text x="686" y="368" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">cx += (int)n</text>
+  <text x="686" y="394" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">UTF-8 needs display width later</text>
+</svg>

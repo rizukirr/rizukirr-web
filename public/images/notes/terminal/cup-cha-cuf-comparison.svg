@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-label="Comparing CUP ESC[5;13H (7 bytes), CHA ESC[13G (5 bytes), and CUF ESC[3C (4 bytes) to move from row 5 column 10 to column 13">
+  <defs>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="438" rx="12" fill="#0B0F19" stroke="#2A3150" stroke-width="1.5"/>
+
+  <line x1="1" y1="44" x2="959" y2="44" stroke="#2A3150" stroke-width="1"/>
+  <circle cx="24" cy="22" r="5" fill="#F27A9B"/>
+  <circle cx="42" cy="22" r="5" fill="#F2C47E"/>
+  <circle cx="60" cy="22" r="5" fill="#8BD5A8"/>
+  <text x="82" y="27" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">same destination, different byte costs: cup vs cha vs cuf</text>
+
+  <!-- Panel 1: Row 5 cell strip -->
+  <rect x="28" y="60" width="904" height="146" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="84" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">1. Row 5: cursor sits at column 10 and needs column 13 (distance +3)</text>
+
+  <text x="46" y="136" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Row 5</text>
+
+  <!-- Columns 7..14 (8 cells, step 96, x=116..884) -->
+  <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" fill="#8C93BA" text-anchor="middle">
+    <text x="156" y="108">7</text><text x="252" y="108">8</text><text x="348" y="108">9</text>
+    <text x="444" y="108" fill="#F2C47E" font-weight="700">10</text>
+    <text x="540" y="108">11</text><text x="636" y="108">12</text>
+    <text x="732" y="108" fill="#8BD5A8" font-weight="700">13</text>
+    <text x="828" y="108">14</text>
+  </g>
+
+  <rect x="116" y="116" width="80" height="32" rx="5" fill="#0B0F19" stroke="#2A3150" stroke-width="1"/>
+  <text x="156" y="136" text-anchor="middle" fill="#2A3150" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">.</text>
+  <rect x="212" y="116" width="80" height="32" rx="5" fill="#0B0F19" stroke="#2A3150" stroke-width="1"/>
+  <text x="252" y="136" text-anchor="middle" fill="#2A3150" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">.</text>
+  <rect x="308" y="116" width="80" height="32" rx="5" fill="#0B0F19" stroke="#2A3150" stroke-width="1"/>
+  <text x="348" y="136" text-anchor="middle" fill="#2A3150" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">.</text>
+
+  <rect x="404" y="116" width="80" height="32" rx="5" fill="#1E2437" stroke="#F2C47E" stroke-width="1.8"/>
+  <rect x="438" y="125" width="12" height="14" rx="1" fill="#F2C47E"/>
+
+  <rect x="500" y="116" width="80" height="32" rx="5" fill="#0B0F19" stroke="#2A3150" stroke-width="1"/>
+  <text x="540" y="136" text-anchor="middle" fill="#2A3150" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">.</text>
+  <rect x="596" y="116" width="80" height="32" rx="5" fill="#0B0F19" stroke="#2A3150" stroke-width="1"/>
+  <text x="636" y="136" text-anchor="middle" fill="#2A3150" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">.</text>
+
+  <rect x="692" y="116" width="80" height="32" rx="5" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.8" stroke-dasharray="4 3"/>
+  <text x="732" y="136" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">target</text>
+
+  <rect x="788" y="116" width="80" height="32" rx="5" fill="#0B0F19" stroke="#2A3150" stroke-width="1"/>
+  <text x="828" y="136" text-anchor="middle" fill="#2A3150" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">.</text>
+
+  <!-- Move bracket -->
+  <path d="M 444 152 L 444 178 L 732 178 L 732 154" fill="none" stroke="#38BDF8" stroke-width="2" marker-end="url(#arrow-cyan)"/>
+  <rect x="518" y="166" width="140" height="22" rx="4" fill="#0F1422"/>
+  <text x="588" y="181" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">move right 3 cols</text>
+  <text x="116" y="181" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">current: (row 5, col 10)</text>
+
+  <!-- Panel 2: Three command cards -->
+  <rect x="28" y="220" width="904" height="202" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="244" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">2. Three valid commands that reach (row 5, col 13)</text>
+
+  <!-- Card 1: CUP -->
+  <rect x="46" y="260" width="276" height="144" rx="8" fill="#1E2437" stroke="#F2C47E" stroke-width="1.2"/>
+  <text x="64" y="284" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">CUP (row + col)</text>
+  <text x="256" y="284" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">7 bytes</text>
+  <text x="64" y="314" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="700">ESC[5;13H</text>
+  <text x="64" y="340" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Absolute row and column</text>
+  <text x="64" y="360" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Needs no cached state</text>
+  <text x="64" y="388" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">Default: ESC[H -&gt; (1, 1)</text>
+
+  <!-- Card 2: CHA -->
+  <rect x="342" y="260" width="276" height="144" rx="8" fill="#1E2437" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="360" y="284" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">CHA (column only)</text>
+  <text x="552" y="284" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">5 bytes</text>
+  <text x="360" y="314" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="700">ESC[13G</text>
+  <text x="360" y="340" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Absolute column, same row</text>
+  <text x="360" y="360" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Needs known current row</text>
+  <text x="360" y="388" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">Default: ESC[G (or \r 1B) -&gt; col 1</text>
+
+  <!-- Card 3: CUF -->
+  <rect x="638" y="260" width="276" height="144" rx="8" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.5"/>
+  <text x="656" y="284" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">CUF (relative right)</text>
+  <text x="848" y="284" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">4 bytes</text>
+  <text x="656" y="314" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="700">ESC[3C</text>
+  <text x="656" y="340" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Relative distance forward</text>
+  <text x="656" y="360" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Needs exact row and col</text>
+  <text x="656" y="388" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">Default: ESC[C -&gt; right 1 col</text>
+</svg>
