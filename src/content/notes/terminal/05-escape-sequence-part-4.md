@@ -9,6 +9,8 @@ draft: true
 
 In the previous part, we tracked the terminal's cursor position so we could pick the shortest movement command among CUP, CHA, and CUF, and we saw a preview of gap merging where rewriting untouched cells between two changes can sometimes beat jumping over them. Rewriting untouched cells is only safe when the colors and text attributes currently active on the terminal match what those cells should display. In this part, we look at SGR color codes (`ESC[...m`), trace how SGR state persists across cursor moves, measure why color mismatches can make gap merging far more expensive than a cursor jump, and walk through how [libterm](https://github.com/rizukirr/libterm) avoids sending redundant SGR sequences using spans and a second terminal state cache.
 
+<img width="1774" height="887" alt="Cozy Escape Sequence Night Study" src="/images/notes/terminal/cozy-terminal-night-study-03.png" />
+
 ## Three rules to keep in mind
 
 Before reading any C code, it helps to hold onto the mental model of how colors travel through the terminal byte stream. Most of `libterm`'s color code exists to avoid emitting SGR, and that logic only makes sense once SGR state is clear.
