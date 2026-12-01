@@ -456,7 +456,7 @@
 **Files:**
 - Create: `src/content/notes/terminal/05-escape-sequence-part-4.md`
 
-- [ ] Step 1: Write `src/content/notes/terminal/05-escape-sequence-part-4.md`:
+- [x] Step 1: Write `src/content/notes/terminal/05-escape-sequence-part-4.md`:
 
 ```markdown
 ---
@@ -631,8 +631,8 @@ For gap merging, the rule is now concrete: when the cursor jumps over unchanged 
 - [ECMA-48: Control Functions for Coded Character Sets](https://ecma-international.org/publications-and-standards/standards/ecma-48/): section 8.3.117 defining Select Graphic Rendition
 ```
 
-- [ ] Step 2: Verify all four SVG `<img>` paths exist under `public/` and match their SVG `width` and `height` attributes, and confirm `grep -c '/images/notes/terminal/.*\.svg' src/content/notes/terminal/05-escape-sequence-part-4.md` is at least 4
-- [ ] Step 3: Run `npm run build`
-- [ ] Step 4: Run `npm test`
-- [ ] Step 5: Run `npm run size`
-- [ ] Step 6: Commit `src/content/notes/terminal/05-escape-sequence-part-4.md`
+- [x] Step 2: Verify all four SVG `<img>` paths exist under `public/` and match their SVG `width` and `height` attributes, and confirm `grep -c '/images/notes/terminal/.*\.svg' src/content/notes/terminal/05-escape-sequence-part-4.md` is at least 4
+- [x] Step 3: Run `npm run build`
+- [x] Step 4: Run `npm test`
+- [x] Step 5: Run `npm run size`
+- [x] Step 6: Commit `src/content/notes/terminal/05-escape-sequence-part-4.md`
