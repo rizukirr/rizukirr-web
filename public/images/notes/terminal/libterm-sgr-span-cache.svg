@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img" aria-label="Tracing lt__render_run splitting R R B B into two spans against the SGR cache, plus lt__emit_sgr delta reset rules and 0xFFFFFFFF unknown sentinel">
+  <defs>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8C93BA"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="478" rx="12" fill="#0B0F19" stroke="#2A3150" stroke-width="1.5"/>
+
+  <line x1="1" y1="44" x2="959" y2="44" stroke="#2A3150" stroke-width="1"/>
+  <circle cx="24" cy="22" r="5" fill="#F27A9B"/>
+  <circle cx="42" cy="22" r="5" fill="#F2C47E"/>
+  <circle cx="60" cy="22" r="5" fill="#8BD5A8"/>
+  <text x="82" y="27" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">how libterm avoids sgr: span grouping, cache lookup, delta emission, and sentinel</text>
+
+  <!-- Panel 1: lt__render_run span trace -->
+  <rect x="28" y="58" width="904" height="256" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="82" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">1. Tracing lt__render_run on 4-cell run R R B B (cache starts with cur_fg = red)</text>
+
+  <!-- Flow row: Initial cache -> Span 1 -> Span 2 -> Output -->
+  <rect x="46" y="96" width="166" height="54" rx="8" fill="#1E2437" stroke="#F27A9B" stroke-width="1.3"/>
+  <text x="129" y="118" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">initial lt__g cache</text>
+  <text x="129" y="138" text-anchor="middle" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">cur_fg = red</text>
+
+  <line x1="214" y1="123" x2="240" y2="123" stroke="#8C93BA" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+
+  <rect x="246" y="96" width="194" height="54" rx="8" fill="#141A2B" stroke="#F27A9B" stroke-width="1.3"/>
+  <text x="343" y="114" text-anchor="middle" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">Span 1 (cells 0-1)</text>
+  <rect x="286" y="121" width="48" height="22" rx="4" fill="#1E2437" stroke="#F27A9B" stroke-width="1"/>
+  <text x="310" y="137" text-anchor="middle" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">R</text>
+  <rect x="352" y="121" width="48" height="22" rx="4" fill="#1E2437" stroke="#F27A9B" stroke-width="1"/>
+  <text x="376" y="137" text-anchor="middle" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">R</text>
+
+  <line x1="442" y1="123" x2="468" y2="123" stroke="#8C93BA" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+
+  <rect x="474" y="96" width="194" height="54" rx="8" fill="#141A2B" stroke="#7AA2F7" stroke-width="1.3"/>
+  <text x="571" y="114" text-anchor="middle" fill="#7AA2F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">Span 2 (cells 2-3)</text>
+  <rect x="514" y="121" width="48" height="22" rx="4" fill="#1E2437" stroke="#7AA2F7" stroke-width="1"/>
+  <text x="538" y="137" text-anchor="middle" fill="#7AA2F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">B</text>
+  <rect x="580" y="121" width="48" height="22" rx="4" fill="#1E2437" stroke="#7AA2F7" stroke-width="1"/>
+  <text x="604" y="137" text-anchor="middle" fill="#7AA2F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">B</text>
+
+  <line x1="670" y1="123" x2="696" y2="123" stroke="#8C93BA" stroke-width="1.6" marker-end="url(#arrow-muted)"/>
+
+  <rect x="702" y="96" width="212" height="54" rx="8" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.4"/>
+  <text x="808" y="118" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">emitted stream</text>
+  <text x="808" y="138" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">R R ESC[34m B B</text>
+
+  <!-- Pass table header -->
+  <text x="58" y="176" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">Pass</text>
+  <text x="116" y="176" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">Span</text>
+  <text x="234" y="176" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">(1) Cache match?</text>
+  <text x="456" y="176" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">(2) Sends SGR</text>
+  <text x="640" y="176" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">(3) Cache</text>
+  <text x="774" y="176" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">(5) Writes</text>
+
+  <!-- Pass 1 row -->
+  <rect x="46" y="186" width="868" height="42" rx="6" fill="#141A2B" stroke="#2A3150" stroke-width="1"/>
+  <text x="58" y="212" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">1</text>
+  <text x="116" y="212" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">cells 0-1</text>
+  <text x="234" y="212" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">red == red (HIT)</text>
+  <text x="456" y="212" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">nothing (0 B)</text>
+  <text x="640" y="212" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">red</text>
+  <text x="774" y="212" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">R R</text>
+
+  <!-- Pass 2 row -->
+  <rect x="46" y="236" width="868" height="42" rx="6" fill="#141A2B" stroke="#2A3150" stroke-width="1"/>
+  <text x="58" y="262" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">2</text>
+  <text x="116" y="262" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">cells 2-3</text>
+  <text x="234" y="262" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">blue != red (MISS)</text>
+  <text x="456" y="262" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">ESC[34m (5 B)</text>
+  <text x="640" y="262" fill="#7AA2F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">blue</text>
+  <text x="774" y="262" fill="#7AA2F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">B B</text>
+
+  <text x="46" y="301" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">Result: one SGR sequence for four cells (0 SGR on span 1, 1 SGR on span 2).</text>
+
+  <!-- Panel 2: Side-by-side detail cards -->
+  <rect x="28" y="328" width="442" height="134" rx="10" fill="#0F1422" stroke="#38BDF8" stroke-width="1.3"/>
+  <text x="46" y="354" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">2. Inside lt__emit_sgr (sgr.c:97)</text>
+  <text x="46" y="380" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Delta emission: sends only changed fields</text>
+  <text x="46" y="401" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Only fg changed -> sends ESC[34m, skips bg/attrs</text>
+  <text x="46" y="424" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Exception: turning an attribute OFF (bold -> plain)</text>
+  <text x="46" y="445" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">sends 0 (reset) first, then re-emits active style</text>
+
+  <rect x="490" y="328" width="442" height="134" rx="10" fill="#0F1422" stroke="#B49CF5" stroke-width="1.3"/>
+  <text x="508" y="354" fill="#B49CF5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">3. Unknown cache sentinel (0xFFFFFFFF)</text>
+  <text x="508" y="380" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Set after lt_invalidate and lt__present_abort</text>
+  <text x="508" y="401" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Impossible color value means "terminal state unknown"</text>
+  <text x="508" y="424" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Forces the very first span to emit clean SGR</text>
+  <text x="508" y="445" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Same pattern as cur_x = -1 for the cursor cache</text>
+</svg>
