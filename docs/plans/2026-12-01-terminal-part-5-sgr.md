@@ -349,7 +349,7 @@
 **Files:**
 - Create: `public/images/notes/terminal/libterm-sgr-span-cache.svg`
 
-- [ ] Step 1: Write `public/images/notes/terminal/libterm-sgr-span-cache.svg`:
+- [x] Step 1: Write `public/images/notes/terminal/libterm-sgr-span-cache.svg`:
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img" aria-label="Tracing lt__render_run splitting R R B B into two spans against the SGR cache, plus lt__emit_sgr delta reset rules and 0xFFFFFFFF unknown sentinel">
@@ -445,9 +445,9 @@
 </svg>
 ```
 
-- [ ] Step 2: Run `xmllint --noout public/images/notes/terminal/libterm-sgr-span-cache.svg`
-- [ ] Step 3: Run `rsvg-convert public/images/notes/terminal/libterm-sgr-span-cache.svg -o /tmp/verify-libterm-sgr-span-cache.png` and inspect `/tmp/verify-libterm-sgr-span-cache.png` with `read_file` to verify alignment and zero clipped or overlapping text
-- [ ] Step 4: Commit `public/images/notes/terminal/libterm-sgr-span-cache.svg`
+- [x] Step 2: Run `xmllint --noout public/images/notes/terminal/libterm-sgr-span-cache.svg`
+- [x] Step 3: Run `rsvg-convert public/images/notes/terminal/libterm-sgr-span-cache.svg -o /tmp/verify-libterm-sgr-span-cache.png` and inspect `/tmp/verify-libterm-sgr-span-cache.png` with `read_file` to verify alignment and zero clipped or overlapping text
+- [x] Step 4: Commit `public/images/notes/terminal/libterm-sgr-span-cache.svg`
 
 ### Task 5: Write Escape Sequence [Part 4] blog post embedding all four SVGs → verify: `npm run build && npm test && npm run size` exit 0 and `grep -c '/images/notes/terminal/.*\.svg' src/content/notes/terminal/05-escape-sequence-part-4.md` is at least 4
 
