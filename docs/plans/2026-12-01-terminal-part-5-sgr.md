@@ -242,7 +242,7 @@
 **Files:**
 - Create: `public/images/notes/terminal/sgr-gap-merging-cost.svg`
 
-- [ ] Step 1: Write `public/images/notes/terminal/sgr-gap-merging-cost.svg`:
+- [x] Step 1: Write `public/images/notes/terminal/sgr-gap-merging-cost.svg`:
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-label="Comparing Option A cursor move ESC[3C (4 bytes) against Option B gap merge requiring ESC[39m and ESC[31m (10 extra SGR bytes) for row a . . . b">
@@ -338,9 +338,9 @@
 </svg>
 ```
 
-- [ ] Step 2: Run `xmllint --noout public/images/notes/terminal/sgr-gap-merging-cost.svg`
-- [ ] Step 3: Run `rsvg-convert public/images/notes/terminal/sgr-gap-merging-cost.svg -o /tmp/verify-sgr-gap-merging-cost.png` and inspect `/tmp/verify-sgr-gap-merging-cost.png` with `read_file` to verify alignment and zero clipped or overlapping text
-- [ ] Step 4: Commit `public/images/notes/terminal/sgr-gap-merging-cost.svg`
+- [x] Step 2: Run `xmllint --noout public/images/notes/terminal/sgr-gap-merging-cost.svg`
+- [x] Step 3: Run `rsvg-convert public/images/notes/terminal/sgr-gap-merging-cost.svg -o /tmp/verify-sgr-gap-merging-cost.png` and inspect `/tmp/verify-sgr-gap-merging-cost.png` with `read_file` to verify alignment and zero clipped or overlapping text
+- [x] Step 4: Commit `public/images/notes/terminal/sgr-gap-merging-cost.svg`
 
 ### Task 4: Create libterm span grouping and SGR cache SVG → verify: `xmllint --noout public/images/notes/terminal/libterm-sgr-span-cache.svg` and `rsvg-convert public/images/notes/terminal/libterm-sgr-span-cache.svg -o /tmp/verify-libterm-sgr-span-cache.png` exit 0 and `/tmp/verify-libterm-sgr-span-cache.png` exists
 
