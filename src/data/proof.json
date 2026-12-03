@@ -197,13 +197,13 @@
             "download_count": 5
           },
           {
-            "download_count": 28
+            "download_count": 30
           },
           {
-            "download_count": 48
+            "download_count": 51
           },
           {
-            "download_count": 3
+            "download_count": 4
           }
         ]
       },
@@ -219,10 +219,10 @@
             "download_count": 15
           },
           {
-            "download_count": 150
+            "download_count": 170
           },
           {
-            "download_count": 344
+            "download_count": 374
           },
           {
             "download_count": 5
@@ -241,10 +241,10 @@
             "download_count": 8
           },
           {
-            "download_count": 123
+            "download_count": 127
           },
           {
-            "download_count": 283
+            "download_count": 289
           },
           {
             "download_count": 2
@@ -263,10 +263,10 @@
             "download_count": 7
           },
           {
-            "download_count": 140
+            "download_count": 144
           },
           {
-            "download_count": 273
+            "download_count": 279
           },
           {
             "download_count": 1
@@ -285,10 +285,10 @@
             "download_count": 5
           },
           {
-            "download_count": 156
+            "download_count": 160
           },
           {
-            "download_count": 309
+            "download_count": 315
           },
           {
             "download_count": 3
@@ -307,10 +307,10 @@
             "download_count": 8
           },
           {
-            "download_count": 196
+            "download_count": 200
           },
           {
-            "download_count": 289
+            "download_count": 293
           },
           {
             "download_count": 4
@@ -329,10 +329,10 @@
             "download_count": 3
           },
           {
-            "download_count": 191
+            "download_count": 195
           },
           {
-            "download_count": 228
+            "download_count": 232
           },
           {
             "download_count": 3
@@ -351,10 +351,10 @@
             "download_count": 2
           },
           {
-            "download_count": 196
+            "download_count": 200
           },
           {
-            "download_count": 222
+            "download_count": 227
           },
           {
             "download_count": 2
@@ -373,10 +373,10 @@
             "download_count": 3
           },
           {
-            "download_count": 187
+            "download_count": 190
           },
           {
-            "download_count": 205
+            "download_count": 210
           },
           {
             "download_count": 3
@@ -398,7 +398,7 @@
             "download_count": 2
           },
           {
-            "download_count": 212
+            "download_count": 215
           },
           {
             "download_count": 3
@@ -436,7 +436,7 @@
             "download_count": 1
           },
           {
-            "download_count": 268
+            "download_count": 271
           },
           {
             "download_count": 2
@@ -449,7 +449,7 @@
         "draft": false,
         "assets": [
           {
-            "download_count": 264
+            "download_count": 267
           },
           {
             "download_count": 2
@@ -468,7 +468,7 @@
             "download_count": 1
           },
           {
-            "download_count": 327
+            "download_count": 332
           },
           {
             "download_count": 4
@@ -487,7 +487,7 @@
             "download_count": 1
           },
           {
-            "download_count": 304
+            "download_count": 307
           },
           {
             "download_count": 1
@@ -572,7 +572,7 @@
       }
     ],
     "runs": {
-      "total_count": 286,
+      "total_count": 288,
       "workflow_runs": [
         {
           "conclusion": "success"
@@ -583,60 +583,103 @@
   "rizukirr/apic": {
     "releases": [
       {
+        "tag_name": "v1.2.1",
+        "published_at": "2026-11-30T11:52:39Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 6
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 4
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 10
+          },
+          {
+            "download_count": 13
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 4
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 4
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 7
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 4
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 46
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 10
+          }
+        ]
+      },
+      {
         "tag_name": "v1.2.0",
         "published_at": "2026-11-23T05:19:08Z",
         "draft": false,
         "assets": [
           {
-            "download_count": 4
-          },
-          {
-            "download_count": 3
-          },
-          {
-            "download_count": 2
-          },
-          {
-            "download_count": 5
-          },
-          {
-            "download_count": 3
-          },
-          {
-            "download_count": 8
-          },
-          {
-            "download_count": 2
-          },
-          {
-            "download_count": 3
-          },
-          {
-            "download_count": 2
-          },
-          {
-            "download_count": 5
-          },
-          {
-            "download_count": 1
-          },
-          {
             "download_count": 5
           },
           {
             "download_count": 4
-          },
-          {
-            "download_count": 13
-          },
-          {
-            "download_count": 93
-          },
-          {
-            "download_count": 1
-          },
-          {
-            "download_count": 5
           },
           {
             "download_count": 3
@@ -645,10 +688,16 @@
             "download_count": 6
           },
           {
-            "download_count": 4
+            "download_count": 5
           },
           {
-            "download_count": 9
+            "download_count": 10
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 4
           },
           {
             "download_count": 3
@@ -660,13 +709,52 @@
             "download_count": 2
           },
           {
-            "download_count": 49
+            "download_count": 6
+          },
+          {
+            "download_count": 5
+          },
+          {
+            "download_count": 14
+          },
+          {
+            "download_count": 135
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 7
           },
           {
             "download_count": 4
           },
           {
-            "download_count": 13
+            "download_count": 7
+          },
+          {
+            "download_count": 5
+          },
+          {
+            "download_count": 10
+          },
+          {
+            "download_count": 4
+          },
+          {
+            "download_count": 7
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 58
+          },
+          {
+            "download_count": 5
+          },
+          {
+            "download_count": 14
           }
         ]
       },
@@ -676,85 +764,85 @@
         "draft": false,
         "assets": [
           {
+            "download_count": 4
+          },
+          {
             "download_count": 3
           },
           {
-            "download_count": 2
+            "download_count": 3
           },
           {
-            "download_count": 2
+            "download_count": 5
           },
           {
-            "download_count": 4
+            "download_count": 3
           },
           {
-            "download_count": 2
+            "download_count": 10
           },
           {
-            "download_count": 9
+            "download_count": 3
           },
           {
-            "download_count": 2
+            "download_count": 3
           },
           {
-            "download_count": 2
+            "download_count": 3
           },
           {
-            "download_count": 2
+            "download_count": 5
           },
           {
-            "download_count": 4
+            "download_count": 3
           },
           {
-            "download_count": 2
+            "download_count": 5
           },
           {
-            "download_count": 4
+            "download_count": 3
           },
           {
-            "download_count": 2
+            "download_count": 12
           },
           {
-            "download_count": 11
+            "download_count": 135
           },
           {
-            "download_count": 124
+            "download_count": 3
           },
           {
-            "download_count": 2
+            "download_count": 5
           },
           {
-            "download_count": 4
+            "download_count": 3
           },
           {
-            "download_count": 2
+            "download_count": 5
           },
           {
-            "download_count": 4
+            "download_count": 3
           },
           {
-            "download_count": 2
+            "download_count": 10
           },
           {
-            "download_count": 9
+            "download_count": 3
           },
           {
-            "download_count": 2
+            "download_count": 5
           },
           {
-            "download_count": 4
+            "download_count": 3
           },
           {
-            "download_count": 2
+            "download_count": 82
           },
           {
-            "download_count": 75
+            "download_count": 3
           },
           {
-            "download_count": 2
-          },
-          {
-            "download_count": 11
+            "download_count": 12
           }
         ]
       },
@@ -764,13 +852,58 @@
         "draft": false,
         "assets": [
           {
+            "download_count": 8
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 3
+          },
+          {
             "download_count": 7
           },
           {
-            "download_count": 2
+            "download_count": 4
+          },
+          {
+            "download_count": 10
+          },
+          {
+            "download_count": 5
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 8
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 5
+          },
+          {
+            "download_count": 4
+          },
+          {
+            "download_count": 50
+          },
+          {
+            "download_count": 236
           },
           {
             "download_count": 2
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 4
           },
           {
             "download_count": 6
@@ -782,19 +915,7 @@
             "download_count": 9
           },
           {
-            "download_count": 4
-          },
-          {
-            "download_count": 2
-          },
-          {
-            "download_count": 2
-          },
-          {
-            "download_count": 7
-          },
-          {
-            "download_count": 2
+            "download_count": 3
           },
           {
             "download_count": 4
@@ -803,46 +924,13 @@
             "download_count": 3
           },
           {
-            "download_count": 49
+            "download_count": 165
           },
           {
-            "download_count": 227
+            "download_count": 4
           },
           {
-            "download_count": 1
-          },
-          {
-            "download_count": 2
-          },
-          {
-            "download_count": 3
-          },
-          {
-            "download_count": 5
-          },
-          {
-            "download_count": 2
-          },
-          {
-            "download_count": 8
-          },
-          {
-            "download_count": 2
-          },
-          {
-            "download_count": 3
-          },
-          {
-            "download_count": 2
-          },
-          {
-            "download_count": 158
-          },
-          {
-            "download_count": 3
-          },
-          {
-            "download_count": 18
+            "download_count": 19
           }
         ]
       },
@@ -852,64 +940,52 @@
         "draft": false,
         "assets": [
           {
-            "download_count": 14
+            "download_count": 15
+          },
+          {
+            "download_count": 9
+          },
+          {
+            "download_count": 7
+          },
+          {
+            "download_count": 13
           },
           {
             "download_count": 8
           },
           {
-            "download_count": 6
+            "download_count": 18
           },
           {
-            "download_count": 12
+            "download_count": 13
           },
           {
-            "download_count": 7
-          },
-          {
-            "download_count": 17
-          },
-          {
-            "download_count": 12
-          },
-          {
-            "download_count": 7
-          },
-          {
-            "download_count": 4
-          },
-          {
-            "download_count": 11
-          },
-          {
-            "download_count": 2
-          },
-          {
-            "download_count": 10
-          },
-          {
-            "download_count": 2
-          },
-          {
-            "download_count": 56
-          },
-          {
-            "download_count": 454
+            "download_count": 8
           },
           {
             "download_count": 5
           },
           {
-            "download_count": 2
-          },
-          {
-            "download_count": 8
-          },
-          {
-            "download_count": 2
-          },
-          {
             "download_count": 12
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 11
+          },
+          {
+            "download_count": 3
+          },
+          {
+            "download_count": 57
+          },
+          {
+            "download_count": 462
+          },
+          {
+            "download_count": 6
           },
           {
             "download_count": 3
@@ -918,16 +994,28 @@
             "download_count": 9
           },
           {
-            "download_count": 2
+            "download_count": 3
           },
           {
-            "download_count": 286
+            "download_count": 13
+          },
+          {
+            "download_count": 4
+          },
+          {
+            "download_count": 10
           },
           {
             "download_count": 3
           },
           {
-            "download_count": 15
+            "download_count": 292
+          },
+          {
+            "download_count": 4
+          },
+          {
+            "download_count": 16
           }
         ]
       },
@@ -979,7 +1067,7 @@
             "download_count": 6
           },
           {
-            "download_count": 307
+            "download_count": 311
           },
           {
             "download_count": 3
@@ -1006,7 +1094,7 @@
             "download_count": 2
           },
           {
-            "download_count": 171
+            "download_count": 176
           },
           {
             "download_count": 2
@@ -1064,7 +1152,7 @@
             "download_count": 10
           },
           {
-            "download_count": 296
+            "download_count": 300
           },
           {
             "download_count": 3
@@ -1091,7 +1179,7 @@
             "download_count": 3
           },
           {
-            "download_count": 171
+            "download_count": 178
           },
           {
             "download_count": 3
@@ -1149,7 +1237,7 @@
             "download_count": 7
           },
           {
-            "download_count": 378
+            "download_count": 382
           },
           {
             "download_count": 1
@@ -1237,7 +1325,7 @@
             "download_count": 5
           },
           {
-            "download_count": 248
+            "download_count": 252
           },
           {
             "download_count": 2
@@ -1264,7 +1352,7 @@
             "download_count": 3
           },
           {
-            "download_count": 240
+            "download_count": 245
           },
           {
             "download_count": 1
@@ -2197,7 +2285,7 @@
       }
     ],
     "runs": {
-      "total_count": 219,
+      "total_count": 222,
       "workflow_runs": [
         {
           "conclusion": "success"
@@ -2207,6 +2295,55 @@
   },
   "rizukirr/ccompose": {
     "releases": [
+      {
+        "tag_name": "v0.1.10",
+        "published_at": "2026-12-03T07:50:56Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 0
+          },
+          {
+            "download_count": 0
+          },
+          {
+            "download_count": 0
+          },
+          {
+            "download_count": 0
+          },
+          {
+            "download_count": 0
+          },
+          {
+            "download_count": 0
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.1.9",
+        "published_at": "2026-11-30T18:07:51Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v0.1.8",
+        "published_at": "2026-11-30T17:18:33Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v0.1.7",
+        "published_at": "2026-11-30T12:38:04Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v0.1.6",
+        "published_at": "2026-11-30T11:31:41Z",
+        "draft": false,
+        "assets": []
+      },
       {
         "tag_name": "v0.1.5",
         "published_at": "2026-11-03T16:04:01Z",
@@ -2263,7 +2400,7 @@
       }
     ],
     "runs": {
-      "total_count": 16,
+      "total_count": 33,
       "workflow_runs": [
         {
           "conclusion": "success"
@@ -2312,7 +2449,7 @@
             "download_count": 1
           },
           {
-            "download_count": 6
+            "download_count": 7
           },
           {
             "download_count": 1
@@ -2408,7 +2545,7 @@
       }
     ],
     "runs": {
-      "total_count": 234,
+      "total_count": 237,
       "workflow_runs": [
         {
           "conclusion": "success"
@@ -2617,6 +2754,24 @@
   "rizukirr/vibekit": {
     "releases": [
       {
+        "tag_name": "v1.2.0",
+        "published_at": "2026-12-02T10:37:44Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v1.1.0",
+        "published_at": "2026-11-30T17:25:20Z",
+        "draft": false,
+        "assets": []
+      },
+      {
+        "tag_name": "v1.0.1",
+        "published_at": "2026-11-30T12:47:15Z",
+        "draft": false,
+        "assets": []
+      },
+      {
         "tag_name": "v1.0.0",
         "published_at": "2026-11-23T12:34:36Z",
         "draft": false,
@@ -2762,7 +2917,7 @@
       }
     ],
     "runs": {
-      "total_count": 130,
+      "total_count": 151,
       "workflow_runs": [
         {
           "conclusion": "success"
@@ -2772,6 +2927,12 @@
   },
   "rizukirr/hyprsimple": {
     "releases": [
+      {
+        "tag_name": "v0.5.0",
+        "published_at": "2026-12-02T11:04:22Z",
+        "draft": false,
+        "assets": []
+      },
       {
         "tag_name": "v0.4.11",
         "published_at": "2026-11-11T12:52:50Z",
@@ -2930,7 +3091,7 @@
       }
     ],
     "runs": {
-      "total_count": 454,
+      "total_count": 466,
       "workflow_runs": [
         {
           "conclusion": "success"
@@ -2946,13 +3107,13 @@
         "draft": false,
         "assets": [
           {
-            "download_count": 65
+            "download_count": 73
           },
           {
-            "download_count": 66
+            "download_count": 75
           },
           {
-            "download_count": 66
+            "download_count": 74
           }
         ]
       },
@@ -2962,13 +3123,13 @@
         "draft": false,
         "assets": [
           {
-            "download_count": 95
+            "download_count": 103
           },
           {
-            "download_count": 95
+            "download_count": 104
           },
           {
-            "download_count": 92
+            "download_count": 100
           }
         ]
       },
@@ -2978,13 +3139,13 @@
         "draft": false,
         "assets": [
           {
-            "download_count": 117
+            "download_count": 125
           },
           {
-            "download_count": 118
+            "download_count": 127
           },
           {
-            "download_count": 114
+            "download_count": 122
           }
         ]
       },
@@ -2994,13 +3155,13 @@
         "draft": false,
         "assets": [
           {
-            "download_count": 123
+            "download_count": 131
           },
           {
-            "download_count": 129
+            "download_count": 138
           },
           {
-            "download_count": 120
+            "download_count": 128
           }
         ]
       },
@@ -3010,13 +3171,13 @@
         "draft": false,
         "assets": [
           {
-            "download_count": 120
+            "download_count": 129
           },
           {
-            "download_count": 123
+            "download_count": 132
           },
           {
-            "download_count": 118
+            "download_count": 126
           }
         ]
       },
@@ -3026,13 +3187,13 @@
         "draft": false,
         "assets": [
           {
-            "download_count": 124
+            "download_count": 132
           },
           {
-            "download_count": 124
+            "download_count": 133
           },
           {
-            "download_count": 121
+            "download_count": 129
           }
         ]
       },
@@ -3044,7 +3205,7 @@
       }
     ],
     "runs": {
-      "total_count": 121,
+      "total_count": 123,
       "workflow_runs": [
         {
           "conclusion": "success"
@@ -3156,10 +3317,10 @@
       }
     ],
     "runs": {
-      "total_count": 43,
+      "total_count": 46,
       "workflow_runs": [
         {
-          "conclusion": "failure"
+          "conclusion": "success"
         }
       ]
     }
@@ -3243,6 +3404,241 @@
     ],
     "runs": {
       "total_count": 8,
+      "workflow_runs": [
+        {
+          "conclusion": "success"
+        }
+      ]
+    }
+  },
+  "rizukirr/Freyja": {
+    "releases": [
+      {
+        "tag_name": "v0.7.2",
+        "published_at": "2026-12-03T06:38:45Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 0
+          },
+          {
+            "download_count": 0
+          },
+          {
+            "download_count": 0
+          },
+          {
+            "download_count": 0
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.7.1",
+        "published_at": "2026-12-03T05:44:55Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.7.0",
+        "published_at": "2026-12-02T13:02:26Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.6.3",
+        "published_at": "2026-12-01T12:42:26Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.6.2",
+        "published_at": "2026-11-30T10:05:09Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.6.1",
+        "published_at": "2026-11-30T08:11:35Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.6.0",
+        "published_at": "2026-11-29T15:14:23Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.5.3",
+        "published_at": "2026-11-29T11:34:09Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.5.2",
+        "published_at": "2026-11-29T07:52:10Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.5.1",
+        "published_at": "2026-11-28T15:26:28Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.5.0",
+        "published_at": "2026-11-27T13:55:36Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.4.0",
+        "published_at": "2026-09-01T16:41:13Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.3.0",
+        "published_at": "2026-08-30T17:32:20Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.2.1",
+        "published_at": "2026-08-22T17:15:55Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 1
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.2.0",
+        "published_at": "2026-08-22T07:50:35Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 1
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.1.1",
+        "published_at": "2026-08-09T17:10:07Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 1
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.1.0",
+        "published_at": "2026-08-08T07:58:47Z",
+        "draft": false,
+        "assets": []
+      }
+    ],
+    "runs": {
+      "total_count": 194,
       "workflow_runs": [
         {
           "conclusion": "success"

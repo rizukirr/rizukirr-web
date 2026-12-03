@@ -14,7 +14,7 @@
       "rest-api",
       "rust"
     ],
-    "pushed_at": "2026-11-23T05:50:17Z",
+    "pushed_at": "2026-11-30T12:10:35Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/apic",
@@ -221,11 +221,24 @@
       "ui-library",
       "uikit"
     ],
-    "pushed_at": "2026-11-03T16:03:47Z",
+    "pushed_at": "2026-12-03T07:50:56Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/ccompose",
-    "homepage": ""
+    "homepage": "https://rizukirr.github.io/ccompose-web"
+  },
+  {
+    "name": "ccompose-web",
+    "description": "Documentation website for ccompose",
+    "stargazers_count": 0,
+    "forks_count": 0,
+    "language": "JavaScript",
+    "topics": [],
+    "pushed_at": "2026-12-03T07:25:32Z",
+    "fork": false,
+    "archived": false,
+    "html_url": "https://github.com/rizukirr/ccompose-web",
+    "homepage": "https://rizukirr.github.io/ccompose-web/"
   },
   {
     "name": "clay",
@@ -341,7 +354,7 @@
     "name": "Freyja",
     "description": "A provider-neutral LLM client for Rust: one request model, four wire dialects, any compatible endpoint.",
     "stargazers_count": 1,
-    "forks_count": 0,
+    "forks_count": 1,
     "language": "Rust",
     "topics": [
       "ai-agent",
@@ -359,7 +372,7 @@
       "rust-lang",
       "rust-library"
     ],
-    "pushed_at": "2026-11-30T06:30:38Z",
+    "pushed_at": "2026-12-03T07:37:12Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/Freyja",
@@ -372,7 +385,7 @@
     "forks_count": 0,
     "language": "JavaScript",
     "topics": [],
-    "pushed_at": "2026-11-30T06:57:24Z",
+    "pushed_at": "2026-12-03T07:37:59Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/freyja-web",
@@ -411,7 +424,7 @@
     "forks_count": 0,
     "language": "Ruby",
     "topics": [],
-    "pushed_at": "2026-11-23T07:29:29Z",
+    "pushed_at": "2026-11-30T12:10:53Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/homebrew-tap",
@@ -439,7 +452,7 @@
   {
     "name": "hyprsimple",
     "description": "Minimal aesthetic arch linux + hyprland dotfiles",
-    "stargazers_count": 42,
+    "stargazers_count": 43,
     "forks_count": 4,
     "language": "Shell",
     "topics": [
@@ -450,7 +463,7 @@
       "linux",
       "omarchy"
     ],
-    "pushed_at": "2026-11-11T13:35:48Z",
+    "pushed_at": "2026-12-02T13:45:50Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/hyprsimple",
@@ -489,7 +502,7 @@
     "forks_count": 0,
     "language": null,
     "topics": [],
-    "pushed_at": "2026-11-23T07:25:36Z",
+    "pushed_at": "2026-11-30T12:24:32Z",
     "fork": true,
     "archived": false,
     "html_url": "https://github.com/rizukirr/io.github.rizukirr.apic",
@@ -570,8 +583,8 @@
   {
     "name": "libterm",
     "description": "Cross-platform, Native, Modern terminal UI library, termbox2-compatible API on POSIX and native Windows (Win32 Console API).",
-    "stargazers_count": 6,
-    "forks_count": 2,
+    "stargazers_count": 7,
+    "forks_count": 3,
     "language": "C",
     "topics": [
       "c",
@@ -717,7 +730,7 @@
   {
     "name": "no-vibe",
     "description": "Turn your AI coding agent into a tutor. It learns your level and adapts to you",
-    "stargazers_count": 51,
+    "stargazers_count": 52,
     "forks_count": 1,
     "language": "Shell",
     "topics": [
@@ -907,7 +920,7 @@
     "forks_count": 0,
     "language": "JavaScript",
     "topics": [],
-    "pushed_at": "2026-11-29T06:59:42Z",
+    "pushed_at": "2026-12-02T21:15:57Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/rizukirr",
@@ -955,7 +968,7 @@
   {
     "name": "vibekit",
     "description": "Efficient, Evidence-based, Opinionated vibe-coding pipeline for CC / Codex / OpenCode / Antigravity / Pi",
-    "stargazers_count": 23,
+    "stargazers_count": 24,
     "forks_count": 1,
     "language": "JavaScript",
     "topics": [
@@ -973,7 +986,7 @@
       "vibe-coding",
       "vibecoding"
     ],
-    "pushed_at": "2026-11-28T00:12:25Z",
+    "pushed_at": "2026-12-02T14:53:57Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/vibekit",
@@ -986,7 +999,7 @@
     "forks_count": 0,
     "language": null,
     "topics": [],
-    "pushed_at": "2026-11-23T07:39:08Z",
+    "pushed_at": "2026-12-03T04:22:21Z",
     "fork": true,
     "archived": false,
     "html_url": "https://github.com/rizukirr/winget-pkgs",
@@ -1045,7 +1058,7 @@
     "forks_count": 1,
     "language": "C",
     "topics": [],
-    "pushed_at": "2026-11-30T06:53:00Z",
+    "pushed_at": "2026-12-03T07:52:09Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/muslimtify-org/libmuslim",
@@ -1054,7 +1067,7 @@
   {
     "name": "muslimtify",
     "description": "A daily prayer notification & reminder for Muslims on Windows and Linux, supporting 21 global standard calculation methods, all madzhab, all country.",
-    "stargazers_count": 20,
+    "stargazers_count": 21,
     "forks_count": 1,
     "language": "C",
     "topics": [
@@ -1070,7 +1083,7 @@
       "windows-app",
       "windows-desktop"
     ],
-    "pushed_at": "2026-11-11T04:44:31Z",
+    "pushed_at": "2026-12-03T05:10:54Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/muslimtify-org/muslimtify",
@@ -1120,7 +1133,7 @@
       "rust-lang",
       "rust-library"
     ],
-    "pushed_at": "2026-11-04T14:55:48Z",
+    "pushed_at": "2026-12-01T10:43:23Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/muslimtify-org/libmuslim-rs",

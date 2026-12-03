@@ -18,7 +18,7 @@ writeFileSync("src/data/repos.json", JSON.stringify(all, null, 2) + "\n")
 console.log(`wrote ${all.length} repos to src/data/repos.json`)
 
 // vibekit: repo paths repeat the oss entries of `shipped` in src/data/profile.ts, keep both in sync
-const SHIPPED = ["rizukirr/audx-android", "rizukirr/droid-nvim", "muslimtify-org/muslimtify", "rizukirr/apic", "rizukirr/ccompose", "rizukirr/ht", "rizukirr/libterm", "rizukirr/no-vibe", "rizukirr/vibekit", "rizukirr/hyprsimple", "muslimtify-org/libmuslim", "muslimtify-org/libmuslim-rs", "muslimtify-org/libmuslim-dart", "rizukirr/mmcli"]
+const SHIPPED = ["rizukirr/audx-android", "rizukirr/droid-nvim", "muslimtify-org/muslimtify", "rizukirr/apic", "rizukirr/ccompose", "rizukirr/ht", "rizukirr/libterm", "rizukirr/no-vibe", "rizukirr/vibekit", "rizukirr/hyprsimple", "muslimtify-org/libmuslim", "muslimtify-org/libmuslim-rs", "muslimtify-org/libmuslim-dart", "rizukirr/mmcli", "rizukirr/Freyja"]
 const proof = {}
 for (const repo of SHIPPED) {
   const get = async (path) => {
@@ -66,7 +66,7 @@ console.log(`wrote JitPack counts for ${Object.keys(jitpack).length} repos to sr
 
 // vibekit: package names repeat the crate, pub and pypi fields of `shipped` in src/data/profile.ts, keep both in sync
 const REGISTRIES = [
-  ["crates", ["libmuslim-rs"], (c) => `https://crates.io/api/v1/crates/${c}`, (b) => b.crate?.downloads],
+  ["crates", ["libmuslim-rs", "freyja", "freyja-sqlx", "freyja-mcp"], (c) => `https://crates.io/api/v1/crates/${c}`, (b) => b.crate?.downloads],
   ["pub", ["libmuslim"], (p) => `https://pub.dev/api/packages/${p}/score`, (b) => b.downloadCount30Days],
   ["pypi", ["mmcli-dl"], (p) => `https://pypistats.org/api/packages/${p}/overall?mirrors=false`, (b) => Array.isArray(b.data) ? b.data.reduce((n, r) => n + r.downloads, 0) : undefined],
 ]
