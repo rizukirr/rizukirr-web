@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="470" viewBox="0 0 960 470" role="img" aria-label="Comparing naive per-cell SGR output (150 bytes, 16 SGR sequences) against cached put_sgr output (38 bytes, 2 SGR sequences) for the row ERROR: disk full">
+  <rect x="1" y="1" width="958" height="468" rx="12" fill="#0B0F19" stroke="#2A3150" stroke-width="1.5"/>
+
+  <line x1="1" y1="44" x2="959" y2="44" stroke="#2A3150" stroke-width="1"/>
+  <circle cx="24" cy="22" r="5" fill="#F27A9B"/>
+  <circle cx="42" cy="22" r="5" fill="#F2C47E"/>
+  <circle cx="60" cy="22" r="5" fill="#8BD5A8"/>
+  <text x="82" y="27" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">s4_ex2.c: naive sgr per cell (150 bytes) vs cached put_sgr (38 bytes)</text>
+
+  <!-- Panel 1: Streams side by side vertically -->
+  <rect x="28" y="58" width="904" height="214" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="82" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">1. Same rendered row ("ERROR: disk full"), two very different byte streams</text>
+
+  <!-- Screen preview bar -->
+  <rect x="46" y="94" width="868" height="32" rx="6" fill="#0B0F19" stroke="#2A3150" stroke-width="1"/>
+  <text x="62" y="114" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">Screen:</text>
+  <rect x="122" y="99" width="52" height="22" rx="4" fill="#B91C1C"/>
+  <text x="148" y="114" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">ERROR</text>
+  <text x="176" y="114" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">: disk full</text>
+  <text x="436" y="114" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">5 cells (fg=7, bg=1) + 11 cells (fg=-1, bg=-1) = 16 chars</text>
+
+  <!-- Naive stream -->
+  <text x="46" y="148" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Naive (cached = 0): resets cache to UNKNOWN before every cell -> 16 SGRs</text>
+
+  <rect x="46" y="158" width="124" height="30" rx="5" fill="#1E2437" stroke="#F27A9B" stroke-width="1.2"/>
+  <text x="108" y="177" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11"><tspan fill="#F2C47E">ESC[37;41m</tspan> E</text>
+
+  <rect x="178" y="158" width="124" height="30" rx="5" fill="#1E2437" stroke="#F27A9B" stroke-width="1.2"/>
+  <text x="240" y="177" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11"><tspan fill="#F2C47E">ESC[37;41m</tspan> R</text>
+
+  <rect x="310" y="158" width="56" height="30" rx="5" fill="#141A2B" stroke="#2A3150" stroke-width="1"/>
+  <text x="338" y="177" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">...x5</text>
+
+  <rect x="374" y="158" width="124" height="30" rx="5" fill="#1E2437" stroke="#F27A9B" stroke-width="1.2"/>
+  <text x="436" y="177" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11"><tspan fill="#F2C47E">ESC[39;49m</tspan> :</text>
+
+  <rect x="506" y="158" width="124" height="30" rx="5" fill="#1E2437" stroke="#F27A9B" stroke-width="1.2"/>
+  <text x="568" y="177" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11"><tspan fill="#F2C47E">ESC[39;49m</tspan> _</text>
+
+  <rect x="638" y="158" width="64" height="30" rx="5" fill="#141A2B" stroke="#2A3150" stroke-width="1"/>
+  <text x="670" y="177" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">...x11</text>
+
+  <rect x="710" y="158" width="104" height="30" rx="5" fill="#141A2B" stroke="#8C93BA" stroke-width="1"/>
+  <text x="762" y="177" text-anchor="middle" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">ESC[0m\r\n</text>
+
+  <rect x="826" y="158" width="88" height="30" rx="5" fill="#F27A9B" fill-opacity="0.18" stroke="#F27A9B" stroke-width="1.2"/>
+  <text x="870" y="177" text-anchor="middle" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">150 B</text>
+
+  <!-- Cached stream -->
+  <text x="46" y="214" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Cached (cached = 1): emits SGR only at 'E' and ':' -> 2 SGRs</text>
+
+  <rect x="46" y="224" width="136" height="30" rx="5" fill="#1E2437" stroke="#F2C47E" stroke-width="1.3"/>
+  <text x="114" y="243" text-anchor="middle" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">ESC[37;41m (8B)</text>
+
+  <rect x="192" y="224" width="104" height="30" rx="5" fill="#1E2437" stroke="#F27A9B" stroke-width="1.3"/>
+  <text x="244" y="243" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">ERROR (5B)</text>
+
+  <rect x="306" y="224" width="136" height="30" rx="5" fill="#1E2437" stroke="#F2C47E" stroke-width="1.3"/>
+  <text x="374" y="243" text-anchor="middle" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">ESC[39;49m (8B)</text>
+
+  <rect x="452" y="224" width="160" height="30" rx="5" fill="#1E2437" stroke="#38BDF8" stroke-width="1.3"/>
+  <text x="532" y="243" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">: disk full (11B)</text>
+
+  <rect x="622" y="224" width="128" height="30" rx="5" fill="#141A2B" stroke="#8C93BA" stroke-width="1"/>
+  <text x="686" y="243" text-anchor="middle" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">ESC[0m\r\n (6B)</text>
+
+  <rect x="826" y="224" width="88" height="30" rx="5" fill="#8BD5A8" fill-opacity="0.18" stroke="#8BD5A8" stroke-width="1.4"/>
+  <text x="870" y="243" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">38 B</text>
+
+  <!-- Panel 2: Stacked byte comparison + put_sgr rule -->
+  <rect x="28" y="286" width="904" height="166" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="310" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">2. Where the bytes go (3 px per byte) and how put_sgr skips repeats</text>
+
+  <!-- Naive stacked bar (scale: 3px/byte => 128B=384, 16B=48, 6B=18, total=450) -->
+  <text x="46" y="346" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Naive</text>
+  <rect x="112" y="328" width="384" height="26" rx="4" fill="#F27A9B" fill-opacity="0.28" stroke="#F27A9B" stroke-width="1.2"/>
+  <text x="304" y="345" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">16 SGRs = 128 B</text>
+  <rect x="498" y="328" width="48" height="26" rx="4" fill="#38BDF8" fill-opacity="0.28" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="522" y="345" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">16</text>
+  <rect x="548" y="328" width="18" height="26" rx="3" fill="#8C93BA" fill-opacity="0.3" stroke="#8C93BA" stroke-width="1"/>
+  <text x="578" y="345" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">150 B</text>
+
+  <!-- Cached stacked bar (scale: 3px/byte => 16B=48, 16B=48, 6B=18, total=114) -->
+  <text x="46" y="388" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Cached</text>
+  <rect x="112" y="370" width="48" height="26" rx="4" fill="#8BD5A8" fill-opacity="0.28" stroke="#8BD5A8" stroke-width="1.2"/>
+  <text x="136" y="387" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="700">16</text>
+  <rect x="162" y="370" width="48" height="26" rx="4" fill="#38BDF8" fill-opacity="0.28" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="186" y="387" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">16</text>
+  <rect x="212" y="370" width="18" height="26" rx="3" fill="#8C93BA" fill-opacity="0.3" stroke="#8C93BA" stroke-width="1"/>
+  <text x="242" y="387" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">38 B (saves 112 B, 74.7% fewer)</text>
+
+  <!-- Legend -->
+  <rect x="112" y="416" width="12" height="12" rx="2" fill="#F27A9B" fill-opacity="0.35" stroke="#F27A9B" stroke-width="1"/>
+  <text x="130" y="426" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Naive SGR (128B)</text>
+  <rect x="258" y="416" width="12" height="12" rx="2" fill="#8BD5A8" fill-opacity="0.35" stroke="#8BD5A8" stroke-width="1"/>
+  <text x="276" y="426" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Cached SGR (16B)</text>
+  <rect x="404" y="416" width="12" height="12" rx="2" fill="#38BDF8" fill-opacity="0.35" stroke="#38BDF8" stroke-width="1"/>
+  <text x="422" y="426" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Text (16B)</text>
+  <rect x="506" y="416" width="12" height="12" rx="2" fill="#8C93BA" fill-opacity="0.35" stroke="#8C93BA" stroke-width="1"/>
+  <text x="524" y="426" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Reset (6B)</text>
+
+  <!-- Right card: put_sgr cache rule -->
+  <rect x="636" y="324" width="278" height="114" rx="8" fill="#141A2B" stroke="#38BDF8" stroke-width="1.3"/>
+  <text x="654" y="348" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">put_sgr(o, fg, bg)</text>
+  <text x="654" y="372" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">1. fg == cur_fg &amp;&amp; bg == cur_bg</text>
+  <text x="654" y="390" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">   -> return immediately (0 B)</text>
+  <text x="654" y="410" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">2. Else emit only changed field(s)</text>
+  <text x="654" y="428" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">   and save cur_fg, cur_bg</text>
+</svg>
