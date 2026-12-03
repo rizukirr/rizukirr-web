@@ -17,7 +17,7 @@ export function getShipped(repos: Repo[]): Promise<Shipped> {
     const paths = shipped.flatMap((s) => (s.kind === "oss" ? [s.repo] : []))
     const pkgs = shipped.flatMap((s) => (s.kind === "oss" && s.npm ? [s.npm] : []))
     const jitpacks = shipped.flatMap((s) => (s.kind === "oss" && s.jitpack ? [s.jitpack] : []))
-    const pick = (k: "crate" | "pub" | "pypi") => shipped.flatMap((s) => (s.kind === "oss" && s[k] ? [s[k]!] : []))
+    const pick = (k: "crate" | "pub" | "pypi") => shipped.flatMap((s) => (s.kind === "oss" && s[k] ? [s[k]!].flat() : []))
     assertShippedKnown(paths, repos.map((r) => r.name))
     const [proofs, npm, jitpack, crates, pub, pypi] = await Promise.all([
       loadProof(paths, fallback as ProofSnapshot, fetch, import.meta.env.GITHUB_TOKEN),

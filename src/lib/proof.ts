@@ -75,7 +75,7 @@ export function buildShipped(items: ShippedItem[], proofs: Record<string, ProofR
     const downloads = p?.downloads ?? 0
     const releases = p?.dates.length ?? 0
     const npmCount = it.npm ? npmDownloads[it.npm] ?? 0 : 0
-    const registry = npmCount + (it.crate ? crateDownloads[it.crate] ?? 0 : 0) + (it.pypi ? pypiDownloads[it.pypi] ?? 0 : 0)
+    const registry = npmCount + [it.crate ?? []].flat().reduce((n, c) => n + (crateDownloads[c] ?? 0), 0) + (it.pypi ? pypiDownloads[it.pypi] ?? 0 : 0)
     // monthly counts, so they stay out of the all-time downloads total
     const monthCount = (it.jitpack ? jitpackMonth[it.jitpack] ?? 0 : 0) + (it.pub ? pubMonth[it.pub] ?? 0 : 0)
     totals.downloads += downloads + registry
