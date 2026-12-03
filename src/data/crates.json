@@ -1,3 +1,6 @@
 {
-  "libmuslim-rs": 84
+  "libmuslim-rs": 84,
+  "freyja": 49,
+  "freyja-sqlx": 3,
+  "freyja-mcp": 4
 }
