@@ -93,6 +93,17 @@ describe("buildShipped with npm counts", () => {
   })
 })
 
+describe("buildShipped with several crates", () => {
+  const items: ShippedItem[] = [{ kind: "oss", tab: "fr", name: "fr", repo: "rizukirr/fr", side: "ai", text: "t", getLabel: "$", get: "x", crate: ["fr", "fr-sqlx"] }]
+  const proofs = { "rizukirr/fr": { dates: ["2026-12-03"], downloads: 5, latestTag: "v0.7.2", ci: "success" as const } }
+  const repos = [{ name: "fr", url: "https://github.com/rizukirr/fr", homepage: "", stars: 2, forks: 0 }]
+  test("every listed crate and the GitHub release downloads add up", () => {
+    const out = buildShipped(items, proofs, repos, now, {}, {}, { fr: 49, "fr-sqlx": 3, "fr-macros": 113 })
+    expect(out.tabs[0]?.headline).toEqual({ value: "57", label: "downloads" })
+    expect(out.totals.downloads).toBe(57)
+  })
+})
+
 describe("buildShipped with JitPack counts", () => {
   const items: ShippedItem[] = [{ kind: "oss", tab: "ax", name: "ax", repo: "rizukirr/ax", side: "android", text: "t", getLabel: "$", get: "x", jitpack: "com.github.rizukirr/ax" }]
   const proofs = { "rizukirr/ax": { dates: ["2026-10-07"], downloads: 0, latestTag: "v3.0.0", ci: "none" as const } }

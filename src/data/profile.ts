@@ -85,6 +85,10 @@ export const shipped: ShippedItem[] = [
   { kind: "oss", tab: "vibekit", name: "vibekit", repo: "rizukirr/vibekit", side: "ai",
     text: "An evidence-based coding pipeline for AI agents: an approved design, an approved plan, then code and a verdict backed by real output.",
     getLabel: "claude code", get: "/plugin install vibekit@vibekit-marketplace", npm: "@rizukirr/vibekit" },
+  { kind: "oss", tab: "freyja", name: "Freyja", repo: "rizukirr/Freyja", side: "ai",
+    text: "A Rust library for LLM calls and agents: one request shape for OpenAI, Anthropic and Gemini, with tools, memory and retrieval.",
+    // freyja-macros installs with every freyja download, so it stays out of the count
+    getLabel: "$", get: "cargo add freyja", crate: ["freyja", "freyja-sqlx", "freyja-mcp"] },
   { kind: "oss", tab: "hyprsimple", name: "hyprsimple", repo: "rizukirr/hyprsimple", side: "linux",
     text: "A minimal Arch Linux and Hyprland desktop setup, installed with one script.",
     getLabel: "$", get: "git clone https://github.com/rizukirr/hyprsimple && cd hyprsimple && ./install.sh" },

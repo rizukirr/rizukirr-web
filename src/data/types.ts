@@ -32,7 +32,7 @@ export type Side = "android" | "systems" | "ai" | "linux"
 
 export type ShippedItem =
   | { kind: "work"; tab: string; name: string; side: Side; note: string; text: string; headline: { value: string; label: string }; details: [string, string][]; store: string }
-  | { kind: "oss"; tab: string; name: string; repo: string; side: Side; text: string; getLabel: string; get: string; npm?: string; jitpack?: string; crate?: string; pub?: string; pypi?: string }
+  | { kind: "oss"; tab: string; name: string; repo: string; side: Side; text: string; getLabel: string; get: string; npm?: string; jitpack?: string; crate?: string | string[]; pub?: string; pypi?: string }
 
 export interface GhRelease { tag_name: string; published_at: string | null; draft: boolean; assets: { download_count: number }[] }
 export interface GhRuns { total_count: number; workflow_runs: { conclusion: string | null }[] }
