@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" role="img" aria-label="Five levels of understanding ladder showing Recognition and Comprehension in the passive reading zone versus Reproduction, Debugging, and Transfer in the active mastery zone">
+  <rect x="1" y="1" width="958" height="428" rx="12" fill="#0B0F19" stroke="#2A3150" stroke-width="1.5"/>
+
+  <line x1="1" y1="44" x2="959" y2="44" stroke="#2A3150" stroke-width="1"/>
+  <circle cx="24" cy="22" r="5" fill="#F27A9B"/>
+  <circle cx="42" cy="22" r="5" fill="#F2C47E"/>
+  <circle cx="60" cy="22" r="5" fill="#8BD5A8"/>
+  <text x="82" y="27" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">the illusion of understanding: passive reading vs active mastery</text>
+
+  <!-- Main canvas panel -->
+  <rect x="28" y="60" width="904" height="296" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+
+  <!-- Zone labels -->
+  <rect x="46" y="76" width="328" height="26" rx="5" fill="#1E2437" stroke="#F2C47E" stroke-width="1"/>
+  <text x="210" y="93" text-anchor="middle" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">PASSIVE ZONE (AI explanations feel clear)</text>
+
+  <rect x="410" y="76" width="504" height="26" rx="5" fill="#1E2437" stroke="#8BD5A8" stroke-width="1"/>
+  <text x="662" y="93" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">ACTIVE ZONE (earned only by writing and fixing code)</text>
+
+  <!-- Illusion boundary line -->
+  <line x1="392" y1="74" x2="392" y2="342" stroke="#F27A9B" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <rect x="334" y="114" width="116" height="22" rx="4" fill="#0B0F19" stroke="#F27A9B" stroke-width="1"/>
+  <text x="392" y="129" text-anchor="middle" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="700">ILLUSION GAP</text>
+
+  <!-- Ascending 5-step ladder. Baseline y=338.
+       Left side: 2 columns width=154, gap=20 -> x=46, 220 (end 374)
+       Right side: 3 columns width=156, gap=18 -> x=410, 584, 758 (end 914) -->
+
+  <!-- Level 1: Recognition (height 78, y=260..338) -->
+  <rect x="46" y="260" width="154" height="78" rx="8" fill="#1E2437" stroke="#F2C47E" stroke-width="1.2"/>
+  <text x="60" y="282" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">1. Recognition</text>
+  <text x="60" y="304" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">Spot the concept</text>
+  <text x="60" y="320" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">when you see it</text>
+
+  <!-- Level 2: Comprehension (height 114, y=224..338) -->
+  <rect x="220" y="224" width="154" height="114" rx="8" fill="#1E2437" stroke="#F2C47E" stroke-width="1.3"/>
+  <text x="234" y="248" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">2. Comprehension</text>
+  <text x="234" y="272" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">Follow an AI</text>
+  <text x="234" y="288" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">explanation line</text>
+  <text x="234" y="304" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">by line</text>
+
+  <!-- Level 3: Reproduction (height 150, y=188..338) -->
+  <rect x="410" y="188" width="156" height="150" rx="8" fill="#1E2437" stroke="#38BDF8" stroke-width="1.3"/>
+  <text x="424" y="212" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">3. Reproduction</text>
+  <text x="424" y="238" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">Implement core</text>
+  <text x="424" y="254" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">logic from scratch</text>
+  <text x="424" y="270" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">without AI help</text>
+  <rect x="424" y="298" width="128" height="24" rx="4" fill="#0B0F19"/>
+  <text x="488" y="314" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">mental model built</text>
+
+  <!-- Level 4: Debugging (height 186, y=152..338) -->
+  <rect x="584" y="152" width="156" height="186" rx="8" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.3"/>
+  <text x="598" y="176" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">4. Debugging</text>
+  <text x="598" y="202" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">Locate broken</text>
+  <text x="598" y="218" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">assumptions and</text>
+  <text x="598" y="234" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">fix root causes</text>
+  <text x="598" y="254" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">under edge cases</text>
+  <rect x="598" y="298" width="128" height="24" rx="4" fill="#0B0F19"/>
+  <text x="662" y="314" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">gaps exposed</text>
+
+  <!-- Level 5: Transfer (height 222, y=116..338) -->
+  <rect x="758" y="116" width="156" height="222" rx="8" fill="#1E2437" stroke="#B49CF5" stroke-width="1.5"/>
+  <text x="772" y="140" fill="#B49CF5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">5. Transfer</text>
+  <text x="772" y="166" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">Apply the idea</text>
+  <text x="772" y="182" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">to an unfamiliar</text>
+  <text x="772" y="198" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">problem or new</text>
+  <text x="772" y="214" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">domain</text>
+  <rect x="772" y="298" width="128" height="24" rx="4" fill="#0B0F19"/>
+  <text x="836" y="314" text-anchor="middle" fill="#B49CF5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">true capability</text>
+
+  <!-- Bottom takeaway strip -->
+  <rect x="28" y="370" width="904" height="42" rx="8" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="480" y="395" text-anchor="middle" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Reading AI output feels complete at level 2. Compiler and runtime errors only test levels 3 to 5.</text>
+</svg>

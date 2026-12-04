@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-label="Research outcomes comparing Shen and Tamkin 2026 programming skill study and Bastani et al. 2025 AI guardrails study">
+  <rect x="1" y="1" width="958" height="438" rx="12" fill="#0B0F19" stroke="#2A3150" stroke-width="1.5"/>
+
+  <line x1="1" y1="44" x2="959" y2="44" stroke="#2A3150" stroke-width="1"/>
+  <circle cx="24" cy="22" r="5" fill="#F27A9B"/>
+  <circle cx="42" cy="22" r="5" fill="#F2C47E"/>
+  <circle cx="60" cy="22" r="5" fill="#8BD5A8"/>
+  <text x="82" y="27" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">empirical studies: practice speed with ai vs skill after ai</text>
+
+  <!-- Left panel: Shen & Tamkin (2026) -->
+  <rect x="28" y="60" width="440" height="360" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="48" y="86" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">1. Shen &amp; Tamkin (2026)</text>
+  <text x="48" y="106" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">52 software engineers learning Python Trio</text>
+
+  <!-- Stat cards -->
+  <rect x="48" y="122" width="192" height="82" rx="8" fill="#1E2437" stroke="#F27A9B" stroke-width="1.3"/>
+  <text x="64" y="144" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Assessment score</text>
+  <text x="64" y="174" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="24" font-weight="700">-17%</text>
+  <text x="64" y="194" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">AI group vs no-AI group</text>
+
+  <rect x="256" y="122" width="192" height="82" rx="8" fill="#1E2437" stroke="#2A3150" stroke-width="1.2"/>
+  <text x="272" y="144" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Overall speed</text>
+  <text x="272" y="173" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="18" font-weight="700">No sig. gain</text>
+  <text x="272" y="194" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">across task completion</text>
+
+  <!-- Hardest hit areas -->
+  <text x="48" y="230" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Largest drops appeared in:</text>
+  <rect x="48" y="242" width="112" height="28" rx="6" fill="#131828" stroke="#F27A9B" stroke-width="1"/>
+  <text x="104" y="260" text-anchor="middle" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">debugging</text>
+  <rect x="172" y="242" width="128" height="28" rx="6" fill="#131828" stroke="#F27A9B" stroke-width="1"/>
+  <text x="236" y="260" text-anchor="middle" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">code reading</text>
+  <rect x="312" y="242" width="136" height="28" rx="6" fill="#131828" stroke="#F27A9B" stroke-width="1"/>
+  <text x="380" y="260" text-anchor="middle" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">concept grasp</text>
+
+  <!-- Interaction pattern box -->
+  <rect x="48" y="286" width="400" height="114" rx="8" fill="#0B0F19" stroke="#2A3150" stroke-width="1"/>
+  <text x="64" y="308" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">Key factor: interaction pattern</text>
+
+  <circle cx="72" cy="336" r="4" fill="#F27A9B"/>
+  <text x="86" y="340" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Delegate code to AI</text>
+  <text x="288" y="340" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">weaker skill</text>
+
+  <circle cx="72" cy="370" r="4" fill="#8BD5A8"/>
+  <text x="86" y="374" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Ask conceptual Qs</text>
+  <text x="288" y="374" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">stronger skill</text>
+
+  <!-- Right panel: Bastani et al. (2025) -->
+  <rect x="492" y="60" width="440" height="360" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="512" y="86" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">2. Bastani et al. (2025)</text>
+  <text x="512" y="106" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">~1,000 students vs traditional control (0%)</text>
+
+  <!-- Phase 1: During practice -->
+  <text x="512" y="136" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">DURING PRACTICE (AI available)</text>
+
+  <!-- Baseline x=676 represents 0%. Scale: 1.3px per %, so +127% = 165px -> x=841, -17% = 22px -> x=654 -->
+  <line x1="676" y1="146" x2="676" y2="232" stroke="#8C93BA" stroke-width="1" stroke-dasharray="3 3"/>
+
+  <text x="512" y="170" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Unrestricted GPT</text>
+  <rect x="676" y="154" width="62" height="22" rx="4" fill="#F2C47E"/>
+  <text x="746" y="170" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">+48%</text>
+
+  <text x="512" y="210" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Guardrailed Tutor</text>
+  <rect x="676" y="194" width="165" height="22" rx="4" fill="#8BD5A8"/>
+  <text x="850" y="210" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">+127%</text>
+
+  <!-- Phase 2: AI removed -->
+  <line x1="512" y1="246" x2="912" y2="246" stroke="#2A3150" stroke-width="1"/>
+  <text x="512" y="270" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">AFTER AI REMOVED (unaided exam)</text>
+
+  <line x1="676" y1="280" x2="676" y2="362" stroke="#8C93BA" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="676" y="376" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">0% control</text>
+
+  <text x="512" y="304" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Unrestricted GPT</text>
+  <rect x="654" y="288" width="22" height="22" rx="4" fill="#F27A9B"/>
+  <text x="686" y="304" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">-17% vs control</text>
+
+  <text x="512" y="344" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Guardrailed Tutor</text>
+  <rect x="672" y="328" width="8" height="22" rx="3" fill="#38BDF8"/>
+  <text x="688" y="344" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">harm mitigated</text>
+
+  <rect x="512" y="388" width="400" height="22" rx="4" fill="#0B0F19"/>
+  <text x="712" y="403" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">Takeaway: answers boost practice, guardrails protect retention</text>
+</svg>
