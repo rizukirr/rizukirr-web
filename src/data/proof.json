@@ -197,10 +197,10 @@
             "download_count": 2
           },
           {
-            "download_count": 35
+            "download_count": 51
           },
           {
-            "download_count": 60
+            "download_count": 85
           },
           {
             "download_count": 2
@@ -241,10 +241,10 @@
             "download_count": 17
           },
           {
-            "download_count": 189
+            "download_count": 190
           },
           {
-            "download_count": 412
+            "download_count": 415
           },
           {
             "download_count": 5
@@ -263,10 +263,10 @@
             "download_count": 8
           },
           {
-            "download_count": 135
+            "download_count": 136
           },
           {
-            "download_count": 298
+            "download_count": 301
           },
           {
             "download_count": 2
@@ -288,7 +288,7 @@
             "download_count": 149
           },
           {
-            "download_count": 288
+            "download_count": 290
           },
           {
             "download_count": 1
@@ -649,10 +649,10 @@
             "download_count": 3
           },
           {
-            "download_count": 12
+            "download_count": 13
           },
           {
-            "download_count": 95
+            "download_count": 109
           },
           {
             "download_count": 2
@@ -682,13 +682,13 @@
             "download_count": 3
           },
           {
-            "download_count": 65
+            "download_count": 68
           },
           {
             "download_count": 3
           },
           {
-            "download_count": 13
+            "download_count": 14
           }
         ]
       },
@@ -770,7 +770,7 @@
             "download_count": 3
           },
           {
-            "download_count": 64
+            "download_count": 65
           },
           {
             "download_count": 5
@@ -828,7 +828,7 @@
             "download_count": 12
           },
           {
-            "download_count": 143
+            "download_count": 145
           },
           {
             "download_count": 3
@@ -858,7 +858,7 @@
             "download_count": 3
           },
           {
-            "download_count": 85
+            "download_count": 86
           },
           {
             "download_count": 3
@@ -1089,7 +1089,7 @@
             "download_count": 6
           },
           {
-            "download_count": 314
+            "download_count": 316
           },
           {
             "download_count": 3
@@ -1116,7 +1116,7 @@
             "download_count": 2
           },
           {
-            "download_count": 179
+            "download_count": 181
           },
           {
             "download_count": 2
@@ -1259,7 +1259,7 @@
             "download_count": 7
           },
           {
-            "download_count": 385
+            "download_count": 387
           },
           {
             "download_count": 1
@@ -2617,7 +2617,7 @@
       }
     ],
     "runs": {
-      "total_count": 239,
+      "total_count": 240,
       "workflow_runs": [
         {
           "conclusion": "success"
