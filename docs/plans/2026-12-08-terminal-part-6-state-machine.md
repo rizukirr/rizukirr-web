@@ -405,7 +405,7 @@
 **Files:**
 - Create: `src/content/notes/terminal/06-terminal-as-state-machine.md`
 
-- [ ] Step 1: Write `src/content/notes/terminal/06-terminal-as-state-machine.md`:
+- [x] Step 1: Write `src/content/notes/terminal/06-terminal-as-state-machine.md`:
 
 ```markdown
 ---
@@ -664,7 +664,7 @@ Every byte sent to a terminal is an instruction to a small state machine. Cursor
 - [VT100.net DEC ANSI Parser](https://vt100.net/emu/dec_ansi_parser): Paul Williams's classic state diagram for terminal escape sequence parsing
 ```
 
-- [ ] Step 2: Verify `grep -c '/images/notes/terminal/.*\.svg' src/content/notes/terminal/06-terminal-as-state-machine.md` is at least 3, every referenced SVG exists under `public/` with matching dimensions, zero internal `libterm` symbol references appear outside frontmatter `tag`, and `## Further reading` is the final H2
-- [ ] Step 3: Extract `c2_s1_ex1.c` from `src/content/notes/terminal/06-terminal-as-state-machine.md`, compile with `cc -std=c11 -Wall -Wextra -o /tmp/c2_s1_ex1 /tmp/c2_s1_ex1.c`, and run `/tmp/c2_s1_ex1`
-- [ ] Step 4: Run `ASTRO_TELEMETRY_DISABLED=1 npm run build && npm test`
-- [ ] Step 5: Commit `src/content/notes/terminal/06-terminal-as-state-machine.md`
+- [x] Step 2: Verify `grep -c '/images/notes/terminal/.*\.svg' src/content/notes/terminal/06-terminal-as-state-machine.md` is at least 3, every referenced SVG exists under `public/` with matching dimensions, zero internal `libterm` symbol references appear outside frontmatter `tag`, and `## Further reading` is the final H2
+- [x] Step 3: Extract `c2_s1_ex1.c` from `src/content/notes/terminal/06-terminal-as-state-machine.md`, compile with `cc -std=c11 -Wall -Wextra -o /tmp/c2_s1_ex1 /tmp/c2_s1_ex1.c`, and run `/tmp/c2_s1_ex1`
+- [x] Step 4: Run `ASTRO_TELEMETRY_DISABLED=1 npm run build && npm test`
+- [x] Step 5: Commit `src/content/notes/terminal/06-terminal-as-state-machine.md`
