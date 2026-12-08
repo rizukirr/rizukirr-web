@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="500" viewBox="0 0 960 500" role="img" aria-label="Dual-cache render trace for s4_ex3.c reducing 100 bytes to 80 bytes across five status bar runs, paired with the put_text vs put_raw cache rule and cursor desync trace when ESC[0m advances cx">
+  <rect x="1" y="1" width="958" height="498" rx="12" fill="#0B0F19" stroke="#2A3150" stroke-width="1.5"/>
+
+  <line x1="1" y1="44" x2="959" y2="44" stroke="#2A3150" stroke-width="1"/>
+  <circle cx="24" cy="22" r="5" fill="#F27A9B"/>
+  <circle cx="42" cy="22" r="5" fill="#F2C47E"/>
+  <circle cx="60" cy="22" r="5" fill="#8BD5A8"/>
+  <text x="82" y="27" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">s4_ex3.c: dual-cache render loop (100B -> 80B) and put_text vs put_raw</text>
+
+  <!-- Panel 1: 5-run trace -->
+  <rect x="28" y="58" width="904" height="232" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="82" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">1. Dual-cache renderer: both caches in struct out (naive 100 B -> smart 80 B)</text>
+
+  <!-- Status bar preview -->
+  <rect x="46" y="92" width="868" height="30" rx="6" fill="#0B0F19" stroke="#2A3150" stroke-width="1"/>
+  <text x="62" y="111" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">Row 1:</text>
+  <text x="114" y="111" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">CPU</text>
+  <text x="148" y="111" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">42%</text>
+  <text x="196" y="111" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">MEM</text>
+  <text x="230" y="111" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">61%</text>
+  <text x="278" y="111" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">Row 2:</text>
+  <text x="330" y="111" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">OK</text>
+  <text x="646" y="111" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">smart: 80 B (saves 20 B / 20%)</text>
+
+  <!-- Column headers -->
+  <text x="56" y="142" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">Run</text>
+  <text x="124" y="142" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">Move chosen</text>
+  <text x="314" y="142" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">SGR cache before</text>
+  <text x="488" y="142" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">SGR emitted</text>
+  <text x="680" y="142" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">Bytes (move + SGR + text)</text>
+
+  <line x1="46" y1="149" x2="914" y2="149" stroke="#2A3150" stroke-width="1"/>
+
+  <!-- Row 1: CPU -->
+  <text x="56" y="168" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">CPU</text>
+  <text x="124" y="168" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">ESC[1;1H (6B CUP)</text>
+  <text x="314" y="168" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">unknown</text>
+  <text x="488" y="168" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">ESC[36;49m (8B)</text>
+  <text x="680" y="168" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">6 + 8 + 3 = 17</text>
+
+  <!-- Row 2: 42% -->
+  <text x="56" y="190" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">42%</text>
+  <text x="124" y="190" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">ESC[5G   (4B CHA)</text>
+  <text x="314" y="190" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">cyan, default</text>
+  <text x="488" y="190" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">ESC[39m    (5B)</text>
+  <text x="680" y="190" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">4 + 5 + 3 = 12</text>
+
+  <!-- Row 3: MEM -->
+  <text x="56" y="212" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">MEM</text>
+  <text x="124" y="212" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">ESC[3C   (4B CUF)</text>
+  <text x="314" y="212" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">default, default</text>
+  <text x="488" y="212" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">ESC[36m    (5B)</text>
+  <text x="680" y="212" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">4 + 5 + 3 = 12</text>
+
+  <!-- Row 4: 61% -->
+  <text x="56" y="234" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">61%</text>
+  <text x="124" y="234" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">ESC[1C   (4B CUF)</text>
+  <text x="314" y="234" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">cyan, default</text>
+  <text x="488" y="234" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">ESC[39m    (5B)</text>
+  <text x="680" y="234" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">4 + 5 + 3 = 12</text>
+
+  <!-- Row 5: OK -->
+  <text x="56" y="256" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">OK</text>
+  <text x="124" y="256" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">ESC[2;1H (6B CUP)</text>
+  <text x="314" y="256" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">default, default</text>
+  <text x="488" y="256" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">ESC[32m    (5B)</text>
+  <text x="680" y="256" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">6 + 5 + 2 = 13</text>
+
+  <text x="56" y="279" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">Runs = 66 B  +  clear ESC[2J (4 B)  +  reset ESC[0m (4 B)  +  park ESC[4;1H (6 B)  =  80 bytes total</text>
+
+  <!-- Panel 2: put_text vs put_raw -->
+  <rect x="28" y="302" width="904" height="182" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+  <text x="46" y="326" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">2. Why put_text updates o->cx += (int)n while put_raw leaves cx alone</text>
+
+  <!-- Left Card: Side by side -->
+  <rect x="46" y="338" width="388" height="132" rx="8" fill="#141A2B" stroke="#8BD5A8" stroke-width="1.2"/>
+  <text x="62" y="360" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Side by side</text>
+  <text x="218" y="360" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">put_text</text>
+  <text x="320" y="360" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">put_raw</text>
+  <line x1="62" y1="368" x2="418" y2="368" stroke="#2A3150" stroke-width="1"/>
+
+  <text x="62" y="388" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">strlen + memcpy</text>
+  <text x="218" y="388" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">yes</text>
+  <text x="320" y="388" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">yes</text>
+
+  <text x="62" y="408" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">o->len += n</text>
+  <text x="218" y="408" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">yes</text>
+  <text x="320" y="408" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">yes</text>
+
+  <text x="62" y="428" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">o->cx += (int)n</text>
+  <text x="218" y="428" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">YES (cells)</text>
+  <text x="320" y="428" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">NO (cmd)</text>
+
+  <text x="62" y="454" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">UTF-8 catch: count display cells, not raw bytes</text>
+
+  <!-- Right Card: Desync bug trace -->
+  <rect x="450" y="338" width="464" height="132" rx="8" fill="#141A2B" stroke="#F27A9B" stroke-width="1.2"/>
+  <text x="466" y="360" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Bug if put_raw advanced cx on ESC[0m (4B)</text>
+  <text x="466" y="382" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="700">Step</text>
+  <text x="590" y="382" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="700">Real cx</text>
+  <text x="668" y="382" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="700">Cache cx</text>
+  <text x="748" y="382" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" font-weight="700">Result</text>
+
+  <text x="466" y="402" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">after "CPU"</text>
+  <text x="590" y="402" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">3</text>
+  <text x="668" y="402" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">3</text>
+  <text x="748" y="402" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">in sync</text>
+
+  <text x="466" y="422" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">put ESC[0m</text>
+  <text x="590" y="422" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">3</text>
+  <text x="668" y="422" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">7 (wrong!)</text>
+  <text x="748" y="422" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">draws nothing</text>
+
+  <text x="466" y="442" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">target x=10</text>
+  <text x="590" y="442" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">3 + 3</text>
+  <text x="668" y="442" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">ESC[3C</text>
+  <text x="748" y="442" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">CUF counts 10-7</text>
+
+  <text x="466" y="460" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">cursor lands</text>
+  <text x="590" y="460" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">6</text>
+  <text x="668" y="460" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">10</text>
+  <text x="748" y="460" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">4 cells left!</text>
+</svg>
