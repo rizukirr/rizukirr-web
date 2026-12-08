@@ -284,7 +284,7 @@
 **Files:**
 - Create: `public/images/notes/terminal/mini-emulator-feed-dispatch.svg`
 
-- [ ] Step 1: Write `public/images/notes/terminal/mini-emulator-feed-dispatch.svg`:
+- [x] Step 1: Write `public/images/notes/terminal/mini-emulator-feed-dispatch.svg`:
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="480" viewBox="0 0 960 480" role="img" aria-label="Flowchart of feed() dispatching bytes to CR, CSI parameter parser and H/G/C/m handlers, or draw(), paired with a side-by-side match check of the real terminal and emulator output for OK and X">
@@ -394,9 +394,9 @@
 </svg>
 ```
 
-- [ ] Step 2: Run `xmllint --noout public/images/notes/terminal/mini-emulator-feed-dispatch.svg`
-- [ ] Step 3: Run `rsvg-convert public/images/notes/terminal/mini-emulator-feed-dispatch.svg -o /tmp/verify-c2-mini-emulator-feed-dispatch.png` and inspect via `read_file`
-- [ ] Step 4: Commit `public/images/notes/terminal/mini-emulator-feed-dispatch.svg`
+- [x] Step 2: Run `xmllint --noout public/images/notes/terminal/mini-emulator-feed-dispatch.svg`
+- [x] Step 3: Run `rsvg-convert public/images/notes/terminal/mini-emulator-feed-dispatch.svg -o /tmp/verify-c2-mini-emulator-feed-dispatch.png` and inspect via `read_file`
+- [x] Step 4: Commit `public/images/notes/terminal/mini-emulator-feed-dispatch.svg`
 
 ### Task 4: Write Terminal as state machine article embedding all three SVGs → verify: `ASTRO_TELEMETRY_DISABLED=1 npm run build && npm test` exit 0 and `grep -c '/images/notes/terminal/.*\.svg' src/content/notes/terminal/06-terminal-as-state-machine.md` is at least 3
 
