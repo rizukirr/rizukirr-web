@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-label="Step-by-step state evolution across ESC[2;3H, ESC[31m, H, i, ESC[5G, ESC[0m, and ! showing x, y, fg, bg registers, the skippable ESC[5G no-op, the full ESC[0m reset, and the resulting row 1 cells">
+  <defs>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8C93BA"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8BD5A8"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="458" rx="12" fill="#0B0F19" stroke="#2A3150" stroke-width="1.5"/>
+
+  <line x1="1" y1="44" x2="959" y2="44" stroke="#2A3150" stroke-width="1"/>
+  <circle cx="24" cy="22" r="5" fill="#F27A9B"/>
+  <circle cx="42" cy="22" r="5" fill="#F2C47E"/>
+  <circle cx="60" cy="22" r="5" fill="#8BD5A8"/>
+  <text x="82" y="27" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">state register trace: ESC[2;3H ESC[31m Hi ESC[5G ESC[0m !</text>
+
+  <!-- Main Timeline Panel -->
+  <rect x="28" y="58" width="904" height="278" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+
+  <!-- Highlight columns for ESC[5G no-op and ESC[0m full reset -->
+  <rect x="612" y="70" width="96" height="254" rx="8" fill="#141A2B" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="660" y="88" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="700">no-op (x=4)</text>
+
+  <rect x="716" y="70" width="96" height="254" rx="8" fill="#141A2B" stroke="#F2C47E" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="764" y="88" text-anchor="middle" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" font-weight="700">resets fg+bg</text>
+
+  <!-- Lane labels -->
+  <text x="46" y="122" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">INPUT</text>
+  <text x="46" y="176" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">x, y</text>
+  <text x="46" y="232" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">fg</text>
+  <text x="46" y="288" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">bg</text>
+
+  <!-- 8 columns: start, ESC[2;3H, ESC[31m, H, i, ESC[5G, ESC[0m, ! -->
+  <!-- centers: 140, 244, 348, 452, 556, 660, 764, 868 (step 104) -->
+  <!-- Row 1: Input tokens -->
+  <rect x="104" y="100" width="72" height="34" rx="6" fill="#141A2B" stroke="#2A3150" stroke-width="1"/>
+  <text x="140" y="121" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">start</text>
+  <line x1="178" y1="117" x2="194" y2="117" stroke="#8C93BA" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+
+  <rect x="200" y="100" width="88" height="34" rx="6" fill="#1E2437" stroke="#38BDF8" stroke-width="1.3"/>
+  <text x="244" y="121" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">ESC[2;3H</text>
+  <line x1="290" y1="117" x2="300" y2="117" stroke="#8C93BA" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+
+  <rect x="306" y="100" width="84" height="34" rx="6" fill="#1E2437" stroke="#F27A9B" stroke-width="1.3"/>
+  <text x="348" y="121" text-anchor="middle" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">ESC[31m</text>
+  <line x1="392" y1="117" x2="412" y2="117" stroke="#8C93BA" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+
+  <rect x="418" y="100" width="68" height="34" rx="6" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.3"/>
+  <text x="452" y="121" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">H</text>
+  <line x1="488" y1="117" x2="516" y2="117" stroke="#8C93BA" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+
+  <rect x="522" y="100" width="68" height="34" rx="6" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.3"/>
+  <text x="556" y="121" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">i</text>
+  <line x1="592" y1="117" x2="614" y2="117" stroke="#8C93BA" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+
+  <rect x="620" y="100" width="80" height="34" rx="6" fill="#1E2437" stroke="#38BDF8" stroke-width="1.3"/>
+  <text x="660" y="121" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">ESC[5G</text>
+  <line x1="702" y1="117" x2="718" y2="117" stroke="#8C93BA" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+
+  <rect x="724" y="100" width="80" height="34" rx="6" fill="#1E2437" stroke="#F2C47E" stroke-width="1.3"/>
+  <text x="764" y="121" text-anchor="middle" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">ESC[0m</text>
+  <line x1="806" y1="117" x2="828" y2="117" stroke="#8C93BA" stroke-width="1.4" marker-end="url(#arr-muted)"/>
+
+  <rect x="834" y="100" width="68" height="34" rx="6" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.3"/>
+  <text x="868" y="121" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">!</text>
+
+  <!-- Row 2: x, y values (0-based) -->
+  <text x="140" y="176" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">?, ?</text>
+  <rect x="208" y="156" width="72" height="30" rx="6" fill="#38BDF8" fill-opacity="0.18" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="244" y="176" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">2, 1</text>
+  <text x="348" y="176" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">2, 1</text>
+  <rect x="416" y="156" width="72" height="30" rx="6" fill="#8BD5A8" fill-opacity="0.16" stroke="#8BD5A8" stroke-width="1.1"/>
+  <text x="452" y="176" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">3, 1</text>
+  <rect x="520" y="156" width="72" height="30" rx="6" fill="#8BD5A8" fill-opacity="0.16" stroke="#8BD5A8" stroke-width="1.1"/>
+  <text x="556" y="176" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">4, 1</text>
+  <text x="660" y="176" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">4, 1</text>
+  <text x="764" y="176" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">4, 1</text>
+  <rect x="832" y="156" width="72" height="30" rx="6" fill="#8BD5A8" fill-opacity="0.16" stroke="#8BD5A8" stroke-width="1.1"/>
+  <text x="868" y="176" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">5, 1</text>
+
+  <!-- Row 3: fg values -->
+  <text x="140" y="232" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">?</text>
+  <text x="244" y="232" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">?</text>
+  <rect x="308" y="212" width="392" height="30" rx="15" fill="#F27A9B" fill-opacity="0.16" stroke="#F27A9B" stroke-width="1.2"/>
+  <text x="348" y="232" text-anchor="middle" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">red</text>
+  <text x="452" y="232" text-anchor="middle" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">red</text>
+  <text x="556" y="232" text-anchor="middle" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">red</text>
+  <text x="660" y="232" text-anchor="middle" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">red</text>
+  <rect x="724" y="212" width="180" height="30" rx="15" fill="#1E2437" stroke="#F2C47E" stroke-width="1.2"/>
+  <text x="764" y="232" text-anchor="middle" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">def</text>
+  <text x="868" y="232" text-anchor="middle" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">def</text>
+
+  <!-- Row 4: bg values -->
+  <text x="140" y="288" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">?</text>
+  <text x="244" y="288" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">?</text>
+  <text x="348" y="288" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">?</text>
+  <text x="452" y="288" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">?</text>
+  <text x="556" y="288" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">?</text>
+  <text x="660" y="288" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">?</text>
+  <rect x="724" y="268" width="180" height="30" rx="15" fill="#1E2437" stroke="#F2C47E" stroke-width="1.2"/>
+  <text x="764" y="288" text-anchor="middle" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">def</text>
+  <text x="868" y="288" text-anchor="middle" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">def</text>
+
+  <!-- Panel 2: Resulting Row 1 Grid -->
+  <rect x="28" y="350" width="904" height="92" rx="10" fill="#141A2B" stroke="#2A3150" stroke-width="1"/>
+  <text x="48" y="401" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Row y = 1</text>
+
+  <!-- 6 cells x = 0..5 -->
+  <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" fill="#8C93BA" text-anchor="middle">
+    <text x="186" y="370">x=0</text><text x="274" y="370">x=1</text>
+    <text x="362" y="370" fill="#F27A9B">x=2</text><text x="450" y="370" fill="#F27A9B">x=3</text>
+    <text x="538" y="370" fill="#F1F5FF">x=4</text><text x="626" y="370" fill="#38BDF8">x=5</text>
+  </g>
+  <rect x="148" y="378" width="76" height="44" rx="6" fill="#0B0F19" stroke="#2A3150" stroke-width="1"/>
+  <rect x="236" y="378" width="76" height="44" rx="6" fill="#0B0F19" stroke="#2A3150" stroke-width="1"/>
+
+  <rect x="324" y="378" width="76" height="44" rx="6" fill="#1E2437" stroke="#F27A9B" stroke-width="1.5"/>
+  <text x="362" y="407" text-anchor="middle" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="18" font-weight="700">H</text>
+
+  <rect x="412" y="378" width="76" height="44" rx="6" fill="#1E2437" stroke="#F27A9B" stroke-width="1.5"/>
+  <text x="450" y="407" text-anchor="middle" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="18" font-weight="700">i</text>
+
+  <rect x="500" y="378" width="76" height="44" rx="6" fill="#1E2437" stroke="#8C93BA" stroke-width="1.3"/>
+  <text x="538" y="407" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="18" font-weight="700">!</text>
+
+  <rect x="588" y="378" width="76" height="44" rx="6" fill="#0B0F19" stroke="#38BDF8" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <rect x="620" y="392" width="12" height="16" rx="1" fill="#38BDF8"/>
+
+  <!-- End state pill -->
+  <rect x="692" y="378" width="222" height="44" rx="8" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.3"/>
+  <text x="803" y="398" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">End state</text>
+  <text x="803" y="414" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">(5, 1)  fg=def  bg=def</text>
+</svg>
