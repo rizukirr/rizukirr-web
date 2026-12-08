@@ -1,6 +1,6 @@
 ---
 title: "Escape Sequence [Part 4]"
-date: 2026-12-01
+date: 2026-12-08
 tag: ["terminal", "libterm", "c"]
 summary: "How SGR color codes (ESC[...m) work, why color state persists across cursor moves and gates gap merging, and how a terminal renderer avoids redundant SGR with spans and a color cache."
 part: 5
