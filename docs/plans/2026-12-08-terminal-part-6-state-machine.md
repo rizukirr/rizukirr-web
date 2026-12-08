@@ -133,7 +133,7 @@
 **Files:**
 - Create: `public/images/notes/terminal/state-machine-stream-trace.svg`
 
-- [ ] Step 1: Write `public/images/notes/terminal/state-machine-stream-trace.svg`:
+- [x] Step 1: Write `public/images/notes/terminal/state-machine-stream-trace.svg`:
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-label="Step-by-step state evolution across ESC[2;3H, ESC[31m, H, i, ESC[5G, ESC[0m, and ! showing x, y, fg, bg registers, the skippable ESC[5G no-op, the full ESC[0m reset, and the resulting row 1 cells">
@@ -273,9 +273,9 @@
 </svg>
 ```
 
-- [ ] Step 2: Run `xmllint --noout public/images/notes/terminal/state-machine-stream-trace.svg`
-- [ ] Step 3: Run `rsvg-convert public/images/notes/terminal/state-machine-stream-trace.svg -o /tmp/verify-c2-state-machine-stream-trace.png` and inspect via `read_file`
-- [ ] Step 4: Commit `public/images/notes/terminal/state-machine-stream-trace.svg`
+- [x] Step 2: Run `xmllint --noout public/images/notes/terminal/state-machine-stream-trace.svg`
+- [x] Step 3: Run `rsvg-convert public/images/notes/terminal/state-machine-stream-trace.svg -o /tmp/verify-c2-state-machine-stream-trace.png` and inspect via `read_file`
+- [x] Step 4: Commit `public/images/notes/terminal/state-machine-stream-trace.svg`
 
 ### Task 3: Create mini-emulator feed() dispatch flowchart and verification SVG → verify: `xmllint --noout public/images/notes/terminal/mini-emulator-feed-dispatch.svg` and `rsvg-convert public/images/notes/terminal/mini-emulator-feed-dispatch.svg -o /tmp/verify-c2-mini-emulator-feed-dispatch.png` exit 0 and `/tmp/verify-c2-mini-emulator-feed-dispatch.png` exists
 
