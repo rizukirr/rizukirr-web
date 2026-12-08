@@ -43,7 +43,35 @@ Every SGR command starts with the two-byte CSI introducer `ESC[` (`0x1B 0x5B`), 
 | `9` | Strikethrough | `38;2;r;g;b` | Foreground: 24-bit truecolor RGB |
 | | | `48;2;r;g;b` | Background: 24-bit truecolor RGB |
 
-You can combine several codes in one sequence by separating them with semicolons. The terminal applies each parameter from left to right. For example, `ESC[1;31;44m` turns bold on (`1`), sets the foreground to red (`31`), and sets the background to blue (`44`), so every character printed afterward appears as bold red text on a blue background.
+You can combine several codes in one sequence by separating them with semicolons. The terminal applies each parameter from left to right. For example, `ESC[1;31;44m` turns bold on (`1`), sets the foreground to red (`31`), and sets the background to blue (`44`), so every character printed afterward appears as bold red text on a blue background. Putting `0` at the front, as in `ESC[0;1;33;44m`, clears any earlier foreground, background, and attributes first, then applies bold (`1`), yellow foreground (`33`), and blue background (`44`) so no prior state carries over.
+
+### Reading SGR color codes as two digits
+
+Instead of memorizing twenty separate color numbers, read each SGR color parameter as a two-digit address:
+
+1. The tens digit chooses what to color: `3` means foreground (the text) and `4` means background (the cell behind it).
+2. The ones digit chooses which color: `0` to `7` pick one of the 8 basic colors, `8` introduces an extended color, and `9` means the terminal's default color.
+
+Pick a row (tens digit) and a column (ones digit) to find any code:
+
+| Target | `0` black | `1` red | `2` green | `3` yellow | `4` blue | `5` magenta | `6` cyan | `7` white | `8` extended | `9` default |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `3x` (`fg`) | `30` | `31` | `32` | `33` | `34` | `35` | `36` | `37` | `38;...` | `39` |
+| `4x` (`bg`) | `40` | `41` | `42` | `43` | `44` | `45` | `46` | `47` | `48;...` | `49` |
+
+So `31` is foreground red, `46` is background cyan, `39` returns foreground to default, and `49` returns background to default. Terminals also accept `90` to `97` and `100` to `107` for the bright versions of the same eight colors, using the exact same `0` to `7` ones digit.
+
+That layout makes both encoding and decoding straightforward in C when colors are stored as `0` to `7` (or `-1` for default). An encoder starts from a color number and adds `30` or `40` (`30 + fg`, `40 + bg`), while a parser checks the range and subtracts `30` or `40` to recover the position inside the range, the same offset idea as `'0' + digit` in reverse:
+
+| Branch | Example | What it does | Result |
+|---|---:|---|---|
+| `v == 0` | `0` | reset everything | `fg = -1`, `bg = -1` |
+| `30 <= v <= 37` | `32` | `v - 30` drops the tens digit | `fg = 2` (green) |
+| `v == 39` | `39` | default foreground | `fg = -1` |
+| `40 <= v <= 47` | `41` | `v - 40` drops the tens digit | `bg = 1` (red) |
+| `v == 49` | `49` | default background | `bg = -1` |
+
+Column `8` (`38;...` and `48;...`) is the entry point to extended colors.
 
 ### Inside extended color codes
 
