@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" role="img" aria-label="State machine flow showing how cursor moves update only x and y, SGR updates only fg and bg, and printable bytes both draw using fg and bg and advance x by 1, mirrored by a renderer cache">
+  <defs>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arr-yellow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F2C47E"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8BD5A8"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8C93BA"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="958" height="428" rx="12" fill="#0B0F19" stroke="#2A3150" stroke-width="1.5"/>
+
+  <line x1="1" y1="44" x2="959" y2="44" stroke="#2A3150" stroke-width="1"/>
+  <circle cx="24" cy="22" r="5" fill="#F27A9B"/>
+  <circle cx="42" cy="22" r="5" fill="#F2C47E"/>
+  <circle cx="60" cy="22" r="5" fill="#8BD5A8"/>
+  <text x="82" y="27" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13">terminal as a state machine: which bytes change which state</text>
+
+  <!-- Main canvas -->
+  <rect x="28" y="58" width="904" height="278" rx="10" fill="#0F1422" stroke="#2A3150" stroke-width="1"/>
+
+  <!-- Left input group 1: Cursor moves -->
+  <rect x="48" y="78" width="246" height="84" rx="8" fill="#141A2B" stroke="#38BDF8" stroke-width="1.4"/>
+  <text x="64" y="100" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Cursor moves</text>
+  <text x="64" y="122" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">\r -&gt; x = 0</text>
+  <text x="166" y="122" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">CUP -&gt; (c-1, r-1)</text>
+  <text x="64" y="144" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">CHA -&gt; c - 1</text>
+  <text x="166" y="144" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">CUF -&gt; x + n</text>
+
+  <!-- Left input group 2: Printable byte -->
+  <rect x="48" y="176" width="246" height="62" rx="8" fill="#141A2B" stroke="#8BD5A8" stroke-width="1.5"/>
+  <text x="64" y="200" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Printable byte ('H', '!')</text>
+  <text x="64" y="222" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">draws at (x, y) + advances x + 1</text>
+
+  <!-- Left input group 3: SGR -->
+  <rect x="48" y="252" width="246" height="62" rx="8" fill="#141A2B" stroke="#F2C47E" stroke-width="1.4"/>
+  <text x="64" y="276" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">SGR (ESC[...m)</text>
+  <text x="64" y="298" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">changes fg / bg (draws nothing)</text>
+
+  <!-- Center-right State Machine Box -->
+  <rect x="436" y="84" width="244" height="224" rx="12" fill="#141A2B" stroke="#B49CF5" stroke-width="1.6"/>
+  <text x="558" y="110" text-anchor="middle" fill="#B49CF5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">TERMINAL STATE</text>
+
+  <!-- Position registers -->
+  <rect x="458" y="124" width="200" height="72" rx="8" fill="#1E2437" stroke="#38BDF8" stroke-width="1.3"/>
+  <text x="558" y="146" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">Cursor position</text>
+  <rect x="478" y="156" width="70" height="28" rx="5" fill="#0B0F19" stroke="#38BDF8" stroke-width="1"/>
+  <text x="513" y="175" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">x</text>
+  <rect x="568" y="156" width="70" height="28" rx="5" fill="#0B0F19" stroke="#38BDF8" stroke-width="1"/>
+  <text x="603" y="175" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">y</text>
+
+  <!-- Color registers -->
+  <rect x="458" y="214" width="200" height="72" rx="8" fill="#1E2437" stroke="#F2C47E" stroke-width="1.3"/>
+  <text x="558" y="236" text-anchor="middle" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">Active colors</text>
+  <rect x="478" y="246" width="70" height="28" rx="5" fill="#0B0F19" stroke="#F2C47E" stroke-width="1"/>
+  <text x="513" y="265" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">fg</text>
+  <rect x="568" y="246" width="70" height="28" rx="5" fill="#0B0F19" stroke="#F2C47E" stroke-width="1"/>
+  <text x="603" y="265" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">bg</text>
+
+  <!-- Arrows from inputs into state registers -->
+  <path d="M 294 120 L 382 120 L 382 146 L 448 146" fill="none" stroke="#38BDF8" stroke-width="2" marker-end="url(#arr-cyan)"/>
+  <text x="338" y="112" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">x, y only</text>
+
+  <path d="M 294 207 L 372 207 L 372 174 L 448 174" fill="none" stroke="#8BD5A8" stroke-width="2" marker-end="url(#arr-green)"/>
+  <text x="333" y="199" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">x + 1</text>
+
+  <path d="M 294 283 L 382 283 L 382 256 L 448 256" fill="none" stroke="#F2C47E" stroke-width="2" marker-end="url(#arr-yellow)"/>
+  <text x="338" y="275" text-anchor="middle" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">fg, bg only</text>
+
+  <!-- Right Screen Output Box -->
+  <path d="M 658 164 L 722 164 L 722 196 L 748 196" fill="none" stroke="#8BD5A8" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <path d="M 658 250 L 722 250 L 722 216 L 748 216" fill="none" stroke="#8BD5A8" stroke-width="1.8" marker-end="url(#arr-green)"/>
+  <text x="716" y="154" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">reads</text>
+
+  <rect x="756" y="146" width="156" height="118" rx="10" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.5"/>
+  <text x="834" y="174" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">SCREEN CELL</text>
+  <rect x="794" y="186" width="80" height="44" rx="6" fill="#0B0F19" stroke="#F27A9B" stroke-width="1.4"/>
+  <text x="834" y="216" text-anchor="middle" fill="#F27A9B" font-family="JetBrains Mono, ui-monospace, monospace" font-size="20" font-weight="700">H</text>
+  <text x="834" y="250" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">at (x, y) in fg/bg</text>
+
+  <!-- Bottom Mirror Cache Strip -->
+  <rect x="28" y="350" width="904" height="62" rx="10" fill="#141A2B" stroke="#B49CF5" stroke-width="1.2"/>
+  <text x="52" y="386" fill="#B49CF5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">Renderer cache</text>
+  <rect x="196" y="366" width="218" height="30" rx="6" fill="#1E2437" stroke="#38BDF8" stroke-width="1.1"/>
+  <text x="305" y="386" text-anchor="middle" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">cur_x, cur_y, cur_fg, cur_bg</text>
+  <line x1="422" y1="381" x2="486" y2="381" stroke="#8C93BA" stroke-width="1.6" stroke-dasharray="4 3" marker-end="url(#arr-muted)"/>
+  <text x="454" y="372" text-anchor="middle" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9">mirrors</text>
+  <rect x="494" y="366" width="166" height="30" rx="6" fill="#1E2437" stroke="#B49CF5" stroke-width="1.1"/>
+  <text x="577" y="386" text-anchor="middle" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">terminal (x, y, fg, bg)</text>
+  <line x1="668" y1="381" x2="706" y2="381" stroke="#8BD5A8" stroke-width="1.6" marker-end="url(#arr-green)"/>
+  <rect x="714" y="366" width="198" height="30" rx="6" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.2"/>
+  <text x="813" y="386" text-anchor="middle" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" font-weight="700">skips redundant bytes</text>
+</svg>
