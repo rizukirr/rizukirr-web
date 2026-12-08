@@ -221,7 +221,7 @@
       "ui-library",
       "uikit"
     ],
-    "pushed_at": "2026-12-03T07:50:56Z",
+    "pushed_at": "2026-12-06T06:32:42Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/ccompose",
@@ -234,7 +234,7 @@
     "forks_count": 0,
     "language": "JavaScript",
     "topics": [],
-    "pushed_at": "2026-12-03T07:25:32Z",
+    "pushed_at": "2026-12-06T07:07:10Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/ccompose-web",
@@ -353,8 +353,8 @@
   {
     "name": "Freyja",
     "description": "A provider-neutral LLM client for Rust: one request model, four wire dialects, any compatible endpoint.",
-    "stargazers_count": 1,
-    "forks_count": 1,
+    "stargazers_count": 2,
+    "forks_count": 2,
     "language": "Rust",
     "topics": [
       "ai-agent",
@@ -372,7 +372,7 @@
       "rust-lang",
       "rust-library"
     ],
-    "pushed_at": "2026-12-03T07:37:12Z",
+    "pushed_at": "2026-12-04T16:33:50Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/Freyja",
@@ -385,7 +385,7 @@
     "forks_count": 0,
     "language": "JavaScript",
     "topics": [],
-    "pushed_at": "2026-12-03T07:37:59Z",
+    "pushed_at": "2026-12-04T16:27:56Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/freyja-web",
@@ -730,7 +730,7 @@
   {
     "name": "no-vibe",
     "description": "Turn your AI coding agent into a tutor. It learns your level and adapts to you",
-    "stargazers_count": 52,
+    "stargazers_count": 53,
     "forks_count": 1,
     "language": "Shell",
     "topics": [
@@ -920,7 +920,7 @@
     "forks_count": 0,
     "language": "JavaScript",
     "topics": [],
-    "pushed_at": "2026-12-02T21:15:57Z",
+    "pushed_at": "2026-12-06T07:05:38Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/rizukirr",
@@ -986,7 +986,7 @@
       "vibe-coding",
       "vibecoding"
     ],
-    "pushed_at": "2026-12-02T14:53:57Z",
+    "pushed_at": "2026-12-05T15:33:43Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/vibekit",
@@ -999,7 +999,7 @@
     "forks_count": 0,
     "language": null,
     "topics": [],
-    "pushed_at": "2026-12-03T04:22:21Z",
+    "pushed_at": "2026-12-05T03:41:23Z",
     "fork": true,
     "archived": false,
     "html_url": "https://github.com/rizukirr/winget-pkgs",
@@ -1058,7 +1058,7 @@
     "forks_count": 1,
     "language": "C",
     "topics": [],
-    "pushed_at": "2026-12-03T07:52:09Z",
+    "pushed_at": "2026-12-03T08:01:46Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/muslimtify-org/libmuslim",
@@ -1066,8 +1066,8 @@
   },
   {
     "name": "muslimtify",
-    "description": "A daily prayer notification & reminder for Muslims on Windows and Linux, supporting 21 global standard calculation methods, all madzhab, all country.",
-    "stargazers_count": 21,
+    "description": "A daily prayer notification & reminder for Muslims on Windows and Linux, supporting all global standard calculation methods, all madzhab, all country.",
+    "stargazers_count": 23,
     "forks_count": 1,
     "language": "C",
     "topics": [
@@ -1083,11 +1083,11 @@
       "windows-app",
       "windows-desktop"
     ],
-    "pushed_at": "2026-12-03T05:10:54Z",
+    "pushed_at": "2026-12-06T07:00:13Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/muslimtify-org/muslimtify",
-    "homepage": "https://muslimtify.org"
+    "homepage": "https://www.muslimtify.org"
   },
   {
     "name": ".github",
@@ -1109,7 +1109,7 @@
     "forks_count": 0,
     "language": "TypeScript",
     "topics": [],
-    "pushed_at": "2026-11-30T05:15:21Z",
+    "pushed_at": "2026-12-05T16:18:31Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/muslimtify-org/web",
