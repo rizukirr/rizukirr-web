@@ -20,7 +20,7 @@
 **Files:**
 - Create: `public/images/notes/terminal/state-machine-input-transitions.svg`
 
-- [ ] Step 1: Write `public/images/notes/terminal/state-machine-input-transitions.svg`:
+- [x] Step 1: Write `public/images/notes/terminal/state-machine-input-transitions.svg`:
 
 ```xml
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430" role="img" aria-label="State machine flow showing how cursor moves update only x and y, SGR updates only fg and bg, and printable bytes both draw using fg and bg and advance x by 1, mirrored by a renderer cache">
@@ -122,9 +122,9 @@
 </svg>
 ```
 
-- [ ] Step 2: Run `xmllint --noout public/images/notes/terminal/state-machine-input-transitions.svg`
-- [ ] Step 3: Run `rsvg-convert public/images/notes/terminal/state-machine-input-transitions.svg -o /tmp/verify-c2-state-machine-input-transitions.png` and inspect via `read_file`
-- [ ] Step 4: Commit `public/images/notes/terminal/state-machine-input-transitions.svg`
+- [x] Step 2: Run `xmllint --noout public/images/notes/terminal/state-machine-input-transitions.svg`
+- [x] Step 3: Run `rsvg-convert public/images/notes/terminal/state-machine-input-transitions.svg -o /tmp/verify-c2-state-machine-input-transitions.png` and inspect via `read_file`
+- [x] Step 4: Commit `public/images/notes/terminal/state-machine-input-transitions.svg`
 
 ### Task 2: Create step-by-step state register trace SVG → verify: `xmllint --noout public/images/notes/terminal/state-machine-stream-trace.svg` and `rsvg-convert public/images/notes/terminal/state-machine-stream-trace.svg -o /tmp/verify-c2-state-machine-stream-trace.png` exit 0 and `/tmp/verify-c2-state-machine-stream-trace.png` exists
 
