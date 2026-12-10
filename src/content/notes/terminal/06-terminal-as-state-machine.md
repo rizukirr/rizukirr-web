@@ -507,9 +507,103 @@ PASS  CHA on row 3
 
 Notice what happens if you introduce Bug 2 (`v >= 39`) on purpose and run the suite: `fg and bg` fails with `got (0,0) fg -1 bg -1   want (0,0) fg 7 bg 1`. Even though `37` ran first and set `fg = 7`, the very next parameter `41` matched `v >= 39` and reset `fg` back to `-1` while leaving `bg` untouched. Returning `failed != 0` from `main()` ensures any test runner sees a non-zero exit code the moment one case disagrees with the expected state.
 
+## Exercise 3: Checking the dual-cache renderer with the emulator
+
+Now we connect the two halves of the series. In [Escape Sequence [Part 4]](/blog/terminal/05-escape-sequence-part-4/), we built `s4_ex3.c` to cut output bytes using a paint cache and an SGR cache. With a working emulator, we can verify automatically whether that shorter output is still right. Any optimization that saves bytes while drawing the wrong cell or leaving a cache out of sync with the terminal is a bug.
+
+The check feeds the renderer's byte buffer straight into `feed()` without writing anything to a real terminal, then asks three questions comparing the renderer's own state against the emulator's state:
+
+| Question | Renderer says | Emulator says |
+|---|---|---|
+| 1. Is every run drawn right? | `runs[]` (`text`, `fg`) | `t.ch` and `t.cfg` at each cell |
+| 2. Is the paint cache right? | `o->cx`, `o->cy` | `t.x`, `t.y` |
+| 3. Is the SGR cache right? | `o->cur_fg`, `o->cur_bg` | `t.fg`, `t.bg` |
+
+Create `c2_s1_ex3.c` from three pieces:
+
+1. From `c2_s1_ex2.c`, copy everything above `struct tcase`: the `#include` lines, `W`, `H`, `struct term`, `term_init`, `clamp`, `draw`, `sgr`, `csi`, and `feed`.
+2. From `s4_ex3.c` in [Escape Sequence [Part 4]](/blog/terminal/05-escape-sequence-part-4/), copy everything except its `#include` lines and `main()`: `write_uint`, `cup`, `cha`, `cuf`, `best_move`, `UNKNOWN`, `struct out`, `put_sgr`, `struct run`, `put_text`, `put_move`, `put_raw`, and `render`. You do not need `#include <unistd.h>` here because this file never calls `write()`.
+3. Add `check()` and `main()` at the bottom:
+
+```c
+/* Feed the renderer's bytes into the emulator and compare. */
+static int check(const char *label, const struct out *o, const struct run *r,
+                 size_t n) {
+  struct term t;
+  term_init(&t);
+  feed(&t, o->buf, o->len);
+
+  int bad = 0;
+  for (size_t i = 0; i < n; i++) { /* 1. is every run on screen, in its color? */
+    for (int k = 0; r[i].text[k] != '\0'; k++) {
+      int x = r[i].x + k, y = r[i].y;
+      if (t.ch[y][x] != r[i].text[k] || t.cfg[y][x] != r[i].fg) {
+        printf("  %s: cell (%d,%d) has '%c' fg %d, want '%c' fg %d\n", label, x,
+               y, t.ch[y][x], t.cfg[y][x], r[i].text[k], r[i].fg);
+        bad++;
+      }
+    }
+  }
+  if (t.x != o->cx || t.y != o->cy) { /* 2. does the paint cache match? */
+    printf("  %s: paint cache says (%d,%d), terminal is at (%d,%d)\n", label,
+           o->cx, o->cy, t.x, t.y);
+    bad++;
+  }
+  if (t.fg != o->cur_fg || t.bg != o->cur_bg) { /* 3. does the SGR cache match? */
+    printf("  %s: SGR cache says fg %d bg %d, terminal has fg %d bg %d\n", label,
+           o->cur_fg, o->cur_bg, t.fg, t.bg);
+    bad++;
+  }
+  printf("%s: %zu bytes, %s\n", label, o->len, bad ? "WRONG" : "ok");
+  return bad;
+}
+
+int main(void) {
+  static const struct run runs[] = {
+      {0, 0, "CPU", 6, -1},
+      {4, 0, "42%", -1, -1},
+      {10, 0, "MEM", 6, -1},
+      {14, 0, "61%", -1, -1},
+      {0, 1, "OK", 2, -1},
+  };
+  size_t n = sizeof runs / sizeof runs[0];
+
+  struct out naive, smart;
+  render(&naive, 0, runs, n);
+  render(&smart, 1, runs, n);
+
+  int bad = check("naive", &naive, runs, n) + check("smart", &smart, runs, n);
+  return bad != 0;
+}
+```
+
+Compile and run:
+
+```bash
+cc -std=c11 -Wall -Wextra -o c2_s1_ex3 c2_s1_ex3.c
+./c2_s1_ex3
+```
+
+Both renders draw every cell in the right place and color, and both paint caches agree with the cursor, yet both fail question 3:
+
+```text
+  naive: SGR cache says fg 2 bg -1, terminal has fg -1 bg -1
+naive: 100 bytes, WRONG
+  smart: SGR cache says fg 2 bg -1, terminal has fg -1 bg -1
+smart: 80 bytes, WRONG
+```
+
+(If your `s4_ex3.c` uses `cup_short` from Part 2 instead of full `cup`, the byte totals read `90` and `73`, with the exact same SGR cache mismatch.)
+
+That failure is a real bug sitting inside `s4_ex3.c`, and your eyes could never have spotted it when running `s4_ex3` against a real terminal because every visible cell looked right. Before reading below the line, check `render()` in `s4_ex3.c` and find which line reset the terminal without updating the SGR cache.
+
+---
+
+Near the end of `render()`, `put_raw(o, "\x1b[0m");` emits `ESC[0m` directly into the output buffer. That resets the terminal's foreground and background back to `-1`, while leaving `o->cur_fg` stuck at `2` (green, from the `"OK"` run). On a single frame the screen looks fine, yet on a second frame without a cache reset, any run asking for green (`fg = 2`) would hit the stale cache, skip `ESC[32m`, and draw in the default color instead. Updating `o->cur_fg = o->cur_bg = -1;` right after `put_raw(o, "\x1b[0m");` brings both caches back in sync so `c2_s1_ex3` prints `ok` for both renders and exits with status `0`.
+
 ## Putting it all together
 
-Every byte sent to a terminal is an instruction to a small state machine. Cursor moves touch only `(x, y)`, SGR codes touch only `(fg, bg)`, and printable characters draw using the active colors before stepping `x` forward. Tracing that machine on paper, implementing it in 60 lines of C, and checking every rule with a table of expected states gives you the exact foundation needed to reason about right-margin wrapping and cache desynchronization.
+Every byte sent to a terminal is an instruction to a small state machine. Cursor moves touch only `(x, y)`, SGR codes touch only `(fg, bg)`, and printable characters draw using the active colors before stepping `x` forward. Tracing that machine on paper, implementing it in 60 lines of C, verifying it against a table of expected states, and feeding a renderer's output back through it catches cache desynchronization bugs that visual inspection misses completely.
 
 ## Further reading
 
