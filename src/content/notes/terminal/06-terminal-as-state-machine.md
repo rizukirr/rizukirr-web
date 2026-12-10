@@ -2,7 +2,7 @@
 title: "Terminal as state machine"
 date: 2026-12-08
 tag: ["terminal", "libterm", "c"]
-summary: "Model a terminal as a small state machine tracking cursor position and active colors, trace how each byte updates state, and build a 60-line C emulator to check your model against a real terminal."
+summary: "Model a terminal as a small state machine tracking cursor position and active colors, trace how each byte updates state, build a 60-line C emulator, and verify it with a table of expected states."
 part: 6
 draft: true
 ---
@@ -244,9 +244,272 @@ cursor (6, 0)  fg -1  bg -1
 
 In the right-hand map, `2` means green (color index `2`, corresponding to `ESC[32m`) and `.` means default foreground (`-1`). The emulator matches the real terminal cell for cell: `OK` sits in green at `x = 0` and `x = 1`, `X` lands at `x = 5` in default foreground, and the cursor finishes at `(6, 0)`.
 
+### Parsing CSI digits and semicolons
+
+Two lines inside `feed()` do the real work of turning raw ASCII bytes inside `ESC[...` into integer parameters:
+
+```c
+if (s[i] >= '0' && s[i] <= '9') {
+  if (np < 8) p[np] = p[np] * 10 + (s[i] - '0');
+  have = 1;
+} else if (s[i] == ';') {
+  np++;
+  have = 1;
+}
+```
+
+The digit line is `write_uint` run backwards. In ASCII, the digit characters `'0'` through `'9'` occupy consecutive codes `48` through `57`:
+
+| Character | `'0'` | `'1'` | `'2'` | `'3'` | `'4'` | `'5'` | `'6'` | `'7'` | `'8'` | `'9'` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| ASCII code | 48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 |
+
+Subtracting `'0'` (`48`) recovers the digit's numeric value (`'7' - '0'` is `55 - 48 = 7`, the exact inverse of `'0' + digit` in `write_uint`). Multiplying `p[np]` by `10` shifts existing digits one place to the left so the new digit drops into the ones place. Tracing `"128"` from `ESC[128C` starting at `p = 0`:
+
+| Character | `digit = ch - '0'` | `p * 10` | `+ digit` | `p` after |
+|---|---:|---:|---:|---:|
+| `'1'` | 1 | 0 | `+ 1` | 1 |
+| `'2'` | 2 | 10 | `+ 2` | 12 |
+| `'8'` | 8 | 120 | `+ 8` | 128 |
+
+Because `write_uint` pulls digits from the right end with `% 10` and `/ 10`, it has to reverse the result afterward. `feed()` reads digits left to right with `* 10` and `+ digit`, so they land in the right order immediately with no second loop.
+
+Notice that `;` never gets stored in `p[]`. The array only holds numbers, and `;` is purely a separator that advances `np` to the next slot (storing `';'` would put ASCII `59` into `p[1]` and jump the cursor to column 59). Here is `ESC[3;7H` byte by byte after skipping `ESC` and `[`:
+
+| Byte | Branch in `feed()` | `p[0]` | `p[1]` | `np` | Meaning |
+|---|---|---:|---:|---:|---|
+| (start) | | 0 | 0 | 0 | filling slot 0 |
+| `'3'` | digit: `p[np] = p[np] * 10 + 3` | 3 | 0 | 0 | slot 0 is now 3 |
+| `';'` | separator: `np++` | 3 | 0 | 1 | slot 0 is done, now filling slot 1 |
+| `'7'` | digit: `p[np] = p[np] * 10 + 7` | 3 | 7 | 1 | slot 1 is now 7 |
+| `'H'` | final byte: loop stops | 3 | 7 | 1 | |
+| | `if (have) np++` | 3 | 7 | 2 | count the last slot |
+
+While the loop runs, `np` is the index of the slot currently being filled. Once the final byte stops the loop, `if (have) np++` turns that index into the parameter count (`2` for `ESC[3;7H`). That also explains `ESC[;6H`: the very first byte is `';'`, so slot `0` finishes without seeing any digits and keeps its initial value `0`, leaving `p[0] = 0`, `p[1] = 6`, and `np = 2`.
+
+Quick check: for `ESC[12;3;45m`, `feed()` passes `p[0] = 12`, `p[1] = 3`, `p[2] = 45`, and `np = 3` into `csi()`. For `"305"`, the digit loop builds `3`, then `30`, then `305`.
+
+### Default parameters in `csi()`
+
+At the top of `csi()`, two lines normalize the first two parameters before switching on the final byte:
+
+```c
+int a = np > 0 && p[0] > 0 ? p[0] : 1; /* missing or 0 means 1 */
+int b = np > 1 && p[1] > 0 ? p[1] : 1;
+```
+
+Because `&&` binds tighter than `? :`, the first line reads `(np > 0 && p[0] > 0) ? p[0] : 1`: if a first parameter was supplied and is not `0`, use `p[0]`, otherwise fall back to `1`. The second line applies the same rule to `p[1]` when `np > 1`.
+
+That single convention handles every movement default at once:
+
+| Sequence | `np` | `p[0]` | `p[1]` | `a` | `b` | Result |
+|---|---:|---:|---:|---:|---:|---|
+| `ESC[H` | 0 | 0 | 0 | 1 | 1 | `CUP` to `(0, 0)` |
+| `ESC[10H` | 1 | 10 | 0 | 10 | 1 | `CUP` to `y = 9`, `x = 0` |
+| `ESC[;6H` | 2 | 0 | 6 | 1 | 6 | `CUP` to `y = 0`, `x = 5` (empty first slot becomes `1`) |
+| `ESC[3;7H` | 2 | 3 | 7 | 3 | 7 | `CUP` to `y = 2`, `x = 6` |
+| `ESC[C` | 0 | 0 | 0 | 1 | 1 | `CUF` by 1 |
+| `ESC[0C` | 1 | 0 | 0 | 1 | 1 | `CUF` by 1 (`0` counts as `1`) |
+
+Each `switch (final)` branch then turns those normalized numbers into zero-based state:
+
+| Case | Meaning | Update |
+|---|---|---|
+| `'H'` | `a` is 1-based row, `b` is 1-based column | `y = a - 1`, `x = b - 1` |
+| `'G'` | `a` is 1-based column | `x = a - 1` |
+| `'C'` | `a` is a cell count to move right | `x = x + a` (a relative count, not a position, so no `- 1`) |
+| `'m'` | SGR color codes | calls `sgr(t, p, np)` with the raw array |
+
+Wrapping each cursor update in `clamp()` keeps the cursor inside the screen, matching a real terminal where `ESC[99C` stops at the last column instead of walking off the edge. Notice why `'m'` ignores `a` and `b`: for SGR, an omitted parameter means `0` (reset), not `1`, so `ESC[m` means `ESC[0m`. Passing raw `p` and `np` lets `sgr()` handle `np == 0` on its own and decode the two-digit `30` to `37`, `39`, `40` to `47`, and `49` color codes covered in [Escape Sequence [Part 4]](/blog/terminal/05-escape-sequence-part-4/#reading-sgr-color-codes-as-two-digits).
+
+Quick check: for `ESC[5;0H`, `a` is `5` and `b` is `1` (because `p[1]` is `0`), so the cursor lands at zero-based `(0, 4)`.
+
+### How `show()` prints the screen and color map
+
+`show()` takes `const struct term *t` because it only inspects the emulator without changing any state. Its outer loop walks rows (`y`) and two inner loops walk columns (`x`), matching the `t->ch[y][x]` array layout and printing each row twice side by side:
+
+| Code piece | Output for row 0 |
+|---|---|
+| `printf("\|")` | `\|` |
+| First `x` loop (`ch`) | `OK   X              ` |
+| `printf("\|   ")` | `\|   ` |
+| Second `x` loop (`cfg`) | `22..................` |
+| `printf("\n")` | newline |
+
+The `|` borders make trailing spaces inside the 20-column screen visible. In the second loop, `t->cfg[y][x] < 0 ? '.' : '0' + t->cfg[y][x]` prints `.` for default foreground (`-1`) and converts color indices `0` through `7` into `'0'` through `'7'` with the same `'0' + digit` trick from `write_uint`. Finally, `cursor (6, 0)  fg -1  bg -1` prints the terminal's remembered state underneath the grid, separating the two things a renderer tracks: what is drawn on screen (the screen buffer) and what the terminal remembers between bytes (the cursor and color caches).
+
+## Exercise 2: Checking the emulator with a state test table
+
+Checking one stream by eye catches only the bugs that stream happens to trigger. When writing this emulator from scratch, four bugs show up repeatedly, and three of them stay completely silent on the `OK   X` stream:
+
+1. Writing `t->x = clamp(a - 1, 0, W - 1);` inside `case 'C':` copies `CHA`'s absolute formula into `CUF`. On `ESC[3C` with the cursor at `x = 2`, `3 - 1` leaves `x = 2` instead of `2 + 3 = 5`, printing `OKX` instead of `OK   X`.
+2. Writing `else if (v >= 39)` instead of `else if (v == 39)` in `sgr()` swallows every background code from `40` to `47` and `49`. Any background code matches that branch first and resets `fg = -1`, so the background branches below it never run.
+3. Writing `int b = np > 1 && p[0] > 0 ? p[1] : 1;` checks `p[0]` instead of `p[1]`. On `ESC[;6H`, `p[0]` is `0`, so `b` falls back to `1` and the cursor lands on column `1` instead of column `6`.
+4. Dropping the inner parentheses in `while (i < n && s[i] < 0x40 || s[i] > 0x7e)` lets `&&` bind tighter than `||`. When `i == n`, the loop still reads `s[i]` one byte past the end. That only avoids crashing on C string literals because of their trailing `\0`, and reads out-of-bounds memory on raw output buffers. Compiling with `-Wall` flags this line with a warning about `'&&' within '||'`.
+
+Instead of relying on one visual check, we can test the emulator automatically against a table of streams and expected final states `(x, y, fg, bg)`. That is the same pattern byte-exact terminal renderer test suites use.
+
+Create `c2_s1_ex2.c` by copying everything from `c2_s1_ex1.c` except `show()` and `main()`, and adding a table-driven test runner at the bottom:
+
+```c
+#include <stdio.h>
+#include <string.h>
+
+#define W 20
+#define H 4
+
+/* The terminal state a renderer caches, plus a screen buffer. */
+struct term {
+  int x, y;       /* cursor, 0-based */
+  int fg, bg;     /* -1 = default, 0..7 = color */
+  char ch[H][W];  /* what is drawn in each cell */
+  int cfg[H][W];  /* the fg each cell was drawn with */
+};
+
+static void term_init(struct term *t) {
+  t->x = t->y = 0;
+  t->fg = t->bg = -1;
+  for (int y = 0; y < H; y++)
+    for (int x = 0; x < W; x++) {
+      t->ch[y][x] = ' ';
+      t->cfg[y][x] = -1;
+    }
+}
+
+static int clamp(int v, int lo, int hi) {
+  return v < lo ? lo : v > hi ? hi : v;
+}
+
+static void draw(struct term *t, char c) {
+  if (t->x < W) {
+    t->ch[t->y][t->x] = c;
+    t->cfg[t->y][t->x] = t->fg;
+  }
+  t->x++;
+}
+
+static void sgr(struct term *t, const int *p, int np) {
+  if (np == 0) {
+    t->fg = t->bg = -1;
+    return;
+  }
+  for (int i = 0; i < np; i++) {
+    int v = p[i];
+    if (v == 0) t->fg = t->bg = -1;
+    else if (v >= 30 && v <= 37) t->fg = v - 30;
+    else if (v == 39) t->fg = -1;
+    else if (v >= 40 && v <= 47) t->bg = v - 40;
+    else if (v == 49) t->bg = -1;
+  }
+}
+
+static void csi(struct term *t, char final, const int *p, int np) {
+  int a = np > 0 && p[0] > 0 ? p[0] : 1;
+  int b = np > 1 && p[1] > 0 ? p[1] : 1;
+  switch (final) {
+  case 'H': t->y = clamp(a - 1, 0, H - 1); t->x = clamp(b - 1, 0, W - 1); break;
+  case 'G': t->x = clamp(a - 1, 0, W - 1); break;
+  case 'C': t->x = clamp(t->x + a, 0, W - 1); break;
+  case 'm': sgr(t, p, np); break;
+  }
+}
+
+static void feed(struct term *t, const char *s, size_t n) {
+  size_t i = 0;
+  while (i < n) {
+    char c = s[i++];
+    if (c == '\r') {
+      t->x = 0;
+    } else if (c == '\x1b' && i < n && s[i] == '[') {
+      i++;
+      int p[8] = {0}, np = 0, have = 0;
+      while (i < n && (s[i] < 0x40 || s[i] > 0x7e)) {
+        if (s[i] >= '0' && s[i] <= '9') {
+          if (np < 8) p[np] = p[np] * 10 + (s[i] - '0');
+          have = 1;
+        } else if (s[i] == ';') {
+          np++;
+          have = 1;
+        }
+        i++;
+      }
+      if (have) np++;
+      if (np > 8) np = 8;
+      if (i < n) csi(t, s[i++], p, np);
+    } else {
+      draw(t, c);
+    }
+  }
+}
+
+struct tcase {
+  const char *name;
+  const char *stream;
+  int x, y, fg, bg; /* expected state after the stream */
+};
+
+int main(void) {
+  static const struct tcase cases[] = {
+      {"CUF after text", "\x1b[1;1H\x1b[32mOK\x1b[3C\x1b[39mX", 6, 0, -1, -1},
+      {"Hi stream", "\x1b[2;3H\x1b[31mHi\x1b[5G\x1b[0m!", 5, 1, -1, -1},
+      {"empty row param", "\x1b[;6H", 5, 0, -1, -1},
+      {"fg and bg", "\x1b[37;41m", 0, 0, 7, 1},
+      {"ESC[m resets", "\x1b[31;42m\x1b[m", 0, 0, -1, -1},
+      {"carriage return", "abc\r", 0, 0, -1, -1},
+      {"CUF 0 means 1", "\x1b[0C", 1, 0, -1, -1},
+      {"CUF stops at edge", "\x1b[99C", 19, 0, -1, -1},
+      {"CHA on row 3", "\x1b[3;9H\x1b[2G", 1, 2, -1, -1},
+  };
+  int n = (int)(sizeof cases / sizeof cases[0]);
+  int failed = 0;
+
+  for (int i = 0; i < n; i++) {
+    const struct tcase *c = &cases[i];
+    struct term t;
+    term_init(&t);
+    feed(&t, c->stream, strlen(c->stream));
+
+    int ok = t.x == c->x && t.y == c->y && t.fg == c->fg && t.bg == c->bg;
+    if (ok) {
+      printf("PASS  %s\n", c->name);
+    } else {
+      failed++;
+      printf("FAIL  %-18s got (%d,%d) fg %d bg %d   want (%d,%d) fg %d bg %d\n",
+             c->name, t.x, t.y, t.fg, t.bg, c->x, c->y, c->fg, c->bg);
+    }
+  }
+  printf("%d of %d passed\n", n - failed, n);
+  return failed != 0;
+}
+```
+
+Compile with `-Wall -Wextra` and run:
+
+```bash
+cc -std=c11 -Wall -Wextra -o c2_s1_ex2 c2_s1_ex2.c
+./c2_s1_ex2
+```
+
+With all four bugs fixed, every case passes and the program exits with status `0`:
+
+```text
+PASS  CUF after text
+PASS  Hi stream
+PASS  empty row param
+PASS  fg and bg
+PASS  ESC[m resets
+PASS  carriage return
+PASS  CUF 0 means 1
+PASS  CUF stops at edge
+PASS  CHA on row 3
+9 of 9 passed
+```
+
+Notice what happens if you introduce Bug 2 (`v >= 39`) on purpose and run the suite: `fg and bg` fails with `got (0,0) fg -1 bg -1   want (0,0) fg 7 bg 1`. Even though `37` ran first and set `fg = 7`, the very next parameter `41` matched `v >= 39` and reset `fg` back to `-1` while leaving `bg` untouched. Returning `failed != 0` from `main()` ensures any test runner sees a non-zero exit code the moment one case disagrees with the expected state.
+
 ## Putting it all together
 
-Every byte sent to a terminal is an instruction to a small state machine. Cursor moves touch only `(x, y)`, SGR codes touch only `(fg, bg)`, and printable characters draw using the active colors before stepping `x` forward. Once you can trace that state machine on paper and mirror it in a 60-line emulator, you have the exact foundation needed to reason about edge cases like right-margin wrapping and cache desynchronization.
+Every byte sent to a terminal is an instruction to a small state machine. Cursor moves touch only `(x, y)`, SGR codes touch only `(fg, bg)`, and printable characters draw using the active colors before stepping `x` forward. Tracing that machine on paper, implementing it in 60 lines of C, and checking every rule with a table of expected states gives you the exact foundation needed to reason about right-margin wrapping and cache desynchronization.
 
 ## Further reading
 
