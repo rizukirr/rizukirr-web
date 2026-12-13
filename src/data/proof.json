@@ -94,6 +94,12 @@
   "rizukirr/droid-nvim": {
     "releases": [
       {
+        "tag_name": "v0.4.0",
+        "published_at": "2026-12-12T09:13:57Z",
+        "draft": false,
+        "assets": []
+      },
+      {
         "tag_name": "v0.3.0",
         "published_at": "2026-11-14T10:39:26Z",
         "draft": false,
@@ -186,6 +192,28 @@
   "muslimtify-org/muslimtify": {
     "releases": [
       {
+        "tag_name": "v0.5.1",
+        "published_at": "2026-12-09T00:12:50Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 64
+          },
+          {
+            "download_count": 109
+          },
+          {
+            "download_count": 2
+          }
+        ]
+      },
+      {
         "tag_name": "v0.5.0",
         "published_at": "2026-12-05T02:52:21Z",
         "draft": false,
@@ -197,10 +225,10 @@
             "download_count": 2
           },
           {
-            "download_count": 51
+            "download_count": 69
           },
           {
-            "download_count": 85
+            "download_count": 113
           },
           {
             "download_count": 2
@@ -241,10 +269,10 @@
             "download_count": 17
           },
           {
-            "download_count": 190
+            "download_count": 201
           },
           {
-            "download_count": 415
+            "download_count": 432
           },
           {
             "download_count": 5
@@ -263,10 +291,10 @@
             "download_count": 8
           },
           {
-            "download_count": 136
+            "download_count": 143
           },
           {
-            "download_count": 301
+            "download_count": 311
           },
           {
             "download_count": 2
@@ -285,10 +313,10 @@
             "download_count": 7
           },
           {
-            "download_count": 149
+            "download_count": 157
           },
           {
-            "download_count": 290
+            "download_count": 298
           },
           {
             "download_count": 1
@@ -307,10 +335,10 @@
             "download_count": 5
           },
           {
-            "download_count": 163
+            "download_count": 170
           },
           {
-            "download_count": 322
+            "download_count": 330
           },
           {
             "download_count": 3
@@ -329,10 +357,10 @@
             "download_count": 8
           },
           {
-            "download_count": 203
+            "download_count": 210
           },
           {
-            "download_count": 298
+            "download_count": 306
           },
           {
             "download_count": 4
@@ -351,10 +379,10 @@
             "download_count": 3
           },
           {
-            "download_count": 198
+            "download_count": 205
           },
           {
-            "download_count": 237
+            "download_count": 248
           },
           {
             "download_count": 3
@@ -373,10 +401,10 @@
             "download_count": 2
           },
           {
-            "download_count": 203
+            "download_count": 210
           },
           {
-            "download_count": 234
+            "download_count": 242
           },
           {
             "download_count": 2
@@ -395,10 +423,10 @@
             "download_count": 3
           },
           {
-            "download_count": 195
+            "download_count": 203
           },
           {
-            "download_count": 215
+            "download_count": 223
           },
           {
             "download_count": 3
@@ -420,7 +448,7 @@
             "download_count": 3
           },
           {
-            "download_count": 220
+            "download_count": 228
           },
           {
             "download_count": 3
@@ -458,7 +486,7 @@
             "download_count": 1
           },
           {
-            "download_count": 274
+            "download_count": 281
           },
           {
             "download_count": 2
@@ -471,7 +499,7 @@
         "draft": false,
         "assets": [
           {
-            "download_count": 270
+            "download_count": 277
           },
           {
             "download_count": 2
@@ -490,7 +518,7 @@
             "download_count": 1
           },
           {
-            "download_count": 335
+            "download_count": 348
           },
           {
             "download_count": 4
@@ -509,7 +537,7 @@
             "download_count": 1
           },
           {
-            "download_count": 311
+            "download_count": 318
           },
           {
             "download_count": 1
@@ -594,7 +622,7 @@
       }
     ],
     "runs": {
-      "total_count": 297,
+      "total_count": 306,
       "workflow_runs": [
         {
           "conclusion": "success"
@@ -610,22 +638,22 @@
         "draft": false,
         "assets": [
           {
-            "download_count": 3
-          },
-          {
-            "download_count": 3
-          },
-          {
-            "download_count": 2
-          },
-          {
             "download_count": 4
           },
           {
+            "download_count": 3
+          },
+          {
             "download_count": 2
           },
           {
-            "download_count": 7
+            "download_count": 5
+          },
+          {
+            "download_count": 2
+          },
+          {
+            "download_count": 9
           },
           {
             "download_count": 3
@@ -637,58 +665,58 @@
             "download_count": 1
           },
           {
-            "download_count": 3
+            "download_count": 4
           },
           {
             "download_count": 2
           },
           {
-            "download_count": 5
+            "download_count": 6
           },
           {
             "download_count": 3
           },
           {
-            "download_count": 13
+            "download_count": 17
           },
           {
-            "download_count": 109
+            "download_count": 177
           },
           {
             "download_count": 2
           },
           {
-            "download_count": 5
+            "download_count": 6
           },
           {
             "download_count": 3
           },
           {
-            "download_count": 5
+            "download_count": 6
           },
           {
             "download_count": 3
           },
           {
-            "download_count": 8
+            "download_count": 10
           },
           {
             "download_count": 3
           },
           {
-            "download_count": 5
+            "download_count": 6
           },
           {
             "download_count": 3
           },
           {
-            "download_count": 68
+            "download_count": 103
           },
           {
             "download_count": 3
           },
           {
-            "download_count": 14
+            "download_count": 18
           }
         ]
       },
@@ -698,7 +726,7 @@
         "draft": false,
         "assets": [
           {
-            "download_count": 6
+            "download_count": 8
           },
           {
             "download_count": 4
@@ -707,16 +735,16 @@
             "download_count": 3
           },
           {
-            "download_count": 7
+            "download_count": 8
           },
           {
             "download_count": 5
           },
           {
-            "download_count": 11
+            "download_count": 12
           },
           {
-            "download_count": 3
+            "download_count": 4
           },
           {
             "download_count": 4
@@ -725,58 +753,58 @@
             "download_count": 3
           },
           {
-            "download_count": 7
+            "download_count": 8
           },
           {
             "download_count": 2
           },
           {
-            "download_count": 7
+            "download_count": 8
           },
           {
             "download_count": 5
           },
           {
-            "download_count": 15
+            "download_count": 16
           },
           {
-            "download_count": 155
+            "download_count": 167
           },
           {
             "download_count": 3
           },
           {
-            "download_count": 8
+            "download_count": 9
           },
           {
             "download_count": 4
           },
           {
-            "download_count": 8
+            "download_count": 9
           },
           {
             "download_count": 5
           },
           {
-            "download_count": 11
+            "download_count": 12
           },
           {
             "download_count": 4
           },
           {
-            "download_count": 8
+            "download_count": 9
           },
           {
             "download_count": 3
           },
           {
-            "download_count": 65
+            "download_count": 73
           },
           {
             "download_count": 5
           },
           {
-            "download_count": 15
+            "download_count": 16
           }
         ]
       },
@@ -828,7 +856,7 @@
             "download_count": 12
           },
           {
-            "download_count": 145
+            "download_count": 157
           },
           {
             "download_count": 3
@@ -858,7 +886,7 @@
             "download_count": 3
           },
           {
-            "download_count": 86
+            "download_count": 95
           },
           {
             "download_count": 3
@@ -916,7 +944,7 @@
             "download_count": 50
           },
           {
-            "download_count": 244
+            "download_count": 253
           },
           {
             "download_count": 2
@@ -946,7 +974,7 @@
             "download_count": 3
           },
           {
-            "download_count": 169
+            "download_count": 176
           },
           {
             "download_count": 4
@@ -1004,7 +1032,7 @@
             "download_count": 57
           },
           {
-            "download_count": 465
+            "download_count": 478
           },
           {
             "download_count": 6
@@ -1031,7 +1059,7 @@
             "download_count": 3
           },
           {
-            "download_count": 295
+            "download_count": 305
           },
           {
             "download_count": 4
@@ -1089,7 +1117,7 @@
             "download_count": 6
           },
           {
-            "download_count": 316
+            "download_count": 325
           },
           {
             "download_count": 3
@@ -1116,7 +1144,7 @@
             "download_count": 2
           },
           {
-            "download_count": 181
+            "download_count": 189
           },
           {
             "download_count": 2
@@ -1174,7 +1202,7 @@
             "download_count": 10
           },
           {
-            "download_count": 303
+            "download_count": 313
           },
           {
             "download_count": 3
@@ -1201,7 +1229,7 @@
             "download_count": 3
           },
           {
-            "download_count": 182
+            "download_count": 190
           },
           {
             "download_count": 3
@@ -1259,7 +1287,7 @@
             "download_count": 7
           },
           {
-            "download_count": 387
+            "download_count": 396
           },
           {
             "download_count": 1
@@ -1347,7 +1375,7 @@
             "download_count": 5
           },
           {
-            "download_count": 255
+            "download_count": 264
           },
           {
             "download_count": 2
@@ -1374,7 +1402,7 @@
             "download_count": 3
           },
           {
-            "download_count": 248
+            "download_count": 256
           },
           {
             "download_count": 1
@@ -2332,10 +2360,10 @@
             "download_count": 1
           },
           {
-            "download_count": 1
+            "download_count": 2
           },
           {
-            "download_count": 1
+            "download_count": 2
           },
           {
             "download_count": 1
@@ -2521,7 +2549,7 @@
             "download_count": 1
           },
           {
-            "download_count": 7
+            "download_count": 8
           },
           {
             "download_count": 1
@@ -2617,7 +2645,7 @@
       }
     ],
     "runs": {
-      "total_count": 240,
+      "total_count": 246,
       "workflow_runs": [
         {
           "conclusion": "success"
@@ -2627,6 +2655,12 @@
   },
   "rizukirr/no-vibe": {
     "releases": [
+      {
+        "tag_name": "v4.4.0",
+        "published_at": "2026-12-08T06:24:00Z",
+        "draft": false,
+        "assets": []
+      },
       {
         "tag_name": "v4.3.0",
         "published_at": "2026-11-21T17:54:14Z",
@@ -2815,7 +2849,7 @@
       }
     ],
     "runs": {
-      "total_count": 66,
+      "total_count": 70,
       "workflow_runs": [
         {
           "conclusion": "success"
@@ -2825,6 +2859,12 @@
   },
   "rizukirr/vibekit": {
     "releases": [
+      {
+        "tag_name": "v1.3.2",
+        "published_at": "2026-12-07T07:59:12Z",
+        "draft": false,
+        "assets": []
+      },
       {
         "tag_name": "v1.3.1",
         "published_at": "2026-12-05T15:33:43Z",
@@ -3001,7 +3041,7 @@
       }
     ],
     "runs": {
-      "total_count": 162,
+      "total_count": 167,
       "workflow_runs": [
         {
           "conclusion": "success"
@@ -3011,6 +3051,12 @@
   },
   "rizukirr/hyprsimple": {
     "releases": [
+      {
+        "tag_name": "v0.5.1",
+        "published_at": "2026-12-09T04:53:28Z",
+        "draft": false,
+        "assets": []
+      },
       {
         "tag_name": "v0.5.0",
         "published_at": "2026-12-02T11:04:22Z",
@@ -3175,7 +3221,7 @@
       }
     ],
     "runs": {
-      "total_count": 466,
+      "total_count": 472,
       "workflow_runs": [
         {
           "conclusion": "success"
@@ -3186,18 +3232,50 @@
   "muslimtify-org/libmuslim": {
     "releases": [
       {
-        "tag_name": "2026.12.03",
-        "published_at": "2026-12-03T08:01:46Z",
+        "tag_name": "2026.12.13",
+        "published_at": "2026-12-12T17:06:57Z",
         "draft": false,
         "assets": [
           {
-            "download_count": 1
+            "download_count": 2
           },
           {
             "download_count": 2
           },
           {
-            "download_count": 1
+            "download_count": 2
+          }
+        ]
+      },
+      {
+        "tag_name": "2026.12.12",
+        "published_at": "2026-12-12T15:29:53Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 8
+          },
+          {
+            "download_count": 5
+          },
+          {
+            "download_count": 5
+          }
+        ]
+      },
+      {
+        "tag_name": "2026.12.03",
+        "published_at": "2026-12-03T08:01:46Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 70
+          },
+          {
+            "download_count": 71
+          },
+          {
+            "download_count": 70
           }
         ]
       },
@@ -3207,13 +3285,13 @@
         "draft": false,
         "assets": [
           {
-            "download_count": 76
+            "download_count": 145
           },
           {
-            "download_count": 77
+            "download_count": 146
           },
           {
-            "download_count": 77
+            "download_count": 146
           }
         ]
       },
@@ -3223,13 +3301,13 @@
         "draft": false,
         "assets": [
           {
-            "download_count": 106
+            "download_count": 175
           },
           {
-            "download_count": 106
+            "download_count": 175
           },
           {
-            "download_count": 102
+            "download_count": 171
           }
         ]
       },
@@ -3239,13 +3317,13 @@
         "draft": false,
         "assets": [
           {
-            "download_count": 128
+            "download_count": 197
           },
           {
-            "download_count": 129
+            "download_count": 198
           },
           {
-            "download_count": 124
+            "download_count": 193
           }
         ]
       },
@@ -3255,13 +3333,13 @@
         "draft": false,
         "assets": [
           {
-            "download_count": 134
+            "download_count": 203
           },
           {
-            "download_count": 140
+            "download_count": 209
           },
           {
-            "download_count": 131
+            "download_count": 200
           }
         ]
       },
@@ -3271,13 +3349,13 @@
         "draft": false,
         "assets": [
           {
-            "download_count": 131
+            "download_count": 200
           },
           {
-            "download_count": 134
+            "download_count": 203
           },
           {
-            "download_count": 128
+            "download_count": 197
           }
         ]
       },
@@ -3287,13 +3365,13 @@
         "draft": false,
         "assets": [
           {
-            "download_count": 134
+            "download_count": 203
           },
           {
-            "download_count": 135
+            "download_count": 204
           },
           {
-            "download_count": 131
+            "download_count": 200
           }
         ]
       },
@@ -3305,7 +3383,7 @@
       }
     ],
     "runs": {
-      "total_count": 124,
+      "total_count": 140,
       "workflow_runs": [
         {
           "conclusion": "success"
@@ -3417,7 +3495,7 @@
       }
     ],
     "runs": {
-      "total_count": 46,
+      "total_count": 47,
       "workflow_runs": [
         {
           "conclusion": "success"
@@ -3441,10 +3519,28 @@
       }
     ],
     "runs": {
-      "total_count": 10,
+      "total_count": 11,
       "workflow_runs": [
         {
-          "conclusion": "failure"
+          "conclusion": "success"
+        }
+      ]
+    }
+  },
+  "muslimtify-org/libmuslim-kt": {
+    "releases": [
+      {
+        "tag_name": "v0.1.0",
+        "published_at": "2026-12-10T13:06:58Z",
+        "draft": false,
+        "assets": []
+      }
+    ],
+    "runs": {
+      "total_count": 2,
+      "workflow_runs": [
+        {
+          "conclusion": "success"
         }
       ]
     }
@@ -3457,7 +3553,7 @@
         "draft": false,
         "assets": [
           {
-            "download_count": 7
+            "download_count": 8
           },
           {
             "download_count": 20
@@ -3514,8 +3610,8 @@
   "rizukirr/Freyja": {
     "releases": [
       {
-        "tag_name": "v0.7.4",
-        "published_at": "2026-12-03T11:41:22Z",
+        "tag_name": "v0.7.6",
+        "published_at": "2026-12-08T07:36:51Z",
         "draft": false,
         "assets": [
           {
@@ -3529,6 +3625,44 @@
           },
           {
             "download_count": 0
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.7.5",
+        "published_at": "2026-12-07T16:40:09Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          }
+        ]
+      },
+      {
+        "tag_name": "v0.7.4",
+        "published_at": "2026-12-03T11:41:22Z",
+        "draft": false,
+        "assets": [
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
+          },
+          {
+            "download_count": 1
           }
         ]
       },
@@ -3776,7 +3910,7 @@
       }
     ],
     "runs": {
-      "total_count": 206,
+      "total_count": 211,
       "workflow_runs": [
         {
           "conclusion": "success"
