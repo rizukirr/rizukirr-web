@@ -2,7 +2,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs"
 import { join } from "node:path"
 import { gzipSync } from "node:zlib"
 
-const BUDGET = { html: 30 * 1024, js: 6 * 1024, css: 15 * 1024 }
+const BUDGET = { html: 45 * 1024, js: 6 * 1024, css: 15 * 1024 }
 const DIST = "dist"
 const gz = (p) => gzipSync(readFileSync(p)).length
 

@@ -3,7 +3,7 @@ title: "Bruno alternative: API contract tools for the agentic era"
 date: 2026-12-13
 tag: ["apic", "bruno", "api", "ai"]
 summary: "A free, open source Bruno alternative: let an AI agent write your API contracts from one template, then review and send them in a desktop app."
-draft: true
+draft: false
 ---
 
 Open the API docs of a project that has been around for a while and compare a few endpoints. One wraps its errors in `error`, another returns a bare `message`. One documents the 401 response, the next one forgets it. Nobody decided this. Each endpoint was written by a different person, on a different day, starting from a blank page or from whichever endpoint they happened to copy.
