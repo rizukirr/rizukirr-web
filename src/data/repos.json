@@ -305,7 +305,7 @@
       "vim",
       "vimrc"
     ],
-    "pushed_at": "2026-11-23T06:48:54Z",
+    "pushed_at": "2026-12-12T09:13:55Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/droid-nvim",
@@ -352,9 +352,9 @@
   },
   {
     "name": "Freyja",
-    "description": "A provider-neutral LLM client for Rust: one request model, four wire dialects, any compatible endpoint.",
-    "stargazers_count": 2,
-    "forks_count": 2,
+    "description": "Build AI agents in Rust, a provider-agnostic, trait-based AI agent orchestrator designed for flexibility, extensibility and full control without vendor lock-in.",
+    "stargazers_count": 5,
+    "forks_count": 1,
     "language": "Rust",
     "topics": [
       "ai-agent",
@@ -372,11 +372,11 @@
       "rust-lang",
       "rust-library"
     ],
-    "pushed_at": "2026-12-04T16:33:50Z",
+    "pushed_at": "2026-12-08T07:36:49Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/Freyja",
-    "homepage": "rizukirr.github.io/freyja-web/"
+    "homepage": "https://rizukirr.github.io/freyja-web/"
   },
   {
     "name": "freyja-web",
@@ -385,7 +385,7 @@
     "forks_count": 0,
     "language": "JavaScript",
     "topics": [],
-    "pushed_at": "2026-12-04T16:27:56Z",
+    "pushed_at": "2026-12-08T12:37:49Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/freyja-web",
@@ -452,7 +452,7 @@
   {
     "name": "hyprsimple",
     "description": "Minimal aesthetic arch linux + hyprland dotfiles",
-    "stargazers_count": 43,
+    "stargazers_count": 44,
     "forks_count": 4,
     "language": "Shell",
     "topics": [
@@ -463,7 +463,7 @@
       "linux",
       "omarchy"
     ],
-    "pushed_at": "2026-12-02T13:45:50Z",
+    "pushed_at": "2026-12-09T05:39:08Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/hyprsimple",
@@ -489,7 +489,7 @@
     "forks_count": 0,
     "language": "TypeScript",
     "topics": [],
-    "pushed_at": "2026-11-11T13:33:36Z",
+    "pushed_at": "2026-12-07T13:47:49Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/hyprsimple-web",
@@ -614,7 +614,7 @@
     "forks_count": 0,
     "language": "CSS",
     "topics": [],
-    "pushed_at": "2026-11-09T12:54:28Z",
+    "pushed_at": "2026-12-08T10:00:58Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/libterm-web",
@@ -730,7 +730,7 @@
   {
     "name": "no-vibe",
     "description": "Turn your AI coding agent into a tutor. It learns your level and adapts to you",
-    "stargazers_count": 53,
+    "stargazers_count": 54,
     "forks_count": 1,
     "language": "Shell",
     "topics": [
@@ -747,7 +747,7 @@
       "vibe-coding",
       "vibecoding"
     ],
-    "pushed_at": "2026-11-21T17:54:13Z",
+    "pushed_at": "2026-12-08T06:37:27Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/no-vibe",
@@ -920,7 +920,7 @@
     "forks_count": 0,
     "language": "JavaScript",
     "topics": [],
-    "pushed_at": "2026-12-06T07:05:38Z",
+    "pushed_at": "2026-12-13T13:01:41Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/rizukirr",
@@ -986,7 +986,7 @@
       "vibe-coding",
       "vibecoding"
     ],
-    "pushed_at": "2026-12-05T15:33:43Z",
+    "pushed_at": "2026-12-12T00:11:46Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/vibekit",
@@ -999,7 +999,7 @@
     "forks_count": 0,
     "language": null,
     "topics": [],
-    "pushed_at": "2026-12-05T03:41:23Z",
+    "pushed_at": "2026-12-09T07:07:55Z",
     "fork": true,
     "archived": false,
     "html_url": "https://github.com/rizukirr/winget-pkgs",
@@ -1058,16 +1058,16 @@
     "forks_count": 1,
     "language": "C",
     "topics": [],
-    "pushed_at": "2026-12-03T08:01:46Z",
+    "pushed_at": "2026-12-12T17:06:56Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/muslimtify-org/libmuslim",
-    "homepage": "https://muslimtify.org"
+    "homepage": "https://www.muslimtify.org"
   },
   {
     "name": "muslimtify",
     "description": "A daily prayer notification & reminder for Muslims on Windows and Linux, supporting all global standard calculation methods, all madzhab, all country.",
-    "stargazers_count": 23,
+    "stargazers_count": 24,
     "forks_count": 1,
     "language": "C",
     "topics": [
@@ -1083,7 +1083,7 @@
       "windows-app",
       "windows-desktop"
     ],
-    "pushed_at": "2026-12-06T07:00:13Z",
+    "pushed_at": "2026-12-09T07:45:07Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/muslimtify-org/muslimtify",
@@ -1096,7 +1096,7 @@
     "forks_count": 0,
     "language": null,
     "topics": [],
-    "pushed_at": "2026-10-04T19:24:00Z",
+    "pushed_at": "2026-12-07T14:19:49Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/muslimtify-org/.github",
@@ -1109,11 +1109,11 @@
     "forks_count": 0,
     "language": "TypeScript",
     "topics": [],
-    "pushed_at": "2026-12-05T16:18:31Z",
+    "pushed_at": "2026-12-12T15:54:43Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/muslimtify-org/web",
-    "homepage": "https://muslimtify.org"
+    "homepage": "https://www.muslimtify.org"
   },
   {
     "name": "libmuslim-rs",
@@ -1133,11 +1133,11 @@
       "rust-lang",
       "rust-library"
     ],
-    "pushed_at": "2026-12-01T10:43:23Z",
+    "pushed_at": "2026-12-09T06:41:55Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/muslimtify-org/libmuslim-rs",
-    "homepage": "https://muslimtify.org"
+    "homepage": "https://www.muslimtify.org"
   },
   {
     "name": "libmuslim-dart",
@@ -1158,11 +1158,11 @@
       "prayers-times",
       "prayertimes"
     ],
-    "pushed_at": "2026-11-04T15:50:02Z",
+    "pushed_at": "2026-12-09T06:42:11Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/muslimtify-org/libmuslim-dart",
-    "homepage": "https://muslimtify.org"
+    "homepage": "https://www.muslimtify.org"
   },
   {
     "name": "muslimtify-omarchy",
@@ -1185,11 +1185,11 @@
       "prayers-times",
       "prayertimes"
     ],
-    "pushed_at": "2026-11-27T15:03:08Z",
+    "pushed_at": "2026-12-10T15:07:44Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/muslimtify-org/muslimtify-omarchy",
-    "homepage": "https://muslimtify.org"
+    "homepage": "https://www.muslimtify.org"
   },
   {
     "name": "muslimtify-hyprsimple",
@@ -1198,10 +1198,37 @@
     "forks_count": 0,
     "language": "QML",
     "topics": [],
-    "pushed_at": "2026-10-17T14:04:05Z",
+    "pushed_at": "2026-12-10T14:05:28Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/muslimtify-org/muslimtify-hyprsimple",
-    "homepage": null
+    "homepage": "https://www.muslimtify.org"
+  },
+  {
+    "name": "libmuslim-kt",
+    "description": "Libmuslim binding for Kotlin/Android",
+    "stargazers_count": 0,
+    "forks_count": 0,
+    "language": "C",
+    "topics": [
+      "android",
+      "android-library",
+      "kotlin",
+      "kotlin-android",
+      "kotlin-language",
+      "kotlin-library",
+      "kotlin-native",
+      "muslim",
+      "muslim-api",
+      "muslims",
+      "muslims-prayer",
+      "prayertime",
+      "prayertimes"
+    ],
+    "pushed_at": "2026-12-10T13:01:06Z",
+    "fork": false,
+    "archived": false,
+    "html_url": "https://github.com/muslimtify-org/libmuslim-kt",
+    "homepage": "https://www.muslimtify.org"
   }
 ]

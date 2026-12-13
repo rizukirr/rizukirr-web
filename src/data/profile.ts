@@ -64,6 +64,10 @@ export const shipped: ShippedItem[] = [
   { kind: "oss", tab: "libmuslim-dart", name: "libmuslim-dart", repo: "muslimtify-org/libmuslim-dart", side: "android",
     text: "Dart and Flutter bindings for libmuslim, published on pub.dev.",
     getLabel: "$", get: "dart pub add libmuslim", pub: "libmuslim" },
+  // Maven Central has no public download count, so this one shows stars
+  { kind: "oss", tab: "libmuslim-kt", name: "libmuslim-kt", repo: "muslimtify-org/libmuslim-kt", side: "android",
+    text: "Kotlin and Android bindings for libmuslim's prayer times, published on Maven Central.",
+    getLabel: "gradle", get: 'implementation("org.muslimtify.libmuslim:prayertimes:{version}")' },
   { kind: "oss", tab: "apic", name: "apic", repo: "rizukirr/apic", side: "systems",
     text: "A tool for designing and reviewing API contracts inside a Git repo, as a command line tool and a desktop app.",
     getLabel: "$", get: "brew install rizukirr/tap/apic    winget install rizukirr.apic" },

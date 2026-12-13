@@ -2,7 +2,7 @@ import type { Category } from "./types"
 
 export const categories: Record<string, Exclude<Category, "other">> = {
   "droid-nvim": "mobile", "audx-android": "mobile", "audx-kmp": "mobile",
-  "libmuslim-android": "mobile", "jdart": "mobile", "libmuslim-dart": "mobile",
+  "libmuslim-android": "mobile", "jdart": "mobile", "libmuslim-dart": "mobile", "libmuslim-kt": "mobile",
   "numc": "systems", "numc-example": "systems", "libterm": "systems", "ccompose": "systems",
   "libenv": "systems", "arena": "systems", "libjson": "systems", "asm_x86_64": "systems",
   "wterm": "systems", "libmuslim": "systems", "libmuslim-rs": "systems", "ht": "systems",
