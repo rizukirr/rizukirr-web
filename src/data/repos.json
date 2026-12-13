@@ -286,6 +286,29 @@
     "homepage": null
   },
   {
+    "name": "dlcount",
+    "description": "Download counter  for GitHub, crates.io, npm, PyPI, JitPack, pub.dev and Flathub",
+    "stargazers_count": 0,
+    "forks_count": 0,
+    "language": "TypeScript",
+    "topics": [
+      "counter",
+      "crates-io",
+      "download",
+      "flathub",
+      "github",
+      "jitpack",
+      "npm",
+      "pub-dev",
+      "pypi"
+    ],
+    "pushed_at": "2026-12-13T15:13:15Z",
+    "fork": false,
+    "archived": false,
+    "html_url": "https://github.com/rizukirr/dlcount",
+    "homepage": ""
+  },
+  {
     "name": "droid-nvim",
     "description": "Android Development on Neovim!",
     "stargazers_count": 26,
@@ -920,7 +943,7 @@
     "forks_count": 0,
     "language": "JavaScript",
     "topics": [],
-    "pushed_at": "2026-12-13T13:01:41Z",
+    "pushed_at": "2026-12-13T14:31:22Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/rizukirr",

@@ -1,46 +1,27 @@
-import { describe, expect, test } from "vitest"
-import { loadCrates, loadJitpack, loadNpm, loadPub, loadPypi, npmRange } from "./counts"
+import { expect, test } from "vitest"
+import type { ShippedItem } from "../data/types"
+import { countedOn, loadCounts } from "./counts"
 
-const now = new Date("2026-11-22T00:00:00Z")
+const item = (over: object) => ({ kind: "oss", tab: "x", name: "x", repo: "o/x", side: "ai", text: "", getLabel: "", get: "", ...over }) as ShippedItem
+const reply = (answer: (url: string) => Response) => (async (url: string) => answer(url)) as unknown as typeof fetch
 
-test("npmRange covers 530 days ending today", () => {
-  expect(npmRange(now)).toBe("2025-06-10:2026-11-22")
+test("countedOn lists the repo and every package", () => {
+  expect(countedOn(item({ crate: ["a", "b"], flathub: "io.x" })).map((c) => c.key)).toEqual(["github:o/x", "crates:a", "crates:b", "flathub:io.x"])
 })
 
-describe("loadNpm", () => {
-  test("returns counts keyed by package", async () => {
-    const ok = (async (url: string) => new Response(JSON.stringify({ downloads: url.endsWith("/no-vibe") ? 1054 : 1633 }))) as unknown as typeof fetch
-    expect(await loadNpm(["no-vibe", "@rizukirr/vibekit"], {}, now, ok)).toEqual({ "no-vibe": 1054, "@rizukirr/vibekit": 1633 })
-  })
-  test("uses the fallback on an HTTP error or a missing count", async () => {
-    const bad = (async () => new Response("", { status: 503 })) as unknown as typeof fetch
-    const empty = (async () => new Response(JSON.stringify({ error: "not found" }))) as unknown as typeof fetch
-    expect(await loadNpm(["no-vibe"], { "no-vibe": 7 }, now, bad)).toEqual({ "no-vibe": 7 })
-    expect(await loadNpm(["no-vibe"], { "no-vibe": 7 }, now, empty)).toEqual({ "no-vibe": 7 })
+test("loadCounts keeps each count with its period", async () => {
+  const fetch = reply((url) => Response.json(url.includes("api.github.com") ? [{ draft: false, assets: [{ name: "x.zip", download_count: 5 }] }] : { week: 1, month: 7 }))
+  expect(await loadCounts([item({ jitpack: "com.github.o/x" })], {}, { fetch })).toEqual({
+    "github:o/x": { count: 5, period: "all-time" },
+    "jitpack:com.github.o/x": { count: 7, period: "month" },
   })
 })
 
-describe("loadJitpack", () => {
-  test("returns the last month's count", async () => {
-    const ok = (async () => new Response(JSON.stringify({ week: 115, month: 704 }))) as unknown as typeof fetch
-    expect(await loadJitpack(["com.github.rizukirr/audx-android"], {}, ok)).toEqual({ "com.github.rizukirr/audx-android": 704 })
-  })
-  test("uses the fallback on an HTTP error", async () => {
-    const bad = (async () => new Response("", { status: 503 })) as unknown as typeof fetch
-    expect(await loadJitpack(["x"], { x: 9 }, bad)).toEqual({ x: 9 })
-  })
-})
-
-describe("registry counts", () => {
-  const json = (body: unknown) => (async () => new Response(JSON.stringify(body))) as unknown as typeof fetch
-  test("crates.io reads the nested all-time count", async () => {
-    expect(await loadCrates(["libmuslim-rs"], {}, json({ crate: { downloads: 84 } }))).toEqual({ "libmuslim-rs": 84 })
-  })
-  test("pub.dev reads the 30-day count", async () => {
-    expect(await loadPub(["libmuslim"], {}, json({ downloadCount30Days: 25 }))).toEqual({ libmuslim: 25 })
-  })
-  test("pypistats sums the daily rows", async () => {
-    expect(await loadPypi(["mmcli-dl"], {}, json({ data: [{ downloads: 3 }, { downloads: 4 }] }))).toEqual({ "mmcli-dl": 7 })
-    expect(await loadPypi(["mmcli-dl"], { "mmcli-dl": 1 }, json({ error: "x" }))).toEqual({ "mmcli-dl": 1 })
+test("a package that fails keeps its saved count, or is left out without one", async () => {
+  const fetch = reply((url) => (url.includes("crates.io") ? Response.json({ crate: { downloads: 9 } }) : new Response("", { status: 503 })))
+  const saved = { "github:o/x": { count: 3, period: "all-time" as const } }
+  expect(await loadCounts([item({ crate: "x", pub: "x" })], saved, { fetch })).toEqual({
+    "github:o/x": { count: 3, period: "all-time" },
+    "crates:x": { count: 9, period: "all-time" },
   })
 })

@@ -2,8 +2,12 @@
   "name": "rizukirr-web",
   "type": "module",
   "private": true,
-  "bin": { "rizukirr": "scripts/rizukirr.mjs" },
-  "engines": { "node": ">=22.23.4" },
+  "bin": {
+    "rizukirr": "scripts/rizukirr.mjs"
+  },
+  "engines": {
+    "node": ">=26"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro check && astro build",
@@ -14,10 +18,11 @@
     "new": "node scripts/rizukirr.mjs new post"
   },
   "dependencies": {
-    "astro": "7.4.13",
     "@astrojs/rss": "4.0.19",
     "@astrojs/sitemap": "3.7.6",
-    "@fontsource/jetbrains-mono": "5.3.0"
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "astro": "7.4.13",
+    "dlcount": "0.1.0"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
