@@ -79,6 +79,12 @@ describe("buildShipped", () => {
   })
 })
 
+test("{version} is the latest tag without its v", () => {
+  const item: ShippedItem = { kind: "oss", tab: "kt", name: "kt", repo: "o/kt", side: "android", text: "t", getLabel: "gradle", get: 'impl("g:a:{version}")' }
+  const proofs = { "o/kt": { dates: ["2026-11-01"], downloads: 0, latestTag: "v0.1.0", ci: "success" as const } }
+  expect(buildShipped([item], proofs, [], now).tabs[0]?.get?.text).toBe('impl("g:a:0.1.0")')
+})
+
 describe("buildShipped with npm counts", () => {
   const items: ShippedItem[] = [{ kind: "oss", tab: "nv", name: "nv", repo: "rizukirr/nv", side: "ai", text: "t", getLabel: "$", get: "x", npm: "nv" }]
   const proofs = { "rizukirr/nv": { dates: ["2026-11-13"], downloads: 0, latestTag: "v4.1.0", ci: "success" as const } }

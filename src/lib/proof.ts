@@ -96,7 +96,7 @@ export function buildShipped(items: ShippedItem[], proofs: Record<string, ProofR
         : monthCount > 0 ? { value: fmt.format(monthCount), label: "downloads last month" }
         : { value: fmt.format(stars), label: "stars" },
       stats, ticks: laneTicks(p?.dates ?? [], now), links,
-      get: { label: it.getLabel, text: it.get.replace("{tag}", p?.latestTag ?? "latest") },
+      get: { label: it.getLabel, text: it.get.replace("{tag}", p?.latestTag ?? "latest").replace("{version}", p?.latestTag?.replace(/^v/, "") ?? "latest") },
     }
   })
   return { tabs, totals, axis: axisLabels(now) }
