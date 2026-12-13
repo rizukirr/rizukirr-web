@@ -27,3 +27,13 @@ export function inCategory<T extends Filterable>(repos: T[], cat: Filter): numbe
 export function countLabel(shown: number, total: number): string {
   return `${shown}/${total}`
 }
+
+export const PAGE_SIZE = 20
+
+// The rows on one page, as [from, to) indexes. An out-of-range page lands on the nearest real one.
+export function pageOf(page: number, total: number): { page: number; pages: number; from: number; to: number } {
+  const pages = Math.max(1, Math.ceil(total / PAGE_SIZE))
+  const at = Math.min(Math.max(1, page), pages)
+  const from = (at - 1) * PAGE_SIZE
+  return { page: at, pages, from, to: Math.min(from + PAGE_SIZE, total) }
+}

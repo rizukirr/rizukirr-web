@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest"
 import type { Repo } from "../data/types"
-import { countLabel, inCategory, matches } from "./filter"
+import { countLabel, inCategory, matches, pageOf } from "./filter"
 
 const r = (name: string, category: Repo["category"], description = "", topics: string[] = []) =>
   ({ name, category, description, topics }) as Pick<Repo, "name" | "description" | "topics" | "category">
@@ -39,4 +39,11 @@ describe("published filter", () => {
     expect(withShipped.filter((x) => matches(x, "", "published")).map((x) => x.name)).toEqual(["audx-android"])
     expect(inCategory(withShipped, "published")).toBe(1)
   })
+})
+
+test("pageOf cuts 20 rows per page and stays in range", () => {
+  expect(pageOf(1, 45)).toEqual({ page: 1, pages: 3, from: 0, to: 20 })
+  expect(pageOf(3, 45)).toEqual({ page: 3, pages: 3, from: 40, to: 45 })
+  expect(pageOf(9, 40)).toEqual({ page: 2, pages: 2, from: 20, to: 40 })
+  expect(pageOf(0, 0)).toEqual({ page: 1, pages: 1, from: 0, to: 0 })
 })
