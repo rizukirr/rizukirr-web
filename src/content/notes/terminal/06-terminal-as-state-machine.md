@@ -1,13 +1,15 @@
 ---
 title: "Terminal as state machine"
-date: 2026-12-08
+date: 2026-12-13
 tag: ["terminal", "libterm", "c"]
-summary: "Model a terminal as a small state machine tracking cursor position and active colors, trace how each byte updates state, build a 60-line C emulator, and verify it with a table of expected states."
+summary: "Model a terminal as a small state machine tracking cursor position and active colors, build a 60-line C emulator, test it against a state table, and use it to catch a hidden cache bug in Part 4's renderer."
 part: 6
-draft: true
+draft: false
 ---
 
-In the [previous part](/blog/terminal/05-escape-sequence-part-4/), we learned how SGR color codes work, why color state carries straight through cursor moves, and how a renderer pairs a cursor cache with a color cache to cut output bytes. Now we step back and look at the terminal itself as a small state machine. Every optimization in terminal rendering depends on your program's local cache matching what the terminal actually remembers. In this part, we map out exactly which inputs change which parts of terminal state, trace a full stream step by step, predict a stream on paper, and write a 60-line C emulator so we can test our mental model directly against a real terminal.
+In the [previous part](/blog/terminal/05-escape-sequence-part-4/), we learned how SGR color codes work, why color state carries straight through cursor moves, and how a renderer pairs a cursor cache with a color cache to cut output bytes. Now we step back and look at the terminal itself as a small state machine. Every optimization in terminal rendering depends on your program's local cache matching what the terminal actually remembers. In this part, we map out which inputs change which parts of terminal state, trace a stream step by step, build a 60-line C emulator to check our model against a real terminal, verify it with a table of expected states, and feed Part 4's dual-cache renderer through it to catch a real cache bug that visual inspection misses.
+
+<img width="1774" height="887" alt="Cozy Terminal State Machine Night Study" src="/images/notes/terminal/cozy-terminal-night-study-05.png" />
 
 ## Two rules behind every cache
 
@@ -221,7 +223,7 @@ Every byte in the stream enters `feed()` and follows one of three paths:
 | `ESC [` ... | `csi()` | `H`, `G`, and `C` move `(x, y)`, while `m` calls `sgr()` for colors |
 | Anything else | `draw()` | writes the glyph and current `fg` into `(x, y)`, then advances `x + 1` |
 
-Inside the `ESC [` branch, the parameter loop runs the integer-to-ASCII trick from earlier in reverse: `p[np] = p[np] * 10 + (s[i] - '0')` turns `"14"` into `14` (first `1`, then `1 * 10 + 4`). It keeps reading until it hits a final byte in the CSI final range `0x40` to `0x7E`, then hands the parsed parameter array to `csi()`.
+Inside the `ESC [` branch, the loop reads digits and semicolons until it hits a final byte in the CSI final range `0x40` to `0x7E`, then hands the parsed parameter array to `csi()`. We unpack that parser loop and `csi()` right after running the program.
 
 <img width="960" height="480" alt="Flowchart of feed() dispatching bytes to CR, CSI parameter parser and H/G/C/m handlers, or draw(), paired with a side-by-side match check of the real terminal and emulator output for OK and X." src="/images/notes/terminal/mini-emulator-feed-dispatch.svg" loading="lazy" decoding="async" />
 
@@ -258,7 +260,7 @@ if (s[i] >= '0' && s[i] <= '9') {
 }
 ```
 
-The digit line is `write_uint` run backwards. In ASCII, the digit characters `'0'` through `'9'` occupy consecutive codes `48` through `57`:
+The digit line is `write_uint` (our integer-to-ASCII helper from earlier parts) run backwards. In ASCII, the digit characters `'0'` through `'9'` occupy consecutive codes `48` through `57`:
 
 | Character | `'0'` | `'1'` | `'2'` | `'3'` | `'4'` | `'5'` | `'6'` | `'7'` | `'8'` | `'9'` |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -326,13 +328,13 @@ Quick check: for `ESC[5;0H`, `a` is `5` and `b` is `1` (because `p[1]` is `0`), 
 
 ### How `show()` prints the screen and color map
 
-`show()` takes `const struct term *t` because it only inspects the emulator without changing any state. Its outer loop walks rows (`y`) and two inner loops walk columns (`x`), matching the `t->ch[y][x]` array layout and printing each row twice side by side:
+`show()` takes `const struct term *t` because it only inspects the emulator without changing any state. Its outer loop walks rows (`y`) and two inner loops walk columns (`x`), matching the `t->ch[y][x]` array layout and printing each row twice side by side (spaces shown as `·` below so the 20-column width is visible):
 
 | Code piece | Output for row 0 |
 |---|---|
 | `printf("\|")` | `\|` |
-| First `x` loop (`ch`) | `OK   X              ` |
-| `printf("\|   ")` | `\|   ` |
+| First `x` loop (`ch`) | `OK···X··············` |
+| `printf("\|   ")` | `\|···` |
 | Second `x` loop (`cfg`) | `22..................` |
 | `printf("\n")` | newline |
 
@@ -340,7 +342,7 @@ The `|` borders make trailing spaces inside the 20-column screen visible. In the
 
 ## Exercise 2: Checking the emulator with a state test table
 
-Checking one stream by eye catches only the bugs that stream happens to trigger. When writing this emulator from scratch, four bugs show up repeatedly, and three of them stay completely silent on the `OK   X` stream:
+Checking one stream by eye catches only the bugs that stream happens to trigger. If you write this emulator from scratch, four bugs show up repeatedly, and three of them stay completely silent on the `OK   X` stream:
 
 1. Writing `t->x = clamp(a - 1, 0, W - 1);` inside `case 'C':` copies `CHA`'s absolute formula into `CUF`. On `ESC[3C` with the cursor at `x = 2`, `3 - 1` leaves `x = 2` instead of `2 + 3 = 5`, printing `OKX` instead of `OK   X`.
 2. Writing `else if (v >= 39)` instead of `else if (v == 39)` in `sgr()` swallows every background code from `40` to `47` and `49`. Any background code matches that branch first and resets `fg = -1`, so the background branches below it never run.
@@ -490,7 +492,7 @@ cc -std=c11 -Wall -Wextra -o c2_s1_ex2 c2_s1_ex2.c
 ./c2_s1_ex2
 ```
 
-With all four bugs fixed, every case passes and the program exits with status `0`:
+With the clean listing above, every case passes and the program exits with status `0`:
 
 ```text
 PASS  CUF after text
@@ -522,8 +524,8 @@ The check feeds the renderer's byte buffer straight into `feed()` without writin
 Create `c2_s1_ex3.c` from three pieces:
 
 1. From `c2_s1_ex2.c`, copy everything above `struct tcase`: the `#include` lines, `W`, `H`, `struct term`, `term_init`, `clamp`, `draw`, `sgr`, `csi`, and `feed`.
-2. From `s4_ex3.c` in [Escape Sequence [Part 4]](/blog/terminal/05-escape-sequence-part-4/), copy everything except its `#include` lines and `main()`: `write_uint`, `cup`, `cha`, `cuf`, `best_move`, `UNKNOWN`, `struct out`, `put_sgr`, `struct run`, `put_text`, `put_move`, `put_raw`, and `render`. You do not need `#include <unistd.h>` here because this file never calls `write()`.
-3. Add `check()` and `main()` at the bottom:
+2. From `s4_ex3.c` in [Escape Sequence [Part 4]](/blog/terminal/05-escape-sequence-part-4/), copy everything except `#define _POSIX_C_SOURCE 200809L`, its `#include` lines, and `main()`: `write_uint`, `cup`, `cha`, `cuf`, `best_move`, `UNKNOWN`, `struct out`, `put_sgr`, `struct run`, `put_text`, `put_move`, `put_raw`, and `render`. You do not need `#include <unistd.h>` here because this file never calls `write()`.
+3. Add `check()` and `main()` at the bottom. Note that `render()` starts with `ESC[2J` (clear screen), which `csi()` does not implement. That is harmless here because `term_init()` already initializes the grid to spaces and `feed()` consumes `ESC[2J` without drawing anything:
 
 ```c
 /* Feed the renderer's bytes into the emulator and compare. */
@@ -599,7 +601,48 @@ That failure is a real bug sitting inside `s4_ex3.c`, and your eyes could never 
 
 ---
 
-Near the end of `render()`, `put_raw(o, "\x1b[0m");` emits `ESC[0m` directly into the output buffer. That resets the terminal's foreground and background back to `-1`, while leaving `o->cur_fg` stuck at `2` (green, from the `"OK"` run). On a single frame the screen looks fine, yet on a second frame without a cache reset, any run asking for green (`fg = 2`) would hit the stale cache, skip `ESC[32m`, and draw in the default color instead. Updating `o->cur_fg = o->cur_bg = -1;` right after `put_raw(o, "\x1b[0m");` brings both caches back in sync so `c2_s1_ex3` prints `ok` for both renders and exits with status `0`.
+### Where the cache and the terminal split
+
+The rule behind this bug is short: whenever you send bytes that change the terminal's state, update the cache in the same place.
+
+Walk through the last few steps of `render()` and compare the terminal's real foreground with the cached one. The two columns should always match:
+
+| Step | Terminal `fg` | `o->cur_fg` | Status |
+|---|---|---|---|
+| `put_sgr` for `"OK"` | `2` (green) | `2` | match |
+| `put_text` `"OK"` | `2` | `2` | match |
+| `put_raw` `ESC[0m` | `-1` (default) | `2` | split here |
+| `put_move` to `(0, 3)` | `-1` | `2` | still split |
+
+`put_sgr` sends colors and updates the cache. `put_raw` only copies bytes. It has no idea that `ESC[0m` is a color command, so nothing tells the cache about the reset.
+
+### The fix
+
+Add one line right after the reset in `render()`:
+
+```c
+  put_raw(o, "\x1b[0m");
+  o->cur_fg = o->cur_bg = -1; /* ESC[0m set both to default */
+  put_move(o, smart, 0, 3);
+```
+
+The value is `-1` because we know exactly what the terminal holds now: default colors. Setting `UNKNOWN` would also be safe, but then the next `put_sgr` would resend colors the terminal already has, and `check()` would still print `WRONG` because it compares exact values. With the fix in place, `c2_s1_ex3` prints `ok` for both renders and exits with status `0`:
+
+```text
+naive: 100 bytes, ok
+smart: 80 bytes, ok
+```
+
+### Why it matters when the screen looked right
+
+Nothing was drawn after the reset, so the stale cache did no visible damage yet. Now suppose another green run came next:
+
+| What happens | Result |
+|---|---|
+| `put_sgr` wants `fg = 2`, and the cache says `fg = 2` | sends nothing |
+| The terminal really has `fg = -1` | the text appears in the default color, not green |
+
+A stale cache makes the renderer skip bytes it actually needed to send. Every optimization that trusts a cache carries this risk, which is why feeding a renderer's output back through the emulator is worth repeating whenever the renderer changes.
 
 ## Putting it all together
 
