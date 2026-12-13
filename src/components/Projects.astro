@@ -1,6 +1,7 @@
 ---
 import { CATEGORIES, type Tab } from "../data/types"
 import type { PickerRepo } from "../lib/picker"
+import { PAGE_SIZE } from "../lib/filter"
 interface Props { repos: PickerRepo[]; work: Tab[] }
 const { repos, work } = Astro.props
 const color: Record<string, string> = {
@@ -44,7 +45,8 @@ const dl = (t?: Tab) => {
     <button type="button" class="sort num" data-sort="stars" aria-pressed="false" aria-label="Sort by stars">stars</button>
     <button type="button" class="sort num" data-sort="dl" aria-pressed="false" aria-label="Sort by downloads">downloads</button>
   </div>
-  <ul class="list" data-list>
+  <p class="dim empty" hidden data-empty>No project matches. Press esc to clear.</p>
+  <ul class="list" data-list style={`--rows:${PAGE_SIZE}`}>
     {rows.map((r, i) => {
       const d = dl(r.shipped)
       const t = r.shipped
@@ -86,7 +88,11 @@ const dl = (t?: Tab) => {
       )
     })}
   </ul>
-  <p class="dim empty" hidden data-empty>No project matches. Press esc to clear.</p>
+  <nav class="turn" aria-label="Project pages" hidden data-pager>
+    <button type="button" data-prev>&lt; previous</button>
+    <span class="dim" aria-live="polite" data-page></span>
+    <button type="button" data-next>next &gt;</button>
+  </nav>
   <p class="dim legend">* published and used by real people. Open a row for its numbers and how to install it, or press 1 to 9.</p>
   <script type="application/json" id="repo-data" set:html={JSON.stringify(data)} />
 </div>
@@ -121,9 +127,13 @@ const dl = (t?: Tab) => {
   .sort[aria-pressed="true"] { color: var(--yellow); text-decoration: underline; text-underline-offset: 4px; }
   .num { text-align: right; font-variant-numeric: tabular-nums; }
 
-  .list { list-style: none; margin: 0; padding: 0; }
-  .list li[hidden], .empty[hidden] { display: none; }
-  .list li + li { border-top: 1px solid var(--sel); }
+  .list { --row-h: 49px; list-style: none; margin: 0; padding: 0; }
+  .list li[hidden], .empty[hidden], .turn[hidden] { display: none; }
+  .list li { min-height: var(--row-h); border-bottom: 1px solid var(--sel); }
+  /* Room for a full page of rows, so a short page or a search does not move what is below. An opened row adds its own height. */
+  .list.paged { min-height: calc(var(--rows) * var(--row-h)); }
+  /* Laid over the empty list, so the box keeps its height. */
+  .empty { position: absolute; }
   .row { color: var(--fg); text-decoration: none; cursor: pointer; list-style: none; transition: background-color var(--dur-micro) var(--ease-out); }
   .row::-webkit-details-marker { display: none; }
   .row:hover, details[open] > .row { background: var(--sel); box-shadow: inset 3px 0 0 var(--c); }
@@ -160,14 +170,19 @@ const dl = (t?: Tab) => {
   .copy[data-done] { color: var(--green); }
   .links { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); font-size: var(--s-13); }
   .links a { overflow-wrap: anywhere; }
-  .empty, .legend { padding: var(--space-md) var(--space-lg); border-top: 1px solid var(--line); font-size: var(--s-13); }
+  .turn { white-space: nowrap; display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding: var(--space-sm) var(--space-lg); border-top: 1px solid var(--line); font-size: var(--s-13); }
+  .turn button { font: inherit; min-height: 40px; padding: 0 var(--space-sm); background: var(--chip); color: var(--fg); border: 0; cursor: pointer; }
+  .turn button:hover { color: var(--bright); }
+  .turn button[aria-disabled="true"] { color: var(--dim); cursor: default; }
+  .empty, .legend { padding: var(--space-md) var(--space-lg); font-size: var(--s-13); }
+  .legend { border-top: 1px solid var(--line); }
 
   @media (max-width: 1100px) {
     .cols, .row { grid-template-columns: 2ch minmax(0, 1fr) 8ch 10ch 2ch; }
     .c-desc, .c-lang, .row .desc, .row .lang { display: none; }
   }
   @media (max-width: 760px) {
-    .head, .cols, .row { padding-inline: var(--space-md); }
+    .head, .cols, .row, .turn { padding-inline: var(--space-md); }
     .cols, .row { grid-template-columns: 1.5ch minmax(0, 1fr) 7ch 2ch; gap: var(--space-sm); }
     .row .stars, .cols .sort[data-sort="stars"] { display: none; }
     .more { grid-template-columns: minmax(0, 1fr); padding-left: var(--space-md); }
