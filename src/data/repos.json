@@ -950,6 +950,19 @@
     "homepage": null
   },
   {
+    "name": "rizukirr-web",
+    "description": "My personal website",
+    "stargazers_count": 0,
+    "forks_count": 0,
+    "language": "TypeScript",
+    "topics": [],
+    "pushed_at": "2026-12-13T16:19:18Z",
+    "fork": false,
+    "archived": false,
+    "html_url": "https://github.com/rizukirr/rizukirr-web",
+    "homepage": "https://rizukirr.vercel.app"
+  },
+  {
     "name": "rtk",
     "description": "CLI proxy that reduces LLM token consumption by 60-90% on common dev commands. Single Rust binary, zero dependencies",
     "stargazers_count": 0,
@@ -1132,7 +1145,7 @@
     "forks_count": 0,
     "language": "TypeScript",
     "topics": [],
-    "pushed_at": "2026-12-12T15:54:43Z",
+    "pushed_at": "2026-12-14T11:51:55Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/muslimtify-org/web",

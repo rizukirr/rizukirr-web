@@ -289,7 +289,7 @@
       }
     ],
     "runs": {
-      "total_count": 306,
+      "total_count": 304,
       "workflow_runs": [
         {
           "conclusion": "success"
@@ -741,7 +741,7 @@
       }
     ],
     "runs": {
-      "total_count": 246,
+      "total_count": 247,
       "workflow_runs": [
         {
           "conclusion": "success"

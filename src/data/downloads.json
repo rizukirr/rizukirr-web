@@ -4,7 +4,7 @@
     "period": "all-time"
   },
   "jitpack:com.github.rizukirr/audx-android": {
-    "count": 403,
+    "count": 394,
     "period": "month"
   },
   "github:rizukirr/droid-nvim": {
@@ -12,7 +12,7 @@
     "period": "all-time"
   },
   "github:muslimtify-org/muslimtify": {
-    "count": 5995,
+    "count": 6040,
     "period": "all-time"
   },
   "github:muslimtify-org/libmuslim": {
@@ -32,7 +32,7 @@
     "period": "all-time"
   },
   "pub:libmuslim": {
-    "count": 31,
+    "count": 35,
     "period": "month"
   },
   "github:muslimtify-org/libmuslim-kt": {
@@ -40,15 +40,19 @@
     "period": "all-time"
   },
   "github:rizukirr/apic": {
-    "count": 4990,
+    "count": 5018,
     "period": "all-time"
   },
   "flathub:io.github.rizukirr.apic": {
-    "count": 638,
+    "count": 642,
     "period": "all-time"
   },
   "github:rizukirr/dlcount": {
     "count": 0,
+    "period": "all-time"
+  },
+  "npm:dlcount": {
+    "count": 307,
     "period": "all-time"
   },
   "github:rizukirr/mmcli": {
@@ -76,7 +80,7 @@
     "period": "all-time"
   },
   "npm:no-vibe": {
-    "count": 1828,
+    "count": 1835,
     "period": "all-time"
   },
   "github:rizukirr/vibekit": {
@@ -84,7 +88,7 @@
     "period": "all-time"
   },
   "npm:@rizukirr/vibekit": {
-    "count": 2841,
+    "count": 2847,
     "period": "all-time"
   },
   "github:rizukirr/Freyja": {
