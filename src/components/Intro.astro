@@ -7,7 +7,7 @@ const fmt = new Intl.NumberFormat("en-US")
 <section id="about" class="wrap hero" aria-labelledby="name-h" data-field-hero data-section="about">
   <div class="text">
     <h1 id="name-h">{profile.name}</h1>
-    <p class="lead">Senior Android developer and low-level systems programmer in {profile.location}.</p>
+    <p class="lead">{profile.headline} in {profile.location}.</p>
     <dl class="figures">
       <div><dt>published, used by real people</dt><dd>{published}</dd></div>
       <div><dt>open-source downloads</dt><dd>{fmt.format(downloads)}</dd></div>

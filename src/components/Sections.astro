@@ -7,19 +7,13 @@ import type { Note } from "../lib/notes"
 import { profile } from "../data/profile"
 interface Props { shipped: ShippedData; projects: PickerRepo[]; notes: Note[] }
 const { shipped, projects, notes } = Astro.props
-const gh = (repo: string) => `https://github.com/${repo}`
 ---
 <section id="work" class="wrap" aria-labelledby="work-h" data-section="work" data-reveal>
   <div class="rule"><h2 id="work-h">about me</h2></div>
   <div class="cols2" style="--i:0">
-    <div class="prose">
-      <p>I'm a software engineer living in {profile.location}. I've been building Android apps for about seven years, and I'm currently a senior mobile engineer at SALT.</p>
-      <p>At SALT I built <a href="https://play.google.com/store/apps/details?id=com.bcalife.now">NOW by BCA Life</a>, the BCA Life insurance app, from its first commit to its release on Google Play. I also worked on the UI revamp of <a href="https://play.google.com/store/apps/details?id=id.co.duniagames">Dunia Games</a> by Telkom, moving its screens from XML to Jetpack Compose. Before that I built Android apps and their backend APIs at WTDI, and freelanced for two years.</p>
-    </div>
-    <div class="prose">
-      <p>Outside work I mostly write C. I started <a href={gh("rizukirr/libterm")}>libterm</a>, a terminal UI library, and <a href={gh("rizukirr/ccompose")}>ccompose</a>, a Jetpack Compose-like UI library. I also made <a href={gh("rizukirr/audx-android")}>audx</a>, which removes background noise from voice in real time on Android, and <a href={gh("rizukirr/numc")}>numc</a>, a tensor library with hand-written SIMD kernels.</p>
-      <p>I also build tools I use every day: <a href={gh("rizukirr/apic")}>apic</a> for designing API contracts in a Git repo, <a href={gh("muslimtify-org/muslimtify")}>muslimtify</a>, a prayer-time notifier for Windows and Linux, and <a href={gh("rizukirr/vibekit")}>vibekit</a> and <a href={gh("rizukirr/no-vibe")}>no-vibe</a> for working with AI coding agents.</p>
-    </div>
+    {[profile.about.slice(0, 2), profile.about.slice(2)].map((col) => (
+      <div class="prose">{col.map((p) => <p set:html={p} />)}</div>
+    ))}
   </div>
 </section>
 
@@ -53,8 +47,8 @@ const gh = (repo: string) => `https://github.com/${repo}`
     font-size: 17px; line-height: 1.75; max-width: 62ch;
     background: var(--bg); box-shadow: 0 0 0 var(--space-md) var(--bg);
   }
-  .prose a { color: var(--green); }
-  .prose a:hover { color: var(--bright); }
+  .prose :global(a) { color: var(--green); }
+  .prose :global(a:hover) { color: var(--bright); }
   .contact { padding-bottom: var(--space-4xl); }
   .contact h2 { font-size: var(--text-display-s); max-width: none; }
   .contact h2 a { color: var(--bright); text-decoration-color: var(--green); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
