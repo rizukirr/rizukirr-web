@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-label="The coding agent loop: your message goes to the model, read calls run at once, edits and commands wait for your approval, results go back to the model, and every step is saved to session.jsonl">
+  <defs>
+    <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#7AA2F7"/></marker>
+    <marker id="m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#8BD5A8"/></marker>
+    <marker id="y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#F2C47E"/></marker>
+    <marker id="d" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 1 L 10 5 L 0 9 z" fill="#8C93BA"/></marker>
+  </defs>
+  <rect x="1" y="1" width="958" height="458" rx="12" fill="#0B0F19" stroke="#2A3150" stroke-width="1.5"/>
+  <line x1="1" y1="44" x2="959" y2="44" stroke="#2A3150" stroke-width="1"/>
+  <circle cx="24" cy="22" r="5" fill="#F27A9B"/>
+  <circle cx="42" cy="22" r="5" fill="#F2C47E"/>
+  <circle cx="60" cy="22" r="5" fill="#8BD5A8"/>
+  <text x="82" y="27" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="400" text-anchor="start">mini-agent: one message, many steps</text>
+  <rect x="36" y="150" width="170" height="88" rx="8" fill="#1E2437" stroke="#7AA2F7" stroke-width="1.5"/>
+  <text x="121.0" y="176" fill="#7AA2F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700" text-anchor="middle">you</text>
+  <text x="121.0" y="197" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="middle">type a task</text>
+  <text x="121.0" y="214" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="middle">or a correction</text>
+  <rect x="286" y="150" width="170" height="88" rx="8" fill="#1E2437" stroke="#7AA2F7" stroke-width="1.5"/>
+  <text x="371.0" y="176" fill="#7AA2F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700" text-anchor="middle">model</text>
+  <text x="371.0" y="197" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="middle">answers, or asks</text>
+  <text x="371.0" y="214" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="middle">for a tool</text>
+  <rect x="576" y="76" width="170" height="76" rx="8" fill="#1E2437" stroke="#8BD5A8" stroke-width="1.5"/>
+  <text x="661.0" y="102" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700" text-anchor="middle">read</text>
+  <text x="661.0" y="123" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="middle">list_files</text>
+  <text x="661.0" y="140" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="middle">read_file</text>
+  <rect x="576" y="236" width="170" height="76" rx="8" fill="#1E2437" stroke="#F2C47E" stroke-width="1.5"/>
+  <text x="661.0" y="262" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700" text-anchor="middle">approval</text>
+  <text x="661.0" y="283" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="middle">y, or say</text>
+  <text x="661.0" y="300" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="middle">why not</text>
+  <rect x="792" y="236" width="140" height="76" rx="8" fill="#1E2437" stroke="#F2C47E" stroke-width="1.5"/>
+  <text x="862.0" y="262" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700" text-anchor="middle">change</text>
+  <text x="862.0" y="283" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="middle">edit_file</text>
+  <text x="862.0" y="300" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="middle">run_command</text>
+  <path d="M 206 194 H 282" fill="none" stroke="#7AA2F7" stroke-width="1.8" marker-end="url(#b)"/>
+  <path d="M 456 176 H 516 V 114 H 572" fill="none" stroke="#8BD5A8" stroke-width="1.8" marker-end="url(#m)"/>
+  <text x="490" y="102" fill="#8BD5A8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="middle">runs at once</text>
+  <path d="M 456 212 H 516 V 274 H 572" fill="none" stroke="#F2C47E" stroke-width="1.8" marker-end="url(#y)"/>
+  <text x="500" y="294" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="middle">asks you first</text>
+  <path d="M 746 274 H 788" fill="none" stroke="#F2C47E" stroke-width="1.8" marker-end="url(#y)"/>
+  <text x="767" y="262" fill="#F2C47E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="middle">y</text>
+  <path d="M 661 312 V 338" stroke="#8C93BA" stroke-width="1.8"/>
+  <path d="M 661 76 V 60 H 371 V 146" fill="none" stroke="#8C93BA" stroke-width="1.8" marker-end="url(#d)"/>
+  <text x="382" y="78" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="start">result</text>
+  <path d="M 862 312 V 338 H 371 V 242" fill="none" stroke="#8C93BA" stroke-width="1.8" marker-end="url(#d)"/>
+  <text x="382" y="330" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="start">result, or your reason</text>
+  <rect x="36" y="364" width="896" height="72" rx="8" fill="#0F1422" stroke="#B49CF5" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="56" y="394" fill="#B49CF5" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700" text-anchor="start">.mini-agent/session.jsonl</text>
+  <text x="56" y="417" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="start">Every step is saved as it finishes. Kill the program, start it again, press Enter, and it carries on.</text>
+</svg>
