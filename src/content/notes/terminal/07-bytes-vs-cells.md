@@ -4,7 +4,7 @@ date: 2026-12-20T15:30:00Z
 tag: ["terminal", "libterm", "c"]
 summary: "Learn why UTF-8 byte length and screen column width diverge, decode UTF-8 lead-byte bitmasks in C, handle wide-character wrapping and pending wrap, and prove why a cursor cache must count columns instead of bytes or cells."
 part: 7
-draft: true
+draft: false
 ---
 
 In the [previous part](/blog/terminal/06-terminal-as-state-machine/), we modeled the terminal as a small state machine, wrote a 60-line C emulator, and used it to catch a hidden SGR cache bug. Every character in those streams was plain ASCII, where one byte always equals one cell and one screen column. Real terminal screens display accented letters like `é`, Chinese, Japanese, and Korean characters like `好`, and emoji like `😀`, where byte length and column width split apart. In this part, we trace how UTF-8 bytes map to code points and screen columns, decode UTF-8 lead-byte bitmasks in C, add character widths and wide-character wrapping to our emulator, and prove why a renderer's cursor cache breaks relative moves if it counts bytes or single cells instead of columns.
