@@ -1,4 +1,5 @@
 import { downloads, type DownloadCount, type Options, type Source } from "dlcount"
+import { save } from "dlcount/history"
 import type { ShippedItem } from "../data/types"
 
 // Download counts keyed by source and package, such as "npm:no-vibe".
@@ -15,15 +16,18 @@ export function countedOn(it: ShippedItem): { source: Source; name: string; key:
 }
 
 // A package that cannot be counted now keeps its saved count, or is left out when it has none.
-export async function loadCounts(items: ShippedItem[], saved: Counts, options: Pick<Options, "token" | "fetch"> = {}): Promise<Counts> {
+// With history, each fresh count is also added to that CSV file. A kept count is not, because it is not new.
+export async function loadCounts(items: ShippedItem[], saved: Counts, { history, ...options }: Pick<Options, "token" | "fetch"> & { history?: string } = {}): Promise<Counts> {
   const entries = await Promise.all(items.flatMap(countedOn).map(async ({ source, name, key }) => {
+    let result: DownloadCount
     try {
-      const { count, period } = await downloads(name, { ...options, source })
-      return [[key, { count, period }] as const]
+      result = await downloads(name, { ...options, source })
     } catch (err) {
       console.warn(`[counts] ${key}: ${saved[key] ? "using the saved count" : "no count"}, ${(err as Error).message}`)
       return saved[key] ? [[key, saved[key]] as const] : []
     }
+    if (history) await save(result, history)
+    return [[key, { count: result.count, period: result.period }] as const]
   }))
   return Object.fromEntries(entries.flat())
 }

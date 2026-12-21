@@ -36,6 +36,6 @@ writeFileSync("src/data/proof.json", JSON.stringify(proof, null, 2) + "\n")
 console.log(`wrote proof for ${Object.keys(proof).length} repos to src/data/proof.json`)
 
 const saved = JSON.parse(readFileSync("src/data/downloads.json", "utf8"))
-const counts = await loadCounts(shipped, saved, { token: process.env.GITHUB_TOKEN })
+const counts = await loadCounts(shipped, saved, { token: process.env.GITHUB_TOKEN, history: "src/data/history.csv" })
 writeFileSync("src/data/downloads.json", JSON.stringify(counts, null, 2) + "\n")
 console.log(`wrote ${Object.keys(counts).length} download counts to src/data/downloads.json`)

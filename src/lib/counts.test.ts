@@ -1,3 +1,6 @@
+import { mkdtempSync, readFileSync, rmSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
 import { expect, test } from "vitest"
 import type { ShippedItem } from "../data/types"
 import { countedOn, loadCounts } from "./counts"
@@ -24,4 +27,17 @@ test("a package that fails keeps its saved count, or is left out without one", a
     "github:o/x": { count: 3, period: "all-time" },
     "crates:x": { count: 9, period: "all-time" },
   })
+})
+
+test("history gets fresh counts only", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "counts-"))
+  const history = join(dir, "history.csv")
+  try {
+    const fetch = reply((url) => (url.includes("crates.io") ? Response.json({ crate: { downloads: 9 } }) : new Response("", { status: 503 })))
+    await loadCounts([item({ crate: ["x", "y"] })], { "github:o/x": { count: 3, period: "all-time" } }, { fetch, history })
+    const rows = readFileSync(history, "utf8").trimEnd().split("\n").slice(1).map((row) => row.split(",").slice(1).join(","))
+    expect(rows.sort()).toEqual(["crates,x,9,all-time", "crates,y,9,all-time"])
+  } finally {
+    rmSync(dir, { recursive: true })
+  }
 })
