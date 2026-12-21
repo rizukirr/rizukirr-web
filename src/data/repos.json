@@ -2,7 +2,7 @@
   {
     "name": "apic",
     "description": "A lightweight, Git-native tool for designing and collaborating on API contracts",
-    "stargazers_count": 11,
+    "stargazers_count": 12,
     "forks_count": 1,
     "language": "Rust",
     "topics": [
@@ -14,7 +14,7 @@
       "rest-api",
       "rust"
     ],
-    "pushed_at": "2026-11-30T12:10:35Z",
+    "pushed_at": "2026-12-20T15:40:42Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/apic",
@@ -27,7 +27,7 @@
     "forks_count": 0,
     "language": "CSS",
     "topics": [],
-    "pushed_at": "2026-11-23T05:26:19Z",
+    "pushed_at": "2026-12-17T11:09:51Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/apic-web",
@@ -67,7 +67,7 @@
   {
     "name": "asm_x86_64",
     "description": "x86_64 assembly course",
-    "stargazers_count": 0,
+    "stargazers_count": 1,
     "forks_count": 0,
     "language": "Assembly",
     "topics": [
@@ -302,7 +302,7 @@
       "pub-dev",
       "pypi"
     ],
-    "pushed_at": "2026-12-13T15:13:15Z",
+    "pushed_at": "2026-12-20T17:49:18Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/dlcount",
@@ -311,7 +311,7 @@
   {
     "name": "droid-nvim",
     "description": "Android Development on Neovim!",
-    "stargazers_count": 26,
+    "stargazers_count": 27,
     "forks_count": 0,
     "language": "Lua",
     "topics": [
@@ -328,7 +328,7 @@
       "vim",
       "vimrc"
     ],
-    "pushed_at": "2026-12-12T09:13:55Z",
+    "pushed_at": "2026-12-20T07:07:26Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/droid-nvim",
@@ -375,9 +375,9 @@
   },
   {
     "name": "Freyja",
-    "description": "Build AI agents in Rust, a provider-agnostic, trait-based AI agent orchestrator designed for flexibility, extensibility and full control without vendor lock-in.",
+    "description": "Freyja is an open-source Rust library for LLM calls and AI agents",
     "stargazers_count": 5,
-    "forks_count": 1,
+    "forks_count": 0,
     "language": "Rust",
     "topics": [
       "ai-agent",
@@ -395,7 +395,7 @@
       "rust-lang",
       "rust-library"
     ],
-    "pushed_at": "2026-12-08T07:36:49Z",
+    "pushed_at": "2026-12-20T07:39:58Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/Freyja",
@@ -408,7 +408,7 @@
     "forks_count": 0,
     "language": "JavaScript",
     "topics": [],
-    "pushed_at": "2026-12-08T12:37:49Z",
+    "pushed_at": "2026-12-20T13:13:05Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/freyja-web",
@@ -447,7 +447,7 @@
     "forks_count": 0,
     "language": "Ruby",
     "topics": [],
-    "pushed_at": "2026-11-30T12:10:53Z",
+    "pushed_at": "2026-12-17T10:23:10Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/homebrew-tap",
@@ -475,8 +475,8 @@
   {
     "name": "hyprsimple",
     "description": "Minimal aesthetic arch linux + hyprland dotfiles",
-    "stargazers_count": 44,
-    "forks_count": 4,
+    "stargazers_count": 45,
+    "forks_count": 5,
     "language": "Shell",
     "topics": [
       "arch-linux",
@@ -486,7 +486,7 @@
       "linux",
       "omarchy"
     ],
-    "pushed_at": "2026-12-09T05:39:08Z",
+    "pushed_at": "2026-12-20T18:03:46Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/hyprsimple",
@@ -512,7 +512,7 @@
     "forks_count": 0,
     "language": "TypeScript",
     "topics": [],
-    "pushed_at": "2026-12-07T13:47:49Z",
+    "pushed_at": "2026-12-20T17:38:28Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/hyprsimple-web",
@@ -525,7 +525,7 @@
     "forks_count": 0,
     "language": null,
     "topics": [],
-    "pushed_at": "2026-11-30T12:24:32Z",
+    "pushed_at": "2026-12-17T10:50:11Z",
     "fork": true,
     "archived": false,
     "html_url": "https://github.com/rizukirr/io.github.rizukirr.apic",
@@ -607,7 +607,7 @@
     "name": "libterm",
     "description": "Cross-platform, Native, Modern terminal UI library, termbox2-compatible API on POSIX and native Windows (Win32 Console API).",
     "stargazers_count": 7,
-    "forks_count": 3,
+    "forks_count": 2,
     "language": "C",
     "topics": [
       "c",
@@ -624,7 +624,7 @@
       "terminal-ui",
       "tui"
     ],
-    "pushed_at": "2026-11-23T15:30:53Z",
+    "pushed_at": "2026-12-19T18:48:03Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/libterm",
@@ -637,7 +637,7 @@
     "forks_count": 0,
     "language": "CSS",
     "topics": [],
-    "pushed_at": "2026-12-08T10:00:58Z",
+    "pushed_at": "2026-12-19T18:55:48Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/libterm-web",
@@ -686,6 +686,25 @@
     "archived": false,
     "html_url": "https://github.com/rizukirr/mautic",
     "homepage": "https://www.mautic.org"
+  },
+  {
+    "name": "mini-agent",
+    "description": "A small coding agent for the terminal, written in Rust with Freyja",
+    "stargazers_count": 0,
+    "forks_count": 0,
+    "language": "Rust",
+    "topics": [
+      "ai-agents",
+      "cli",
+      "coding-agent",
+      "llm",
+      "rust"
+    ],
+    "pushed_at": "2026-12-20T08:53:02Z",
+    "fork": false,
+    "archived": false,
+    "html_url": "https://github.com/rizukirr/mini-agent",
+    "homepage": null
   },
   {
     "name": "mle",
@@ -753,7 +772,7 @@
   {
     "name": "no-vibe",
     "description": "Turn your AI coding agent into a tutor. It learns your level and adapts to you",
-    "stargazers_count": 54,
+    "stargazers_count": 55,
     "forks_count": 1,
     "language": "Shell",
     "topics": [
@@ -770,7 +789,7 @@
       "vibe-coding",
       "vibecoding"
     ],
-    "pushed_at": "2026-12-08T06:37:27Z",
+    "pushed_at": "2026-12-16T13:42:51Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/no-vibe",
@@ -780,7 +799,7 @@
     "name": "numc",
     "description": "A fast, lightweight NumPy-like N-dimensional tensor library in C, built for high-performance scientific computing and AI workloads.",
     "stargazers_count": 13,
-    "forks_count": 1,
+    "forks_count": 2,
     "language": "C",
     "topics": [
       "asm",
@@ -943,7 +962,7 @@
     "forks_count": 0,
     "language": "JavaScript",
     "topics": [],
-    "pushed_at": "2026-12-13T14:31:22Z",
+    "pushed_at": "2026-12-20T04:40:06Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/rizukirr",
@@ -956,7 +975,7 @@
     "forks_count": 0,
     "language": "TypeScript",
     "topics": [],
-    "pushed_at": "2026-12-13T16:19:18Z",
+    "pushed_at": "2026-12-20T16:11:53Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/rizukirr-web",
@@ -1003,7 +1022,7 @@
   },
   {
     "name": "vibekit",
-    "description": "Efficient, Evidence-based, Opinionated vibe-coding pipeline for CC / Codex / OpenCode / Antigravity / Pi",
+    "description": "Efficient, Evidence-based vibe-coding pipeline for CC / Codex / OpenCode / Antigravity / Pi",
     "stargazers_count": 24,
     "forks_count": 1,
     "language": "JavaScript",
@@ -1022,7 +1041,7 @@
       "vibe-coding",
       "vibecoding"
     ],
-    "pushed_at": "2026-12-12T00:11:46Z",
+    "pushed_at": "2026-12-19T19:03:35Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/vibekit",
@@ -1094,7 +1113,7 @@
     "forks_count": 1,
     "language": "C",
     "topics": [],
-    "pushed_at": "2026-12-12T17:06:56Z",
+    "pushed_at": "2026-12-16T07:43:03Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/muslimtify-org/libmuslim",
@@ -1132,7 +1151,7 @@
     "forks_count": 0,
     "language": null,
     "topics": [],
-    "pushed_at": "2026-12-07T14:19:49Z",
+    "pushed_at": "2026-12-16T04:31:32Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/muslimtify-org/.github",
@@ -1145,7 +1164,7 @@
     "forks_count": 0,
     "language": "TypeScript",
     "topics": [],
-    "pushed_at": "2026-12-14T11:51:55Z",
+    "pushed_at": "2026-12-20T17:40:46Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/muslimtify-org/web",
@@ -1169,7 +1188,7 @@
       "rust-lang",
       "rust-library"
     ],
-    "pushed_at": "2026-12-09T06:41:55Z",
+    "pushed_at": "2026-12-16T07:40:42Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/muslimtify-org/libmuslim-rs",
@@ -1194,7 +1213,7 @@
       "prayers-times",
       "prayertimes"
     ],
-    "pushed_at": "2026-12-09T06:42:11Z",
+    "pushed_at": "2026-12-16T07:43:05Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/muslimtify-org/libmuslim-dart",
@@ -1266,5 +1285,44 @@
     "archived": false,
     "html_url": "https://github.com/muslimtify-org/libmuslim-kt",
     "homepage": "https://www.muslimtify.org"
+  },
+  {
+    "name": "next-prayer",
+    "description": "Next Prayer: a one-screen Flutter app on libmuslim example, companion to the tutorial",
+    "stargazers_count": 0,
+    "forks_count": 0,
+    "language": "CMake",
+    "topics": [],
+    "pushed_at": "2026-12-18T15:40:20Z",
+    "fork": false,
+    "archived": false,
+    "html_url": "https://github.com/muslimtify-org/next-prayer",
+    "homepage": ""
+  },
+  {
+    "name": "next-prayer-rs",
+    "description": "A terminal next-prayer countdown in Rust, built on libmuslim-rs. Companion to the Muslimtify tutorial.",
+    "stargazers_count": 0,
+    "forks_count": 0,
+    "language": "Rust",
+    "topics": [],
+    "pushed_at": "2026-12-18T15:53:52Z",
+    "fork": false,
+    "archived": false,
+    "html_url": "https://github.com/muslimtify-org/next-prayer-rs",
+    "homepage": null
+  },
+  {
+    "name": "next-prayer-android",
+    "description": "A Jetpack Compose next-prayer countdown, built on the libmuslim Kotlin library. Companion to the Muslimtify tutorial.",
+    "stargazers_count": 0,
+    "forks_count": 0,
+    "language": "Kotlin",
+    "topics": [],
+    "pushed_at": "2026-12-18T15:53:59Z",
+    "fork": false,
+    "archived": false,
+    "html_url": "https://github.com/muslimtify-org/next-prayer-android",
+    "homepage": null
   }
 ]

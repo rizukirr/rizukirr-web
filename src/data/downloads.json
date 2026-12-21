@@ -4,7 +4,7 @@
     "period": "all-time"
   },
   "jitpack:com.github.rizukirr/audx-android": {
-    "count": 394,
+    "count": 255,
     "period": "month"
   },
   "github:rizukirr/droid-nvim": {
@@ -12,19 +12,19 @@
     "period": "all-time"
   },
   "github:muslimtify-org/muslimtify": {
-    "count": 6040,
+    "count": 6368,
     "period": "all-time"
   },
   "github:muslimtify-org/libmuslim": {
-    "count": 3600,
+    "count": 3654,
     "period": "all-time"
   },
   "github:muslimtify-org/libmuslim-rs": {
-    "count": 15,
+    "count": 45,
     "period": "all-time"
   },
   "crates:libmuslim-rs": {
-    "count": 84,
+    "count": 88,
     "period": "all-time"
   },
   "github:muslimtify-org/libmuslim-dart": {
@@ -32,7 +32,7 @@
     "period": "all-time"
   },
   "pub:libmuslim": {
-    "count": 35,
+    "count": 41,
     "period": "month"
   },
   "github:muslimtify-org/libmuslim-kt": {
@@ -40,11 +40,11 @@
     "period": "all-time"
   },
   "github:rizukirr/apic": {
-    "count": 5018,
+    "count": 5731,
     "period": "all-time"
   },
   "flathub:io.github.rizukirr.apic": {
-    "count": 642,
+    "count": 660,
     "period": "all-time"
   },
   "github:rizukirr/dlcount": {
@@ -52,15 +52,15 @@
     "period": "all-time"
   },
   "npm:dlcount": {
-    "count": 307,
+    "count": 375,
     "period": "all-time"
   },
   "github:rizukirr/mmcli": {
-    "count": 42,
+    "count": 45,
     "period": "all-time"
   },
   "pypi:mmcli-dl": {
-    "count": 473,
+    "count": 486,
     "period": "180-days"
   },
   "github:rizukirr/ccompose": {
@@ -72,7 +72,7 @@
     "period": "all-time"
   },
   "github:rizukirr/libterm": {
-    "count": 87,
+    "count": 90,
     "period": "all-time"
   },
   "github:rizukirr/no-vibe": {
@@ -80,7 +80,7 @@
     "period": "all-time"
   },
   "npm:no-vibe": {
-    "count": 1835,
+    "count": 2231,
     "period": "all-time"
   },
   "github:rizukirr/vibekit": {
@@ -88,23 +88,23 @@
     "period": "all-time"
   },
   "npm:@rizukirr/vibekit": {
-    "count": 2847,
+    "count": 3251,
     "period": "all-time"
   },
   "github:rizukirr/Freyja": {
-    "count": 48,
+    "count": 86,
     "period": "all-time"
   },
   "crates:freyja": {
-    "count": 124,
+    "count": 244,
     "period": "all-time"
   },
   "crates:freyja-sqlx": {
-    "count": 24,
+    "count": 51,
     "period": "all-time"
   },
   "crates:freyja-mcp": {
-    "count": 29,
+    "count": 67,
     "period": "all-time"
   },
   "github:rizukirr/hyprsimple": {
