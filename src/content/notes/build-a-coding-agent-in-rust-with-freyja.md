@@ -16,7 +16,7 @@ We add one thing at a time, and **every step ends with a program you can run**. 
 
 This is where we end up. Don't worry about the parts yet, each one gets its own step.
 
-I'm using [Freyja](https://github.com/rizukirr/Freyja), a Rust library for LLM agents that I wrote because I wanted to learn how agents work. The finished code is in [mini-agent](https://github.com/rizukirr/mini-agent) if you want to compare as you go. You should be comfortable reading Rust and async functions. You need Rust 1.88 or later, Linux or macOS, and an API key for a model that can call tools.
+I'm using [Freyja](https://github.com/rizukirr/Freyja), a Rust library for LLM agents that I wrote because I wanted to learn how agents work. This guide uses Freyja 0.13. The finished code is in [mini-agent](https://github.com/rizukirr/mini-agent) if you want to compare as you go. You should be comfortable reading Rust and async functions. You need Rust 1.88 or later, Linux or macOS, and an API key for a model that can call tools.
 
 ## Step 1: say hello
 
@@ -25,18 +25,18 @@ Create the project and add two dependencies:
 ```bash
 cargo new mini-agent
 cd mini-agent
-cargo add freyja@0.10
+cargo add freyja@0.13
 cargo add tokio --features macros,rt-multi-thread
 ```
 
 Replace `src/main.rs` with this:
 
 ```rust
-use freyja::{Agent, Client, EndpointPreset};
+use freyja::{Agent, Client, Preset};
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
-    let client = Client::from_env(EndpointPreset::Anthropic)?;
+    let client = Client::from_preset(Preset::Anthropic);
     let agent = Agent::new(client);
 
     let run = agent.ask("Say hello in one short sentence.").await?;
@@ -58,14 +58,21 @@ Hello!
 
 That is an agent. It can't do anything yet except talk, but the key works and the model answers.
 
-Other providers work too. I ran everything in this guide on DeepSeek, so your model's words will differ from mine. I shortened the longer output with `...` and `[...]`. For DeepSeek, import `Dialect` and `EndpointConfig` instead of `EndpointPreset`, and make the client like this in every step:
+Other providers work too. I ran everything in this guide on DeepSeek, so your model's words will differ from mine. I shortened the longer output with `...` and `[...]`. For DeepSeek, import `Dialect` instead of `Preset`, and make the client like this in every step:
 
 ```rust
-let client = Client::new(
-    EndpointConfig::new(Dialect::OpenAiChat, "DeepSeek", "https://api.deepseek.com/v1")
-        .default_model("deepseek-chat"),
-    std::env::var("DEEPSEEK_API_KEY")?,
-);
+let client = Client::new(Dialect::OpenAIChat, "https://api.deepseek.com/v1")
+    .api_key(std::env::var("DEEPSEEK_API_KEY")?)
+    .label("DeepSeek")
+    .default_model("deepseek-chat");
+```
+
+To run a model on your own machine with no key, start a [llama.cpp](https://github.com/ggml-org/llama.cpp) server with `llama-server -m your-model.gguf --port 8080` and make the client like this. The model needs to support tool calls from step 3 on:
+
+```rust
+let client = Client::new(Dialect::OpenAIChat, "http://localhost:8080/v1")
+    .label("llama.cpp")
+    .default_model("local");
 ```
 
 ## Step 2: have a conversation
@@ -75,7 +82,7 @@ One question and one answer isn't much of an agent. Let's give it instructions, 
 The imports at the top of `src/main.rs` become:
 
 ```rust
-use freyja::{Agent, AgentEvent, Client, EndpointPreset, InMemoryStorage, StreamEvent};
+use freyja::{Agent, AgentEvent, Client, InMemoryStorage, Preset, StreamEvent};
 use std::io::Write;
 ```
 
@@ -86,7 +93,7 @@ const PROMPT: &str = "You are a friendly coding helper. Keep your answers short.
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
-    let client = Client::from_env(EndpointPreset::Anthropic)?;
+    let client = Client::from_preset(Preset::Anthropic);
     let agent = Agent::new(client).system(PROMPT);
     let mut chat = agent.conversation(InMemoryStorage::new());
 
@@ -159,12 +166,11 @@ fn inside(path: &str) -> Result<PathBuf, String> {
 }
 ```
 
-Below it, add two tools. `#[tool]` turns a function into something the model can call, and the description is what the model reads to decide when to use it:
+Below it, add two tools. `#[tool]` turns a function into something the model can call, and its `///` doc comment is the description the model reads to decide when to use it:
 
 ```rust
-#[tool(
-    description = "Lists a folder of the project. Use \".\" for the top folder. Folders end with /"
-)]
+/// Lists a folder of the project. Use "." for the top folder. Folders end with /
+#[tool]
 pub fn list_files(path: String) -> Result<String, String> {
     let entries = std::fs::read_dir(inside(&path)?).map_err(|error| error.to_string())?;
     let mut names: Vec<String> = entries
@@ -182,7 +188,8 @@ pub fn list_files(path: String) -> Result<String, String> {
     Ok(names.join("\n"))
 }
 
-#[tool(description = "Reads a text file of the project")]
+/// Reads a text file of the project
+#[tool]
 pub fn read_file(path: String) -> Result<String, String> {
     std::fs::read_to_string(inside(&path)?).map_err(|error| error.to_string())
 }
@@ -259,9 +266,8 @@ Now it gets to change files, so two things matter: the edit has to land in the r
 If the model rewrote whole files, it would pay for every line again and could drop some on the way. So it sends the old text and the new text, and the old text must appear exactly once. Add this to `src/tools.rs`:
 
 ```rust
-#[tool(
-    description = "Replaces `old_text` with `new_text` in a file. `old_text` must appear exactly once, so include enough lines around it. To create a file, pass an empty `old_text`"
-)]
+/// Replaces `old_text` with `new_text` in a file. `old_text` must appear exactly once, so include enough lines around it. To create a file, pass an empty `old_text`
+#[tool]
 pub fn edit_file(path: String, old_text: String, new_text: String) -> Result<String, String> {
     let file = inside(&path)?;
     let text = if old_text.is_empty() {
@@ -298,8 +304,8 @@ The imports in `src/main.rs` become:
 
 ```rust
 use freyja::{
-    Agent, AgentEvent, Client, Conversation, Decision, EndpointPreset, Error, InMemoryStorage,
-    StopReason, StreamEvent, ToolCall,
+    Agent, AgentEvent, Client, Conversation, Decision, Error, InMemoryStorage, Preset, StopReason,
+    StreamEvent, ToolCall,
 };
 use std::collections::HashMap;
 use std::io::Write;
@@ -310,7 +316,7 @@ Replace `main`, and add the five functions below it:
 ```rust
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
-    let client = Client::from_env(EndpointPreset::Anthropic)?;
+    let client = Client::from_preset(Preset::Anthropic);
     let mut chat = build_agent(client).conversation(InMemoryStorage::new());
 
     while let Some(line) = next_line("\nyou> ") {
@@ -441,9 +447,8 @@ use std::time::Duration;
 Add the tool at the end of the file:
 
 ```rust
-#[tool(
-    description = "Runs a shell command in the project folder and returns its output. Stops after two minutes. Use the other tools to list, read and edit files"
-)]
+/// Runs a shell command in the project folder and returns its output. Stops after two minutes. Use the other tools to list, read and edit files
+#[tool]
 pub async fn run_command(command: String) -> Result<String, String> {
     let child = tokio::process::Command::new("sh")
         .args(["-c", &command])
@@ -557,7 +562,7 @@ In `src/main.rs`, change `InMemoryStorage` to `JsonlStorage` in the imports, the
 ```rust
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
-    let client = Client::from_env(EndpointPreset::Anthropic)?;
+    let client = Client::from_preset(Preset::Anthropic);
     std::fs::create_dir_all(".mini-agent")?;
     let storage = JsonlStorage::open(".mini-agent/session.jsonl")?;
     let mut chat = build_agent(client).conversation(storage);
@@ -659,8 +664,8 @@ The imports in `src/main.rs` become:
 
 ```rust
 use freyja::{
-    Agent, AgentEvent, Cancel, Client, Context, Conversation, Decision, EndpointPreset, Error,
-    Inbox, JsonlStorage, Run, StopReason, StreamEvent, ToolCall,
+    Agent, AgentEvent, Cancel, Client, Context, Conversation, Decision, Error, Inbox, JsonlStorage,
+    Preset, Run, StopReason, StreamEvent, ToolCall,
 };
 use std::collections::HashMap;
 use std::io::Write;
@@ -890,4 +895,4 @@ Try adding a `search` tool that calls `grep`, so the model stops reading whole f
 
 Very little of this is about AI. The model decides what to do next. The rest is file paths, saved state, limits and a question before anything changes, which is ordinary programming.
 
-The finished agent is at [rizukirr/mini-agent](https://github.com/rizukirr/mini-agent). The library is on [GitHub](https://github.com/rizukirr/Freyja), with [documentation here](https://rizukirr.github.io/freyja-web/docs/).
+The finished agent is at [rizukirr/mini-agent](https://github.com/rizukirr/mini-agent), set up to run on a local llama.cpp server. The library is on [GitHub](https://github.com/rizukirr/Freyja), with [documentation here](https://rizukirr.github.io/freyja-web/docs/).
