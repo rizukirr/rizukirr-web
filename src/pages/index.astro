@@ -12,7 +12,7 @@ import { shipped as showcase } from "../data/profile"
 const repos = await getRepos()
 const shipped = await getShipped(repos)
 const projects = withShipped(repos, showcase, shipped.tabs)
-const notes = (await getNotes()).slice(0, 5)
+const notes = (await getNotes()).slice(0, 7)
 ---
 <Terminal
   title="Rizki Rakasiwi"

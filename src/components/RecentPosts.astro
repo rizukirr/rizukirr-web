@@ -59,8 +59,9 @@ const part = (n: Note) => partOf(n, series)
   .series { color: inherit; text-decoration: none; }
   .series:hover { text-decoration: underline; }
   .others { display: flex; flex-direction: column; }
-  ol { list-style: none; margin: 0; padding: 0; flex: 1; }
-  li { position: relative; display: flex; flex-direction: column; gap: var(--space-2xs); padding: var(--space-md) var(--space-lg); border-bottom: 1px solid var(--sel); transition: background-color var(--dur-micro) var(--ease-out); }
+  /* The rows share any height left beside the lead, so the list never ends in a gap. */
+  ol { list-style: none; margin: 0; padding: 0; flex: 1; display: flex; flex-direction: column; }
+  li { position: relative; flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; gap: var(--space-2xs); padding: var(--space-md) var(--space-lg); border-bottom: 1px solid var(--sel); transition: background-color var(--dur-micro) var(--ease-out); }
   li:hover, li:focus-within { background: var(--sel); }
   .title { font-weight: 700; line-height: 1.4; }
   .foot { display: flex; justify-content: space-between; padding: var(--space-sm) var(--space-lg); font-size: var(--s-13); margin-top: auto; }
