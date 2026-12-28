@@ -248,9 +248,9 @@
     },
     {
       "kind": "oss",
-      "tab": "mmcli",
-      "name": "mmcli",
-      "repo": "rizukirr/mmcli",
+      "tab": "mmcli-dl",
+      "name": "mmcli-dl",
+      "repo": "rizukirr/mmcli-dl",
       "side": "systems",
       "text": "A YouTube downloader for the command line, on PyPI and as standalone binaries for Linux, Windows and macOS.",
       "getLabel": "$",

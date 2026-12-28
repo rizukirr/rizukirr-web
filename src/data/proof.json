@@ -639,7 +639,7 @@
       "workflow_runs": []
     }
   },
-  "rizukirr/mmcli": {
+  "rizukirr/mmcli-dl": {
     "releases": [
       {
         "tag_name": "v0.2.0",
