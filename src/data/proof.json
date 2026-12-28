@@ -80,6 +80,26 @@
   "rizukirr/droid-nvim": {
     "releases": [
       {
+        "tag_name": "v0.8.1",
+        "published_at": "2026-12-25T16:08:41Z",
+        "draft": false
+      },
+      {
+        "tag_name": "v0.8.0",
+        "published_at": "2026-12-24T17:33:40Z",
+        "draft": false
+      },
+      {
+        "tag_name": "v0.7.1",
+        "published_at": "2026-12-24T14:46:13Z",
+        "draft": false
+      },
+      {
+        "tag_name": "v0.7.0",
+        "published_at": "2026-12-21T05:02:29Z",
+        "draft": false
+      },
+      {
         "tag_name": "v0.6.0",
         "published_at": "2026-12-20T07:07:28Z",
         "draft": false
@@ -166,7 +186,7 @@
       }
     ],
     "runs": {
-      "total_count": 3,
+      "total_count": 14,
       "workflow_runs": [
         {
           "conclusion": "success"
@@ -303,7 +323,7 @@
       }
     ],
     "runs": {
-      "total_count": 255,
+      "total_count": 243,
       "workflow_runs": [
         {
           "conclusion": "success"
@@ -622,6 +642,11 @@
   "rizukirr/mmcli": {
     "releases": [
       {
+        "tag_name": "v0.2.0",
+        "published_at": "2026-12-27T15:45:33Z",
+        "draft": false
+      },
+      {
         "tag_name": "v0.1.1",
         "published_at": "2026-09-13T15:30:21Z",
         "draft": false
@@ -633,7 +658,7 @@
       }
     ],
     "runs": {
-      "total_count": 8,
+      "total_count": 11,
       "workflow_runs": [
         {
           "conclusion": "success"
@@ -643,6 +668,11 @@
   },
   "rizukirr/ccompose": {
     "releases": [
+      {
+        "tag_name": "v0.3.0",
+        "published_at": "2026-12-26T15:55:43Z",
+        "draft": false
+      },
       {
         "tag_name": "v0.2.0",
         "published_at": "2026-12-06T06:32:42Z",
@@ -725,7 +755,7 @@
       }
     ],
     "runs": {
-      "total_count": 51,
+      "total_count": 59,
       "workflow_runs": [
         {
           "conclusion": "success"
@@ -748,6 +778,11 @@
   },
   "rizukirr/libterm": {
     "releases": [
+      {
+        "tag_name": "v0.1.5",
+        "published_at": "2026-12-26T09:52:51Z",
+        "draft": false
+      },
       {
         "tag_name": "v0.1.4",
         "published_at": "2026-12-19T18:41:15Z",
@@ -775,7 +810,7 @@
       }
     ],
     "runs": {
-      "total_count": 261,
+      "total_count": 276,
       "workflow_runs": [
         {
           "conclusion": "success"
@@ -785,6 +820,16 @@
   },
   "rizukirr/no-vibe": {
     "releases": [
+      {
+        "tag_name": "v4.4.3",
+        "published_at": "2026-12-27T14:19:55Z",
+        "draft": false
+      },
+      {
+        "tag_name": "v4.4.2",
+        "published_at": "2026-12-27T12:02:10Z",
+        "draft": false
+      },
       {
         "tag_name": "v4.4.1",
         "published_at": "2026-12-16T06:14:29Z",
@@ -952,7 +997,7 @@
       }
     ],
     "runs": {
-      "total_count": 74,
+      "total_count": 79,
       "workflow_runs": [
         {
           "conclusion": "success"
@@ -962,6 +1007,26 @@
   },
   "rizukirr/vibekit": {
     "releases": [
+      {
+        "tag_name": "v2.3.0",
+        "published_at": "2026-12-27T17:05:56Z",
+        "draft": false
+      },
+      {
+        "tag_name": "v2.2.0",
+        "published_at": "2026-12-27T15:05:13Z",
+        "draft": false
+      },
+      {
+        "tag_name": "v2.1.0",
+        "published_at": "2026-12-27T06:49:44Z",
+        "draft": false
+      },
+      {
+        "tag_name": "v2.0.0",
+        "published_at": "2026-12-23T11:51:51Z",
+        "draft": false
+      },
       {
         "tag_name": "v1.3.3",
         "published_at": "2026-12-19T19:03:36Z",
@@ -1119,7 +1184,7 @@
       }
     ],
     "runs": {
-      "total_count": 178,
+      "total_count": 196,
       "workflow_runs": [
         {
           "conclusion": "success"
@@ -1129,6 +1194,26 @@
   },
   "rizukirr/Freyja": {
     "releases": [
+      {
+        "tag_name": "v0.14.0",
+        "published_at": "2026-12-24T08:43:42Z",
+        "draft": false
+      },
+      {
+        "tag_name": "v0.13.0",
+        "published_at": "2026-12-22T14:46:35Z",
+        "draft": false
+      },
+      {
+        "tag_name": "v0.12.0",
+        "published_at": "2026-12-22T09:21:35Z",
+        "draft": false
+      },
+      {
+        "tag_name": "v0.11.0",
+        "published_at": "2026-12-21T13:09:23Z",
+        "draft": false
+      },
       {
         "tag_name": "v0.10.0",
         "published_at": "2026-12-19T18:43:29Z",
@@ -1281,7 +1366,7 @@
       }
     ],
     "runs": {
-      "total_count": 278,
+      "total_count": 299,
       "workflow_runs": [
         {
           "conclusion": "success"
@@ -1291,6 +1376,26 @@
   },
   "rizukirr/hyprsimple": {
     "releases": [
+      {
+        "tag_name": "v0.8.3",
+        "published_at": "2026-12-27T07:01:13Z",
+        "draft": false
+      },
+      {
+        "tag_name": "v0.8.2",
+        "published_at": "2026-12-24T12:40:31Z",
+        "draft": false
+      },
+      {
+        "tag_name": "v0.8.1",
+        "published_at": "2026-12-22T17:02:50Z",
+        "draft": false
+      },
+      {
+        "tag_name": "v0.8.0",
+        "published_at": "2026-12-21T12:56:30Z",
+        "draft": false
+      },
       {
         "tag_name": "v0.7.0",
         "published_at": "2026-12-20T14:44:04Z",
@@ -1448,7 +1553,7 @@
       }
     ],
     "runs": {
-      "total_count": 522,
+      "total_count": 554,
       "workflow_runs": [
         {
           "conclusion": "success"

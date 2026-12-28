@@ -193,6 +193,19 @@
     "homepage": ""
   },
   {
+    "name": "bloodmotion",
+    "description": "Hyperframes alternative, written in blood language, HTML to video engine, without a browser",
+    "stargazers_count": 0,
+    "forks_count": 0,
+    "language": null,
+    "topics": [],
+    "pushed_at": "2026-12-28T00:46:14Z",
+    "fork": true,
+    "archived": false,
+    "html_url": "https://github.com/rizukirr/bloodmotion",
+    "homepage": "https://bikinmotion.id/motion-engine"
+  },
+  {
     "name": "cactus",
     "description": "Low-latency AI inference engine for mobile devices & wearables",
     "stargazers_count": 0,
@@ -221,7 +234,7 @@
       "ui-library",
       "uikit"
     ],
-    "pushed_at": "2026-12-06T06:32:42Z",
+    "pushed_at": "2026-12-26T15:55:53Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/ccompose",
@@ -234,7 +247,7 @@
     "forks_count": 0,
     "language": "JavaScript",
     "topics": [],
-    "pushed_at": "2026-12-06T07:07:10Z",
+    "pushed_at": "2026-12-26T15:29:41Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/ccompose-web",
@@ -302,7 +315,7 @@
       "pub-dev",
       "pypi"
     ],
-    "pushed_at": "2026-12-20T17:49:18Z",
+    "pushed_at": "2026-12-21T06:42:02Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/dlcount",
@@ -328,7 +341,7 @@
       "vim",
       "vimrc"
     ],
-    "pushed_at": "2026-12-20T07:07:26Z",
+    "pushed_at": "2026-12-25T16:08:39Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/droid-nvim",
@@ -395,7 +408,7 @@
       "rust-lang",
       "rust-library"
     ],
-    "pushed_at": "2026-12-20T07:39:58Z",
+    "pushed_at": "2026-12-24T09:38:27Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/Freyja",
@@ -408,7 +421,7 @@
     "forks_count": 0,
     "language": "JavaScript",
     "topics": [],
-    "pushed_at": "2026-12-20T13:13:05Z",
+    "pushed_at": "2026-12-24T09:38:31Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/freyja-web",
@@ -447,7 +460,7 @@
     "forks_count": 0,
     "language": "Ruby",
     "topics": [],
-    "pushed_at": "2026-12-17T10:23:10Z",
+    "pushed_at": "2026-12-21T05:26:15Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/homebrew-tap",
@@ -475,7 +488,7 @@
   {
     "name": "hyprsimple",
     "description": "Minimal aesthetic arch linux + hyprland dotfiles",
-    "stargazers_count": 45,
+    "stargazers_count": 46,
     "forks_count": 5,
     "language": "Shell",
     "topics": [
@@ -486,7 +499,7 @@
       "linux",
       "omarchy"
     ],
-    "pushed_at": "2026-12-20T18:03:46Z",
+    "pushed_at": "2026-12-27T15:47:05Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/hyprsimple",
@@ -512,7 +525,7 @@
     "forks_count": 0,
     "language": "TypeScript",
     "topics": [],
-    "pushed_at": "2026-12-20T17:38:28Z",
+    "pushed_at": "2026-12-27T16:21:20Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/hyprsimple-web",
@@ -525,7 +538,7 @@
     "forks_count": 0,
     "language": null,
     "topics": [],
-    "pushed_at": "2026-12-17T10:50:11Z",
+    "pushed_at": "2026-12-21T05:45:25Z",
     "fork": true,
     "archived": false,
     "html_url": "https://github.com/rizukirr/io.github.rizukirr.apic",
@@ -624,7 +637,7 @@
       "terminal-ui",
       "tui"
     ],
-    "pushed_at": "2026-12-19T18:48:03Z",
+    "pushed_at": "2026-12-26T09:52:51Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/libterm",
@@ -637,7 +650,7 @@
     "forks_count": 0,
     "language": "CSS",
     "topics": [],
-    "pushed_at": "2026-12-19T18:55:48Z",
+    "pushed_at": "2026-12-26T10:29:03Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/libterm-web",
@@ -700,7 +713,7 @@
       "llm",
       "rust"
     ],
-    "pushed_at": "2026-12-20T08:53:02Z",
+    "pushed_at": "2026-12-25T13:47:41Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/mini-agent",
@@ -720,7 +733,7 @@
     "homepage": ""
   },
   {
-    "name": "mmcli",
+    "name": "mmcli-dl",
     "description": "Easy youtube downloader CLI",
     "stargazers_count": 0,
     "forks_count": 0,
@@ -737,10 +750,10 @@
       "video-converter",
       "youtube-downloader"
     ],
-    "pushed_at": "2026-09-16T05:56:41Z",
+    "pushed_at": "2026-12-27T15:41:45Z",
     "fork": false,
     "archived": false,
-    "html_url": "https://github.com/rizukirr/mmcli",
+    "html_url": "https://github.com/rizukirr/mmcli-dl",
     "homepage": ""
   },
   {
@@ -789,7 +802,7 @@
       "vibe-coding",
       "vibecoding"
     ],
-    "pushed_at": "2026-12-16T13:42:51Z",
+    "pushed_at": "2026-12-27T14:19:55Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/no-vibe",
@@ -813,11 +826,11 @@
       "simd",
       "tensor"
     ],
-    "pushed_at": "2026-06-16T16:14:20Z",
+    "pushed_at": "2026-12-27T08:36:40Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/numc",
-    "homepage": ""
+    "homepage": "https://rizukirr.github.io/numc-web/"
   },
   {
     "name": "numc-example",
@@ -826,11 +839,24 @@
     "forks_count": 0,
     "language": "C",
     "topics": [],
-    "pushed_at": "2026-04-01T07:30:38Z",
+    "pushed_at": "2026-12-23T05:44:03Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/numc-example",
     "homepage": null
+  },
+  {
+    "name": "numc-web",
+    "description": "Landing page for numc, an N-dimensional array library for C23",
+    "stargazers_count": 0,
+    "forks_count": 0,
+    "language": "JavaScript",
+    "topics": [],
+    "pushed_at": "2026-12-27T08:36:42Z",
+    "fork": false,
+    "archived": false,
+    "html_url": "https://github.com/rizukirr/numc-web",
+    "homepage": "https://rizukirr.github.io/numc-web/"
   },
   {
     "name": "nvim",
@@ -839,7 +865,7 @@
     "forks_count": 0,
     "language": "Lua",
     "topics": [],
-    "pushed_at": "2026-10-01T06:41:11Z",
+    "pushed_at": "2026-12-25T16:22:34Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/nvim",
@@ -962,7 +988,7 @@
     "forks_count": 0,
     "language": "JavaScript",
     "topics": [],
-    "pushed_at": "2026-12-20T04:40:06Z",
+    "pushed_at": "2026-12-27T05:23:58Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/rizukirr",
@@ -975,7 +1001,7 @@
     "forks_count": 0,
     "language": "TypeScript",
     "topics": [],
-    "pushed_at": "2026-12-20T16:11:53Z",
+    "pushed_at": "2026-12-24T15:31:22Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/rizukirr-web",
@@ -1023,7 +1049,7 @@
   {
     "name": "vibekit",
     "description": "Efficient, Evidence-based vibe-coding pipeline for CC / Codex / OpenCode / Antigravity / Pi",
-    "stargazers_count": 24,
+    "stargazers_count": 25,
     "forks_count": 1,
     "language": "JavaScript",
     "topics": [
@@ -1041,7 +1067,7 @@
       "vibe-coding",
       "vibecoding"
     ],
-    "pushed_at": "2026-12-19T19:03:35Z",
+    "pushed_at": "2026-12-27T17:05:56Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/rizukirr/vibekit",
@@ -1164,7 +1190,7 @@
     "forks_count": 0,
     "language": "TypeScript",
     "topics": [],
-    "pushed_at": "2026-12-20T17:40:46Z",
+    "pushed_at": "2026-12-21T12:54:38Z",
     "fork": false,
     "archived": false,
     "html_url": "https://github.com/muslimtify-org/web",
