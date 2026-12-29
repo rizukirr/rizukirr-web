@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420" role="img" aria-label="3Blue1Brown style visual derivation of the sigmoid function from evidence to positive votes to share of yes">
+  <defs>
+    <marker id="arr-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#58C4DD"/>
+    </marker>
+    <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#F4D35E"/>
+    </marker>
+  </defs>
+
+  <!-- Deep obsidian canvas -->
+  <rect x="1" y="1" width="958" height="418" rx="12" fill="#0A0D14" stroke="#1E2636" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="480" y="38" text-anchor="middle" fill="#ECEFF4" font-family="Georgia, 'Times New Roman', serif" font-size="20">Where Sigmoid Comes From: Evidence, Votes, Share</text>
+  <text x="480" y="58" text-anchor="middle" fill="#8A96AE" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">turn any real number z into positive votes exp(z), then take yes's share against 1 no vote</text>
+
+  <!-- Three column cards -->
+  <!-- Column 1: Raw Evidence -->
+  <rect x="28" y="82" width="224" height="248" rx="10" fill="#0E1320" stroke="#243049" stroke-width="1.2"/>
+  <text x="140" y="108" text-anchor="middle" fill="#F4D35E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">1. EVIDENCE (z)</text>
+  <text x="140" y="126" text-anchor="middle" fill="#8A96AE" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">can be negative or huge</text>
+
+  <!-- Row 1: z = -3 -->
+  <rect x="52" y="146" width="176" height="44" rx="7" fill="#141A29" stroke="#FC6255" stroke-width="1.2"/>
+  <text x="140" y="173" text-anchor="middle" fill="#FC6255" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="700">z = -3.0</text>
+
+  <!-- Row 2: z = 0 -->
+  <rect x="52" y="206" width="176" height="44" rx="7" fill="#141A29" stroke="#F4D35E" stroke-width="1.2"/>
+  <text x="140" y="233" text-anchor="middle" fill="#F4D35E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="700">z =  0.0</text>
+
+  <!-- Row 3: z = +3 -->
+  <rect x="52" y="266" width="176" height="44" rx="7" fill="#141A29" stroke="#83C167" stroke-width="1.2"/>
+  <text x="140" y="293" text-anchor="middle" fill="#83C167" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="700">z = +3.0</text>
+
+  <!-- Arrows Col 1 -> Col 2 -->
+  <line x1="256" y1="168" x2="294" y2="168" stroke="#58C4DD" stroke-width="2" marker-end="url(#arr-cyan)"/>
+  <line x1="256" y1="228" x2="294" y2="228" stroke="#58C4DD" stroke-width="2" marker-end="url(#arr-cyan)"/>
+  <line x1="256" y1="288" x2="294" y2="288" stroke="#58C4DD" stroke-width="2" marker-end="url(#arr-cyan)"/>
+
+  <!-- Column 2: Positive Votes -->
+  <rect x="300" y="82" width="290" height="248" rx="10" fill="#0E1320" stroke="#243049" stroke-width="1.2"/>
+  <text x="445" y="108" text-anchor="middle" fill="#58C4DD" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">2. VOTES: yes = exp(z), no = 1</text>
+  <text x="445" y="126" text-anchor="middle" fill="#8A96AE" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">always strictly positive</text>
+
+  <!-- Row 1 votes -->
+  <rect x="320" y="146" width="250" height="44" rx="7" fill="#141A29" stroke="#2A3650" stroke-width="1"/>
+  <text x="334" y="173" fill="#58C4DD" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">yes: 0.05</text>
+  <text x="446" y="173" fill="#8A96AE" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">vs</text>
+  <text x="480" y="173" fill="#FC6255" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">no: 1.00</text>
+
+  <!-- Row 2 votes -->
+  <rect x="320" y="206" width="250" height="44" rx="7" fill="#141A29" stroke="#2A3650" stroke-width="1"/>
+  <text x="334" y="233" fill="#58C4DD" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">yes: 1.00</text>
+  <text x="446" y="233" fill="#8A96AE" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">vs</text>
+  <text x="480" y="233" fill="#FC6255" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">no: 1.00</text>
+
+  <!-- Row 3 votes -->
+  <rect x="320" y="266" width="250" height="44" rx="7" fill="#141A29" stroke="#2A3650" stroke-width="1"/>
+  <text x="334" y="293" fill="#58C4DD" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">yes: 20.09</text>
+  <text x="446" y="293" fill="#8A96AE" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">vs</text>
+  <text x="480" y="293" fill="#FC6255" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">no: 1.00</text>
+
+  <!-- Arrows Col 2 -> Col 3 -->
+  <line x1="594" y1="168" x2="632" y2="168" stroke="#F4D35E" stroke-width="2" marker-end="url(#arr-gold)"/>
+  <line x1="594" y1="228" x2="632" y2="228" stroke="#F4D35E" stroke-width="2" marker-end="url(#arr-gold)"/>
+  <line x1="594" y1="288" x2="632" y2="288" stroke="#F4D35E" stroke-width="2" marker-end="url(#arr-gold)"/>
+
+  <!-- Column 3: Share of Yes -->
+  <rect x="638" y="82" width="294" height="248" rx="10" fill="#0E1320" stroke="#243049" stroke-width="1.2"/>
+  <text x="785" y="108" text-anchor="middle" fill="#83C167" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">3. SHARE OF YES (0 to 1)</text>
+  <text x="785" y="126" text-anchor="middle" fill="#8A96AE" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">yes / (yes + no)</text>
+
+  <!-- Row 1 stacked bar: 5% yes, 95% no (width 180px: 9px yes, 171px no) -->
+  <rect x="658" y="156" width="180" height="24" rx="5" fill="#2A171C" stroke="#FC6255" stroke-width="1"/>
+  <rect x="658" y="156" width="10" height="24" rx="4" fill="#58C4DD"/>
+  <text x="850" y="173" fill="#FC6255" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700">0.05</text>
+
+  <!-- Row 2 stacked bar: 50% yes, 50% no (90px each) -->
+  <rect x="658" y="216" width="180" height="24" rx="5" fill="#2A171C" stroke="#F4D35E" stroke-width="1"/>
+  <rect x="658" y="216" width="90" height="24" rx="4" fill="#58C4DD"/>
+  <text x="850" y="233" fill="#F4D35E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700">0.50</text>
+
+  <!-- Row 3 stacked bar: 95% yes, 5% no (171px yes) -->
+  <rect x="658" y="276" width="180" height="24" rx="5" fill="#2A171C" stroke="#83C167" stroke-width="1"/>
+  <rect x="658" y="276" width="171" height="24" rx="4" fill="#83C167"/>
+  <text x="850" y="293" fill="#83C167" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700">0.95</text>
+
+  <!-- Bottom algebraic equivalence bar -->
+  <rect x="110" y="352" width="740" height="46" rx="8" fill="#111622" stroke="#243049" stroke-width="1.2"/>
+  <text x="480" y="381" text-anchor="middle" font-family="Georgia, serif" font-size="16">
+    <tspan fill="#83C167">share</tspan>
+    <tspan fill="#ECEFF4"> = </tspan>
+    <tspan fill="#58C4DD">exp(z)</tspan>
+    <tspan fill="#ECEFF4"> / (</tspan>
+    <tspan fill="#58C4DD">exp(z)</tspan>
+    <tspan fill="#ECEFF4"> + </tspan>
+    <tspan fill="#FC6255">1</tspan>
+    <tspan fill="#ECEFF4">)   =   </tspan>
+    <tspan fill="#F4D35E">1</tspan>
+    <tspan fill="#ECEFF4"> / (</tspan>
+    <tspan fill="#F4D35E">1</tspan>
+    <tspan fill="#ECEFF4"> + </tspan>
+    <tspan fill="#58C4DD">exp(-z)</tspan>
+    <tspan fill="#ECEFF4">)</tspan>
+    <tspan fill="#8A96AE" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">   (divide top &amp; bottom by exp(z))</tspan>
+  </text>
+</svg>

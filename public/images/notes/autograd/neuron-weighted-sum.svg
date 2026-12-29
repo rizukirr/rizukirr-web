@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-label="3Blue1Brown style diagram of a single neuron computing the weighted sum and sigmoid activation">
+  <defs>
+    <filter id="glow-blue" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="glow-green" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <marker id="arrow-cyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#58C4DD"/>
+    </marker>
+    <marker id="arrow-coral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#FC6255"/>
+    </marker>
+    <marker id="arrow-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#F4D35E"/>
+    </marker>
+    <marker id="arrow-white" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#ECEFF4"/>
+    </marker>
+  </defs>
+
+  <!-- Deep 3b1b matte obsidian canvas -->
+  <rect x="1" y="1" width="958" height="438" rx="12" fill="#0A0D14" stroke="#1E2636" stroke-width="1.5"/>
+
+  <!-- Subtle background grid -->
+  <g stroke="#141B29" stroke-width="1">
+    <line x1="0" y1="88" x2="960" y2="88"/>
+    <line x1="0" y1="176" x2="960" y2="176"/>
+    <line x1="0" y1="264" x2="960" y2="264"/>
+    <line x1="0" y1="352" x2="960" y2="352"/>
+    <line x1="160" y1="0" x2="160" y2="440"/>
+    <line x1="320" y1="0" x2="320" y2="440"/>
+    <line x1="480" y1="0" x2="480" y2="440"/>
+    <line x1="640" y1="0" x2="640" y2="440"/>
+    <line x1="800" y1="0" x2="800" y2="440"/>
+  </g>
+
+  <!-- Title -->
+  <text x="480" y="38" text-anchor="middle" fill="#ECEFF4" font-family="Georgia, 'Times New Roman', serif" font-size="20" letter-spacing="0.4">Anatomy of a Single Neuron</text>
+  <text x="480" y="58" text-anchor="middle" fill="#8A96AE" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12">positive weights amplify evidence  |  negative weights pull it down  |  one bias shifts the total</text>
+
+  <!-- Stage column headers -->
+  <text x="125" y="92" text-anchor="middle" fill="#8A96AE" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing="1">INPUTS</text>
+  <text x="305" y="92" text-anchor="middle" fill="#8A96AE" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing="1">WEIGHTS</text>
+  <text x="490" y="92" text-anchor="middle" fill="#8A96AE" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing="1">WEIGHTED SUM</text>
+  <text x="680" y="92" text-anchor="middle" fill="#8A96AE" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing="1">ACTIVATION</text>
+  <text x="845" y="92" text-anchor="middle" fill="#8A96AE" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11" letter-spacing="1">OUTPUT</text>
+
+  <!-- Edges from inputs to sum node (490, 215) -->
+  <!-- x1 -> sum (positive, thick cyan) -->
+  <line x1="163" y1="150" x2="432" y2="201" stroke="#58C4DD" stroke-width="3.6" opacity="0.9" marker-end="url(#arrow-cyan)"/>
+  <!-- x2 -> sum (negative, coral) -->
+  <line x1="163" y1="275" x2="432" y2="229" stroke="#FC6255" stroke-width="2.2" opacity="0.9" marker-end="url(#arrow-coral)"/>
+  <!-- bias -> sum (gold, from below) -->
+  <line x1="490" y1="322" x2="490" y2="275" stroke="#F4D35E" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#arrow-gold)"/>
+  <!-- sum -> sigmoid -->
+  <line x1="542" y1="215" x2="626" y2="215" stroke="#ECEFF4" stroke-width="2.2" marker-end="url(#arrow-white)"/>
+  <!-- sigmoid -> output -->
+  <line x1="734" y1="215" x2="796" y2="215" stroke="#83C167" stroke-width="2.6" marker-end="url(#arrow-white)"/>
+
+  <!-- Edge weight pills -->
+  <rect x="242" y="142" width="128" height="28" rx="6" fill="#0F1726" stroke="#58C4DD" stroke-width="1.3"/>
+  <text x="306" y="160" text-anchor="middle" fill="#58C4DD" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">w1 = +2.0 -> +6.0</text>
+
+  <rect x="242" y="256" width="128" height="28" rx="6" fill="#0F1726" stroke="#FC6255" stroke-width="1.3"/>
+  <text x="306" y="274" text-anchor="middle" fill="#FC6255" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">w2 = -0.5 -> -2.0</text>
+
+  <!-- Input node 1: sun -->
+  <circle cx="125" cy="150" r="34" fill="#101A2B" stroke="#58C4DD" stroke-width="2.5" filter="url(#glow-blue)"/>
+  <text x="125" y="147" text-anchor="middle" fill="#ECEFF4" font-family="Georgia, serif" font-style="italic" font-size="16">x<tspan dy="4" font-size="11" font-style="normal">1</tspan></text>
+  <text x="125" y="167" text-anchor="middle" fill="#58C4DD" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">3.0</text>
+  <text x="125" y="201" text-anchor="middle" fill="#8A96AE" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">study (hrs)</text>
+
+  <!-- Input node 2: wind -->
+  <circle cx="125" cy="275" r="34" fill="#101A2B" stroke="#58C4DD" stroke-width="2.5" filter="url(#glow-blue)"/>
+  <text x="125" y="272" text-anchor="middle" fill="#ECEFF4" font-family="Georgia, serif" font-style="italic" font-size="16">x<tspan dy="4" font-size="11" font-style="normal">2</tspan></text>
+  <text x="125" y="292" text-anchor="middle" fill="#58C4DD" font-family="JetBrains Mono, ui-monospace, monospace" font-size="12" font-weight="700">4.0</text>
+  <text x="125" y="326" text-anchor="middle" fill="#8A96AE" font-family="JetBrains Mono, ui-monospace, monospace" font-size="11">missed classes</text>
+
+  <!-- Bias node -->
+  <rect x="436" y="326" width="108" height="36" rx="8" fill="#18150D" stroke="#F4D35E" stroke-width="1.8"/>
+  <text x="490" y="349" text-anchor="middle" fill="#F4D35E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">b = -1.0</text>
+
+  <!-- Weighted sum node -->
+  <circle cx="490" cy="215" r="48" fill="#121927" stroke="#F4D35E" stroke-width="2.5"/>
+  <text x="490" y="206" text-anchor="middle" fill="#ECEFF4" font-family="Georgia, serif" font-size="24">Σ</text>
+  <text x="490" y="227" text-anchor="middle" fill="#F4D35E" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="700">z = 3.0</text>
+  <text x="490" y="244" text-anchor="middle" fill="#8A96AE" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">6 - 2 - 1</text>
+
+  <!-- Activation box: Sigmoid with mini S-curve -->
+  <rect x="632" y="167" width="98" height="96" rx="12" fill="#101A2B" stroke="#58C4DD" stroke-width="2.2"/>
+  <text x="681" y="189" text-anchor="middle" fill="#58C4DD" font-family="Georgia, serif" font-style="italic" font-size="16">σ(z)</text>
+  <!-- Mini S-curve inside activation box -->
+  <line x1="646" y1="244" x2="716" y2="244" stroke="#28354C" stroke-width="1"/>
+  <line x1="681" y1="200" x2="681" y2="250" stroke="#28354C" stroke-width="1"/>
+  <path d="M 648 242 C 668 242, 672 204, 714 204" fill="none" stroke="#58C4DD" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="702" cy="206" r="3.5" fill="#83C167"/>
+
+  <!-- Output node -->
+  <circle cx="845" cy="215" r="40" fill="#101E17" stroke="#83C167" stroke-width="2.8" filter="url(#glow-green)"/>
+  <text x="845" y="211" text-anchor="middle" fill="#83C167" font-family="JetBrains Mono, ui-monospace, monospace" font-size="18" font-weight="700">0.95</text>
+  <text x="845" y="231" text-anchor="middle" fill="#A9D697" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">likely pass</text>
+
+  <!-- Bottom color-coded formula bar -->
+  <rect x="130" y="382" width="700" height="38" rx="8" fill="#111622" stroke="#232D42" stroke-width="1.2"/>
+  <text x="480" y="406" text-anchor="middle" font-family="Georgia, serif" font-size="16">
+    <tspan fill="#83C167">output</tspan>
+    <tspan fill="#ECEFF4"> = </tspan>
+    <tspan fill="#58C4DD" font-style="italic">σ</tspan>
+    <tspan fill="#ECEFF4">(</tspan>
+    <tspan fill="#58C4DD">w₁x₁</tspan>
+    <tspan fill="#ECEFF4"> + </tspan>
+    <tspan fill="#FC6255">w₂x₂</tspan>
+    <tspan fill="#ECEFF4"> + </tspan>
+    <tspan fill="#F4D35E">b</tspan>
+    <tspan fill="#ECEFF4">)  =  </tspan>
+    <tspan fill="#58C4DD" font-style="italic">σ</tspan>
+    <tspan fill="#ECEFF4">(</tspan>
+    <tspan fill="#58C4DD">6.0</tspan>
+    <tspan fill="#ECEFF4"> + </tspan>
+    <tspan fill="#FC6255">(-2.0)</tspan>
+    <tspan fill="#ECEFF4"> + </tspan>
+    <tspan fill="#F4D35E">(-1.0)</tspan>
+    <tspan fill="#ECEFF4">)  =  </tspan>
+    <tspan fill="#83C167">0.953</tspan>
+  </text>
+</svg>
