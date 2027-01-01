@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="324" viewBox="0 0 760 324" role="img" aria-label="AI agent use rose from 31% in 2025 to 59% in 2026, daily use from 14% to 37%">
+<rect x="1" y="1" width="758" height="322" rx="12" fill="#0F1422" stroke="#2A3150" stroke-width="1.5"/>
+<text x="28.0" y="42.0" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="20" font-weight="700" text-anchor="start">Agent use nearly doubled in a year</text>
+<text x="28.0" y="68.0" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="400" text-anchor="start">Share of Stack Overflow survey respondents</text>
+<rect x="28" y="93" width="12" height="12" rx="3" fill="#5A638C"/><text x="48.0" y="104.0" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="400" text-anchor="start">2025</text>
+<rect x="118" y="93" width="12" height="12" rx="3" fill="#5B87E8"/><text x="138.0" y="104.0" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="400" text-anchor="start">2026</text>
+<text x="28.0" y="159.0" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="400" text-anchor="start">Use agents at all</text>
+<path d="M250.0 130H463.0A4 4 0 0 1 467.0 134V148A4 4 0 0 1 463.0 152H250.0Z" fill="#5A638C"/>
+<text x="477.0" y="147.0" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="400" text-anchor="start">31%</text>
+<path d="M250.0 154H659.0A4 4 0 0 1 663.0 158V172A4 4 0 0 1 659.0 176H250.0Z" fill="#5B87E8"/>
+<text x="673.0" y="171.0" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700" text-anchor="start">59%</text>
+<text x="28.0" y="243.0" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="400" text-anchor="start">Use agents daily</text>
+<path d="M250.0 214H344.0A4 4 0 0 1 348.0 218V232A4 4 0 0 1 344.0 236H250.0Z" fill="#5A638C"/>
+<text x="358.0" y="231.0" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="400" text-anchor="start">14%</text>
+<path d="M250.0 238H505.0A4 4 0 0 1 509.0 242V256A4 4 0 0 1 505.0 260H250.0Z" fill="#5B87E8"/>
+<text x="519.0" y="255.0" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700" text-anchor="start">37%</text>
+<line x1="250.0" y1="122.0" x2="250.0" y2="268.0" stroke="#8C93BA" stroke-width="1"/>
+<text x="28.0" y="302.0" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="400" text-anchor="start">Source: Stack Overflow pulse survey, 1,100 respondents, 2026</text>
+</svg>

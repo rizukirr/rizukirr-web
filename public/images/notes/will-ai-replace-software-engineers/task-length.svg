@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="498" viewBox="0 0 760 498" role="img" aria-label="METR task horizon of record-setting models: from 1 hour in February 2025 to 17.4 hours in April 2026 at 50% success, and from 0.2 to 3.1 hours at 80% success">
+<rect x="1" y="1" width="758" height="496" rx="12" fill="#0F1422" stroke="#2A3150" stroke-width="1.5"/>
+<text x="28.0" y="42.0" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="20" font-weight="700" text-anchor="start">Agents can finish longer and longer tasks</text>
+<text x="28.0" y="68.0" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="400" text-anchor="start">Task length, in human working time, by model release date</text>
+<rect x="28" y="93" width="12" height="12" rx="3" fill="#5B87E8"/><text x="48.0" y="104.0" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="400" text-anchor="start">50% success</text>
+<rect x="190" y="93" width="12" height="12" rx="3" fill="#C98A2B"/><text x="210.0" y="104.0" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="400" text-anchor="start">80% success</text>
+<line x1="76.0" y1="400.0" x2="596.0" y2="400.0" stroke="#8C93BA" stroke-width="1"/>
+<text x="66.0" y="405.0" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="end">0h</text>
+<line x1="76.0" y1="335.0" x2="596.0" y2="335.0" stroke="#2A3150" stroke-width="1"/>
+<text x="66.0" y="340.0" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="end">5h</text>
+<line x1="76.0" y1="270.0" x2="596.0" y2="270.0" stroke="#2A3150" stroke-width="1"/>
+<text x="66.0" y="275.0" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="end">10h</text>
+<line x1="76.0" y1="205.0" x2="596.0" y2="205.0" stroke="#2A3150" stroke-width="1"/>
+<text x="66.0" y="210.0" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="end">15h</text>
+<line x1="76.0" y1="140.0" x2="596.0" y2="140.0" stroke="#2A3150" stroke-width="1"/>
+<text x="66.0" y="145.0" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="end">20h</text>
+<line x1="108.1" y1="400.0" x2="108.1" y2="406.0" stroke="#8C93BA" stroke-width="1"/>
+<text x="108.1" y="424.0" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">Mar 2025</text>
+<line x1="319.4" y1="400.0" x2="319.4" y2="406.0" stroke="#8C93BA" stroke-width="1"/>
+<text x="319.4" y="424.0" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">Sep 2025</text>
+<line x1="527.1" y1="400.0" x2="527.1" y2="406.0" stroke="#8C93BA" stroke-width="1"/>
+<text x="527.1" y="424.0" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">Mar 2026</text>
+<polyline fill="none" stroke="#5B87E8" stroke-width="2" stroke-linejoin="round" points="102.4,386.9 160.9,374.1 290.7,356.0 408.9,351.4 415.8,336.5 435.3,323.7 499.6,244.3 569.6,173.6"/>
+<circle cx="102.4" cy="386.9" r="5" fill="#5B87E8" stroke="#0F1422" stroke-width="2"/>
+<circle cx="160.9" cy="374.1" r="5" fill="#5B87E8" stroke="#0F1422" stroke-width="2"/>
+<circle cx="290.7" cy="356.0" r="5" fill="#5B87E8" stroke="#0F1422" stroke-width="2"/>
+<circle cx="408.9" cy="351.4" r="5" fill="#5B87E8" stroke="#0F1422" stroke-width="2"/>
+<circle cx="415.8" cy="336.5" r="5" fill="#5B87E8" stroke="#0F1422" stroke-width="2"/>
+<circle cx="435.3" cy="323.7" r="5" fill="#5B87E8" stroke="#0F1422" stroke-width="2"/>
+<circle cx="499.6" cy="244.3" r="5" fill="#5B87E8" stroke="#0F1422" stroke-width="2"/>
+<circle cx="569.6" cy="173.6" r="5" fill="#5B87E8" stroke="#0F1422" stroke-width="2"/>
+<polyline fill="none" stroke="#C98A2B" stroke-width="2" stroke-linejoin="round" points="102.4,397.4 160.9,393.5 290.7,391.7 408.9,388.3 415.8,389.3 435.3,385.7 499.6,384.9 569.6,359.7"/>
+<circle cx="102.4" cy="397.4" r="5" fill="#C98A2B" stroke="#0F1422" stroke-width="2"/>
+<circle cx="160.9" cy="393.5" r="5" fill="#C98A2B" stroke="#0F1422" stroke-width="2"/>
+<circle cx="290.7" cy="391.7" r="5" fill="#C98A2B" stroke="#0F1422" stroke-width="2"/>
+<circle cx="408.9" cy="388.3" r="5" fill="#C98A2B" stroke="#0F1422" stroke-width="2"/>
+<circle cx="415.8" cy="389.3" r="5" fill="#C98A2B" stroke="#0F1422" stroke-width="2"/>
+<circle cx="435.3" cy="385.7" r="5" fill="#C98A2B" stroke="#0F1422" stroke-width="2"/>
+<circle cx="499.6" cy="384.9" r="5" fill="#C98A2B" stroke="#0F1422" stroke-width="2"/>
+<circle cx="569.6" cy="359.7" r="5" fill="#C98A2B" stroke="#0F1422" stroke-width="2"/>
+<text x="606.0" y="178.6" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700" text-anchor="start">17.4 hours</text>
+<text x="606.0" y="364.7" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700" text-anchor="start">3.1 hours</text>
+<text x="28.0" y="456.0" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="400" text-anchor="start">Last 50% point is uncertain: its 95% range is 8.5 to 55 hours.</text>
+<text x="28.0" y="476.0" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="400" text-anchor="start">Source: METR Time Horizon 1.1 raw data, record-setting models</text>
+</svg>

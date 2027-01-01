@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="346" viewBox="0 0 760 346" role="img" aria-label="Teams with high AI adoption: tasks completed up 21%, pull requests merged up 98%, review time up 91%, pull request size up 154%">
+<rect x="1" y="1" width="758" height="344" rx="12" fill="#0F1422" stroke="#2A3150" stroke-width="1.5"/>
+<text x="28.0" y="42.0" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="20" font-weight="700" text-anchor="start">More code comes out, and reviewers absorb it</text>
+<text x="28.0" y="68.0" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="400" text-anchor="start">Change from a team&#x27;s lowest to highest AI adoption quarters</text>
+<rect x="28" y="93" width="12" height="12" rx="3" fill="#5B87E8"/><text x="48.0" y="104.0" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="400" text-anchor="start">Output</text>
+<rect x="138" y="93" width="12" height="12" rx="3" fill="#C98A2B"/><text x="158.0" y="104.0" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="400" text-anchor="start">Load on reviewers</text>
+<text x="28.0" y="145.0" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="400" text-anchor="start">Tasks completed</text>
+<path d="M270.0 128H318.5A4 4 0 0 1 322.5 132V146A4 4 0 0 1 318.5 150H270.0Z" fill="#5B87E8"/>
+<text x="332.5" y="145.0" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700" text-anchor="start">+21%</text>
+<text x="28.0" y="185.0" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="400" text-anchor="start">Pull requests merged</text>
+<path d="M270.0 168H511.0A4 4 0 0 1 515.0 172V186A4 4 0 0 1 511.0 190H270.0Z" fill="#5B87E8"/>
+<text x="525.0" y="185.0" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700" text-anchor="start">+98%</text>
+<text x="28.0" y="225.0" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="400" text-anchor="start">Review time</text>
+<path d="M270.0 208H493.5A4 4 0 0 1 497.5 212V226A4 4 0 0 1 493.5 230H270.0Z" fill="#C98A2B"/>
+<text x="507.5" y="225.0" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700" text-anchor="start">+91%</text>
+<text x="28.0" y="265.0" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="400" text-anchor="start">Pull request size</text>
+<path d="M270.0 248H651.0A4 4 0 0 1 655.0 252V266A4 4 0 0 1 651.0 270H270.0Z" fill="#C98A2B"/>
+<text x="665.0" y="265.0" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700" text-anchor="start">+154%</text>
+<line x1="270.0" y1="120.0" x2="270.0" y2="278.0" stroke="#8C93BA" stroke-width="1"/>
+<text x="28.0" y="304.0" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="400" text-anchor="start">A correlation, not proof of cause. Data up to June 2025.</text>
+<text x="28.0" y="324.0" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="400" text-anchor="start">Source: Faros AI, 10,000+ developers in 1,255 teams</text>
+</svg>

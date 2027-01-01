@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="346" viewBox="0 0 760 346" role="img" aria-label="US projected employment change 2025 to 2035: software developers plus 10%, computer and mathematical jobs plus 7.3%, QA analysts and testers plus 6%, all jobs plus 3.5%, office and administrative support minus 4%">
+<rect x="1" y="1" width="758" height="344" rx="12" fill="#0F1422" stroke="#2A3150" stroke-width="1.5"/>
+<text x="28.0" y="42.0" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="20" font-weight="700" text-anchor="start">Official US forecast: developer jobs still grow</text>
+<text x="28.0" y="68.0" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="400" text-anchor="start">Projected change in employment, 2025 to 2035</text>
+<text x="28.0" y="117.0" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700" text-anchor="start">Software developers</text>
+<path d="M440.0 100H676.0A4 4 0 0 1 680.0 104V118A4 4 0 0 1 676.0 122H440.0Z" fill="#5B87E8"/>
+<text x="690.0" y="117.0" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700" text-anchor="start">+10%</text>
+<text x="28.0" y="157.0" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="400" text-anchor="start">Computer and math jobs</text>
+<path d="M440.0 140H611.2A4 4 0 0 1 615.2 144V158A4 4 0 0 1 611.2 162H440.0Z" fill="#5A638C"/>
+<text x="625.2" y="157.0" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700" text-anchor="start">+7.3%</text>
+<text x="28.0" y="197.0" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="400" text-anchor="start">QA analysts and testers</text>
+<path d="M440.0 180H580.0A4 4 0 0 1 584.0 184V198A4 4 0 0 1 580.0 202H440.0Z" fill="#5A638C"/>
+<text x="594.0" y="197.0" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700" text-anchor="start">+6%</text>
+<text x="28.0" y="237.0" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="400" text-anchor="start">All jobs</text>
+<path d="M440.0 220H520.0A4 4 0 0 1 524.0 224V238A4 4 0 0 1 520.0 242H440.0Z" fill="#5A638C"/>
+<text x="534.0" y="237.0" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700" text-anchor="start">+3.5%</text>
+<text x="28.0" y="277.0" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="400" text-anchor="start">Office and admin support</text>
+<path d="M440.0 260H348.0A4 4 0 0 0 344.0 264V278A4 4 0 0 0 348.0 282H440.0Z" fill="#5A638C"/>
+<text x="450.0" y="277.0" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700" text-anchor="start">-4%</text>
+<line x1="440.0" y1="92.0" x2="440.0" y2="290.0" stroke="#8C93BA" stroke-width="1"/>
+<text x="28.0" y="324.0" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="400" text-anchor="start">Source: US Bureau of Labor Statistics, 2026</text>
+</svg>

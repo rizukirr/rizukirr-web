@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="424" viewBox="0 0 760 424" role="img" aria-label="Postings asking for two years of experience or less fell from 19.3% to 14.1% between early 2022 and early 2026, while those asking for ten years or more rose from 10.7% to 15.9%">
+<rect x="1" y="1" width="758" height="422" rx="12" fill="#0F1422" stroke="#2A3150" stroke-width="1.5"/>
+<text x="28.0" y="42.0" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="20" font-weight="700" text-anchor="start">Job ads now ask for more experience</text>
+<text x="28.0" y="68.0" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="400" text-anchor="start">Share of US software developer postings, by experience asked</text>
+<line x1="76.0" y1="350.0" x2="684.0" y2="350.0" stroke="#8C93BA" stroke-width="1"/>
+<text x="66.0" y="355.0" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="end">0%</text>
+<line x1="76.0" y1="295.0" x2="684.0" y2="295.0" stroke="#2A3150" stroke-width="1"/>
+<text x="66.0" y="300.0" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="end">5%</text>
+<line x1="76.0" y1="240.0" x2="684.0" y2="240.0" stroke="#2A3150" stroke-width="1"/>
+<text x="66.0" y="245.0" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="end">10%</text>
+<line x1="76.0" y1="185.0" x2="684.0" y2="185.0" stroke="#2A3150" stroke-width="1"/>
+<text x="66.0" y="190.0" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="end">15%</text>
+<line x1="76.0" y1="130.0" x2="684.0" y2="130.0" stroke="#2A3150" stroke-width="1"/>
+<text x="66.0" y="135.0" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="end">20%</text>
+<line x1="250" y1="137.7" x2="510" y2="194.9" stroke="#C98A2B" stroke-width="2"/>
+<circle cx="250.0" cy="137.7" r="6" fill="#C98A2B" stroke="#0F1422" stroke-width="2"/>
+<circle cx="510.0" cy="194.9" r="6" fill="#C98A2B" stroke="#0F1422" stroke-width="2"/>
+<text x="236.0" y="142.7" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700" text-anchor="end">19.3%</text>
+<text x="524.0" y="199.9" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700" text-anchor="start">14.1%</text>
+<line x1="250" y1="232.3" x2="510" y2="175.1" stroke="#5B87E8" stroke-width="2"/>
+<circle cx="250.0" cy="232.3" r="6" fill="#5B87E8" stroke="#0F1422" stroke-width="2"/>
+<circle cx="510.0" cy="175.1" r="6" fill="#5B87E8" stroke="#0F1422" stroke-width="2"/>
+<text x="236.0" y="237.3" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700" text-anchor="end">10.7%</text>
+<text x="524.0" y="180.1" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700" text-anchor="start">15.9%</text>
+<text x="250.0" y="374.0" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="400" text-anchor="middle">Early 2022</text>
+<text x="510.0" y="374.0" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="400" text-anchor="middle">Early 2026</text>
+<rect x="28" y="93" width="12" height="12" rx="3" fill="#C98A2B"/><text x="48.0" y="104.0" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="400" text-anchor="start">2 years or less</text>
+<rect x="218" y="93" width="12" height="12" rx="3" fill="#5B87E8"/><text x="238.0" y="104.0" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="400" text-anchor="start">10 years or more</text>
+<text x="28.0" y="402.0" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="400" text-anchor="start">Source: Burning Glass Institute and Girls Who Code, via Fortune</text>
+</svg>
