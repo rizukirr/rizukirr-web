@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="294" viewBox="0 0 760 294" role="img" aria-label="One keystroke, full redraw: libterm 54.1 µs, termbox2 76.4 µs, ncurses 549 µs, notcurses 772 µs">
+<rect x="1" y="1" width="758" height="292" rx="12" fill="#0F1422" stroke="#2A3150" stroke-width="1.5"/>
+<text x="28" y="42" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="20" font-weight="700" text-anchor="start">One keystroke, full redraw</text>
+<text x="28" y="68" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="400" text-anchor="start">CPU time per frame, 200x60 terminal, lower is better</text>
+<text x="28" y="112" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700" text-anchor="start">libterm</text>
+<path d="M175 96H199.7A4 4 0 0 1 203.7 100V114A4 4 0 0 1 199.7 118H175Z" fill="#5B87E8"/>
+<text x="213.7" y="112" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="700" text-anchor="start">54.1 µs</text>
+<text x="28" y="150" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="400" text-anchor="start">termbox2</text>
+<path d="M175 134H211.6A4 4 0 0 1 215.6 138V152A4 4 0 0 1 211.6 156H175Z" fill="#5A638C"/>
+<text x="225.6" y="150" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="400" text-anchor="start">76.4 µs</text>
+<text x="28" y="188" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="400" text-anchor="start">ncurses</text>
+<path d="M175 172H462.7A4 4 0 0 1 466.7 176V190A4 4 0 0 1 462.7 194H175Z" fill="#5A638C"/>
+<text x="476.7" y="188" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="400" text-anchor="start">549 µs</text>
+<text x="28" y="226" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="400" text-anchor="start">notcurses</text>
+<path d="M175 210H581.0A4 4 0 0 1 585.0 214V228A4 4 0 0 1 581.0 232H175Z" fill="#5A638C"/>
+<text x="595.0" y="226" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="16" font-weight="400" text-anchor="start">772 µs</text>
+<line x1="175" y1="88" x2="175" y2="240" stroke="#8C93BA" stroke-width="1"/>
+<text x="28" y="272" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="400" text-anchor="start">Best of 12 runs, i7-13620H, Linux, real pty</text>
+</svg>

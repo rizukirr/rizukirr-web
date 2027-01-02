@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="380" viewBox="0 0 760 380" role="img" aria-label="Which keys each library can report">
+<rect x="1" y="1" width="758" height="378" rx="12" fill="#0F1422" stroke="#2A3150" stroke-width="1.5"/>
+<text x="28" y="40" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="700" text-anchor="start">Can the app tell?</text>
+<text x="344" y="40" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="700" text-anchor="middle">libterm</text>
+<text x="454" y="40" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="700" text-anchor="middle">termbox2</text>
+<text x="566" y="40" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="700" text-anchor="middle">ncurses</text>
+<text x="680" y="40" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="700" text-anchor="middle">notcurses</text>
+<line x1="28" y1="58" x2="732" y2="58" stroke="#2A3150" stroke-width="1"/>
+<text x="28" y="82" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="start">Ctrl+I is not Tab</text>
+<text x="344" y="82" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700" text-anchor="middle">yes</text>
+<text x="454" y="82" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">no</text>
+<text x="566" y="82" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">no</text>
+<text x="680" y="82" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">yes</text>
+<line x1="28" y1="94" x2="732" y2="94" stroke="#2A3150" stroke-width="1"/>
+<text x="28" y="118" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="start">Ctrl+Enter is not Enter</text>
+<text x="344" y="118" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700" text-anchor="middle">yes</text>
+<text x="454" y="118" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">no</text>
+<text x="566" y="118" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">no</text>
+<text x="680" y="118" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">yes</text>
+<line x1="28" y1="130" x2="732" y2="130" stroke="#2A3150" stroke-width="1"/>
+<text x="28" y="154" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="start">Ctrl+Shift+A is not Ctrl+A</text>
+<text x="344" y="154" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700" text-anchor="middle">yes</text>
+<text x="454" y="154" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">no</text>
+<text x="566" y="154" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">no</text>
+<text x="680" y="154" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">yes</text>
+<line x1="28" y1="166" x2="732" y2="166" stroke="#2A3150" stroke-width="1"/>
+<text x="28" y="190" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="start">Key release</text>
+<text x="344" y="190" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700" text-anchor="middle">yes</text>
+<text x="454" y="190" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">no</text>
+<text x="566" y="190" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">no</text>
+<text x="680" y="190" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">yes</text>
+<line x1="28" y1="202" x2="732" y2="202" stroke="#2A3150" stroke-width="1"/>
+<text x="28" y="226" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="start">Shift pressed alone</text>
+<text x="344" y="226" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700" text-anchor="middle">yes</text>
+<text x="454" y="226" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">no</text>
+<text x="566" y="226" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">no</text>
+<text x="680" y="226" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">yes</text>
+<line x1="28" y1="238" x2="732" y2="238" stroke="#2A3150" stroke-width="1"/>
+<text x="28" y="262" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="start">Arrow key split in two reads</text>
+<text x="344" y="262" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700" text-anchor="middle">yes</text>
+<text x="454" y="262" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">no</text>
+<text x="566" y="262" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">yes</text>
+<text x="680" y="262" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">no</text>
+<line x1="28" y1="274" x2="732" y2="274" stroke="#2A3150" stroke-width="1"/>
+<text x="28" y="298" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="start">é split in two reads</text>
+<text x="344" y="298" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700" text-anchor="middle">yes</text>
+<text x="454" y="298" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">yes</text>
+<text x="566" y="298" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">yes</text>
+<text x="680" y="298" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">yes</text>
+<line x1="28" y1="310" x2="732" y2="310" stroke="#2A3150" stroke-width="1"/>
+<text x="28" y="334" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="start">Time to report Esc</text>
+<text x="344" y="334" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700" text-anchor="middle">&lt; 1 ms</text>
+<text x="454" y="334" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">&lt; 1 ms</text>
+<text x="566" y="334" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">1,005 ms</text>
+<text x="680" y="334" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">&lt; 1 ms</text>
+<text x="28" y="366" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="400" text-anchor="start">On a terminal with the kitty keyboard protocol</text>
+</svg>

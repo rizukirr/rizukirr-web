@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="272" viewBox="0 0 760 272" role="img" aria-label="CPU time per frame for five workloads">
+<rect x="1" y="1" width="758" height="270" rx="12" fill="#0F1422" stroke="#2A3150" stroke-width="1.5"/>
+<text x="28" y="40" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="700" text-anchor="start">CPU time per frame</text>
+<text x="318" y="40" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="700" text-anchor="middle">libterm</text>
+<text x="434" y="40" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="700" text-anchor="middle">termbox2</text>
+<text x="556" y="40" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="700" text-anchor="middle">ncurses</text>
+<text x="680" y="40" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="15" font-weight="700" text-anchor="middle">notcurses</text>
+<line x1="28" y1="58" x2="732" y2="58" stroke="#2A3150" stroke-width="1"/>
+<text x="28" y="82" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="start">Editor, one key typed</text>
+<text x="318" y="82" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700" text-anchor="middle">54.1 µs</text>
+<text x="434" y="82" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">76.4 µs</text>
+<text x="556" y="82" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">549 µs</text>
+<text x="680" y="82" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">772 µs</text>
+<line x1="28" y1="94" x2="732" y2="94" stroke="#2A3150" stroke-width="1"/>
+<text x="28" y="118" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="start">Pager, one line down</text>
+<text x="318" y="118" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700" text-anchor="middle">78.1 µs</text>
+<text x="434" y="118" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">304 µs</text>
+<text x="556" y="118" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">608 µs</text>
+<text x="680" y="118" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">1,330 µs</text>
+<line x1="28" y1="130" x2="732" y2="130" stroke="#2A3150" stroke-width="1"/>
+<text x="28" y="154" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="start">Dashboard, 10% changes</text>
+<text x="318" y="154" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700" text-anchor="middle">74.7 µs</text>
+<text x="434" y="154" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">132 µs</text>
+<text x="556" y="154" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">1,617 µs</text>
+<text x="680" y="154" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">851 µs</text>
+<line x1="28" y1="166" x2="732" y2="166" stroke="#2A3150" stroke-width="1"/>
+<text x="28" y="190" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="start">24-bit gradient</text>
+<text x="318" y="190" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700" text-anchor="middle">1,054 µs</text>
+<text x="434" y="190" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">1,564 µs</text>
+<text x="556" y="190" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">119,492 µs</text>
+<text x="680" y="190" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">2,408 µs</text>
+<line x1="28" y1="202" x2="732" y2="202" stroke="#2A3150" stroke-width="1"/>
+<text x="28" y="226" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="start">Full screen of CJK</text>
+<text x="318" y="226" fill="#F1F5FF" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="700" text-anchor="middle">225 µs</text>
+<text x="434" y="226" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">439 µs</text>
+<text x="556" y="226" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">937 µs</text>
+<text x="680" y="226" fill="#D8D9F7" font-family="JetBrains Mono, ui-monospace, monospace" font-size="14" font-weight="400" text-anchor="middle">1,034 µs</text>
+<text x="28" y="258" fill="#8C93BA" font-family="JetBrains Mono, ui-monospace, monospace" font-size="13" font-weight="400" text-anchor="start">200x60 terminal, best of 12 runs</text>
+</svg>
