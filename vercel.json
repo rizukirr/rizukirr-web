@@ -1,6 +1,11 @@
 {
   "redirects": [
     { "source": "/notes", "destination": "/blog", "permanent": true },
-    { "source": "/notes/:path*", "destination": "/blog/:path*", "permanent": true }
+    { "source": "/notes/:path*", "destination": "/blog/:path*", "permanent": true },
+    { "source": "/blog/terminal/03-escape-sequence-part-2", "destination": "/blog/terminal/02-escape-sequences", "permanent": true },
+    { "source": "/blog/terminal/04-escape-sequence-part-3", "destination": "/blog/terminal/02-escape-sequences", "permanent": true },
+    { "source": "/blog/terminal/05-escape-sequence-part-4", "destination": "/blog/terminal/02-escape-sequences", "permanent": true },
+    { "source": "/blog/terminal/06-terminal-as-state-machine", "destination": "/blog/terminal/03-terminal-as-state-machine", "permanent": true },
+    { "source": "/blog/terminal/07-bytes-vs-cells", "destination": "/blog/terminal/03-terminal-as-state-machine", "permanent": true }
   ]
 }
